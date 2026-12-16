@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "target": 100,
+  "preview_target": 10,
+  "artists": [],
+  "note": "No saved or verified artist records at initialization. Existing research notes are not yet imported."
+}
