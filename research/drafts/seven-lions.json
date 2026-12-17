@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "artist_id": "seven-lions",
-  "revision": 2,
+  "revision": 3,
   "language": "en-US",
   "status": "DEEP_DIVE_DRAFT",
   "name": "Seven Lions",
@@ -59,6 +59,10 @@
     {
       "heading": "Revisiting the early catalog",
       "body": "For Asleep in the Garden of Infernal Stars, Montalvo revisited old production sessions for Days to Come and Worlds Apart. In his 2025 Atwood Magazine interview, he contrasted his earlier decisiveness with the more painstaking revisions of his later workflow. A September 2025 EDMTunes interview likewise describes a move toward more compact and energetic writing after the comparatively exploratory Beyond the Veil. The two albums are best understood as different responses to creative circumstances, rather than a simple progression toward heavier or softer music."
+    },
+    {
+      "heading": "Chronicles: a curated live universe",
+      "body": "Chronicles is a separate event series from the Journey tours. Its first two editions were staged at Seattle's WaMu Theater and Colorado's Red Rocks in 2018. The planned 2020 Gorge edition was disrupted by the pandemic; the label announced a replacement date of September 11, 2021. Insomniac's historical listing names Jason Ross, Trivecta, NGHTMRE, Abraxis and other performers, spanning melodic bass and trance. The series illustrates how Seven Lions extends his artistic identity through curation, not merely his own set. His official 2025 EDC Orlando recording offers a later example: the published tracklist juxtaposes trance, psytrance, melodic songs and heavier bass selections. This is evidence of repertoire diversity, not a claim about every performance."
     }
   ],
   "timeline": [
@@ -87,6 +91,14 @@
       "event": "Ophelia launch"
     },
     {
+      "year": 2018,
+      "event": "First two Chronicles editions at WaMu Theater and Red Rocks."
+    },
+    {
+      "year": 2021,
+      "event": "Chronicles Chapter III scheduled at The Gorge on September 11 after the 2020 disruption."
+    },
+    {
       "year": 2022,
       "event": "Beyond the Veil"
     },
@@ -103,27 +115,27 @@
     {
       "track_id": "seven-lions-days-to-come",
       "title": "Days to Come",
-      "reason": "Hear the early balance of spacious melody and bass."
+      "reason": "Hear the early balance of spacious melody and bass. Credited collaborator(s): Fiora."
     },
     {
       "track_id": "seven-lions-worlds-apart",
       "title": "Worlds Apart",
-      "reason": "Explore the vocal-centered side of the catalog."
+      "reason": "Explore the vocal-centered side of the catalog. Credited collaborator(s): Kerli."
     },
     {
       "track_id": "seven-lions-ocean",
       "title": "Ocean",
-      "reason": "A bridge to Jason Ross and progressive melodic music."
+      "reason": "A bridge to Jason Ross and progressive melodic music. Credited collaborator(s): Jason Ross featuring Jonathan Mendelsohn."
     },
     {
       "track_id": "seven-lions-first-time",
       "title": "First Time",
-      "reason": "A collaborative vocal anthem with SLANDER, Dabin and Dylan Matthew."
+      "reason": "A collaborative vocal anthem with SLANDER, Dabin and Dylan Matthew. Credited collaborator(s): SLANDER and Dabin featuring Dylan Matthew."
     },
     {
       "track_id": "seven-lions-another-me",
       "title": "Another Me",
-      "reason": "Contrast the melodic writing with the heavier Excision and Wooli collaboration."
+      "reason": "Contrast the melodic writing with the heavier Excision and Wooli collaboration. Credited collaborator(s): Excision and Wooli featuring Dylan Matthew."
     }
   ],
   "related": [
@@ -191,6 +203,38 @@
     {
       "title": "EDMTunes creative direction interview (2025)",
       "url": "https://www.edmtunes.com/2025/09/interview-seven-lions-talks-upcoming-prelude-gathering-twilight-shows-art-inspired-merch-entering-a-new-era/"
+    },
+    {
+      "title": "Insomniac — Chronicles Chapter III event listing",
+      "url": "https://www.insomniac.com/events/seven-lions-2021-09-11-george-wa/"
+    },
+    {
+      "title": "Ophelia Records — Chronicles III announcement (June 8, 2021)",
+      "url": "https://opheliarecords.com/copy-of-mitis-2nd-studio-album-lost-releasing-friday-april-9th/"
+    },
+    {
+      "title": "EDM.com — Chronicles history (March 2, 2020)",
+      "url": "https://edm.com/news/seven-lions-announces-chronicles-chapter-3/"
+    },
+    {
+      "title": "Conscious Electronic — rescheduled Chronicles III (June 22, 2021)",
+      "url": "https://consciouselectronic.com/2021/06/22/seven-lions-chronicles-chapter-iii/"
+    },
+    {
+      "title": "AllMusic — Days to Come credits",
+      "url": "https://www.allmusic.com/album/days-to-come-mw0002534507"
+    },
+    {
+      "title": "Apple Music — Worlds Apart credits",
+      "url": "https://music.apple.com/us/song/1712047683"
+    },
+    {
+      "title": "Qobuz — Ophelia Volume 1 credits",
+      "url": "https://www.qobuz.com/us-en/album/ophelia-volume-1-seven-lions-ophelia-records/s28t3sz4bup49"
+    },
+    {
+      "title": "Seven Lions official channel — EDC Orlando 2025 set and tracklist (November 26, 2025)",
+      "url": "https://www.youtube.com/watch?v=VmbYNDVImLo"
     }
   ],
   "checked_at": "2026-12-16",
@@ -225,6 +269,54 @@
       "checked_at": "2026-12-16",
       "status": "reviewed",
       "scope": "Direct interview and reported career context"
+    },
+    {
+      "source": "https://www.insomniac.com/events/seven-lions-2021-09-11-george-wa/",
+      "checked_at": "2026-12-16",
+      "status": "reviewed",
+      "scope": "Historical event listing or recording credits; not exhaustive rights clearance"
+    },
+    {
+      "source": "https://opheliarecords.com/copy-of-mitis-2nd-studio-album-lost-releasing-friday-april-9th/",
+      "checked_at": "2026-12-16",
+      "status": "reviewed",
+      "scope": "Historical event listing or recording credits; not exhaustive rights clearance"
+    },
+    {
+      "source": "https://edm.com/news/seven-lions-announces-chronicles-chapter-3/",
+      "checked_at": "2026-12-16",
+      "status": "reviewed",
+      "scope": "Historical event listing or recording credits; not exhaustive rights clearance"
+    },
+    {
+      "source": "https://consciouselectronic.com/2021/06/22/seven-lions-chronicles-chapter-iii/",
+      "checked_at": "2026-12-16",
+      "status": "reviewed",
+      "scope": "Historical event listing or recording credits; not exhaustive rights clearance"
+    },
+    {
+      "source": "https://www.allmusic.com/album/days-to-come-mw0002534507",
+      "checked_at": "2026-12-16",
+      "status": "reviewed",
+      "scope": "Historical event listing or recording credits; not exhaustive rights clearance"
+    },
+    {
+      "source": "https://music.apple.com/us/song/1712047683",
+      "checked_at": "2026-12-16",
+      "status": "reviewed",
+      "scope": "Historical event listing or recording credits; not exhaustive rights clearance"
+    },
+    {
+      "source": "https://www.qobuz.com/us-en/album/ophelia-volume-1-seven-lions-ophelia-records/s28t3sz4bup49",
+      "checked_at": "2026-12-16",
+      "status": "reviewed",
+      "scope": "Historical event listing or recording credits; not exhaustive rights clearance"
+    },
+    {
+      "source": "https://www.youtube.com/watch?v=VmbYNDVImLo",
+      "checked_at": "2026-12-16",
+      "status": "reviewed",
+      "scope": "Historical event listing or recording credits; not exhaustive rights clearance"
     }
   ]
 }
