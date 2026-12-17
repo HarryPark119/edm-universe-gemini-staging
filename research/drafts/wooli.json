@@ -1,0 +1,87 @@
+{
+  "artist_id": "wooli",
+  "name": "Wooli",
+  "origin": "United States",
+  "aliases": [
+    "Adam Puleo"
+  ],
+  "genres": [
+    "Dubstep",
+    "Riddim",
+    "Melodic bass"
+  ],
+  "summary": "Puleo developed a catalog that moves between aggressive bass and vocal-centered melodic collaborations. His mammoth imagery gives these contrasting sounds a consistent identity.",
+  "timeline": [
+    {
+      "year": 2017,
+      "event": "The Cave EP"
+    },
+    {
+      "year": 2018,
+      "event": "Mammoth EP"
+    },
+    {
+      "year": 2019,
+      "event": "Evolution EP with Excision; first touring period documented by Ophelia."
+    },
+    {
+      "year": 2021,
+      "event": "Resurrection EP and start of Destination Tour."
+    },
+    {
+      "year": 2024,
+      "event": "Interview at State Farm Arena during Subtronics' Tesseract tour."
+    }
+  ],
+  "tracks": [
+    {
+      "title": "Island",
+      "reason": "Hear the melodic partnership with Seven Lions and Trivecta featuring Nevve.",
+      "track_id": "wooli-island"
+    },
+    {
+      "title": "Another Me",
+      "reason": "Compare the heavier collaboration with Seven Lions and Excision featuring Dylan Matthew.",
+      "track_id": "wooli-another-me"
+    },
+    {
+      "title": "Falling",
+      "reason": "Explore the earlier melodic partnership with Trivecta.",
+      "track_id": "wooli-falling"
+    }
+  ],
+  "related": [
+    "seven-lions",
+    "trivecta",
+    "excision",
+    "subtronics"
+  ],
+  "sources": [
+    {
+      "title": "Ophelia biography",
+      "url": "https://opheliarecords.com/artist/wooli/"
+    },
+    {
+      "title": "Monstercat catalog",
+      "url": "https://www.monstercat.com/artist/wooli"
+    },
+    {
+      "title": "EDM Identity interview, September 9 2019",
+      "url": "https://edmidentity.com/2019/09/09/wooli-interview-north-coast/"
+    },
+    {
+      "title": "Atlanta EDM interview, March 18 2024",
+      "url": "https://www.atledmevents.com/news/2024/3/18/wooli-hashes-out-his-roots-his-relationship-with-excision-and-ophelia-and-his-love-for-buc-ees-interview"
+    },
+    {
+      "title": "Premier EDM interview, January 26 2022",
+      "url": "https://premieredm.com/2022/01/26/wooli-dubstep-dj-interview-destination-tour/"
+    }
+  ],
+  "notes": "In the 2024 interview he recalled attending electronic shows around 2011 and learning production to play original dubstep in a local scene oriented toward other genres. Monstercat documents the 32-date Destination Tour in 2021–22. No precise popularity rank or private mentorship asserted.",
+  "revision": 1,
+  "language": "en-US",
+  "status": "CORE_PROFILE_VERIFIED",
+  "checked_at": "2026-12-17",
+  "export_eligible": false
+}
