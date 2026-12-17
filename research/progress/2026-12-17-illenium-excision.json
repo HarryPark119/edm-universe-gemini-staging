@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-17",
+  "direction": "First ten priority artists; retain existing Seven Lions APP_READY record.",
+  "counts": {
+    "APP_READY": 1,
+    "DEEP_DIVE_DRAFT": 1,
+    "CORE_PROFILE_VERIFIED": 8,
+    "QUEUED": 90
+  },
+  "new_core": 1,
+  "new_deep_dive_drafts": 1,
+  "new_app_ready": 0,
+  "verified_writes": [
+    {
+      "path": "research/artists/illenium.md",
+      "commit": "fef2546a2d71df0102566bd19c28cca8a9d9bcf9"
+    },
+    {
+      "path": "research/drafts/illenium.json",
+      "commit": "4c255624ffe21dcbc2c7c7dda30422450400d25c"
+    },
+    {
+      "path": "research/drafts/excision.json",
+      "commit": "b937b46dfcee18685adcb86904532aa0c7af2012"
+    },
+    {
+      "path": "research/visual-assets/excision.json",
+      "commit": "f8af929f34cc5f91989856bbd55dbf351490f36c"
+    },
+    {
+      "path": "research/progress/index.json",
+      "commit": "469ce6c103e0f9b2ba74f3f0b86afb43d9168018"
+    }
+  ],
+  "limitations": [
+    "Below batch targets; ILLENIUM audit pending; Excision full manuscript pending; optional Space mirror not updated; no app branch writes."
+  ],
+  "next": "Audit ILLENIUM credits and historical Sphere evidence; expand Dabin and Jason Ross; research Ray Volpe and Wooli.",
+  "user_action_required": false
+}
