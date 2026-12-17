@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "revision": 1,
+  "language": "en-US",
+  "status": "CORE_PROFILE_VERIFIED",
+  "artist_id": "sabai",
+  "name": "SABAI",
+  "origin": "Thailand; based in Vancouver, Canada",
+  "aliases": [
+    "Gene"
+  ],
+  "genres": [
+    "Future bass",
+    "House",
+    "Melodic bass"
+  ],
+  "summary": "A Thai-born Canadian producer combining melodic electronic music with pop and R&B songwriting, using comfort and connection as recurring artistic themes.",
+  "deep_dive": [
+    {
+      "heading": "From listener to producer",
+      "body": "In a 2020 interview, SABAI traced his decision to pursue production to seeing Calvin Harris at Vancouver's Seasons festival in 2013. He left postsecondary studies to concentrate on music. His 2023 Canadianravers interview places his move from Thailand to Vancouver at age sixteen and explains that Monstercat founder Mike Darlington helped him choose a Thai stage name."
+    },
+    {
+      "heading": "A relationship told through an EP",
+      "body": "Where It All Began, released in 2020, organized four songs around the course of a relationship. Million Days, with Hoang and Claire Ridgely, became the project's breakout recording. The EP's sequential release strategy gave each song room to establish its own emotional perspective. His later catalog expands the same emphasis on songwriting through house and melodic bass."
+    },
+    {
+      "heading": "Building a live identity",
+      "body": "Insomniac documents his 2024 full-band presentation at the Hollywood Palladium and his North Star album on IKIGAI. The live instrumentation provides a way to connect his recorded melodies with a performance identity beyond DJ mixing. His official 2026 documentary One In A Million revisits his friendship and creative relationship with Hoang, and the official channel documents their renewed collaboration on Second Chance."
+    }
+  ],
+  "timeline": [
+    {
+      "year": 2013,
+      "event": "Attended Seasons festival in Vancouver, inspiring his pursuit of production."
+    },
+    {
+      "year": 2019,
+      "event": "Monstercat remix of Vicetone's Feels Like, reported by EDM Identity."
+    },
+    {
+      "year": 2020,
+      "event": "Where It All Began EP."
+    },
+    {
+      "year": 2024,
+      "event": "Full-band performance at Hollywood Palladium."
+    },
+    {
+      "year": 2026,
+      "event": "One In A Million documentary and Second Chance collaboration."
+    }
+  ],
+  "tracks": [
+    {
+      "track_id": "sabai-million-days",
+      "title": "Million Days",
+      "reason": "With Hoang and Claire Ridgely; introduces his intimate vocal-led melodic sound."
+    },
+    {
+      "track_id": "sabai-north-star",
+      "title": "North Star",
+      "reason": "With Hoang featuring Casey Cook; illustrates the continuing creative partnership."
+    },
+    {
+      "track_id": "sabai-second-chance",
+      "title": "Second Chance",
+      "reason": "With Hoang and Rosie Darling; connects the later collaboration to the documentary's account of reconciliation."
+    }
+  ],
+  "related": [
+    "hoang",
+    "elephante",
+    "yetep",
+    "miles-away"
+  ],
+  "sources": [
+    {
+      "title": "IhouseU interview, October 26, 2020",
+      "url": "https://ihouseu.com/sabai-opens-up-about-putting-everything-on-the-line-for-music/"
+    },
+    {
+      "title": "EDM Nations interview, November 4, 2020",
+      "url": "https://edmnations.com/find-out-who-is-sabai-and-what-are-his-plans-edm-nations-interview/"
+    },
+    {
+      "title": "Canadianravers interview, 2023",
+      "url": "https://canadianravers.com/blog1/tag/SABAI"
+    },
+    {
+      "title": "Insomniac artist profile",
+      "url": "https://www.insomniac.com/music/artists/sabai/"
+    },
+    {
+      "title": "EDM Identity, October 31, 2021",
+      "url": "https://edmidentity.com/2021/10/31/edmid-fall-frequencies-2021-sabai/"
+    },
+    {
+      "title": "Monstercat artist catalog",
+      "url": "https://www.monstercat.com/artist/sabai"
+    },
+    {
+      "title": "Official documentary, August 3, 2026",
+      "url": "https://www.youtube.com/watch?v=AgrrZRGji8c"
+    },
+    {
+      "title": "Official artist channel",
+      "url": "https://www.youtube.com/channel/UCf5MJEY3GuzLA2nXHVV8XPg"
+    }
+  ],
+  "identifiers": {
+    "youtube": "UCf5MJEY3GuzLA2nXHVV8XPg"
+  },
+  "editorial_notes": "2019 remix predates the label biography's approximate 2020 project start. Exact album release date and additional recording credits remain to be audited.",
+  "checked_at": "2026-12-17",
+  "export_eligible": false
+}
