@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "artist_id": "seven-lions",
-  "revision": 5,
+  "revision": 6,
   "language": "en-US",
-  "status": "DEEP_DIVE_DRAFT",
+  "status": "APP_READY",
   "name": "Seven Lions",
   "origin": "Santa Barbara, California, United States",
   "aliases": [
@@ -26,11 +26,11 @@
     },
     {
       "heading": "The remix as a turning point",
-      "body": "His label dates his breakthrough to 2012, following a Beatport contest involving Above & Beyond's You Got to Go; other accounts date the remix to 2011, so the contest year is not treated as settled. The remix offered a practical demonstration of how a trance composition could be reinterpreted through bass production. Days to Come followed in the same era. Rather than treating the contest as proof that he invented a genre, it is better understood as an entry point into a network of labels, listeners and collaborators."
+      "body": "The decisive remix competition took place in 2011. Above & Beyond announced Montalvo as the winner on December 20, and Anjunabeats released his version of You Got to Go the following day. Later biographies sometimes place his breakthrough in 2012, the year his original catalog gained momentum. The contemporary announcement and original label release establish the earlier date. His reinterpretation preserved the melodic identity of the vocal composition while changing its rhythmic framework. The relationship continued through further remixes and eventually the 2019 collaboration See The End, featuring Opposite The Other. The competition opened a professional network rather than establishing a single inventor of melodic bass."
     },
     {
       "heading": "From EPs to a catalog",
-      "body": "Worlds Apart arrived in 2014 and The Throes of Winter in 2015. These releases document an expanding interest in vocal songs rather than drops alone. The 2018 single Calling You Home marked the launch of Ophelia. Beyond the Veil in 2022 and Asleep in the Garden of Infernal Stars in 2025 represent the album-length phase of his career. The label catalog also records Free and Hurricane in 2026. This is a selected chronology, not a complete discography."
+      "body": "Worlds Apart arrived in 2014 and The Throes of Winter in 2015. These releases document an expanding interest in vocal songs rather than drops alone. Creation, released March 25, 2016, broadened the palette with acoustic and rock textures alongside electronic production. The 2018 single Calling You Home marked the launch of Ophelia. Beyond the Veil in 2022 and Asleep in the Garden of Infernal Stars in 2025 represent the album-length phase of his career. The label catalog also records Free and Hurricane in 2026. This is a selected chronology, not a complete discography."
     },
     {
       "heading": "Ophelia and collaboration",
@@ -76,11 +76,11 @@
   "timeline": [
     {
       "year": 2011,
-      "event": "Seven Lions project begins, according to Atwood Magazine."
+      "event": "Won Above & Beyond remix competition; Anjunabeats released You Got to Go remix December 21."
     },
     {
       "year": 2012,
-      "event": "Breakthrough era and Days to Come; exact contest year differs across accounts."
+      "event": "Days to Come EP and expanding original catalog."
     },
     {
       "year": 2014,
@@ -92,7 +92,7 @@
     },
     {
       "year": 2016,
-      "event": "Creation EP and first Journey tour."
+      "event": "Creation EP released March 25; first Journey tour."
     },
     {
       "year": 2018,
@@ -101,6 +101,10 @@
     {
       "year": 2018,
       "event": "First two Chronicles editions at WaMu Theater and Red Rocks."
+    },
+    {
+      "year": 2019,
+      "event": "See The End, first original collaboration with Above & Beyond, featuring Opposite The Other."
     },
     {
       "year": 2021,
@@ -263,10 +267,34 @@
     {
       "title": "EDMTunes — visual art and community interview (September 7, 2025)",
       "url": "https://www.edmtunes.com/2025/09/07/interview-seven-lions-talks-upcoming-prelude-gathering-twilight-shows-art-inspired-merch-entering-a-new-era/"
+    },
+    {
+      "title": "Anjunabeats — original remix release, December 21, 2011",
+      "url": "https://anjunabeats.com/products/80981-you-got-to-go-seven-lions-remix"
+    },
+    {
+      "title": "Anjunabeats — retrospective and compilation, September 6, 2023",
+      "url": "https://anjunabeats.com/products/412476-seven-lions-on-anjunabeats"
+    },
+    {
+      "title": "Above & Beyond — contemporary winner announcement, December 20, 2011",
+      "url": "https://www.youtube.com/watch?v=apHm8CUz81w"
+    },
+    {
+      "title": "Apple Music — Creation, March 25, 2016",
+      "url": "https://music.apple.com/us/album/creation/1440836847"
+    },
+    {
+      "title": "Qobuz — Creation release and recording credits",
+      "url": "https://www.qobuz.com/us-en/album/creation-seven-lions/0060254785184"
+    },
+    {
+      "title": "Dancing Astronaut — Ophelia interview, September 4, 2019",
+      "url": "https://dancingastronaut.com/2019/09/everything-changes-seven-lions-reflects-on-the-evolution-of-ophelia-records-at-electric-zoo-2019-interview-3/"
     }
   ],
   "checked_at": "2026-12-16",
-  "export_eligible": false,
+  "export_eligible": true,
   "verification_records": [
     {
       "source": "https://respectmyregion.com/seven-lions-interview/",
@@ -363,6 +391,42 @@
       "checked_at": "2026-12-16",
       "status": "reviewed",
       "scope": "Commissioned artwork, label identity and community"
+    },
+    {
+      "source": "https://anjunabeats.com/products/80981-you-got-to-go-seven-lions-remix",
+      "checked_at": "2026-12-16",
+      "status": "reviewed",
+      "scope": "Chronology, release metadata or label development"
+    },
+    {
+      "source": "https://anjunabeats.com/products/412476-seven-lions-on-anjunabeats",
+      "checked_at": "2026-12-16",
+      "status": "reviewed",
+      "scope": "Chronology, release metadata or label development"
+    },
+    {
+      "source": "https://www.youtube.com/watch?v=apHm8CUz81w",
+      "checked_at": "2026-12-16",
+      "status": "reviewed",
+      "scope": "Chronology, release metadata or label development"
+    },
+    {
+      "source": "https://music.apple.com/us/album/creation/1440836847",
+      "checked_at": "2026-12-16",
+      "status": "reviewed",
+      "scope": "Chronology, release metadata or label development"
+    },
+    {
+      "source": "https://www.qobuz.com/us-en/album/creation-seven-lions/0060254785184",
+      "checked_at": "2026-12-16",
+      "status": "reviewed",
+      "scope": "Chronology, release metadata or label development"
+    },
+    {
+      "source": "https://dancingastronaut.com/2019/09/everything-changes-seven-lions-reflects-on-the-evolution-of-ophelia-records-at-electric-zoo-2019-interview-3/",
+      "checked_at": "2026-12-16",
+      "status": "reviewed",
+      "scope": "Chronology, release metadata or label development"
     }
   ]
 }
