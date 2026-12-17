@@ -1,0 +1,20 @@
+{
+  "artist_id": "william-black",
+  "checked_at": "2026-12-17",
+  "assets": [
+    {
+      "kind": "performance",
+      "source": "https://www.youtube.com/channel/UClo-g6nbFpWaeYyAKmC6pDw",
+      "credit": "Official artist channel; individual video credits listed there",
+      "rights": "pending",
+      "usage_terms": "No reuse permission established"
+    },
+    {
+      "kind": "portrait",
+      "source": "https://www.insomniac.com/music/artists/william-black/",
+      "credit": "Photographer not established",
+      "rights": "pending",
+      "usage_terms": "No reuse permission established"
+    }
+  ]
+}
