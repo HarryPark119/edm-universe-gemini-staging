@@ -1,6 +1,6 @@
 # Seven Lions — A musical identity built on contrast
 
-Revision 2 | en-US | DEEP_DIVE_DRAFT | Checked December 16, 2026
+Revision 4 | en-US | DEEP_DIVE_DRAFT | Checked December 16, 2026
 
 ## A musical identity built on contrast
 
@@ -102,3 +102,14 @@ Chronicles is a separate event series from the Journey tours. Its first two edit
 - [Seven Lions official channel — EDC Orlando 2025 set and tracklist (November 26, 2025)](https://www.youtube.com/watch?v=VmbYNDVImLo)
 
 Revision 3 resolves the historical Chronicles and recommended-track performer checks. Final whole-manuscript source-to-claim review remains pending; no export is authorized yet.
+
+## Revision 4 — The Garden as a return to craft
+
+The second album arrived on December 12, 2025. In the official Tales from the Garden series, Montalvo documents the making of individual songs, beginning with So Far Away. The accompanying Atwood interview describes his return to older project files and the instrumental experience that preceded electronic production. These accounts illuminate a productive tension: independent studio work does not eliminate the importance of vocal collaborators. The album's closing collaboration with Fiora, Breathe It Out Slowly, also reconnects the later catalog with the voice heard on Days to Come. For a listener exploring the albums in sequence, the contrast between the early EP and the later finale offers a way to hear continuity without assuming that every record follows the same formula.
+
+Chronology note: the label dates the breakthrough to 2012, while other accounts date the remix to 2011. Exact contest year remains unresolved. Creation release-year discrepancies also require primary catalog confirmation.
+
+- [Official Tales from the Garden episode 1 (November 4, 2025)](https://www.youtube.com/watch?v=5VnfYwU1_FM) — checked 2026-12-16
+- [EDM Identity interview (December 12, 2025)](https://edmidentity.com/2025/12/12/seven-lions-interview/) — checked 2026-12-16
+- [Album announcement and track credits](https://iwantedm.com/seven-lions-to-release-anticipated-new-album-asleep-in-the-garden-of-infernal-stars-on-ophelia-records/) — checked 2026-12-16
+- [Official artist channel](https://www.youtube.com/channel/UChVfER-3s533FTh8Uae0Rhg) — checked 2026-12-16
