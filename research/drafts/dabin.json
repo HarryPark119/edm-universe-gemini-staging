@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "artist_id": "dabin",
+  "revision": 1,
+  "language": "en-US",
+  "status": "CORE_PROFILE_VERIFIED",
+  "name": "Dabin",
+  "origin": "Toronto, Canada",
+  "aliases": [
+    "Dabin Lee"
+  ],
+  "genres": [
+    "Melodic bass",
+    "Electronic",
+    "Dance-pop"
+  ],
+  "summary": "A Canadian multi-instrumentalist whose electronic songwriting draws on guitar-led arrangements and acoustic textures.",
+  "deep_dive": [
+    {
+      "heading": "From instruments to electronic songwriting",
+      "body": "Dabin learned piano, drums and guitar before beginning electronic production in 2011. His early Kannibalen releases led to the 2017 album Two Hearts, which received a JUNO nomination. Wild Youth (2019) and Between Broken (2021) developed a more song-centered approach. When touring stopped in 2020, he reworked Wild Youth as an acoustic EP, demonstrating how the songs could retain their identity without festival-scale production."
+    },
+    {
+      "heading": "Performance as a creative medium",
+      "body": "His work as a guitarist in ILLENIUM's live band preceded his own Sanctuary Live band project in 2023. Stay in Bloom, launched in 2024, extended that performance identity into a curated festival. Aura Park followed in 2025. The historical festival and touring evidence establishes US scene relevance, not a numerical popularity rank."
+    }
+  ],
+  "timeline": [
+    {
+      "year": 2011,
+      "event": "Begins electronic production."
+    },
+    {
+      "year": 2017,
+      "event": "Two Hearts album."
+    },
+    {
+      "year": 2019,
+      "event": "Wild Youth album."
+    },
+    {
+      "year": 2020,
+      "event": "Wild Youth acoustic EP."
+    },
+    {
+      "year": 2021,
+      "event": "Between Broken album."
+    },
+    {
+      "year": 2023,
+      "event": "Sanctuary Live band project."
+    },
+    {
+      "year": 2024,
+      "event": "Stay in Bloom festival launches."
+    },
+    {
+      "year": 2025,
+      "event": "Aura Park album."
+    }
+  ],
+  "tracks": [
+    {
+      "track_id": "dabin-hold",
+      "title": "Hold",
+      "reason": "An early example of intimate vocal songwriting with Daniela Andrade."
+    },
+    {
+      "track_id": "dabin-bloom",
+      "title": "Bloom",
+      "reason": "The melodic and acoustic sensibility of Wild Youth, featuring Dia Frampton."
+    },
+    {
+      "track_id": "dabin-hollow",
+      "title": "Hollow",
+      "reason": "A heavier contrast with Kai Wachi and Lø Spirit."
+    }
+  ],
+  "related": [
+    "illenium",
+    "seven-lions",
+    "slander",
+    "said-the-sky"
+  ],
+  "sources": [
+    {
+      "title": "Official biography",
+      "url": "https://dabinmusic.com/pages/about"
+    },
+    {
+      "title": "Insomniac artist profile",
+      "url": "https://www.insomniac.com/music/artists/dabin/"
+    },
+    {
+      "title": "AllMusic biography",
+      "url": "https://www.allmusic.com/artist/dabin-mn0003462782"
+    },
+    {
+      "title": "Flaunt acoustic EP interview, 2020",
+      "url": "https://www.flaunt.com/blog/flaunt-premiere-dabin-shares-acoustic-wild-youth-ep"
+    },
+    {
+      "title": "Management profile",
+      "url": "https://cindermgmt.com/artist/dabin/"
+    }
+  ],
+  "checked_at": "2026-12-16",
+  "export_eligible": false
+}
