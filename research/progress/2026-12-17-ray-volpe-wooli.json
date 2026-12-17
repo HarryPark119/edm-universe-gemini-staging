@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-17",
+  "direction": "Expand verified core coverage while preserving first ten priority and existing Seven Lions export.",
+  "counts": {
+    "APP_READY": 1,
+    "DEEP_DIVE_DRAFT": 1,
+    "CORE_PROFILE_VERIFIED": 10,
+    "QUEUED": 88
+  },
+  "writes": [
+    {
+      "path": "research/drafts/ray-volpe.json",
+      "commit": "2688cda8492fcaada105592d904188da4671e4e8"
+    },
+    {
+      "path": "research/visual-assets/ray-volpe.json",
+      "commit": "02c0832e1a2717dd5bcb5ebe386135792817f986"
+    },
+    {
+      "path": "research/drafts/wooli.json",
+      "commit": "aa7e4e7d5117163f900b3bf38fa322d8324416f3"
+    },
+    {
+      "path": "research/visual-assets/wooli.json",
+      "commit": "88334834522ab63cef68a535fc553dc2ca2caec1"
+    },
+    {
+      "path": "research/progress/index.json",
+      "commit": "b00865918dc325b7c45922655028f8795a422ff0"
+    }
+  ],
+  "new_core_profiles": 2,
+  "new_app_ready": 0,
+  "limitations": "Below batch target; no new long-form manuscript or export completed. ILLENIUM draft remains pending. Space mirror not updated; rights pending.",
+  "next": "Complete ILLENIUM editorial audit and export, expand Dabin and Jason Ross.",
+  "user_action_required": false
+}
