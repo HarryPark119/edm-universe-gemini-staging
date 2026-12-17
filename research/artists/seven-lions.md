@@ -1,6 +1,6 @@
 # Seven Lions — A musical identity built on contrast
 
-Revision 1 | en-US | DEEP_DIVE_DRAFT | Checked December 16, 2026
+Revision 2 | en-US | DEEP_DIVE_DRAFT | Checked December 16, 2026
 
 ## A musical identity built on contrast
 
@@ -50,6 +50,30 @@ Listen first for the relationship between the vocal or melodic motif and the bas
 - [Catalog](https://opheliarecords.com/music-archive/) — accessed 2026-12-16
 - [AllMusic biography](https://www.allmusic.com/artist/seven-lions-mn0002979345/biography) — accessed 2026-12-16
 
+## From band rehearsals to independent production
+
+In a 2016 interview with Respect My Region, Montalvo explained that a friend introduced him to FL Studio while he was in high school. Working independently removed the need to coordinate band rehearsals. His 2012 EARMILK interview also makes clear that a professional music career was not originally his plan. The early Seven Lions project thus emerged from a desire for creative autonomy rather than a calculated attempt to enter the festival market. Atwood Magazine's later interview places the start of the project in 2011. The continuity between his instrumental background and his electronic work is especially apparent in his attention to arrangement.
+
+## The EP as a complete artistic object
+
+Discussing Days to Come in November 2012, Montalvo described a composition process that began with an opening idea and developed sequentially. He also expressed interest in restoring the coherence of physical albums through thematic artwork and sequencing. Creation in 2016 provided another opportunity to experiment: in his Seattle interview that year, he identified Leaving Earth as particularly close to his metal influences. These observations suggest that his interest in cohesive releases predates his eventual debut album by a decade.
+
+## Beyond the Veil and the Journey trilogy
+
+The interruption of touring during the pandemic gave Montalvo the opportunity to develop his first full-length artist album. In a 2022 EDMTunes interview he connected his collaboration with Vancouver Sleep Clinic to time spent listening to indie music outdoors. In a May 2023 EDM.com interview he described the album's central theme as embracing the present despite uncertainty. Its live counterpart, The Journey III, concluded a sequence of tours begun in 2016; the castle-like staging translated the record's fantasy imagery into a physical environment. The Los Angeles State Historic Park performance was described at the time as his largest headline show. The project therefore offers a concrete example of how his visual interests, album sequencing and live production intersect.
+
+## Revisiting the early catalog
+
+For Asleep in the Garden of Infernal Stars, Montalvo revisited old production sessions for Days to Come and Worlds Apart. In his 2025 Atwood Magazine interview, he contrasted his earlier decisiveness with the more painstaking revisions of his later workflow. A September 2025 EDMTunes interview likewise describes a move toward more compact and energetic writing after the comparatively exploratory Beyond the Veil. The two albums are best understood as different responses to creative circumstances, rather than a simple progression toward heavier or softer music.
+
+## Additional source register
+
+- [Respect My Region interview (2016)](https://respectmyregion.com/seven-lions-interview/) — accessed 2026-12-16
+- [EDMTunes debut album interview (2022)](https://www.edmtunes.com/2022/09/interview-seven-lions-talks-debut-artist-album-beyond-the-veil-new-music-house-of-the-dragon-and-more/amp/) — accessed 2026-12-16
+- [EDM.com Journey III interview (2023)](https://edm.com/interviews/seven-lions-interview-biggest-headlining-show-career/) — accessed 2026-12-16
+- [Atwood Magazine production interview (2025)](https://atwoodmagazine.com/essay-seven-lions-tales-from-the-garden/) — accessed 2026-12-16
+- [EDMTunes creative direction interview (2025)](https://www.edmtunes.com/2025/09/interview-seven-lions-talks-upcoming-prelude-gathering-twilight-shows-art-inspired-merch-entering-a-new-era/) — accessed 2026-12-16
+
 ## Editorial gaps
 
-Expand early career, album-specific analysis, historical Chronicles editions, and track-level credits. No image reuse authorized. No APP_READY export yet.
+Early career and album analysis expanded in revision 2. Remaining checks: historical Chronicles editions, track-level credits, and final source-to-claim audit. No image reuse authorized. No APP_READY export yet.
