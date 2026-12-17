@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-17",
+  "direction": "First ten verified exports",
+  "counts": {
+    "APP_READY": 3,
+    "CORE_PROFILE_VERIFIED": 9,
+    "QUEUED": 88
+  },
+  "app_ready_delta": 1,
+  "new_core_profiles": 0,
+  "completed": [
+    {
+      "path": "research/artists/jason-ross.md",
+      "commit": "eb60ad0cbb7a10eb1c28cbc7d904b0bc9b1dfe3c"
+    },
+    {
+      "path": "research/drafts/jason-ross.json",
+      "commit": "ad7c447414c7058886266cc37121e1082481bda9"
+    },
+    {
+      "path": "research/exports/jason-ross.json",
+      "commit": "2551d2b24ca79338cd36b88588f427677299c4a0"
+    },
+    {
+      "path": "research/progress/index.json",
+      "commit": "1cdb823dd1bbc64b24a0d5416297ce9ca2b20105"
+    }
+  ],
+  "validation": "Recursive check of current schema constraints and readback; no independent application import test",
+  "limitations": [
+    "Batch profile target not met",
+    "Space mirror not updated",
+    "No live event refresh or asset redistribution"
+  ],
+  "next": "Complete Dabin and Trivecta manuscripts",
+  "user_action_required": false
+}
