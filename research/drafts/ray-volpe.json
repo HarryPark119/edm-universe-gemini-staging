@@ -1,0 +1,79 @@
+{
+  "artist_id": "ray-volpe",
+  "name": "Ray Volpe",
+  "origin": "United States",
+  "genres": [
+    "Dubstep",
+    "Melodic bass"
+  ],
+  "summary": "Volpe combines memorable hooks, vocal ideas and heavy bass sound design. His 2022 breakthrough Laserbeam crossed DJ genre boundaries after circulating in festival sets before release.",
+  "timeline": [
+    {
+      "year": 2021,
+      "event": "Rise of the Volpetron EP"
+    },
+    {
+      "year": 2022,
+      "event": "Signal with NGHTMRE and Laserbeam; label reports Laserbeam was the most played track at EDC Las Vegas that year."
+    },
+    {
+      "year": 2024,
+      "event": "Released SONG REQUEST and SEE YOU DROP."
+    },
+    {
+      "year": 2025,
+      "event": "Announced debut album at the February 22 Hollywood Palladium VOLPEVERSE show."
+    }
+  ],
+  "tracks": [
+    {
+      "title": "Laserbeam",
+      "reason": "Start with the recognizable rhythmic hook that made the record useful across DJ sets.",
+      "track_id": "ray-volpe-laserbeam"
+    },
+    {
+      "title": "SONG REQUEST",
+      "reason": "Hear how a short vocal premise becomes a structural device.",
+      "track_id": "ray-volpe-song-request"
+    },
+    {
+      "title": "Signal",
+      "reason": "Explore the NGHTMRE collaboration and festival-oriented bass arrangement.",
+      "track_id": "ray-volpe-signal"
+    }
+  ],
+  "related": [
+    "nghtmre",
+    "illenium",
+    "sullivan-king"
+  ],
+  "sources": [
+    {
+      "title": "Monstercat artist catalog",
+      "url": "https://www.monstercat.com/artist/ray-volpe"
+    },
+    {
+      "title": "Insomniac biography",
+      "url": "https://www.insomniac.com/music/artists/Ray-Volpe/"
+    },
+    {
+      "title": "MusicRadar production interview, June 26 2024",
+      "url": "https://www.musicradar.com/news/ray-volpe-interview"
+    },
+    {
+      "title": "EDM.com songwriting interview, May 31 2024",
+      "url": "https://edm.com/interviews/ray-volpe-song-request-laserbeam-interview/"
+    },
+    {
+      "title": "Official VOLPEVERSE recording, March 15 2025",
+      "url": "https://www.youtube.com/watch?v=tPtf8QtNx8I"
+    }
+  ],
+  "notes": "The artist's official recording documents Holly and the audiovisual concept; the show credits identify a collaborative visual team. No numerical national popularity rank asserted. Full album chronology and early biography remain for deep dive.",
+  "aliases": [],
+  "revision": 1,
+  "language": "en-US",
+  "status": "CORE_PROFILE_VERIFIED",
+  "checked_at": "2026-12-17",
+  "export_eligible": false
+}
