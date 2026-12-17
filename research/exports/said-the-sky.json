@@ -1,0 +1,199 @@
+{
+  "schema_version": 1,
+  "artists": [
+    {
+      "artist_id": "said-the-sky",
+      "revision": 2,
+      "language": "en-US",
+      "status": "APP_READY",
+      "name": "Said The Sky",
+      "origin": "Colorado, United States",
+      "aliases": [
+        "Trevor Christensen"
+      ],
+      "genres": [
+        "Melodic bass",
+        "Future bass",
+        "Electronic pop",
+        "Alternative pop"
+      ],
+      "summary": "Colorado pianist, songwriter and electronic producer whose melodic bass catalog connects live instrumentation, alternative music and festival-scale electronic arrangements.",
+      "deep_dive": [
+        {
+          "heading": "A musician before a producer",
+          "body": "Trevor Christensen's route into electronic music began at the piano in Colorado. In a December 2014 interview he recalled starting lessons at roughly eight, abandoning formal instruction for a time and returning to playing during middle school. His listening ranged from post-hardcore to the bright electronic pop of Owl City. Those seemingly distant interests offer a useful explanation for his later willingness to place fragile melodies beside aggressive electronic textures. A high-school audio production class introduced another way to compose. He subsequently studied at Berklee College of Music, but left before completing a degree. The significance of this background is not a credential: it is the ability to treat a synthesizer arrangement as an extension of songwriting rather than an end in itself."
+        },
+        {
+          "heading": "Finding a voice in the Colorado scene",
+          "body": "By the time of the 2014 interview, Christensen was already working in Ableton Live after starting with Logic. He described his musical training as a distinguishing resource and singled out a sampled piano instrument as a recurring production tool. The early Faith EP and subsequent singles mark the period when his identity became audible in public releases. His 2015 collaboration Falling In with ILLENIUM and Mimi Page provides a historical connection to the emerging American melodic bass network. The two producers' relationship would extend beyond studio credits into touring. This is important context: the development of melodic bass was not simply a series of individual breakthroughs, but a network of musicians sharing stages, singers and production ideas."
+        },
+        {
+          "heading": "Wide-Eyed and the collaborative breakthrough",
+          "body": "The 2016 collaboration Rush Over Me with Seven Lions, ILLENIUM and HALIENE is a useful entry point into that network. Its vocal melody provides continuity across the producers' contributions. By 2017, All I Got with Kwesi and the ILLENIUM collaboration Where'd U Go offered contrasting examples of vocal-led and instrumental melodic writing. Wide-Eyed, released in 2018 through Seeking Blue, established a full-length format for Christensen's ideas. Rather than judging the album by the force of its drops alone, listen for how the transitions between restrained verses and expansive choruses shape the emotional arc. The piano and vocal lines make the large-scale electronic passages feel like consequences of the song rather than interruptions."
+        },
+        {
+          "heading": "The live arrangement as a second composition",
+          "body": "Ticketmaster's historical biography describes the 2018 Lost Lands appearance and a subsequent pair of Berkeley Cornerstone shows featuring touring musician Day Gatsby. The contrast between a bass festival and a smaller live venue illustrates the project's adaptability. Live instruments give a performer opportunities to vary emphasis, phrasing and transitions that are not inherent in a fixed recording. That does not imply every Said The Sky appearance uses the same format. Monstercat's biography also identifies Red Rocks as a headlining milestone and names Bonnaroo and Electric Forest among his festival appearances. These are concrete indicators of US scene reach, not evidence of a numerical popularity ranking."
+        },
+        {
+          "heading": "From Potions to Sentiment",
+          "body": "Potions, released in 2019 with SLANDER and JT Roach, makes a particularly useful comparison with its acoustic version, both documented in Monstercat's catalog. Removing the electronic climax exposes the underlying song. Sentiment, released in 2022 on Lowly, extended Christensen's connection with alternative music through collaborators including The Maine and State Champs. Walk Me Home with ILLENIUM and Chelsea Cutler is a bridge between the familiar melodic bass approach and a more intimate vocal-centered presentation. The album's stylistic breadth can be understood as a return to the listening habits Christensen described early in his career, rather than a rejection of dance music."
+        },
+        {
+          "heading": "The Icarus chapter",
+          "body": "Closer to the Sun arrived in 2025, followed by Salt & Silence in 2026. Monstercat describes the records through the myth of Icarus and connects the narrative to the artist's experience of success. The paired titles invite a reading of ascent and aftermath: aspiration followed by the consequences of reaching too far. That interpretation should not be mistaken for evidence of a specific private crisis. The official website and Apple Music also list Icarus & I, with Apple Music assigning it to 2026. Its precise release date and relationship to the earlier companion records are not established here, so the archive records the title without inventing a chronology beyond the year."
+        },
+        {
+          "heading": "Why the project matters",
+          "body": "Said The Sky is a useful guide to the overlap between melodic bass, electronic pop and alternative songwriting. His collaborations with Dabin, William Black, SLANDER and ILLENIUM offer paths into adjacent catalogs without requiring the listener to treat them as interchangeable. The recurring contrast between small, human-scale instrumental gestures and large festival-oriented arrangements is the project's most useful listening lens. A formal fandom name, exact childhood chronology, track ISRCs and current live format remain unverified; none is necessary to understand the recorded work."
+        }
+      ],
+      "timeline": [
+        {
+          "year": 2014,
+          "event": "Faith EP and early artist interview."
+        },
+        {
+          "year": 2015,
+          "event": "Falling In with ILLENIUM and Mimi Page."
+        },
+        {
+          "year": 2016,
+          "event": "Rush Over Me with Seven Lions, ILLENIUM and HALIENE."
+        },
+        {
+          "year": 2017,
+          "event": "All I Got and Where'd U Go."
+        },
+        {
+          "year": 2018,
+          "event": "Wide-Eyed and historical Lost Lands performance."
+        },
+        {
+          "year": 2019,
+          "event": "Potions with SLANDER and JT Roach."
+        },
+        {
+          "year": 2022,
+          "event": "Sentiment released."
+        },
+        {
+          "year": 2025,
+          "event": "Closer to the Sun released."
+        },
+        {
+          "year": 2026,
+          "event": "Salt & Silence and Icarus & I appear in the catalog."
+        }
+      ],
+      "tracks": [
+        {
+          "track_id": "said-the-sky-all-i-got",
+          "title": "All I Got",
+          "reason": "2017, with Kwesi. Start here for the vocal-led melodic approach."
+        },
+        {
+          "track_id": "said-the-sky-rush-over-me",
+          "title": "Rush Over Me",
+          "reason": "2016, with Seven Lions, ILLENIUM and HALIENE. Hear the shared melodic bass vocabulary."
+        },
+        {
+          "track_id": "said-the-sky-potions",
+          "title": "Potions",
+          "reason": "2019, with SLANDER and JT Roach. Compare the electronic and acoustic arrangements."
+        },
+        {
+          "track_id": "said-the-sky-walk-me-home",
+          "title": "Walk Me Home",
+          "reason": "2022, with ILLENIUM and Chelsea Cutler. Focus on the vocal phrasing and emotional pacing."
+        },
+        {
+          "track_id": "said-the-sky-wings",
+          "title": "Wings",
+          "reason": "2026, with Baby Blue. Explore the Salt & Silence chapter."
+        }
+      ],
+      "related": [
+        "illenium",
+        "seven-lions",
+        "slander",
+        "dabin",
+        "william-black"
+      ],
+      "sources": [
+        {
+          "title": "Official artist site",
+          "url": "https://saidthesky.com/"
+        },
+        {
+          "title": "2014 artist interview",
+          "url": "https://www.youredm.com/2014/12/16/your-edm-interview-get-to-know-colorados-said-the-sky-before-everyone-else-does/"
+        },
+        {
+          "title": "2018 artist interview",
+          "url": "https://edmidentity.com/2018/10/15/interview-said-the-sky/"
+        },
+        {
+          "title": "Monstercat artist and release catalog",
+          "url": "https://www.monstercat.com/artist/said-the-sky"
+        },
+        {
+          "title": "AllMusic biography",
+          "url": "https://www.allmusic.com/artist/mn0003610395"
+        },
+        {
+          "title": "Apple Music catalog",
+          "url": "https://music.apple.com/us/artist/said-the-sky/867638609"
+        },
+        {
+          "title": "Historical performance biography",
+          "url": "https://www.ticketmaster.com/said-the-sky-tickets/artist/2035640"
+        }
+      ],
+      "verification_records": [
+        {
+          "title": "Official artist site",
+          "url": "https://saidthesky.com/",
+          "checked_at": "2026-12-17",
+          "status": "reviewed"
+        },
+        {
+          "title": "2014 artist interview",
+          "url": "https://www.youredm.com/2014/12/16/your-edm-interview-get-to-know-colorados-said-the-sky-before-everyone-else-does/",
+          "checked_at": "2026-12-17",
+          "status": "reviewed"
+        },
+        {
+          "title": "2018 artist interview",
+          "url": "https://edmidentity.com/2018/10/15/interview-said-the-sky/",
+          "checked_at": "2026-12-17",
+          "status": "reviewed"
+        },
+        {
+          "title": "Monstercat artist and release catalog",
+          "url": "https://www.monstercat.com/artist/said-the-sky",
+          "checked_at": "2026-12-17",
+          "status": "reviewed"
+        },
+        {
+          "title": "AllMusic biography",
+          "url": "https://www.allmusic.com/artist/mn0003610395",
+          "checked_at": "2026-12-17",
+          "status": "reviewed"
+        },
+        {
+          "title": "Apple Music catalog",
+          "url": "https://music.apple.com/us/artist/said-the-sky/867638609",
+          "checked_at": "2026-12-17",
+          "status": "reviewed"
+        },
+        {
+          "title": "Historical performance biography",
+          "url": "https://www.ticketmaster.com/said-the-sky-tickets/artist/2035640",
+          "checked_at": "2026-12-17",
+          "status": "reviewed"
+        }
+      ]
+    }
+  ]
+}
