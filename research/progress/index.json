@@ -60,10 +60,13 @@
     {
       "artist_id": "said-the-sky",
       "name": "Said The Sky",
-      "status": "CORE_PROFILE_VERIFIED",
-      "revision": 1,
+      "status": "APP_READY",
+      "revision": 2,
       "draft": "research/drafts/said-the-sky.json",
-      "updated_at": "2026-12-16"
+      "updated_at": "2026-12-17",
+      "manuscript": "research/artists/said-the-sky.md",
+      "export": "research/exports/said-the-sky.json",
+      "assets": "research/visual-assets/said-the-sky.json"
     },
     {
       "artist_id": "william-black",
