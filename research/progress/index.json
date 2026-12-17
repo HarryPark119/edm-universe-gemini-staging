@@ -38,10 +38,13 @@
     {
       "artist_id": "trivecta",
       "name": "Trivecta",
-      "status": "CORE_PROFILE_VERIFIED",
-      "revision": 1,
+      "status": "APP_READY",
+      "revision": 2,
       "draft": "research/drafts/trivecta.json",
-      "updated_at": "2026-12-16"
+      "updated_at": "2026-12-17",
+      "manuscript": "research/artists/trivecta.md",
+      "export": "research/exports/trivecta.json",
+      "assets": "research/visual-assets/trivecta.json"
     },
     {
       "artist_id": "dabin",
