@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-17",
+  "direction": "First ten verified exports",
+  "counts": {
+    "APP_READY": 7,
+    "CORE_PROFILE_VERIFIED": 5,
+    "QUEUED": 88
+  },
+  "total": 100,
+  "new_app_ready": 1,
+  "new_core_profiles": 0,
+  "saved": [
+    {
+      "path": "research/artists/william-black.md",
+      "commit": "3593a76d01b2d2e59e693733822bc77313418a9b"
+    },
+    {
+      "path": "research/drafts/william-black.json",
+      "commit": "5d6ca97da9cbf0e8ac18dd4431e1b01dec202a59"
+    },
+    {
+      "path": "research/visual-assets/william-black.json",
+      "commit": "b534937f20a1377592ca00cdf5a0b8ddb6a65823"
+    },
+    {
+      "path": "research/exports/william-black.json",
+      "commit": "d17b773b51394bef154008004975aaae6ac92964"
+    },
+    {
+      "path": "research/progress/index.json",
+      "commit": "6b559885c14a5f3e7596e4fe7f9eb3ab35ff960f"
+    }
+  ],
+  "validation": "Recursive schema check and exact readback; application import not tested",
+  "limitations": [
+    "Batch targets not met",
+    "Remix track count inconsistent; omitted",
+    "Image permissions pending",
+    "Space mirror not updated"
+  ],
+  "next": "SLANDER and SABAI manuscripts; queued core profiles",
+  "user_action_required": null
+}
