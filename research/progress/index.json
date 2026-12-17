@@ -7,7 +7,7 @@
       "artist_id": "seven-lions",
       "name": "Seven Lions",
       "status": "DEEP_DIVE_DRAFT",
-      "revision": 3,
+      "revision": 4,
       "manuscript": "research/artists/seven-lions.md",
       "draft": "research/drafts/seven-lions.json",
       "assets": "research/visual-assets/seven-lions.json",
@@ -620,5 +620,5 @@
       "revision": 0
     }
   ],
-  "note": "Provisional editorial candidate queue, not a popularity ranking; Seven Lions revision 3 resolves historical event and recommended track performer checks; final source-to-claim review pending."
+  "note": "Seven Lions revision 4 adds official album production evidence; chronology discrepancies and full source audit remain open. No export yet."
 }
