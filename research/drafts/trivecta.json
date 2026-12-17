@@ -1,0 +1,45 @@
+{
+  "artist_id": "trivecta",
+  "name": "Trivecta",
+  "origin": "Tampa, Florida, United States",
+  "aliases": [
+    "Sam Dobkin"
+  ],
+  "genres": [
+    "Melodic dubstep",
+    "Trance",
+    "Drumstep"
+  ],
+  "summary": "His Monstercat debut One Night Only in 2014 began a catalog spanning melodic bass and trance. Touring alongside Seven Lions and ILLENIUM and collaborations with Excision and Wooli connect his work to both melodic and heavier bass audiences.",
+  "tracks": [
+    {
+      "track_id": "trivecta-one-night-only",
+      "title": "One Night Only",
+      "reason": "Early Monstercat release featuring Yohamna Solange."
+    },
+    {
+      "track_id": "trivecta-fractures-trivecta-remix",
+      "title": "Fractures (Trivecta Remix)",
+      "reason": "Reinterprets ILLENIUM's melodic songwriting."
+    },
+    {
+      "track_id": "trivecta-oxygen",
+      "title": "Oxygen",
+      "reason": "Excision and Wooli collaboration featuring Julianne Hope."
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://opheliarecords.com/artist/trivecta/",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "url": "https://www.insomniac.com/music/artists/trivecta/",
+      "checked_at": "2026-12-16"
+    }
+  ],
+  "status": "CORE_PROFILE_VERIFIED",
+  "revision": 1,
+  "language": "en-US",
+  "export_eligible": false
+}
