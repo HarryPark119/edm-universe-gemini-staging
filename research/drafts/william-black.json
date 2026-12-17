@@ -1,0 +1,63 @@
+{
+  "artist_id": "william-black",
+  "name": "William Black",
+  "origin": "Orange County, California, United States",
+  "aliases": [],
+  "genres": [
+    "Melodic bass",
+    "Future bass"
+  ],
+  "summary": "Black developed his production skills at Icon Collective in Los Angeles. His debut Pages (2019) and follow-up Pieces (2021) established a catalog centered on emotional songwriting. The Nature of Hope (2023) brought together collaborators including Dabin and ILLENIUM; its announced 2024 tour included the Hollywood Palladium and Terminal 5. His official website now identifies The Shadow Realm as his fourth album. His work addresses difficult emotional experiences without abandoning dance music's expansive melodic vocabulary.",
+  "tracks": [
+    {
+      "title": "Back to U",
+      "reason": "An entry point into his collaborative work with SLANDER."
+    },
+    {
+      "title": "In The Cold",
+      "reason": "Explore the melodic songwriting shared with Dabin and James Droll."
+    },
+    {
+      "title": "My Own Advice",
+      "reason": "Hear the intersection of electronic production and vocal songwriting with ILLENIUM and Alana Springsteen."
+    }
+  ],
+  "related": [
+    "slander",
+    "dabin",
+    "illenium"
+  ],
+  "sources": [
+    {
+      "title": "Official website",
+      "url": "https://www.williamblack.com/",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "title": "AllMusic biography",
+      "url": "https://www.allmusic.com/artist/william-black-mn0003619320",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "title": "Insomniac profile",
+      "url": "https://www.insomniac.com/music/artists/william-black/",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "title": "Pages interview, 2019-08-22",
+      "url": "https://edm.com/interviews/william-black-pages-lp-interview-lowly/",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "title": "The Nature of Hope, 2023-11-06",
+      "url": "https://dancingastronaut.com/2023/11/william-black-finds-the-nature-of-hope-on-junior-album/",
+      "checked_at": "2026-12-16"
+    }
+  ],
+  "schema_version": 1,
+  "revision": 1,
+  "language": "en-US",
+  "status": "CORE_PROFILE_VERIFIED",
+  "checked_at": "2026-12-16",
+  "export_eligible": false
+}
