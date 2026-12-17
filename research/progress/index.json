@@ -71,10 +71,13 @@
     {
       "artist_id": "william-black",
       "name": "William Black",
-      "status": "CORE_PROFILE_VERIFIED",
-      "revision": 1,
+      "status": "APP_READY",
+      "revision": 2,
       "draft": "research/drafts/william-black.json",
-      "updated_at": "2026-12-16"
+      "updated_at": "2026-12-17",
+      "manuscript": "research/artists/william-black.md",
+      "export": "research/exports/william-black.json",
+      "assets": "research/visual-assets/william-black.json"
     },
     {
       "artist_id": "slander",
