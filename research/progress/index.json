@@ -17,11 +17,12 @@
     {
       "artist_id": "illenium",
       "name": "ILLENIUM",
-      "status": "DEEP_DIVE_DRAFT",
-      "revision": 3,
+      "status": "APP_READY",
+      "revision": 4,
       "draft": "research/drafts/illenium.json",
       "updated_at": "2026-12-17",
-      "manuscript": "research/artists/illenium.md"
+      "manuscript": "research/artists/illenium.md",
+      "export": "research/exports/illenium.json"
     },
     {
       "artist_id": "jason-ross",
