@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "artist_id": "seven-lions",
-  "revision": 1,
+  "revision": 2,
   "language": "en-US",
   "status": "DEEP_DIVE_DRAFT",
   "name": "Seven Lions",
@@ -43,9 +43,29 @@
     {
       "heading": "How to hear the signature",
       "body": "Listen first for the relationship between the vocal or melodic motif and the bass section. A change in rhythmic density can make a familiar melody feel newly urgent. The quieter passages are not merely preparation for a drop: they establish the emotional stakes. This is editorial interpretation, not a claim about the producer's private intentions."
+    },
+    {
+      "heading": "From band rehearsals to independent production",
+      "body": "In a 2016 interview with Respect My Region, Montalvo explained that a friend introduced him to FL Studio while he was in high school. Working independently removed the need to coordinate band rehearsals. His 2012 EARMILK interview also makes clear that a professional music career was not originally his plan. The early Seven Lions project thus emerged from a desire for creative autonomy rather than a calculated attempt to enter the festival market. Atwood Magazine's later interview places the start of the project in 2011. The continuity between his instrumental background and his electronic work is especially apparent in his attention to arrangement."
+    },
+    {
+      "heading": "The EP as a complete artistic object",
+      "body": "Discussing Days to Come in November 2012, Montalvo described a composition process that began with an opening idea and developed sequentially. He also expressed interest in restoring the coherence of physical albums through thematic artwork and sequencing. Creation in 2016 provided another opportunity to experiment: in his Seattle interview that year, he identified Leaving Earth as particularly close to his metal influences. These observations suggest that his interest in cohesive releases predates his eventual debut album by a decade."
+    },
+    {
+      "heading": "Beyond the Veil and the Journey trilogy",
+      "body": "The interruption of touring during the pandemic gave Montalvo the opportunity to develop his first full-length artist album. In a 2022 EDMTunes interview he connected his collaboration with Vancouver Sleep Clinic to time spent listening to indie music outdoors. In a May 2023 EDM.com interview he described the album's central theme as embracing the present despite uncertainty. Its live counterpart, The Journey III, concluded a sequence of tours begun in 2016; the castle-like staging translated the record's fantasy imagery into a physical environment. The Los Angeles State Historic Park performance was described at the time as his largest headline show. The project therefore offers a concrete example of how his visual interests, album sequencing and live production intersect."
+    },
+    {
+      "heading": "Revisiting the early catalog",
+      "body": "For Asleep in the Garden of Infernal Stars, Montalvo revisited old production sessions for Days to Come and Worlds Apart. In his 2025 Atwood Magazine interview, he contrasted his earlier decisiveness with the more painstaking revisions of his later workflow. A September 2025 EDMTunes interview likewise describes a move toward more compact and energetic writing after the comparatively exploratory Beyond the Veil. The two albums are best understood as different responses to creative circumstances, rather than a simple progression toward heavier or softer music."
     }
   ],
   "timeline": [
+    {
+      "year": 2011,
+      "event": "Seven Lions project begins, according to Atwood Magazine."
+    },
     {
       "year": 2012,
       "event": "Remix contest breakthrough and Days to Come era"
@@ -59,12 +79,20 @@
       "event": "The Throes of Winter"
     },
     {
+      "year": 2016,
+      "event": "Creation EP and first Journey tour."
+    },
+    {
       "year": 2018,
       "event": "Ophelia launch"
     },
     {
       "year": 2022,
       "event": "Beyond the Veil"
+    },
+    {
+      "year": 2023,
+      "event": "The Journey III tour concludes the trilogy."
     },
     {
       "year": 2025,
@@ -143,8 +171,60 @@
     {
       "title": "AllMusic biography",
       "url": "https://www.allmusic.com/artist/seven-lions-mn0002979345/biography"
+    },
+    {
+      "title": "Respect My Region interview (2016)",
+      "url": "https://respectmyregion.com/seven-lions-interview/"
+    },
+    {
+      "title": "EDMTunes debut album interview (2022)",
+      "url": "https://www.edmtunes.com/2022/09/interview-seven-lions-talks-debut-artist-album-beyond-the-veil-new-music-house-of-the-dragon-and-more/amp/"
+    },
+    {
+      "title": "EDM.com Journey III interview (2023)",
+      "url": "https://edm.com/interviews/seven-lions-interview-biggest-headlining-show-career/"
+    },
+    {
+      "title": "Atwood Magazine production interview (2025)",
+      "url": "https://atwoodmagazine.com/essay-seven-lions-tales-from-the-garden/"
+    },
+    {
+      "title": "EDMTunes creative direction interview (2025)",
+      "url": "https://www.edmtunes.com/2025/09/interview-seven-lions-talks-upcoming-prelude-gathering-twilight-shows-art-inspired-merch-entering-a-new-era/"
     }
   ],
   "checked_at": "2026-12-16",
-  "export_eligible": false
+  "export_eligible": false,
+  "verification_records": [
+    {
+      "source": "https://respectmyregion.com/seven-lions-interview/",
+      "checked_at": "2026-12-16",
+      "status": "reviewed",
+      "scope": "Direct interview and reported career context"
+    },
+    {
+      "source": "https://www.edmtunes.com/2022/09/interview-seven-lions-talks-debut-artist-album-beyond-the-veil-new-music-house-of-the-dragon-and-more/amp/",
+      "checked_at": "2026-12-16",
+      "status": "reviewed",
+      "scope": "Direct interview and reported career context"
+    },
+    {
+      "source": "https://edm.com/interviews/seven-lions-interview-biggest-headlining-show-career/",
+      "checked_at": "2026-12-16",
+      "status": "reviewed",
+      "scope": "Direct interview and reported career context"
+    },
+    {
+      "source": "https://atwoodmagazine.com/essay-seven-lions-tales-from-the-garden/",
+      "checked_at": "2026-12-16",
+      "status": "reviewed",
+      "scope": "Direct interview and reported career context"
+    },
+    {
+      "source": "https://www.edmtunes.com/2025/09/interview-seven-lions-talks-upcoming-prelude-gathering-twilight-shows-art-inspired-merch-entering-a-new-era/",
+      "checked_at": "2026-12-16",
+      "status": "reviewed",
+      "scope": "Direct interview and reported career context"
+    }
+  ]
 }
