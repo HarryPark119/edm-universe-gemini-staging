@@ -46,10 +46,13 @@
     {
       "artist_id": "dabin",
       "name": "Dabin",
-      "status": "CORE_PROFILE_VERIFIED",
-      "revision": 1,
+      "status": "APP_READY",
+      "revision": 2,
       "draft": "research/drafts/dabin.json",
-      "updated_at": "2026-12-16"
+      "updated_at": "2026-12-17",
+      "manuscript": "research/artists/dabin.md",
+      "export": "research/exports/dabin.json",
+      "assets": "research/visual-assets/dabin.json"
     },
     {
       "artist_id": "said-the-sky",
@@ -641,5 +644,5 @@
       "revision": 0
     }
   ],
-  "note": "Seven Lions revision 4 adds official album production evidence; chronology discrepancies and full source audit remain open. No export yet."
+  "note": "Canonical statuses are recorded per artist; APP_READY requires verified export."
 }
