@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-17",
+  "direction": "First ten verified exports",
+  "counts": {
+    "APP_READY": 4,
+    "CORE_PROFILE_VERIFIED": 8,
+    "QUEUED": 88
+  },
+  "new_app_ready": 1,
+  "new_core_profiles": 0,
+  "writes": [
+    {
+      "path": "research/artists/dabin.md",
+      "commit": "3a892900ee85e617fa0d551ab3b6f6e1a140f10d"
+    },
+    {
+      "path": "research/visual-assets/dabin.json",
+      "commit": "277eb680fee12299c605cb80d8e46641de26507b"
+    },
+    {
+      "path": "research/drafts/dabin.json",
+      "commit": "a513d10a640b5bfeb89724183b520d965a10e414"
+    },
+    {
+      "path": "research/exports/dabin.json",
+      "commit": "07d0f0cff75a51920fc6849084676e7b2bd9268f"
+    },
+    {
+      "path": "research/progress/index.json",
+      "commit": "7af471627ab05e7e7a1ef102fd1b83540dad6c64"
+    }
+  ],
+  "quality": "Recursive schema check passed; independent app import not tested. Batch target not met; Space mirror not updated. No app branch changes. Asset permissions pending.",
+  "next": "Trivecta, then Said The Sky; expand queued profiles",
+  "user_action_required": null
+}
