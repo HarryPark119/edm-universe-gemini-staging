@@ -17,10 +17,11 @@
     {
       "artist_id": "illenium",
       "name": "ILLENIUM",
-      "status": "CORE_PROFILE_VERIFIED",
-      "revision": 1,
+      "status": "DEEP_DIVE_DRAFT",
+      "revision": 2,
       "draft": "research/drafts/illenium.json",
-      "updated_at": "2026-12-16"
+      "updated_at": "2026-12-17",
+      "manuscript": "research/artists/illenium.md"
     },
     {
       "artist_id": "jason-ross",
@@ -83,8 +84,11 @@
     {
       "artist_id": "excision",
       "name": "Excision",
-      "status": "QUEUED",
-      "revision": 0
+      "status": "CORE_PROFILE_VERIFIED",
+      "revision": 1,
+      "updated_at": "2026-12-17",
+      "draft": "research/drafts/excision.json",
+      "assets": "research/visual-assets/excision.json"
     },
     {
       "artist_id": "ray-volpe",
