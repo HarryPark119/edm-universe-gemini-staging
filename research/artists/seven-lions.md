@@ -1,6 +1,6 @@
 # Seven Lions — A musical identity built on contrast
 
-Revision 4 | en-US | DEEP_DIVE_DRAFT | Checked December 16, 2026
+Revision 5 | en-US | DEEP_DIVE_DRAFT | Checked December 16, 2026
 
 ## A musical identity built on contrast
 
@@ -113,3 +113,10 @@ Chronology note: the label dates the breakthrough to 2012, while other accounts 
 - [EDM Identity interview (December 12, 2025)](https://edmidentity.com/2025/12/12/seven-lions-interview/) — checked 2026-12-16
 - [Album announcement and track credits](https://iwantedm.com/seven-lions-to-release-anticipated-new-album-asleep-in-the-garden-of-infernal-stars-on-ophelia-records/) — checked 2026-12-16
 - [Official artist channel](https://www.youtube.com/channel/UChVfER-3s533FTh8Uae0Rhg) — checked 2026-12-16
+
+
+## Art direction, audience expectations, and creative independence
+
+In his December 12, 2025 EDM Identity interview, Montalvo explained that Cold as Snow brought guitar and other organic textures into his production more explicitly than his early remixes. He also acknowledged that listeners sometimes disagree with his experiments, while describing a willingness to make music specifically for fans on occasion. The September 7, 2025 EDMTunes interview adds a complementary dimension: he described commissioning visual artists and using their work for merchandise, while distinguishing his own darker aesthetic from the identity of Ophelia as a whole. His stated interest in building a lasting community around the label offers a more concrete account of his relationship with listeners than an unverified fandom nickname. These interviews show that creative independence and audience connection need not be opposing goals.
+
+Sources: [EDM Identity, December 12, 2025](https://edmidentity.com/2025/12/12/seven-lions-interview/); [EDMTunes, September 7, 2025](https://www.edmtunes.com/2025/09/07/interview-seven-lions-talks-upcoming-prelude-gathering-twilight-shows-art-inspired-merch-entering-a-new-era/).
