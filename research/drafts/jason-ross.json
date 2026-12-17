@@ -7,7 +7,7 @@
     "Trance",
     "Melodic bass"
   ],
-  "summary": "His Anjunabeats period established a progressive trance vocabulary before collaborations with Seven Lions expanded his audience. Rooms appeared in 2019; 1000 Faces followed on Ophelia in 2020 and Atlas in 2022. The Atlas identity links his music and fan community.",
+  "summary": "An American producer whose progressive trance foundations developed into a broad melodic bass and electronic songwriting catalog, from Anjunabeats to Ophelia and Lost In Dreams.",
   "tracks": [
     {
       "track_id": "jason-ross-cairo",
@@ -17,12 +17,22 @@
     {
       "track_id": "jason-ross-ocean",
       "title": "Ocean",
-      "reason": "Seven Lions collaboration bridging trance and bass."
+      "reason": "Seven Lions collaboration featuring Jonathan Mendelsohn, bridging trance and bass."
     },
     {
       "track_id": "jason-ross-one-more-day",
       "title": "One More Day",
-      "reason": "Blanke collaboration illustrating his later melodic bass direction."
+      "reason": "With Blanke and Chandler Leighton, released March 26, 2021; a vocal-led example of his melodic bass direction."
+    },
+    {
+      "track_id": "jason-ross-mirage",
+      "title": "Mirage",
+      "reason": "With William Black and Oaks; a contemporary entry point from True North."
+    },
+    {
+      "track_id": "jason-ross-true-north",
+      "title": "True North",
+      "reason": "The solo-credited album finale provides a contrast to his collaborative songs."
     }
   ],
   "sources": [
@@ -65,12 +75,44 @@
     {
       "title": "2022 album interview",
       "url": "https://edm.com/interviews/jason-ross-atlas-album-interview-2022/"
+    },
+    {
+      "title": "EDM Identity — True North interview, June 17, 2026",
+      "url": "https://edmidentity.com/2026/06/17/jason-ross-true-north-interview/"
+    },
+    {
+      "title": "Apple Music — True North release and credits",
+      "url": "https://music.apple.com/us/album/true-north/1890552982"
+    },
+    {
+      "title": "Lost In Dreams promotional catalog LID234",
+      "url": "https://inflyteapp.com/r/tkbna2"
+    },
+    {
+      "title": "Anjunabeats store — One More Day credits",
+      "url": "https://anjunabeats.com/products/223187-one-more-day-with-chandler-leighton"
+    },
+    {
+      "title": "Official artist channel — recording credits and historical sets",
+      "url": "https://www.youtube.com/channel/UCiL7xnfenFObMPhlij0WaTg"
+    },
+    {
+      "title": "The Daily Frequency interview, June 22 2026",
+      "url": "https://thedailyfrequency.com/interviews/jason-ross-true-north/"
+    },
+    {
+      "title": "Anjunabeats Higher Love release",
+      "url": "https://anjunabeats.com/products/79162-higher-love"
+    },
+    {
+      "title": "Mirage official recording credits",
+      "url": "https://www.youtube.com/watch?v=fQbzNocj8cU"
     }
   ],
-  "status": "DEEP_DIVE_DRAFT",
-  "revision": 2,
+  "status": "DEEP_DIVE_VERIFIED",
+  "revision": 4,
   "language": "en-US",
-  "export_eligible": false,
+  "export_eligible": true,
   "deep_dive": [
     {
       "heading": "Learning to move between worlds",
@@ -106,10 +148,30 @@
     },
     {
       "heading": "Later work and listening across genres",
-      "body": "The 2024 Divergence EP and Monstercat catalog demonstrate that his work extends beyond the two labels most associated with his breakthrough. AllMusic records a third album, True North, in 2026; exact release date and complete credits remain to be checked against the primary catalog. For a new listener, comparing Cairo with Ocean and then One More Day reveals how the emotional function of a melody can persist as rhythmic frameworks change. No current touring or streaming statistics are required to appreciate that connection."
+      "body": "The 2024 Divergence EP and Monstercat catalog show that Ross continued to work outside his two early label homes. His third album, True North, was released May 29, 2026 on Lost In Dreams Records. Its ten tracks include collaborations with William Black, Oaks, KSHMR, Brieanna Grace, Dabin and Cate Downey. The title track closes the album without a featured performer. This sequence offers a useful contrast between collaborative songwriting and an instrumental artist statement."
+    },
+    {
+      "heading": "Finding direction in True North",
+      "body": "In his June 17, 2026 EDM Identity interview, Ross discussed the record in the context of his classical and jazz training and his preference for emotional expression over genre boundaries. The new album is a useful companion to 1000 Faces: both can be approached as records about identity, but the later title frames the question as one of direction. That comparison is an editorial reading, not a claim that the two albums form a planned series. For listeners coming from progressive trance, Mirage provides a contemporary entry point; Everything connects the album to Dabin's melodic songwriting network. The closing title track offers a contrasting solo credit."
+    },
+    {
+      "heading": "Before the label breakthrough",
+      "body": "AllMusic identifies Nightfall on Mondo Records in 2013 and Burma on Monster Tunes in 2014 as early milestones. The latter received repeated support on Above & Beyond's Group Therapy radio show before Ross joined Anjunabeats. The sequence illustrates the importance of radio curation and independent label releases as routes into the progressive scene. It does not establish a complete account of his earliest recordings."
+    },
+    {
+      "heading": "The visual story of True North",
+      "body": "Ross described a three-part documentary and short films accompanying the singles in his June 17, 2026 interview. These projects extend the album's personal themes beyond the recordings. He also described designing the live presentation around changes in emotional intensity rather than treating every song as a peak-time moment. This is a documented creative intention, not an assessment of every completed tour performance."
     }
   ],
   "timeline": [
+    {
+      "year": 2013,
+      "event": "Nightfall on Mondo Records."
+    },
+    {
+      "year": 2014,
+      "event": "Burma receives Group Therapy support; Anjunabeats relationship begins."
+    },
     {
       "year": 2016,
       "event": "Mixed Anjunabeats Worldwide 06."
@@ -144,65 +206,107 @@
     },
     {
       "year": 2026,
-      "event": "True North listed by AllMusic; primary release details pending."
+      "event": "True North released May 29 on Lost In Dreams Records."
     }
   ],
   "related": [
     "seven-lions",
     "blanke",
     "above-and-beyond",
-    "ray-volpe"
+    "ray-volpe",
+    "dabin",
+    "william-black"
   ],
   "verification_records": [
     {
       "source": "https://jasonrossofficial.com/pages/about",
       "checked_at": "2026-12-17",
-      "status": "reviewed"
+      "status": "reviewed in archive or current audit"
     },
     {
       "source": "https://opheliarecords.com/artist/jasonross/",
       "checked_at": "2026-12-17",
-      "status": "reviewed"
+      "status": "reviewed in archive or current audit"
     },
     {
       "source": "https://www.monstercat.com/artist/jason-ross",
       "checked_at": "2026-12-17",
-      "status": "reviewed"
+      "status": "reviewed in archive or current audit"
     },
     {
       "source": "https://edm.com/interviews/jason-ross-1000-faces-interview/",
       "checked_at": "2026-12-17",
-      "status": "reviewed"
+      "status": "reviewed in archive or current audit"
     },
     {
       "source": "https://www.edmtunes.com/2019/03/interview-jason-ross-talks-rooms-ep-inspirations-north-american-tour/",
       "checked_at": "2026-12-17",
-      "status": "reviewed"
+      "status": "reviewed in archive or current audit"
     },
     {
       "source": "https://anjunabeats.com/products/209407-jason-ross-presents-20-years-of-anjunabeats",
       "checked_at": "2026-12-17",
-      "status": "reviewed"
+      "status": "reviewed in archive or current audit"
     },
     {
       "source": "https://www.youtube.com/watch?v=495OTSS3Cc0",
       "checked_at": "2026-12-17",
-      "status": "reviewed"
+      "status": "reviewed in archive or current audit"
     },
     {
       "source": "https://dancingastronaut.com/2022/08/from-livestream-concept-to-sophomore-lp-comes-jason-ross-atlas-interview/",
       "checked_at": "2026-12-17",
-      "status": "reviewed"
+      "status": "reviewed in archive or current audit"
     },
     {
       "source": "https://www.allmusic.com/artist/mn0003441656",
       "checked_at": "2026-12-17",
-      "status": "reviewed"
+      "status": "reviewed in archive or current audit"
     },
     {
       "source": "https://edm.com/interviews/jason-ross-atlas-album-interview-2022/",
       "checked_at": "2026-12-17",
-      "status": "reviewed"
+      "status": "reviewed in archive or current audit"
+    },
+    {
+      "source": "https://edmidentity.com/2026/06/17/jason-ross-true-north-interview/",
+      "checked_at": "2026-12-17",
+      "status": "reviewed in archive or current audit"
+    },
+    {
+      "source": "https://music.apple.com/us/album/true-north/1890552982",
+      "checked_at": "2026-12-17",
+      "status": "reviewed in archive or current audit"
+    },
+    {
+      "source": "https://inflyteapp.com/r/tkbna2",
+      "checked_at": "2026-12-17",
+      "status": "reviewed in archive or current audit"
+    },
+    {
+      "source": "https://anjunabeats.com/products/223187-one-more-day-with-chandler-leighton",
+      "checked_at": "2026-12-17",
+      "status": "reviewed in archive or current audit"
+    },
+    {
+      "source": "https://www.youtube.com/channel/UCiL7xnfenFObMPhlij0WaTg",
+      "checked_at": "2026-12-17",
+      "status": "reviewed in archive or current audit"
+    },
+    {
+      "source": "https://thedailyfrequency.com/interviews/jason-ross-true-north/",
+      "checked_at": "2026-12-17",
+      "status": "reviewed in archive or current audit"
+    },
+    {
+      "source": "https://anjunabeats.com/products/79162-higher-love",
+      "checked_at": "2026-12-17",
+      "status": "reviewed in archive or current audit"
+    },
+    {
+      "source": "https://www.youtube.com/watch?v=fQbzNocj8cU",
+      "checked_at": "2026-12-17",
+      "status": "reviewed in archive or current audit"
     }
   ],
   "identifiers": {
