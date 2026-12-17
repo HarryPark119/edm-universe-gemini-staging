@@ -1,0 +1,20 @@
+{
+  "artist_id": "said-the-sky",
+  "checked_at": "2026-12-17",
+  "assets": [
+    {
+      "kind": "portrait",
+      "source": "https://saidthesky.com/",
+      "rights": "pending",
+      "credit": "Unconfirmed",
+      "terms": "No reuse permission established"
+    },
+    {
+      "kind": "album",
+      "source": "https://music.apple.com/us/artist/said-the-sky/867638609",
+      "rights": "pending",
+      "credit": "Unconfirmed",
+      "terms": "Catalog visibility does not grant reuse rights"
+    }
+  ]
+}
