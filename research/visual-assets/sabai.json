@@ -1,0 +1,14 @@
+{
+  "artist_id": "sabai",
+  "checked_at": "2026-12-17",
+  "assets": [
+    {
+      "kind": "portrait",
+      "source": "https://www.insomniac.com/music/artists/sabai/",
+      "credit": "Not established",
+      "rights": "pending",
+      "usage_terms": "No app redistribution permission established",
+      "fallback": "abstract"
+    }
+  ]
+}
