@@ -5,59 +5,211 @@
   "aliases": [],
   "genres": [
     "Melodic bass",
-    "Future bass"
+    "Future bass",
+    "Melodic dubstep"
   ],
-  "summary": "Black developed his production skills at Icon Collective in Los Angeles. His debut Pages (2019) and follow-up Pieces (2021) established a catalog centered on emotional songwriting. The Nature of Hope (2023) brought together collaborators including Dabin and ILLENIUM; its announced 2024 tour included the Hollywood Palladium and Terminal 5. His official website now identifies The Shadow Realm as his fourth album. His work addresses difficult emotional experiences without abandoning dance music's expansive melodic vocabulary.",
+  "summary": "Southern California producer whose four-album arc connects emotionally direct vocal songwriting with melodic bass and increasingly narrative live production.",
   "tracks": [
     {
+      "track_id": "william-black-drown-the-sky",
+      "title": "Drown The Sky",
+      "reason": "Early-era essential: connects the Pages narrative to Black's publicly discussed experiences."
+    },
+    {
+      "track_id": "william-black-back-to-u",
       "title": "Back to U",
-      "reason": "An entry point into his collaborative work with SLANDER."
+      "reason": "Accessible collaborative entry point with SLANDER."
     },
     {
+      "track_id": "william-black-remedy",
+      "title": "Remedy",
+      "reason": "Pieces-era example of vocal vulnerability and expansive production."
+    },
+    {
+      "track_id": "william-black-in-the-cold",
       "title": "In The Cold",
-      "reason": "Explore the melodic songwriting shared with Dabin and James Droll."
+      "reason": "Explore the shared melodic vocabulary of Black and Dabin with James Droll."
     },
     {
-      "title": "My Own Advice",
-      "reason": "Hear the intersection of electronic production and vocal songwriting with ILLENIUM and Alana Springsteen."
+      "track_id": "william-black-find-me-in-the-dark",
+      "title": "Find Me In The Dark",
+      "reason": "Enter the fictional world of The Shadow Realm through its collaboration with Baby Blue."
     }
   ],
   "related": [
     "slander",
     "dabin",
-    "illenium"
+    "illenium",
+    "said-the-sky",
+    "jason-ross"
   ],
   "sources": [
     {
-      "title": "Official website",
-      "url": "https://www.williamblack.com/",
-      "checked_at": "2026-12-16"
-    },
-    {
       "title": "AllMusic biography",
-      "url": "https://www.allmusic.com/artist/william-black-mn0003619320",
-      "checked_at": "2026-12-16"
+      "url": "https://www.allmusic.com/artist/william-black-mn0003619320"
     },
     {
-      "title": "Insomniac profile",
-      "url": "https://www.insomniac.com/music/artists/william-black/",
-      "checked_at": "2026-12-16"
+      "title": "Pages interview, September 19, 2019",
+      "url": "https://twloha.com/blog/pages-an-interview-with-william-black/"
     },
     {
-      "title": "Pages interview, 2019-08-22",
-      "url": "https://edm.com/interviews/william-black-pages-lp-interview-lowly/",
-      "checked_at": "2026-12-16"
+      "title": "Pieces, November 5, 2021",
+      "url": "https://edm.com/music-releases/william-black-pieces-album/"
     },
     {
-      "title": "The Nature of Hope, 2023-11-06",
-      "url": "https://dancingastronaut.com/2023/11/william-black-finds-the-nature-of-hope-on-junior-album/",
-      "checked_at": "2026-12-16"
+      "title": "The Nature of Hope, November 6, 2023",
+      "url": "https://dancingastronaut.com/2023/11/william-black-finds-the-nature-of-hope-on-junior-album/"
+    },
+    {
+      "title": "Lost In Dreams album release sheet",
+      "url": "https://inflyteapp.com/r/1r39ne"
+    },
+    {
+      "title": "Lost In Dreams remix release sheet",
+      "url": "https://inflyteapp.com/r/52i8pm"
+    },
+    {
+      "title": "Official artist channel",
+      "url": "https://www.youtube.com/channel/UClo-g6nbFpWaeYyAKmC6pDw"
+    },
+    {
+      "title": "Official website",
+      "url": "https://www.williamblack.com/"
+    },
+    {
+      "title": "Artist AMA, November 7, 2025",
+      "url": "https://www.reddit.com/r/EDM/comments/1oqypw7/whats_up_redm_this_is_william_black_ama/"
+    },
+    {
+      "title": "Insomniac artist profile",
+      "url": "https://www.insomniac.com/music/artists/william-black/"
     }
   ],
   "schema_version": 1,
-  "revision": 1,
+  "revision": 2,
   "language": "en-US",
-  "status": "CORE_PROFILE_VERIFIED",
-  "checked_at": "2026-12-16",
-  "export_eligible": false
+  "status": "APP_READY",
+  "checked_at": "2026-12-17",
+  "export_eligible": true,
+  "deep_dive": [
+    {
+      "heading": "The emotional architecture of a dance record",
+      "body": "William Black's records are built around a productive contradiction: a song can describe a difficult memory while its instrumental climax invites a room full of strangers to move together. His approach belongs to the melodic bass tradition, but the recurring album-length narratives make his catalog especially useful for listeners interested in the relationship between songwriting and electronic production. The emotional release of a drop is not necessarily a resolution to the story told by the singer. It can instead amplify the unresolved feeling."
+    },
+    {
+      "heading": "Southern California and learning the craft",
+      "body": "Black comes from Orange County. AllMusic traces his musical upbringing to a father who played guitar and a sister who introduced him to electronic dance music. He subsequently studied production at Icon Collective in Los Angeles. Early releases in 2017, including Letting Go and I Wish, preceded the 2018 Universe EP. Touring alongside ILLENIUM and Said The Sky placed him in a community where melody and vocal writing were central to bass music. The available evidence does not establish a precise childhood chronology or a complete account of his earliest production experiments."
+    },
+    {
+      "heading": "Pages: a personal narrative",
+      "body": "In a September 2019 interview with To Write Love on Her Arms, Black discussed his experiences with depression and addiction and his decision to pursue sobriety at eighteen. These are his own public disclosures, not an independent medical assessment or a claim about his present health. His debut album Pages gave him a way to discuss experiences he had previously found difficult to share. He singled out Drown The Sky, describing a connection with a vocal sent by RØRY and its relevance to his decision to change his life. The record's significance lies in how personal context can alter the interpretation of a dance song: a listener may initially hear romantic loss where the writer is exploring a different kind of separation."
+    },
+    {
+      "heading": "Pieces: memory as an organizing principle",
+      "body": "The SLANDER collaboration Back to U arrived in 2020. On November 5, 2021, Pieces appeared through Lowly. Its collaborators included Nurko, Fairlane, HALIENE, Essenger and RUNN. Black described the songs as individual emotional memories that together represent his identity. Remedy and Haven illustrate the role of the singer as a narrative voice rather than a decorative layer over a drop. Broken with Fairlane provides another route into the record's tension between forceful production and vulnerable subject matter. As an editorial interpretation, Pieces is less a single linear autobiography than a collection of emotional snapshots."
+    },
+    {
+      "heading": "The Nature of Hope: expanding the community",
+      "body": "The third album arrived in 2023 through Lowly. Its fourteen tracks connected Black with Dabin, ILLENIUM, Alana Springsteen, Fairlane and other writers and producers. In The Cold and My Own Advice demonstrate how the same melodic-bass vocabulary can accommodate different vocal personalities. An announced twenty-date first phase of the 2024 tour included the Hollywood Palladium and Terminal 5. These venue bookings offer concrete evidence of a substantial US touring audience, without implying a numerical popularity ranking or verified attendance."
+    },
+    {
+      "heading": "The Shadow Realm: from autobiography to fiction",
+      "body": "Lost In Dreams released the fourth album on November 7, 2025. The label's release sheet identifies twelve tracks and collaborators including Baby Blue, Rosie Darling, Afinity and Blanke. In a release-day Reddit AMA, Black explained that the fictional character Billy enters a world where confronting past trauma becomes part of the story. He described developing the album with live visuals in mind. This is a useful distinction from the earlier autobiographical framework: the narrative can draw on real experiences without requiring every fictional incident to correspond to a biographical event. Find Me In The Dark and Empty Space offer complementary entry points into the project."
+    },
+    {
+      "heading": "Performance and the 2026 chapter",
+      "body": "The label's June 26, 2026 remix release sheet documents a further reinterpretation of the fourth album, including contributions by Last Heroes, Bafu and SPORTMODE. The same sheet gives inconsistent total track counts, so no definitive count is asserted here. Black's official artist channel also features a full EDC 2026 performance with guests ILLENIUM, Dabin and Jason Ross, and credits a dedicated visual, lighting and video production team. This documents the connection between his studio collaborators and festival presentation. It does not establish the scale of his entire fanbase or confirm every planned tour appearance."
+    },
+    {
+      "heading": "Why the catalog matters",
+      "body": "Black's contribution is best understood as part of a collaborative melodic bass ecosystem rather than as a claim that he invented the genre. His albums show how an artist can sustain a recognizable emotional identity across different singers, labels and production partners. For new listeners, the strongest route is to move between the early personal material, the collaborative singles and the fictional world of the fourth album. The continuity is not a single synth preset or tempo; it is the deliberate relationship between a vocal narrative and the scale of the instrumental response."
+    }
+  ],
+  "timeline": [
+    {
+      "year": 2017,
+      "event": "Early releases including Letting Go and I Wish."
+    },
+    {
+      "year": 2018,
+      "event": "Universe EP."
+    },
+    {
+      "year": 2019,
+      "event": "Debut album Pages."
+    },
+    {
+      "year": 2020,
+      "event": "Back to U with SLANDER."
+    },
+    {
+      "year": 2021,
+      "event": "Pieces released November 5 via Lowly."
+    },
+    {
+      "year": 2023,
+      "event": "The Nature of Hope released via Lowly."
+    },
+    {
+      "year": 2025,
+      "event": "The Shadow Realm released November 7 via Lost In Dreams."
+    },
+    {
+      "year": 2026,
+      "event": "The Shadow Realm remix release June 26; official EDC performance recording."
+    }
+  ],
+  "verification_records": [
+    {
+      "url": "https://www.allmusic.com/artist/william-black-mn0003619320",
+      "checked_at": "2026-12-17",
+      "status": "source_reviewed"
+    },
+    {
+      "url": "https://twloha.com/blog/pages-an-interview-with-william-black/",
+      "checked_at": "2026-12-17",
+      "status": "source_reviewed"
+    },
+    {
+      "url": "https://edm.com/music-releases/william-black-pieces-album/",
+      "checked_at": "2026-12-17",
+      "status": "source_reviewed"
+    },
+    {
+      "url": "https://dancingastronaut.com/2023/11/william-black-finds-the-nature-of-hope-on-junior-album/",
+      "checked_at": "2026-12-17",
+      "status": "source_reviewed"
+    },
+    {
+      "url": "https://inflyteapp.com/r/1r39ne",
+      "checked_at": "2026-12-17",
+      "status": "source_reviewed"
+    },
+    {
+      "url": "https://inflyteapp.com/r/52i8pm",
+      "checked_at": "2026-12-17",
+      "status": "source_reviewed"
+    },
+    {
+      "url": "https://www.youtube.com/channel/UClo-g6nbFpWaeYyAKmC6pDw",
+      "checked_at": "2026-12-17",
+      "status": "source_reviewed"
+    },
+    {
+      "url": "https://www.williamblack.com/",
+      "checked_at": "2026-12-17",
+      "status": "source_reviewed"
+    },
+    {
+      "url": "https://www.reddit.com/r/EDM/comments/1oqypw7/whats_up_redm_this_is_william_black_ama/",
+      "checked_at": "2026-12-17",
+      "status": "source_reviewed"
+    },
+    {
+      "url": "https://www.insomniac.com/music/artists/william-black/",
+      "checked_at": "2026-12-17",
+      "status": "source_reviewed"
+    }
+  ],
+  "official_artist_identifier": "https://www.youtube.com/channel/UClo-g6nbFpWaeYyAKmC6pDw"
 }
