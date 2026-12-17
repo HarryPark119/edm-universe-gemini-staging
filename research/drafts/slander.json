@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "revision": 1,
+  "language": "en-US",
+  "status": "CORE_PROFILE_VERIFIED",
+  "artist_id": "slander",
+  "name": "SLANDER",
+  "origin": "Los Angeles, California, United States",
+  "aliases": [
+    "Derek Andersen",
+    "Scott Land"
+  ],
+  "genres": [
+    "Future bass",
+    "Trap",
+    "Dubstep"
+  ],
+  "summary": "A Los Angeles duo whose partnership links euphoric trance harmony with festival trap and vocal-led bass music.",
+  "deep_dive": [
+    {
+      "heading": "A partnership before a project",
+      "body": "The two met at UC Irvine and developed their production partnership through Icon Collective, where they also encountered NGHTMRE. Their early collaboration on a Showtek remix helped establish a shared vocabulary of festival trap. A September 2014 interview documents their enthusiasm for trance and the early use of the term heaven trap."
+    },
+    {
+      "heading": "From remixes to songs",
+      "body": "The 2015 Nuclear Bonds EP with NGHTMRE belongs to the early collaborative period. By 2019, All You Need to Know and Love Is Gone showed how the duo could foreground vocal songwriting without abandoning the energy of their earlier work. Thrive, released in September 2022, consolidated that direction into a debut album. Their 2022 interview emphasizes the practical and creative value of performing as a pair."
+    },
+    {
+      "heading": "American scene evidence",
+      "body": "UC Irvine's winter 2023 alumni feature records a 29-date American headline tour following Thrive. This is historical evidence of market presence, not a national popularity ranking."
+    }
+  ],
+  "timeline": [
+    {
+      "year": 2014,
+      "event": "Early festival trap remixes and heaven trap identity."
+    },
+    {
+      "year": 2015,
+      "event": "Nuclear Bonds with NGHTMRE."
+    },
+    {
+      "year": 2019,
+      "event": "All You Need to Know and Love Is Gone."
+    },
+    {
+      "year": 2022,
+      "event": "Debut album Thrive."
+    },
+    {
+      "year": 2025,
+      "event": "Broken Hearted with Julia Church."
+    }
+  ],
+  "tracks": [
+    {
+      "track_id": "slander-love-is-gone",
+      "title": "Love Is Gone",
+      "reason": "With Dylan Matthew; an entry point into their vocal-centered melodic writing."
+    },
+    {
+      "track_id": "slander-all-you-need-to-know",
+      "title": "All You Need to Know",
+      "reason": "With Gryffin and Calle Lehmann; highlights the crossover between melodic dance and pop songwriting."
+    },
+    {
+      "track_id": "slander-wish-i-could-forget",
+      "title": "Wish I Could Forget",
+      "reason": "With blackbear and Bring Me the Horizon; illustrates the breadth of their collaborative palette."
+    }
+  ],
+  "related": [
+    "nghtmre",
+    "gryffin",
+    "seven-lions",
+    "dabin"
+  ],
+  "sources": [
+    {
+      "title": "UC Irvine alumni feature, winter 2023",
+      "url": "https://news.uci.edu/magazines/articles/electronic-duo/"
+    },
+    {
+      "title": "Insomniac interview, September 24, 2014",
+      "url": "https://www.insomniac.com/magazine/how-slander-played-the-biggest-gig-of-their-lives-twice-in-the-same-night/"
+    },
+    {
+      "title": "AllMusic biography and catalog",
+      "url": "https://www.allmusic.com/artist/mn0001866298"
+    },
+    {
+      "title": "EDM.com Thrive interview, October 10, 2022",
+      "url": "https://edm.com/interviews/slander-thrive-album-interview/"
+    },
+    {
+      "title": "Tidal artist catalog",
+      "url": "https://tidal.com/artist/slander/6406914"
+    }
+  ],
+  "identifiers": {
+    "tidal": "6406914"
+  },
+  "editorial_notes": "Sources differ on Andersen/Anderson spelling; use Andersen provisionally, as in the EDM.com interview and AllMusic member listing. Further label, event and track metadata audit needed.",
+  "checked_at": "2026-12-17",
+  "export_eligible": false
+}
