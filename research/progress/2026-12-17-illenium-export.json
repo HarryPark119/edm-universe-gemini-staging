@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-17",
+  "direction": "First ten verified exports",
+  "counts": {
+    "APP_READY": 2,
+    "CORE_PROFILE_VERIFIED": 10,
+    "QUEUED": 88
+  },
+  "app_ready_delta": 1,
+  "new_core_profiles": 0,
+  "completed": [
+    {
+      "path": "research/artists/illenium.md",
+      "commit": "3522899309cfc67e314fd1d185f2052c5361c319"
+    },
+    {
+      "path": "research/drafts/illenium.json",
+      "commit": "1f917a0ecf28d8b33d6bae9f008cb5a421a22980"
+    },
+    {
+      "path": "research/exports/illenium.json",
+      "commit": "959f0f8c99ad9f381b3b30e2b7dc03c30e4c9a9c"
+    },
+    {
+      "path": "research/progress/index.json",
+      "commit": "00f28ced87bdeb5a72d7cc73bab22b63b1ba771c"
+    }
+  ],
+  "quality": "Schema structural validation against current schema and exact readback; application import not tested here. Existing research evidence retained in structured draft. Visual rights not cleared; no assets exported. Batch target not met. Space mirror not updated.",
+  "next": "Develop Dabin and Jason Ross manuscripts; verify application handoff through development task.",
+  "user_action_required": false
+}
