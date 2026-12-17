@@ -1,6 +1,6 @@
-# Jason Ross — Melody without borders
+# Jason Ross — Finding continuity across genres
 
-Revision 2 | en-US | DEEP_DIVE_DRAFT | 2026-12-17
+Revision 3 | en-US | APP_READY | December 17, 2026
 
 ## Learning to move between worlds
 
@@ -36,19 +36,54 @@ A Place They Called Home, released in March 2023, is an especially revealing cou
 
 ## Later work and listening across genres
 
-The 2024 Divergence EP and Monstercat catalog demonstrate that his work extends beyond the two labels most associated with his breakthrough. AllMusic records a third album, True North, in 2026; exact release date and complete credits remain to be checked against the primary catalog. For a new listener, comparing Cairo with Ocean and then One More Day reveals how the emotional function of a melody can persist as rhythmic frameworks change. No current touring or streaming statistics are required to appreciate that connection.
+The 2024 Divergence EP and Monstercat catalog show that Ross continued to work outside his two early label homes. His third album, True North, was released May 29, 2026 on Lost In Dreams Records. Its ten tracks include collaborations with William Black, Oaks, KSHMR, Brieanna Grace, Dabin and Cate Downey. The title track closes the album without a featured performer. This sequence offers a useful contrast between collaborative songwriting and an instrumental artist statement.
+
+## Finding direction in True North
+
+In his June 17, 2026 EDM Identity interview, Ross discussed the record in the context of his classical and jazz training and his preference for emotional expression over genre boundaries. The new album is a useful companion to 1000 Faces: both can be approached as records about identity, but the later title frames the question as one of direction. That comparison is an editorial reading, not a claim that the two albums form a planned series. For listeners coming from progressive trance, Mirage provides a contemporary entry point; Everything connects the album to Dabin's melodic songwriting network. The closing title track offers a contrasting solo credit.
+
+## Before the label breakthrough
+
+AllMusic identifies Nightfall on Mondo Records in 2013 and Burma on Monster Tunes in 2014 as early milestones. The latter received repeated support on Above & Beyond's Group Therapy radio show before Ross joined Anjunabeats. The sequence illustrates the importance of radio curation and independent label releases as routes into the progressive scene. It does not establish a complete account of his earliest recordings.
+
+## Selected timeline
+
+- 2013: Nightfall on Mondo Records.
+- 2014: Burma receives Group Therapy support; Anjunabeats relationship begins.
+- 2016: Mixed Anjunabeats Worldwide 06.
+- 2017: Higher Love and Group Therapy 250 collaboration with Seven Lions.
+- 2018: Ocean on Ophelia.
+- 2019: Rooms EP and first headline tour.
+- 2020: 1000 Faces and Anjunabeats anniversary mix.
+- 2022: Atlas album and North American headline tour.
+- 2023: A Place They Called Home on Anjunabeats.
+- 2024: Divergence EP.
+- 2026: True North released May 29 on Lost In Dreams Records.
+
+## Recommended listening
+
+- Cairo: An entry point to his trance catalog.
+- Ocean: Seven Lions collaboration featuring Jonathan Mendelsohn, bridging trance and bass.
+- One More Day: With Blanke and Chandler Leighton, released March 26, 2021; a vocal-led example of his melodic bass direction.
+- Mirage: With William Black and Oaks; a contemporary entry point from True North.
+- True North: The solo-credited album finale provides a contrast to his collaborative songs.
 
 ## Sources
 
-- Official artist biography: https://jasonrossofficial.com/pages/about (reviewed 2026-12-17)
-- Ophelia biography: https://opheliarecords.com/artist/jasonross/ (reviewed 2026-12-17)
-- Monstercat artist catalog: https://www.monstercat.com/artist/jason-ross (reviewed 2026-12-17)
-- 2020 debut album interview: https://edm.com/interviews/jason-ross-1000-faces-interview/ (reviewed 2026-12-17)
-- 2019 Rooms interview: https://www.edmtunes.com/2019/03/interview-jason-ross-talks-rooms-ep-inspirations-north-american-tour/ (reviewed 2026-12-17)
-- Anjunabeats retrospective, November 12 2020: https://anjunabeats.com/products/209407-jason-ross-presents-20-years-of-anjunabeats (reviewed 2026-12-17)
-- Anjunabeats release commentary, March 17 2023: https://www.youtube.com/watch?v=495OTSS3Cc0 (reviewed 2026-12-17)
-- 2022 Atlas interview: https://dancingastronaut.com/2022/08/from-livestream-concept-to-sophomore-lp-comes-jason-ross-atlas-interview/ (reviewed 2026-12-17)
-- AllMusic career and discography: https://www.allmusic.com/artist/mn0003441656 (reviewed 2026-12-17)
-- 2022 album interview: https://edm.com/interviews/jason-ross-atlas-album-interview-2022/ (reviewed 2026-12-17)
+- [Official artist biography](https://jasonrossofficial.com/pages/about)
+- [Ophelia biography](https://opheliarecords.com/artist/jasonross/)
+- [Monstercat artist catalog](https://www.monstercat.com/artist/jason-ross)
+- [2020 debut album interview](https://edm.com/interviews/jason-ross-1000-faces-interview/)
+- [2019 Rooms interview](https://www.edmtunes.com/2019/03/interview-jason-ross-talks-rooms-ep-inspirations-north-american-tour/)
+- [Anjunabeats retrospective, November 12 2020](https://anjunabeats.com/products/209407-jason-ross-presents-20-years-of-anjunabeats)
+- [Anjunabeats release commentary, March 17 2023](https://www.youtube.com/watch?v=495OTSS3Cc0)
+- [2022 Atlas interview](https://dancingastronaut.com/2022/08/from-livestream-concept-to-sophomore-lp-comes-jason-ross-atlas-interview/)
+- [AllMusic career and discography](https://www.allmusic.com/artist/mn0003441656)
+- [2022 album interview](https://edm.com/interviews/jason-ross-atlas-album-interview-2022/)
+- [EDM Identity — True North interview, June 17, 2026](https://edmidentity.com/2026/06/17/jason-ross-true-north-interview/)
+- [Apple Music — True North release and credits](https://music.apple.com/us/album/true-north/1890552982)
+- [Lost In Dreams promotional catalog LID234](https://inflyteapp.com/r/tkbna2)
+- [Anjunabeats store — One More Day credits](https://anjunabeats.com/products/223187-one-more-day-with-chandler-leighton)
+- [Official artist channel — recording credits and historical sets](https://www.youtube.com/channel/UCiL7xnfenFObMPhlij0WaTg)
 
-Editorial gaps: original Elements release date, primary True North catalog, detailed track credits, additional album-specific analysis and final export audit.
+Editorial limits: no exact national ranking, exhaustive discography, or image reuse permission asserted. Earlier manuscript retained in Git history. Conflicting vinyl shop text credits are resolved using the label audio listing and digital catalog.
