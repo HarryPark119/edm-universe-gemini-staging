@@ -1,0 +1,96 @@
+{
+  "artist_id": "excision",
+  "name": "Excision",
+  "origin": "Kelowna, British Columbia, Canada",
+  "aliases": [
+    "Jeff Abel"
+  ],
+  "genres": [
+    "Dubstep",
+    "Heavy bass",
+    "EDM"
+  ],
+  "language": "en-US",
+  "revision": 1,
+  "status": "CORE_PROFILE_VERIFIED",
+  "export_eligible": false,
+  "summary": "Canadian producer and festival organizer whose work connects heavy dubstep recordings with dedicated bass-music live infrastructure. Early Rottun releases and Shambhala mixes preceded his album career; his event and label work later expanded the platform for other producers.",
+  "timeline": [
+    {
+      "year": 2011,
+      "event": "X Rated"
+    },
+    {
+      "year": 2013,
+      "event": "Destroid released The Invasion with Downlink and KJ Sawka"
+    },
+    {
+      "year": 2015,
+      "event": "Codename X"
+    },
+    {
+      "year": 2016,
+      "event": "Virus"
+    },
+    {
+      "year": 2017,
+      "event": "First Lost Lands"
+    },
+    {
+      "year": 2018,
+      "event": "Apex and inaugural Bass Canyon"
+    },
+    {
+      "year": 2020,
+      "event": "Subsidia Records launch"
+    },
+    {
+      "year": 2022,
+      "event": "Onyx"
+    },
+    {
+      "year": 2025,
+      "event": "Raise the Dead EP with Sullivan King"
+    }
+  ],
+  "tracks": [
+    {
+      "track_id": "excision-robo-kitty",
+      "title": "Robo Kitty",
+      "reason": "An entry into the mechanical rhythmic vocabulary of Codename X."
+    },
+    {
+      "track_id": "excision-feel-something",
+      "title": "Feel Something",
+      "reason": "With ILLENIUM and I Prevail; a bridge between melodic bass and metalcore."
+    },
+    {
+      "track_id": "excision-bonebreaker",
+      "title": "Bonebreaker",
+      "reason": "With Sullivan King and Kai Wachi; explore the later metal-edged catalog."
+    }
+  ],
+  "related": [
+    "illenium",
+    "sullivan-king",
+    "wooli",
+    "seven-lions",
+    "subtronics"
+  ],
+  "sources": [
+    {
+      "title": "Official biography",
+      "url": "https://excision.ca/about/",
+      "checked_at": "2026-12-17"
+    },
+    {
+      "title": "AllMusic biography",
+      "url": "https://www.allmusic.com/artist/excision-mn0002464975/biography",
+      "checked_at": "2026-12-17"
+    }
+  ],
+  "market_evidence": "Historical Lost Lands and Bass Canyon launches in the United States; no numerical rank asserted.",
+  "verification_notes": [
+    "Early-life and production interviews, individual recording credits, full manuscript and asset rights review pending."
+  ]
+}
