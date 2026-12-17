@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-16",
+  "direction": "Finish Seven Lions before expanding first ten",
+  "counts": {
+    "DEEP_DIVE_DRAFT": 1,
+    "CORE_PROFILE_VERIFIED": 4,
+    "QUEUED": 95
+  },
+  "completed": [
+    {
+      "path": "research/artists/seven-lions.md",
+      "commit": "df562fad967b6962c59f6896fb3de74fa179a1d6",
+      "verified": true
+    },
+    {
+      "path": "research/drafts/seven-lions.json",
+      "commit": "fa4cabca5f94aa8e465925270a1a57cc62b690d3",
+      "verified": true
+    },
+    {
+      "path": "research/progress/index.json",
+      "commit": "113b4faf4ac6cf4decdd24bebfa1da3465a74886",
+      "verified": true
+    }
+  ],
+  "limitations": [
+    "No new core profiles this run; batch target missed",
+    "Final full-manuscript audit pending; no APP_READY export",
+    "Optional Space mirror not updated"
+  ],
+  "next": [
+    "Complete final source-to-claim audit and schema validation",
+    "Research Said The Sky and William Black"
+  ],
+  "user_action_required": null
+}
