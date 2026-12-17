@@ -6,12 +6,13 @@
     {
       "artist_id": "seven-lions",
       "name": "Seven Lions",
-      "status": "DEEP_DIVE_DRAFT",
-      "revision": 5,
+      "status": "APP_READY",
+      "revision": 6,
       "manuscript": "research/artists/seven-lions.md",
       "draft": "research/drafts/seven-lions.json",
       "assets": "research/visual-assets/seven-lions.json",
-      "updated_at": "2026-12-16"
+      "updated_at": "2026-12-16",
+      "export": "research/exports/seven-lions.json"
     },
     {
       "artist_id": "illenium",
