@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "artist_id": "seven-lions",
-  "revision": 3,
+  "revision": 4,
   "language": "en-US",
   "status": "DEEP_DIVE_DRAFT",
   "name": "Seven Lions",
@@ -26,7 +26,7 @@
     },
     {
       "heading": "The remix as a turning point",
-      "body": "His label dates his breakthrough to 2012, following a Beatport contest involving Above & Beyond's You Got to Go. The remix offered a practical demonstration of how a trance composition could be reinterpreted through bass production. Days to Come followed in the same era. Rather than treating the contest as proof that he invented a genre, it is better understood as an entry point into a network of labels, listeners and collaborators."
+      "body": "His label dates his breakthrough to 2012, following a Beatport contest involving Above & Beyond's You Got to Go; other accounts date the remix to 2011, so the contest year is not treated as settled. The remix offered a practical demonstration of how a trance composition could be reinterpreted through bass production. Days to Come followed in the same era. Rather than treating the contest as proof that he invented a genre, it is better understood as an entry point into a network of labels, listeners and collaborators."
     },
     {
       "heading": "From EPs to a catalog",
@@ -63,6 +63,10 @@
     {
       "heading": "Chronicles: a curated live universe",
       "body": "Chronicles is a separate event series from the Journey tours. Its first two editions were staged at Seattle's WaMu Theater and Colorado's Red Rocks in 2018. The planned 2020 Gorge edition was disrupted by the pandemic; the label announced a replacement date of September 11, 2021. Insomniac's historical listing names Jason Ross, Trivecta, NGHTMRE, Abraxis and other performers, spanning melodic bass and trance. The series illustrates how Seven Lions extends his artistic identity through curation, not merely his own set. His official 2025 EDC Orlando recording offers a later example: the published tracklist juxtaposes trance, psytrance, melodic songs and heavier bass selections. This is evidence of repertoire diversity, not a claim about every performance."
+    },
+    {
+      "heading": "The Garden as a return to craft",
+      "body": "The second album arrived on December 12, 2025. In the official Tales from the Garden series, Montalvo documents the making of individual songs, beginning with So Far Away. The accompanying Atwood interview describes his return to older project files and the instrumental experience that preceded electronic production. These accounts illuminate a productive tension: independent studio work does not eliminate the importance of vocal collaborators. The album's closing collaboration with Fiora, Breathe It Out Slowly, also reconnects the later catalog with the voice heard on Days to Come. For a listener exploring the albums in sequence, the contrast between the early EP and the later finale offers a way to hear continuity without assuming that every record follows the same formula."
     }
   ],
   "timeline": [
@@ -72,7 +76,7 @@
     },
     {
       "year": 2012,
-      "event": "Remix contest breakthrough and Days to Come era"
+      "event": "Breakthrough era and Days to Come; exact contest year differs across accounts."
     },
     {
       "year": 2014,
@@ -109,6 +113,10 @@
     {
       "year": 2025,
       "event": "Asleep in the Garden of Infernal Stars"
+    },
+    {
+      "year": 2026,
+      "event": "Official channel documents further releases including Free and Hurricane."
     }
   ],
   "tracks": [
@@ -235,6 +243,22 @@
     {
       "title": "Seven Lions official channel — EDC Orlando 2025 set and tracklist (November 26, 2025)",
       "url": "https://www.youtube.com/watch?v=VmbYNDVImLo"
+    },
+    {
+      "title": "Official Tales from the Garden episode 1 (November 4, 2025)",
+      "url": "https://www.youtube.com/watch?v=5VnfYwU1_FM"
+    },
+    {
+      "title": "EDM Identity interview (December 12, 2025)",
+      "url": "https://edmidentity.com/2025/12/12/seven-lions-interview/"
+    },
+    {
+      "title": "Album announcement and track credits",
+      "url": "https://iwantedm.com/seven-lions-to-release-anticipated-new-album-asleep-in-the-garden-of-infernal-stars-on-ophelia-records/"
+    },
+    {
+      "title": "Official artist channel",
+      "url": "https://www.youtube.com/channel/UChVfER-3s533FTh8Uae0Rhg"
     }
   ],
   "checked_at": "2026-12-16",
@@ -317,6 +341,12 @@
       "checked_at": "2026-12-16",
       "status": "reviewed",
       "scope": "Historical event listing or recording credits; not exhaustive rights clearance"
+    },
+    {
+      "source": "https://www.youtube.com/watch?v=5VnfYwU1_FM",
+      "checked_at": "2026-12-16",
+      "status": "reviewed",
+      "scope": "Album release date and official production series"
     }
   ]
 }
