@@ -1,6 +1,6 @@
 # Jason Ross — Finding continuity across genres
 
-Revision 3 | en-US | APP_READY | December 17, 2026
+Revision 4 | en-US | APP_READY | December 17, 2026
 
 ## Learning to move between worlds
 
@@ -46,6 +46,10 @@ In his June 17, 2026 EDM Identity interview, Ross discussed the record in the co
 
 AllMusic identifies Nightfall on Mondo Records in 2013 and Burma on Monster Tunes in 2014 as early milestones. The latter received repeated support on Above & Beyond's Group Therapy radio show before Ross joined Anjunabeats. The sequence illustrates the importance of radio curation and independent label releases as routes into the progressive scene. It does not establish a complete account of his earliest recordings.
 
+## The visual story of True North
+
+Ross described a three-part documentary and short films accompanying the singles in his June 17, 2026 interview. These projects extend the album's personal themes beyond the recordings. He also described designing the live presentation around changes in emotional intensity rather than treating every song as a peak-time moment. This is a documented creative intention, not an assessment of every completed tour performance.
+
 ## Selected timeline
 
 - 2013: Nightfall on Mondo Records.
@@ -85,5 +89,9 @@ AllMusic identifies Nightfall on Mondo Records in 2013 and Burma on Monster Tune
 - [Lost In Dreams promotional catalog LID234](https://inflyteapp.com/r/tkbna2)
 - [Anjunabeats store — One More Day credits](https://anjunabeats.com/products/223187-one-more-day-with-chandler-leighton)
 - [Official artist channel — recording credits and historical sets](https://www.youtube.com/channel/UCiL7xnfenFObMPhlij0WaTg)
+
+- [The Daily Frequency interview, June 22 2026](https://thedailyfrequency.com/interviews/jason-ross-true-north/)
+- [Anjunabeats Higher Love release](https://anjunabeats.com/products/79162-higher-love)
+- [Mirage official recording credits](https://www.youtube.com/watch?v=fQbzNocj8cU)
 
 Editorial limits: no exact national ranking, exhaustive discography, or image reuse permission asserted. Earlier manuscript retained in Git history. Conflicting vinyl shop text credits are resolved using the label audio listing and digital catalog.
