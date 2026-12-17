@@ -1,0 +1,44 @@
+{
+  "artist_id": "illenium",
+  "name": "ILLENIUM",
+  "origin": "Denver-based, United States",
+  "aliases": [
+    "Nick Miller"
+  ],
+  "genres": [
+    "Melodic bass",
+    "Electronic pop"
+  ],
+  "summary": "His 2016 debut Ashes and 2017 Awake established a melodic electronic songwriting approach; Ascend followed in 2019. Fallen Embers earned a Grammy nomination. His official biography connects the phoenix emblem to his recovery from addiction. The 2019 Ascend tour incorporated a live band.",
+  "tracks": [
+    {
+      "track_id": "illenium-fractures",
+      "title": "Fractures",
+      "reason": "Early vocal-led melodic bass."
+    },
+    {
+      "track_id": "illenium-feel-good",
+      "title": "Feel Good",
+      "reason": "Gryffin and Daya collaboration demonstrating pop crossover."
+    },
+    {
+      "track_id": "illenium-good-things-fall-apart",
+      "title": "Good Things Fall Apart",
+      "reason": "Jon Bellion collaboration highlighting the song-first approach."
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.illenium.com/about-illenium/",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "url": "https://www.insomniac.com/music/artists/illenium/",
+      "checked_at": "2026-12-16"
+    }
+  ],
+  "status": "CORE_PROFILE_VERIFIED",
+  "revision": 1,
+  "language": "en-US",
+  "export_eligible": false
+}
