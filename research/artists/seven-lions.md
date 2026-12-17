@@ -77,3 +77,28 @@ For Asleep in the Garden of Infernal Stars, Montalvo revisited old production se
 ## Editorial gaps
 
 Early career and album analysis expanded in revision 2. Remaining checks: historical Chronicles editions, track-level credits, and final source-to-claim audit. No image reuse authorized. No APP_READY export yet.
+
+## Revision 3 — Historical events and recording-credit audit
+
+Chronicles is a separate event series from the Journey tours. Its first two editions were staged at Seattle's WaMu Theater and Colorado's Red Rocks in 2018. The planned 2020 Gorge edition was disrupted by the pandemic; the label announced a replacement date of September 11, 2021. Insomniac's historical listing names Jason Ross, Trivecta, NGHTMRE, Abraxis and other performers, spanning melodic bass and trance. The series illustrates how Seven Lions extends his artistic identity through curation, not merely his own set. His official 2025 EDC Orlando recording offers a later example: the published tracklist juxtaposes trance, psytrance, melodic songs and heavier bass selections. This is evidence of repertoire diversity, not a claim about every performance.
+
+### Listening credits
+
+- **Days to Come** — Hear the early balance of spacious melody and bass. Credited collaborator(s): Fiora.
+- **Worlds Apart** — Explore the vocal-centered side of the catalog. Credited collaborator(s): Kerli.
+- **Ocean** — A bridge to Jason Ross and progressive melodic music. Credited collaborator(s): Jason Ross featuring Jonathan Mendelsohn.
+- **First Time** — A collaborative vocal anthem with SLANDER, Dabin and Dylan Matthew. Credited collaborator(s): SLANDER and Dabin featuring Dylan Matthew.
+- **Another Me** — Contrast the melodic writing with the heavier Excision and Wooli collaboration. Credited collaborator(s): Excision and Wooli featuring Dylan Matthew.
+
+### Evidence (reviewed December 16, 2026)
+
+- [Insomniac — Chronicles Chapter III event listing](https://www.insomniac.com/events/seven-lions-2021-09-11-george-wa/)
+- [Ophelia Records — Chronicles III announcement (June 8, 2021)](https://opheliarecords.com/copy-of-mitis-2nd-studio-album-lost-releasing-friday-april-9th/)
+- [EDM.com — Chronicles history (March 2, 2020)](https://edm.com/news/seven-lions-announces-chronicles-chapter-3/)
+- [Conscious Electronic — rescheduled Chronicles III (June 22, 2021)](https://consciouselectronic.com/2021/06/22/seven-lions-chronicles-chapter-iii/)
+- [AllMusic — Days to Come credits](https://www.allmusic.com/album/days-to-come-mw0002534507)
+- [Apple Music — Worlds Apart credits](https://music.apple.com/us/song/1712047683)
+- [Qobuz — Ophelia Volume 1 credits](https://www.qobuz.com/us-en/album/ophelia-volume-1-seven-lions-ophelia-records/s28t3sz4bup49)
+- [Seven Lions official channel — EDC Orlando 2025 set and tracklist (November 26, 2025)](https://www.youtube.com/watch?v=VmbYNDVImLo)
+
+Revision 3 resolves the historical Chronicles and recommended-track performer checks. Final whole-manuscript source-to-claim review remains pending; no export is authorized yet.
