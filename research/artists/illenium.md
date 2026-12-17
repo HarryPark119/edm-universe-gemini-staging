@@ -1,6 +1,6 @@
 # ILLENIUM — The song inside the festival set
 
-Revision 3 | en-US | DEEP_DIVE_DRAFT | 2026-12-17
+Revision 4 | en-US | APP_READY | 2026-12-17
 
 ## The song inside the festival set
 
@@ -38,38 +38,71 @@ Feel Good with Gryffin and Daya and Good Things Fall Apart with Jon Bellion illu
 
 Released February 6, 2026, ODYSSEY contains nineteen tracks. Apple Music identifies it as Miller's sixth studio album, consistent with the five preceding albums in the archive; the official biography's fifth-album wording is inconsistent. In his March 3 Las Vegas Weekly interview, Miller explained that the record and Sphere presentation were developed together around a narrative of opposing emotional forces. MusicTech's March 4 interview documents a large multidisciplinary production team. Independent opening-night reviews from EDM.com and the Las Vegas Review-Journal confirm the March 5 performance, rather than merely a planned booking. The project changes the relationship between a record and its live adaptation: instead of fitting a completed album to a stage, Miller developed music alongside a visual narrative. The opening performance is verified; the total number of completed residency dates is not asserted here.
 
+## Listening and community
+
+DJ Mag's November 2019 profile documents the fan nickname Illenials and the significance of the number three on Miller's jersey, carried over from his school lacrosse uniform. These recognizable signs of belonging sit alongside the phoenix imagery. The five recommended recordings trace the evolution from vocal-centered bass to rock fusion and the later album era. No official membership count is established.
+
 ## A network of collaborators in the Odyssey era
 
 The album credits provide a more precise picture of the collaborative process. Feel Alive pairs Miller with Bastille and Dabin, while Into The Dark credits Mako as a principal artist and Said The Sky as a producer. Slave to the Rithm features Bring Me The Horizon. These credits distinguish public-facing artist billing from studio contributions. The contrasting collaborations provide a useful listening route between vocal pop, melodic electronic production and rock-oriented material. Feel Something, released April 3, 2020 with Excision and I Prevail, is an earlier example of the heavier approach, documented by the distributor's recording credits.
 
-## Listening and community
+## From stadium scale to collaborative worldbuilding
 
-The phoenix is an unusually explicit link between the artist's personal account and the imagery presented to listeners. The audience's individual interpretations need not be identical to Miller's. For a newcomer, the three recommended songs offer a compact introduction to his vocal arrangements; the albums provide a longer route through the changing relationship between electronic and rock textures. No official fan membership figure is asserted.
+The Republic release announcement places the Denver stadium Trilogy in 2023 and the two SoFi Stadium dates in 2024. In the March 2026 interview with Woodblock visual director Jan Bitzer, the Sphere production is described as a collaboration with Miller and creative director Sandy Meidinger. The scale of the project makes the distinction between artist identity and collective production particularly important: the musical author is not the sole creator of the visual world.
+
+## Listening guide
+
+- **Fractures (feat. Nevve)** — The 2017 single makes the vocal melody the anchor for the shifting electronic arrangement.
+- **Feel Good** — Gryffin and Daya collaboration demonstrating pop crossover.
+- **Good Things Fall Apart** — Jon Bellion collaboration highlighting the song-first approach.
+- **Feel Something** — Excision and I Prevail collaboration; compare the heavier arrangement with his vocal-led singles.
+- **Feel Alive** — Bastille and Dabin collaboration from ODYSSEY; a route into the later catalog.
+
+## Career timeline
+
+- 2013: Early EP and relocation to Denver
+- 2016: Ashes
+- 2017: Awake
+- 2019: Ascend and band-format tour
+- 2021: Fallen Embers and Allegiant Stadium Trilogy
+- 2022: Grammy nomination for Fallen Embers
+- 2023: Self-titled album and Denver stadium Trilogy
+- 2024: Two SoFi Stadium Trilogy dates
+- 2026: ODYSSEY released February 6; Sphere opening performance March 5
 
 ## Internal evidence
 
-- Official biography: https://www.illenium.com/about-illenium/ (checked 2026-12-17)
-- AllMusic biography: https://www.allmusic.com/artist/illenium-mn0003429934 (checked 2026-12-17)
-- Recording Academy interview, March 21 2022: https://www.grammy.com/news/illenium-fallen-embers-interview-video-2022-grammys-meet-first-time-nominee/ (checked 2026-12-17)
-- Las Vegas Weekly, August 12 2021: https://lasvegasweekly.com/nightlife/2021/aug/12/vegas-became-perfect-runway-for-Illenium-take-off/ (checked 2026-12-17)
-- DJ Mag, November 4 2019: https://djmag.com/longreads/illenium-rises-phoenix (checked 2026-12-17)
-- EDM.com, September 23 2019: https://edm.com/interviews/illenium-ascend-interview/ (checked 2026-12-17)
-- We Rave You, June 2 2023: https://weraveyou.com/2023/06/illenium-self-titled-self-proven/ (checked 2026-12-17)
-- Inked, October 5 2022: https://inkedmag.com/original-news/illenium (checked 2026-12-17)
-- AllMusic Excision biography: https://www.allmusic.com/artist/excision-mn0002464975/biography (checked 2026-12-17)
-
-- Apple Music — ODYSSEY release: https://music.apple.com/us/album/odyssey/1851368071 (checked 2026-12-17)
-- Apple Music — ODYSSEY editorial: https://music.apple.com/us/album/dont-want-your-love/1851368154 (checked 2026-12-17)
-- Las Vegas Weekly interview, March 3 2026: https://lasvegasweekly.com//ae/music/2026/mar/03/illenium-odyssey-sphere-interview-edm/ (checked 2026-12-17)
-- MusicTech interview, March 4 2026: https://musictech.com/features/interviews/interview-illenium-odyssey-las-vegas-sphere/ (checked 2026-12-17)
-- EDM.com opening-night review, March 6 2026: https://edm.com/events/inside-debut-illenium-odyssey-residency-vegas-sphere-review/ (checked 2026-12-17)
-- Las Vegas Review-Journal opening-night review, March 6 2026: https://neon.reviewjournal.com/?p=3330694 (checked 2026-12-17)
-- Qobuz — ODYSSEY recording credits: https://www.qobuz.com/us-en/album/odyssey-illenium/sf4fxvhij6ma8 (checked 2026-12-17)
-- Qobuz — Slave to the Rithm credits: https://www.qobuz.com/us-en/album/odyssey-illenium/c5b69qayk652x (checked 2026-12-17)
-- UMG — Feel Something recording credits: https://www.youtube.com/watch?v=p0Q1g6syrdI (checked 2026-12-17)
+- [Official artist biography](https://www.illenium.com/about-illenium/) — checked 2026-12-16
+- [Insomniac artist profile](https://www.insomniac.com/music/artists/illenium/) — checked 2026-12-16
+- [AllMusic biography](https://www.allmusic.com/artist/illenium-mn0003429934) — checked 2026-12-17
+- [Recording Academy interview, March 21 2022](https://www.grammy.com/news/illenium-fallen-embers-interview-video-2022-grammys-meet-first-time-nominee/) — checked 2026-12-17
+- [Las Vegas Weekly, August 12 2021](https://lasvegasweekly.com/nightlife/2021/aug/12/vegas-became-perfect-runway-for-Illenium-take-off/) — checked 2026-12-17
+- [DJ Mag, November 4 2019](https://djmag.com/longreads/illenium-rises-phoenix) — checked 2026-12-17
+- [EDM.com, September 23 2019](https://edm.com/interviews/illenium-ascend-interview/) — checked 2026-12-17
+- [We Rave You, June 2 2023](https://weraveyou.com/2023/06/illenium-self-titled-self-proven/) — checked 2026-12-17
+- [Inked, October 5 2022](https://inkedmag.com/original-news/illenium) — checked 2026-12-17
+- [AllMusic Excision biography](https://www.allmusic.com/artist/excision-mn0002464975/biography) — checked 2026-12-17
+- [Apple Music — ODYSSEY release](https://music.apple.com/us/album/odyssey/1851368071) — checked 2026-12-17
+- [Apple Music — ODYSSEY editorial](https://music.apple.com/us/album/dont-want-your-love/1851368154) — checked 2026-12-17
+- [Las Vegas Weekly interview, March 3 2026](https://lasvegasweekly.com//ae/music/2026/mar/03/illenium-odyssey-sphere-interview-edm/) — checked 2026-12-17
+- [MusicTech interview, March 4 2026](https://musictech.com/features/interviews/interview-illenium-odyssey-las-vegas-sphere/) — checked 2026-12-17
+- [EDM.com opening-night review, March 6 2026](https://edm.com/events/inside-debut-illenium-odyssey-residency-vegas-sphere-review/) — checked 2026-12-17
+- [Las Vegas Review-Journal opening-night review, March 6 2026](https://neon.reviewjournal.com/?p=3330694) — checked 2026-12-17
+- [Qobuz — ODYSSEY recording credits](https://www.qobuz.com/us-en/album/odyssey-illenium/sf4fxvhij6ma8) — checked 2026-12-17
+- [Qobuz — Slave to the Rithm credits](https://www.qobuz.com/us-en/album/odyssey-illenium/c5b69qayk652x) — checked 2026-12-17
+- [UMG — Feel Something recording credits](https://www.youtube.com/watch?v=p0Q1g6syrdI) — checked 2026-12-17
+- [Apple Music — Fractures](https://music.apple.com/us/song/1701059382) — checked 2026-12-17
+- [Qobuz — Fractures recording credits](https://www.qobuz.com/us-en/album/fractures-illenium-featuring-nevve/si2bo4t33egcb) — checked 2026-12-17
+- [Republic release announcement, February 6 2026](https://www.universalmusic.ca/2026/02/06/grammy-nominated-artist-illenium-debuts-his-album-odyssey-out-today/) — checked 2026-12-17
+- [EDM Identity — Woodblock interview, March 5 2026](https://edmidentity.com/2026/03/05/illenium-sphere-jan-bitzer-interview/) — checked 2026-12-17
+- [AllMusic — ODYSSEY chronology](https://www.allmusic.com/album/odyssey-mw0004652194) — checked 2026-12-17
 
 ## Editorial limitations
 
-Odyssey sixth studio album supported by Apple Music and catalog chronology; official biography inconsistent.
-Sphere opening verified by independent reviews; full residency count not asserted.
-Fractures recording credits and final whole-manuscript audit remain pending.
+Sixth album supported by catalog chronology; official biography inconsistent.
+
+Sphere opening verified; total completed residency dates not asserted.
+
+Fractures featured artist verified; exhaustive songwriting credits not asserted.
+
+Historical market relevance, not current numerical ranking.
