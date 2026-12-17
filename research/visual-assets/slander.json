@@ -1,0 +1,14 @@
+{
+  "artist_id": "slander",
+  "checked_at": "2026-12-17",
+  "assets": [
+    {
+      "kind": "portrait",
+      "source": "https://news.uci.edu/magazines/articles/electronic-duo/",
+      "credit": "Koury Angelo / courtesy of SLANDER (UCI caption)",
+      "rights": "pending",
+      "usage_terms": "No app redistribution permission established",
+      "fallback": "abstract"
+    }
+  ]
+}
