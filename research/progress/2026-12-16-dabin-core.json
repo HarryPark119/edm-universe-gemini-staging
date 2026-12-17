@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-16",
+  "direction": "First ten priority artists",
+  "completed": [
+    {
+      "artist": "Dabin",
+      "path": "research/drafts/dabin.json",
+      "commit": "0ddece71f222dc6bee28020e1402b9ced4c200d9"
+    }
+  ],
+  "counts": {
+    "DEEP_DIVE_DRAFT": 1,
+    "CORE_PROFILE_VERIFIED": 4,
+    "QUEUED": 95
+  },
+  "limitations": "Seven Lions track-credit and Chronicles audit remains incomplete; no export. One new core profile, below batch target. Space mirror not updated.",
+  "next": "Finish Seven Lions audit and expand priority profiles.",
+  "user_action_required": null
+}
