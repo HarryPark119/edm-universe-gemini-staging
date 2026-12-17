@@ -1,6 +1,6 @@
 # ILLENIUM — The song inside the festival set
 
-Revision 2 | en-US | DEEP_DIVE_DRAFT | 2026-12-17
+Revision 3 | en-US | DEEP_DIVE_DRAFT | 2026-12-17
 
 ## The song inside the festival set
 
@@ -34,9 +34,13 @@ Fallen Embers (2021) was developed during a break from touring. Miller discussed
 
 Feel Good with Gryffin and Daya and Good Things Fall Apart with Jon Bellion illustrate how his music can connect dance production to pop songwriting. Feel Something, with Excision and I Prevail, provides a contrasting route into the heavier end of his catalog. These are documented recording relationships; they should not be interpreted as evidence of personal mentorship. The live association with Dabin and Said The Sky also offers a practical discovery route for listeners interested in instrumental melodic bass.
 
-## Odyssey and the limits of the record
+## Odyssey: composing for an immersive stage
 
-AllMusic lists ODYSSEY as a 2026 full-length following the 2023 self-titled album. The official biography describes a Sphere Las Vegas residency associated with the project. The biography calls Odyssey the fifth album, whereas its own chronology and AllMusic identify five earlier studio albums. This manuscript avoids repeating the ordinal and does not infer attendance or completed performances from promotional copy. The release and residency history require a dedicated follow-up audit.
+Released February 6, 2026, ODYSSEY contains nineteen tracks. Apple Music identifies it as Miller's sixth studio album, consistent with the five preceding albums in the archive; the official biography's fifth-album wording is inconsistent. In his March 3 Las Vegas Weekly interview, Miller explained that the record and Sphere presentation were developed together around a narrative of opposing emotional forces. MusicTech's March 4 interview documents a large multidisciplinary production team. Independent opening-night reviews from EDM.com and the Las Vegas Review-Journal confirm the March 5 performance, rather than merely a planned booking. The project changes the relationship between a record and its live adaptation: instead of fitting a completed album to a stage, Miller developed music alongside a visual narrative. The opening performance is verified; the total number of completed residency dates is not asserted here.
+
+## A network of collaborators in the Odyssey era
+
+The album credits provide a more precise picture of the collaborative process. Feel Alive pairs Miller with Bastille and Dabin, while Into The Dark credits Mako as a principal artist and Said The Sky as a producer. Slave to the Rithm features Bring Me The Horizon. These credits distinguish public-facing artist billing from studio contributions. The contrasting collaborations provide a useful listening route between vocal pop, melodic electronic production and rock-oriented material. Feel Something, released April 3, 2020 with Excision and I Prevail, is an earlier example of the heavier approach, documented by the distributor's recording credits.
 
 ## Listening and community
 
@@ -54,7 +58,18 @@ The phoenix is an unusually explicit link between the artist's personal account 
 - Inked, October 5 2022: https://inkedmag.com/original-news/illenium (checked 2026-12-17)
 - AllMusic Excision biography: https://www.allmusic.com/artist/excision-mn0002464975/biography (checked 2026-12-17)
 
+- Apple Music — ODYSSEY release: https://music.apple.com/us/album/odyssey/1851368071 (checked 2026-12-17)
+- Apple Music — ODYSSEY editorial: https://music.apple.com/us/album/dont-want-your-love/1851368154 (checked 2026-12-17)
+- Las Vegas Weekly interview, March 3 2026: https://lasvegasweekly.com//ae/music/2026/mar/03/illenium-odyssey-sphere-interview-edm/ (checked 2026-12-17)
+- MusicTech interview, March 4 2026: https://musictech.com/features/interviews/interview-illenium-odyssey-las-vegas-sphere/ (checked 2026-12-17)
+- EDM.com opening-night review, March 6 2026: https://edm.com/events/inside-debut-illenium-odyssey-residency-vegas-sphere-review/ (checked 2026-12-17)
+- Las Vegas Review-Journal opening-night review, March 6 2026: https://neon.reviewjournal.com/?p=3330694 (checked 2026-12-17)
+- Qobuz — ODYSSEY recording credits: https://www.qobuz.com/us-en/album/odyssey-illenium/sf4fxvhij6ma8 (checked 2026-12-17)
+- Qobuz — Slave to the Rithm credits: https://www.qobuz.com/us-en/album/odyssey-illenium/c5b69qayk652x (checked 2026-12-17)
+- UMG — Feel Something recording credits: https://www.youtube.com/watch?v=p0Q1g6syrdI (checked 2026-12-17)
+
 ## Editorial limitations
 
-Album ordinal discrepancy in official biography; avoid ordinal pending audit.
-Track-level credits, Sphere historical performance verification and full source-to-claim audit pending.
+Odyssey sixth studio album supported by Apple Music and catalog chronology; official biography inconsistent.
+Sphere opening verified by independent reviews; full residency count not asserted.
+Fractures recording credits and final whole-manuscript audit remain pending.
