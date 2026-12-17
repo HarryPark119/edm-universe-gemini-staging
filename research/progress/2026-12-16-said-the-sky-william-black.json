@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-16",
+  "direction": "First ten editorial profiles; Seven Lions final audit still pending",
+  "counts": {
+    "DEEP_DIVE_DRAFT": 1,
+    "CORE_PROFILE_VERIFIED": 6,
+    "QUEUED": 93
+  },
+  "completed": [
+    {
+      "path": "research/drafts/said-the-sky.json",
+      "commit": "0327469b2b149d9ce19d2032e67a2e92ade605bc"
+    },
+    {
+      "path": "research/drafts/william-black.json",
+      "commit": "f0160f88f7c206918507a9061ba583b57317144d"
+    },
+    {
+      "path": "research/progress/index.json",
+      "commit": "061b5779993aeba2ee430f31cce75cd48014d2d4"
+    }
+  ],
+  "limitations": [
+    "Two new core profiles, below batch target",
+    "Seven Lions source-to-claim audit not completed; no export",
+    "Space mirror not updated"
+  ],
+  "next": "Complete Seven Lions audit and schema validation; expand first ten manuscripts",
+  "user_action_required": false
+}
