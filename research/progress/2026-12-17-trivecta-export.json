@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-17",
+  "direction": "First ten verified exports",
+  "counts": {
+    "APP_READY": 5,
+    "CORE_PROFILE_VERIFIED": 7,
+    "QUEUED": 88
+  },
+  "app_ready_delta": 1,
+  "new_core_profiles": 0,
+  "commits": {
+    "research/artists/trivecta.md": "f8bba0e4a9726b4da85512e1ab3f21d28db69a18",
+    "research/drafts/trivecta.json": "4bdee6ce2a8a9d64e4af210db6bdaaf5fed06a54",
+    "research/visual-assets/trivecta.json": "681dbd8153f69b9fe0d11ca1a345a9edbad13b4a",
+    "research/exports/trivecta.json": "b92fe64d67f7fcab23d5e0214d72c21a017a49ba",
+    "research/progress/index.json": "727ebb344f2e180f425c7b96530ed8ce1ffeddd8"
+  },
+  "quality": "Recursive schema checks and exact readback passed; no independent app import test. Batch targets not met; Space mirror not updated. Unlicensed imagery excluded.",
+  "next": "Said The Sky and William Black; expand core profiles.",
+  "user_action_required": false
+}
