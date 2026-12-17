@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "artist_id": "seven-lions",
-  "revision": 4,
+  "revision": 5,
   "language": "en-US",
   "status": "DEEP_DIVE_DRAFT",
   "name": "Seven Lions",
@@ -67,6 +67,10 @@
     {
       "heading": "The Garden as a return to craft",
       "body": "The second album arrived on December 12, 2025. In the official Tales from the Garden series, Montalvo documents the making of individual songs, beginning with So Far Away. The accompanying Atwood interview describes his return to older project files and the instrumental experience that preceded electronic production. These accounts illuminate a productive tension: independent studio work does not eliminate the importance of vocal collaborators. The album's closing collaboration with Fiora, Breathe It Out Slowly, also reconnects the later catalog with the voice heard on Days to Come. For a listener exploring the albums in sequence, the contrast between the early EP and the later finale offers a way to hear continuity without assuming that every record follows the same formula."
+    },
+    {
+      "heading": "Art direction, audience expectations, and creative independence",
+      "body": "In his December 12, 2025 EDM Identity interview, Montalvo explained that Cold as Snow brought guitar and other organic textures into his production more explicitly than his early remixes. He also acknowledged that listeners sometimes disagree with his experiments, while describing a willingness to make music specifically for fans on occasion. The September 7, 2025 EDMTunes interview adds a complementary dimension: he described commissioning visual artists and using their work for merchandise, while distinguishing his own darker aesthetic from the identity of Ophelia as a whole. His stated interest in building a lasting community around the label offers a more concrete account of his relationship with listeners than an unverified fandom nickname. These interviews show that creative independence and audience connection need not be opposing goals."
     }
   ],
   "timeline": [
@@ -209,10 +213,6 @@
       "url": "https://atwoodmagazine.com/essay-seven-lions-tales-from-the-garden/"
     },
     {
-      "title": "EDMTunes creative direction interview (2025)",
-      "url": "https://www.edmtunes.com/2025/09/interview-seven-lions-talks-upcoming-prelude-gathering-twilight-shows-art-inspired-merch-entering-a-new-era/"
-    },
-    {
       "title": "Insomniac — Chronicles Chapter III event listing",
       "url": "https://www.insomniac.com/events/seven-lions-2021-09-11-george-wa/"
     },
@@ -259,6 +259,10 @@
     {
       "title": "Official artist channel",
       "url": "https://www.youtube.com/channel/UChVfER-3s533FTh8Uae0Rhg"
+    },
+    {
+      "title": "EDMTunes — visual art and community interview (September 7, 2025)",
+      "url": "https://www.edmtunes.com/2025/09/07/interview-seven-lions-talks-upcoming-prelude-gathering-twilight-shows-art-inspired-merch-entering-a-new-era/"
     }
   ],
   "checked_at": "2026-12-16",
@@ -347,6 +351,18 @@
       "checked_at": "2026-12-16",
       "status": "reviewed",
       "scope": "Album release date and official production series"
+    },
+    {
+      "source": "https://edmidentity.com/2025/12/12/seven-lions-interview/",
+      "checked_at": "2026-12-16",
+      "status": "reviewed",
+      "scope": "Guitar textures, fan expectations, creative independence"
+    },
+    {
+      "source": "https://www.edmtunes.com/2025/09/07/interview-seven-lions-talks-upcoming-prelude-gathering-twilight-shows-art-inspired-merch-entering-a-new-era/",
+      "checked_at": "2026-12-16",
+      "status": "reviewed",
+      "scope": "Commissioned artwork, label identity and community"
     }
   ]
 }
