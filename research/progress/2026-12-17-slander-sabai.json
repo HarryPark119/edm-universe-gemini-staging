@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-17",
+  "direction": "First ten priority artists; Seven Lions export revision 6 already exists and was read back.",
+  "counts": {
+    "APP_READY": 1,
+    "CORE_PROFILE_VERIFIED": 8,
+    "QUEUED": 91
+  },
+  "new_core": 2,
+  "new_app_ready": 0,
+  "saved": [
+    {
+      "path": "research/drafts/slander.json",
+      "commit": "ca61773d3aa67df868b067c1f5d021f74624d759"
+    },
+    {
+      "path": "research/visual-assets/slander.json",
+      "commit": "4aa47a3848a5ac550132c3165835a7fe480d4c8f"
+    },
+    {
+      "path": "research/drafts/sabai.json",
+      "commit": "33aa8f0ca5cb3cdfbdb0a4b160fae6dad337aa72"
+    },
+    {
+      "path": "research/visual-assets/sabai.json",
+      "commit": "20345f932d4015e92b358e0a88f03dcc81dcc7f5"
+    },
+    {
+      "path": "research/progress/index.json",
+      "commit": "b1096c07fd9ce34df1beedc091de5535c9d7f840"
+    }
+  ],
+  "quality": "Two core profiles below batch target; no new full manuscripts or exports. Visual rights pending. Optional Space mirror not updated. No app changes.",
+  "next": "Develop ILLENIUM and Dabin manuscripts; verify SLANDER spelling and label history; research Excision.",
+  "user_action_required": false
+}
