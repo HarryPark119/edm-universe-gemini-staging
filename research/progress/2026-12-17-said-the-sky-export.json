@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-17",
+  "counts": {
+    "APP_READY": 6,
+    "CORE_PROFILE_VERIFIED": 6,
+    "QUEUED": 88
+  },
+  "completed": {
+    "deep_dives": 1,
+    "core_profiles": 0,
+    "app_ready_delta": 1
+  },
+  "commits": {
+    "research/artists/said-the-sky.md": "5b291c01c32d6e20c8b45107092a3628e5c14cc5",
+    "research/visual-assets/said-the-sky.json": "9b10246faf4193fcdda39e14255d00d176bcad3d",
+    "research/exports/said-the-sky.json": "18ead63e5ea0962b19e2768a0b357063f4e13d05",
+    "research/progress/index.json": "3cfcef01106e653059ffd0e5fe1c92691bd371e8"
+  },
+  "validation": "Recursive schema checks and exact readback; no application import test.",
+  "limitations": "Batch targets not met; childhood details, precise Icarus & I release date, ISRCs and image permissions unverified. Optional Space mirror not updated. Prior core draft preserved.",
+  "next": "William Black deep dive; Sullivan King and other queued core profiles.",
+  "user_action_required": false
+}
