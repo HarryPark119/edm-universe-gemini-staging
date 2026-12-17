@@ -65,14 +65,20 @@
     {
       "artist_id": "slander",
       "name": "SLANDER",
-      "status": "QUEUED",
-      "revision": 0
+      "status": "CORE_PROFILE_VERIFIED",
+      "revision": 1,
+      "draft": "research/drafts/slander.json",
+      "assets": "research/visual-assets/slander.json",
+      "updated_at": "2026-12-17"
     },
     {
       "artist_id": "sabai",
       "name": "SABAI",
-      "status": "QUEUED",
-      "revision": 0
+      "status": "CORE_PROFILE_VERIFIED",
+      "revision": 1,
+      "draft": "research/drafts/sabai.json",
+      "assets": "research/visual-assets/sabai.json",
+      "updated_at": "2026-12-17"
     },
     {
       "artist_id": "excision",
