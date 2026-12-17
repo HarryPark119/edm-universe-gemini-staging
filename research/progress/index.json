@@ -40,8 +40,10 @@
     {
       "artist_id": "dabin",
       "name": "Dabin",
-      "status": "QUEUED",
-      "revision": 0
+      "status": "CORE_PROFILE_VERIFIED",
+      "revision": 1,
+      "draft": "research/drafts/dabin.json",
+      "updated_at": "2026-12-16"
     },
     {
       "artist_id": "said-the-sky",
