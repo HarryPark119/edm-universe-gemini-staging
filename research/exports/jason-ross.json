@@ -1,0 +1,316 @@
+{
+  "schema_version": 1,
+  "artists": [
+    {
+      "artist_id": "jason-ross",
+      "name": "Jason Ross",
+      "origin": "United States",
+      "aliases": [],
+      "genres": [
+        "Trance",
+        "Melodic bass"
+      ],
+      "summary": "An American producer whose progressive trance foundations developed into a broad melodic bass and electronic songwriting catalog, from Anjunabeats to Ophelia and Lost In Dreams.",
+      "tracks": [
+        {
+          "track_id": "jason-ross-cairo",
+          "title": "Cairo",
+          "reason": "An entry point to his trance catalog."
+        },
+        {
+          "track_id": "jason-ross-ocean",
+          "title": "Ocean",
+          "reason": "Seven Lions collaboration featuring Jonathan Mendelsohn, bridging trance and bass."
+        },
+        {
+          "track_id": "jason-ross-one-more-day",
+          "title": "One More Day",
+          "reason": "With Blanke and Chandler Leighton, released March 26, 2021; a vocal-led example of his melodic bass direction."
+        },
+        {
+          "track_id": "jason-ross-mirage",
+          "title": "Mirage",
+          "reason": "With William Black and Oaks; a contemporary entry point from True North."
+        },
+        {
+          "track_id": "jason-ross-true-north",
+          "title": "True North",
+          "reason": "The solo-credited album finale provides a contrast to his collaborative songs."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Official artist biography",
+          "url": "https://jasonrossofficial.com/pages/about"
+        },
+        {
+          "title": "Ophelia biography",
+          "url": "https://opheliarecords.com/artist/jasonross/"
+        },
+        {
+          "title": "Monstercat artist catalog",
+          "url": "https://www.monstercat.com/artist/jason-ross"
+        },
+        {
+          "title": "2020 debut album interview",
+          "url": "https://edm.com/interviews/jason-ross-1000-faces-interview/"
+        },
+        {
+          "title": "2019 Rooms interview",
+          "url": "https://www.edmtunes.com/2019/03/interview-jason-ross-talks-rooms-ep-inspirations-north-american-tour/"
+        },
+        {
+          "title": "Anjunabeats retrospective, November 12 2020",
+          "url": "https://anjunabeats.com/products/209407-jason-ross-presents-20-years-of-anjunabeats"
+        },
+        {
+          "title": "Anjunabeats release commentary, March 17 2023",
+          "url": "https://www.youtube.com/watch?v=495OTSS3Cc0"
+        },
+        {
+          "title": "2022 Atlas interview",
+          "url": "https://dancingastronaut.com/2022/08/from-livestream-concept-to-sophomore-lp-comes-jason-ross-atlas-interview/"
+        },
+        {
+          "title": "AllMusic career and discography",
+          "url": "https://www.allmusic.com/artist/mn0003441656"
+        },
+        {
+          "title": "2022 album interview",
+          "url": "https://edm.com/interviews/jason-ross-atlas-album-interview-2022/"
+        },
+        {
+          "title": "EDM Identity — True North interview, June 17, 2026",
+          "url": "https://edmidentity.com/2026/06/17/jason-ross-true-north-interview/"
+        },
+        {
+          "title": "Apple Music — True North release and credits",
+          "url": "https://music.apple.com/us/album/true-north/1890552982"
+        },
+        {
+          "title": "Lost In Dreams promotional catalog LID234",
+          "url": "https://inflyteapp.com/r/tkbna2"
+        },
+        {
+          "title": "Anjunabeats store — One More Day credits",
+          "url": "https://anjunabeats.com/products/223187-one-more-day-with-chandler-leighton"
+        },
+        {
+          "title": "Official artist channel — recording credits and historical sets",
+          "url": "https://www.youtube.com/channel/UCiL7xnfenFObMPhlij0WaTg"
+        },
+        {
+          "title": "The Daily Frequency interview, June 22 2026",
+          "url": "https://thedailyfrequency.com/interviews/jason-ross-true-north/"
+        },
+        {
+          "title": "Anjunabeats Higher Love release",
+          "url": "https://anjunabeats.com/products/79162-higher-love"
+        },
+        {
+          "title": "Mirage official recording credits",
+          "url": "https://www.youtube.com/watch?v=fQbzNocj8cU"
+        }
+      ],
+      "status": "APP_READY",
+      "revision": 4,
+      "language": "en-US",
+      "deep_dive": [
+        {
+          "heading": "Learning to move between worlds",
+          "body": "Jason Ross offers a particularly useful route into the relationship between trance and melodic bass. The continuity in his catalog is not a particular drum pattern but a preference for sustained melodic development. A progressive record can unfold through incremental changes over a steady pulse; a bass record can create a similar emotional arc through the contrast between a sung passage and a more forceful instrumental response. Ross's career provides examples of both approaches without requiring listeners to choose one community over the other."
+        },
+        {
+          "heading": "The formative years",
+          "body": "Ross recalls encountering electronic music in Minnesota, producing from age twelve, and discovering Above & Beyond's radio program during high school. His college years in San Diego exposed him to live dance music while he continued working on his own recordings. After graduation he relocated to Los Angeles. His 2019 interview identifies a particularly personal connection between the Rooms track IOU and the street where he first lived in Los Angeles. The story gives the later EP a geographical dimension: its musical experiments also reflect stages of a young producer's life."
+        },
+        {
+          "heading": "Anjunabeats and the first professional network",
+          "body": "Above & Beyond's retrospective recalls playing three of his productions at Madison Square Garden before meeting him. The partnership with Wrechiski on Atlas helped establish his reputation, alongside Cairo and other progressive releases. Anjunabeats subsequently entrusted him with Worldwide 06 in 2016. A mix compilation is a different artistic responsibility from a single: the producer must establish continuity across music made by other people. His 2020 anniversary mix returned to that curatorial role. Sources disagree on whether Elements should be dated 2014 or 2015; the exact release year is omitted pending original catalog verification."
+        },
+        {
+          "heading": "Seven Lions and a wider vocabulary",
+          "body": "Higher Love, featuring Paul Meany, appeared in 2017 and the two producers performed together at Group Therapy 250. Ocean followed in 2018. These collaborations connect a trance-oriented professional network with the emerging Ophelia catalog. Ross later credited Seven Lions with encouraging him to explore beyond his established sound. That relationship is documented artistic support, not evidence that one producer alone caused the evolution of an entire genre."
+        },
+        {
+          "heading": "Rooms and the freedom to experiment",
+          "body": "The 2019 EP Rooms is a useful intermediate chapter because it does not present stylistic change as an abrupt conversion. Ross discussed experimenting with psytrance and slower bass music while retaining his interest in trance. His first headline tour that year allowed him to bring those different approaches into one performance. The distinction matters: a producer may be associated with a label's musical identity while developing a wider repertoire of his own."
+        },
+        {
+          "heading": "1000 Faces and the voice as an anchor",
+          "body": "The 2020 debut album was Ophelia's first full-length artist album according to the label biography. In his contemporary EDM.com interview Ross explained the title through the tension between social acceptance and authentic self-expression. His emphasis on meaningful songwriting helps explain the role of vocalists such as Dia Frampton. Editorially, the album can be heard as a shift in where melodic development happens: rather than relying primarily on a long instrumental progression, a song can use the voice to establish continuity between contrasting production sections."
+        },
+        {
+          "heading": "Atlas: from community to album and stage",
+          "body": "The Atlas identity encompasses a fan group, merchandise, and a 2022 album. Ross described fans organizing local meetups in his 2020 interview. His second album extended this community concept into a headline tour, opening at the Hollywood Palladium and encompassing approximately thirty North American stops. In his 2022 interview he recalled previously performing at that venue on Seven Lions' tour and aspiring to headline it himself. The milestone provides concrete evidence of career growth in the American market, not a national popularity ranking."
+        },
+        {
+          "heading": "Returning to trance without retreating",
+          "body": "A Place They Called Home, released in March 2023, is an especially revealing counterexample to the idea that Ross abandoned trance. In Anjunabeats' release commentary he dedicated the record to his maternal family's Iranian roots and connected his exposure to their music with his attraction to emotionally expressive electronic styles. The label reports that Above & Beyond introduced the track at Group Therapy 500 in Los Angeles. The release makes it possible to hear the earlier progressive catalog as an ongoing resource rather than a closed chapter."
+        },
+        {
+          "heading": "Later work and listening across genres",
+          "body": "The 2024 Divergence EP and Monstercat catalog show that Ross continued to work outside his two early label homes. His third album, True North, was released May 29, 2026 on Lost In Dreams Records. Its ten tracks include collaborations with William Black, Oaks, KSHMR, Brieanna Grace, Dabin and Cate Downey. The title track closes the album without a featured performer. This sequence offers a useful contrast between collaborative songwriting and an instrumental artist statement."
+        },
+        {
+          "heading": "Finding direction in True North",
+          "body": "In his June 17, 2026 EDM Identity interview, Ross discussed the record in the context of his classical and jazz training and his preference for emotional expression over genre boundaries. The new album is a useful companion to 1000 Faces: both can be approached as records about identity, but the later title frames the question as one of direction. That comparison is an editorial reading, not a claim that the two albums form a planned series. For listeners coming from progressive trance, Mirage provides a contemporary entry point; Everything connects the album to Dabin's melodic songwriting network. The closing title track offers a contrasting solo credit."
+        },
+        {
+          "heading": "Before the label breakthrough",
+          "body": "AllMusic identifies Nightfall on Mondo Records in 2013 and Burma on Monster Tunes in 2014 as early milestones. The latter received repeated support on Above & Beyond's Group Therapy radio show before Ross joined Anjunabeats. The sequence illustrates the importance of radio curation and independent label releases as routes into the progressive scene. It does not establish a complete account of his earliest recordings."
+        },
+        {
+          "heading": "The visual story of True North",
+          "body": "Ross described a three-part documentary and short films accompanying the singles in his June 17, 2026 interview. These projects extend the album's personal themes beyond the recordings. He also described designing the live presentation around changes in emotional intensity rather than treating every song as a peak-time moment. This is a documented creative intention, not an assessment of every completed tour performance."
+        }
+      ],
+      "timeline": [
+        {
+          "year": 2013,
+          "event": "Nightfall on Mondo Records."
+        },
+        {
+          "year": 2014,
+          "event": "Burma receives Group Therapy support; Anjunabeats relationship begins."
+        },
+        {
+          "year": 2016,
+          "event": "Mixed Anjunabeats Worldwide 06."
+        },
+        {
+          "year": 2017,
+          "event": "Higher Love and Group Therapy 250 collaboration with Seven Lions."
+        },
+        {
+          "year": 2018,
+          "event": "Ocean on Ophelia."
+        },
+        {
+          "year": 2019,
+          "event": "Rooms EP and first headline tour."
+        },
+        {
+          "year": 2020,
+          "event": "1000 Faces and Anjunabeats anniversary mix."
+        },
+        {
+          "year": 2022,
+          "event": "Atlas album and North American headline tour."
+        },
+        {
+          "year": 2023,
+          "event": "A Place They Called Home on Anjunabeats."
+        },
+        {
+          "year": 2024,
+          "event": "Divergence EP."
+        },
+        {
+          "year": 2026,
+          "event": "True North released May 29 on Lost In Dreams Records."
+        }
+      ],
+      "related": [
+        "seven-lions",
+        "blanke",
+        "above-and-beyond",
+        "ray-volpe",
+        "dabin",
+        "william-black"
+      ],
+      "verification_records": [
+        {
+          "source": "https://jasonrossofficial.com/pages/about",
+          "checked_at": "2026-12-17",
+          "status": "reviewed in archive or current audit"
+        },
+        {
+          "source": "https://opheliarecords.com/artist/jasonross/",
+          "checked_at": "2026-12-17",
+          "status": "reviewed in archive or current audit"
+        },
+        {
+          "source": "https://www.monstercat.com/artist/jason-ross",
+          "checked_at": "2026-12-17",
+          "status": "reviewed in archive or current audit"
+        },
+        {
+          "source": "https://edm.com/interviews/jason-ross-1000-faces-interview/",
+          "checked_at": "2026-12-17",
+          "status": "reviewed in archive or current audit"
+        },
+        {
+          "source": "https://www.edmtunes.com/2019/03/interview-jason-ross-talks-rooms-ep-inspirations-north-american-tour/",
+          "checked_at": "2026-12-17",
+          "status": "reviewed in archive or current audit"
+        },
+        {
+          "source": "https://anjunabeats.com/products/209407-jason-ross-presents-20-years-of-anjunabeats",
+          "checked_at": "2026-12-17",
+          "status": "reviewed in archive or current audit"
+        },
+        {
+          "source": "https://www.youtube.com/watch?v=495OTSS3Cc0",
+          "checked_at": "2026-12-17",
+          "status": "reviewed in archive or current audit"
+        },
+        {
+          "source": "https://dancingastronaut.com/2022/08/from-livestream-concept-to-sophomore-lp-comes-jason-ross-atlas-interview/",
+          "checked_at": "2026-12-17",
+          "status": "reviewed in archive or current audit"
+        },
+        {
+          "source": "https://www.allmusic.com/artist/mn0003441656",
+          "checked_at": "2026-12-17",
+          "status": "reviewed in archive or current audit"
+        },
+        {
+          "source": "https://edm.com/interviews/jason-ross-atlas-album-interview-2022/",
+          "checked_at": "2026-12-17",
+          "status": "reviewed in archive or current audit"
+        },
+        {
+          "source": "https://edmidentity.com/2026/06/17/jason-ross-true-north-interview/",
+          "checked_at": "2026-12-17",
+          "status": "reviewed in archive or current audit"
+        },
+        {
+          "source": "https://music.apple.com/us/album/true-north/1890552982",
+          "checked_at": "2026-12-17",
+          "status": "reviewed in archive or current audit"
+        },
+        {
+          "source": "https://inflyteapp.com/r/tkbna2",
+          "checked_at": "2026-12-17",
+          "status": "reviewed in archive or current audit"
+        },
+        {
+          "source": "https://anjunabeats.com/products/223187-one-more-day-with-chandler-leighton",
+          "checked_at": "2026-12-17",
+          "status": "reviewed in archive or current audit"
+        },
+        {
+          "source": "https://www.youtube.com/channel/UCiL7xnfenFObMPhlij0WaTg",
+          "checked_at": "2026-12-17",
+          "status": "reviewed in archive or current audit"
+        },
+        {
+          "source": "https://thedailyfrequency.com/interviews/jason-ross-true-north/",
+          "checked_at": "2026-12-17",
+          "status": "reviewed in archive or current audit"
+        },
+        {
+          "source": "https://anjunabeats.com/products/79162-higher-love",
+          "checked_at": "2026-12-17",
+          "status": "reviewed in archive or current audit"
+        },
+        {
+          "source": "https://www.youtube.com/watch?v=fQbzNocj8cU",
+          "checked_at": "2026-12-17",
+          "status": "reviewed in archive or current audit"
+        }
+      ]
+    }
+  ]
+}
