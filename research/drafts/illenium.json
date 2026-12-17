@@ -13,8 +13,9 @@
   "tracks": [
     {
       "track_id": "illenium-fractures",
-      "title": "Fractures",
-      "reason": "Early vocal-led melodic bass."
+      "title": "Fractures (feat. Nevve)",
+      "reason": "The 2017 single makes the vocal melody the anchor for the shifting electronic arrangement.",
+      "url": "https://music.apple.com/us/song/1701059382"
     },
     {
       "track_id": "illenium-feel-good",
@@ -40,11 +41,13 @@
   "sources": [
     {
       "url": "https://www.illenium.com/about-illenium/",
-      "checked_at": "2026-12-16"
+      "checked_at": "2026-12-16",
+      "title": "Official artist biography"
     },
     {
       "url": "https://www.insomniac.com/music/artists/illenium/",
-      "checked_at": "2026-12-16"
+      "checked_at": "2026-12-16",
+      "title": "Insomniac artist profile"
     },
     {
       "title": "AllMusic biography",
@@ -130,12 +133,37 @@
       "title": "UMG — Feel Something recording credits",
       "url": "https://www.youtube.com/watch?v=p0Q1g6syrdI",
       "checked_at": "2026-12-17"
+    },
+    {
+      "title": "Apple Music — Fractures",
+      "url": "https://music.apple.com/us/song/1701059382",
+      "checked_at": "2026-12-17"
+    },
+    {
+      "title": "Qobuz — Fractures recording credits",
+      "url": "https://www.qobuz.com/us-en/album/fractures-illenium-featuring-nevve/si2bo4t33egcb",
+      "checked_at": "2026-12-17"
+    },
+    {
+      "title": "Republic release announcement, February 6 2026",
+      "url": "https://www.universalmusic.ca/2026/02/06/grammy-nominated-artist-illenium-debuts-his-album-odyssey-out-today/",
+      "checked_at": "2026-12-17"
+    },
+    {
+      "title": "EDM Identity — Woodblock interview, March 5 2026",
+      "url": "https://edmidentity.com/2026/03/05/illenium-sphere-jan-bitzer-interview/",
+      "checked_at": "2026-12-17"
+    },
+    {
+      "title": "AllMusic — ODYSSEY chronology",
+      "url": "https://www.allmusic.com/album/odyssey-mw0004652194",
+      "checked_at": "2026-12-17"
     }
   ],
-  "status": "DEEP_DIVE_DRAFT",
-  "revision": 3,
+  "status": "APP_READY",
+  "revision": 4,
   "language": "en-US",
-  "export_eligible": false,
+  "export_eligible": true,
   "deep_dive": [
     {
       "heading": "The song inside the festival set",
@@ -175,11 +203,15 @@
     },
     {
       "heading": "Listening and community",
-      "body": "The phoenix is an unusually explicit link between the artist's personal account and the imagery presented to listeners. The audience's individual interpretations need not be identical to Miller's. For a newcomer, the three recommended songs offer a compact introduction to his vocal arrangements; the albums provide a longer route through the changing relationship between electronic and rock textures. No official fan membership figure is asserted."
+      "body": "DJ Mag's November 2019 profile documents the fan nickname Illenials and the significance of the number three on Miller's jersey, carried over from his school lacrosse uniform. These recognizable signs of belonging sit alongside the phoenix imagery. The five recommended recordings trace the evolution from vocal-centered bass to rock fusion and the later album era. No official membership count is established."
     },
     {
       "heading": "A network of collaborators in the Odyssey era",
       "body": "The album credits provide a more precise picture of the collaborative process. Feel Alive pairs Miller with Bastille and Dabin, while Into The Dark credits Mako as a principal artist and Said The Sky as a producer. Slave to the Rithm features Bring Me The Horizon. These credits distinguish public-facing artist billing from studio contributions. The contrasting collaborations provide a useful listening route between vocal pop, melodic electronic production and rock-oriented material. Feel Something, released April 3, 2020 with Excision and I Prevail, is an earlier example of the heavier approach, documented by the distributor's recording credits."
+    },
+    {
+      "heading": "From stadium scale to collaborative worldbuilding",
+      "body": "The Republic release announcement places the Denver stadium Trilogy in 2023 and the two SoFi Stadium dates in 2024. In the March 2026 interview with Woodblock visual director Jan Bitzer, the Sphere production is described as a collaboration with Miller and creative director Sandy Meidinger. The scale of the project makes the distinction between artist identity and collective production particularly important: the musical author is not the sole creator of the visual world."
     }
   ],
   "timeline": [
@@ -209,7 +241,11 @@
     },
     {
       "year": 2023,
-      "event": "ILLENIUM"
+      "event": "Self-titled album and Denver stadium Trilogy"
+    },
+    {
+      "year": 2024,
+      "event": "Two SoFi Stadium Trilogy dates"
     },
     {
       "year": 2026,
@@ -223,8 +259,131 @@
     "seven-lions"
   ],
   "verification_notes": [
-    "Odyssey sixth studio album supported by Apple Music and catalog chronology; official biography inconsistent.",
-    "Sphere opening verified by independent reviews; full residency count not asserted.",
-    "Fractures recording credits and final whole-manuscript audit remain pending."
+    "Sixth album supported by catalog chronology; official biography inconsistent.",
+    "Sphere opening verified; total completed residency dates not asserted.",
+    "Fractures featured artist verified; exhaustive songwriting credits not asserted.",
+    "Historical market relevance, not current numerical ranking."
+  ],
+  "verification_records": [
+    {
+      "source": "https://www.illenium.com/about-illenium/",
+      "checked_at": "2026-12-16",
+      "status": "reviewed"
+    },
+    {
+      "source": "https://www.insomniac.com/music/artists/illenium/",
+      "checked_at": "2026-12-16",
+      "status": "reviewed"
+    },
+    {
+      "source": "https://www.allmusic.com/artist/illenium-mn0003429934",
+      "checked_at": "2026-12-17",
+      "status": "reviewed"
+    },
+    {
+      "source": "https://www.grammy.com/news/illenium-fallen-embers-interview-video-2022-grammys-meet-first-time-nominee/",
+      "checked_at": "2026-12-17",
+      "status": "reviewed"
+    },
+    {
+      "source": "https://lasvegasweekly.com/nightlife/2021/aug/12/vegas-became-perfect-runway-for-Illenium-take-off/",
+      "checked_at": "2026-12-17",
+      "status": "reviewed"
+    },
+    {
+      "source": "https://djmag.com/longreads/illenium-rises-phoenix",
+      "checked_at": "2026-12-17",
+      "status": "reviewed"
+    },
+    {
+      "source": "https://edm.com/interviews/illenium-ascend-interview/",
+      "checked_at": "2026-12-17",
+      "status": "reviewed"
+    },
+    {
+      "source": "https://weraveyou.com/2023/06/illenium-self-titled-self-proven/",
+      "checked_at": "2026-12-17",
+      "status": "reviewed"
+    },
+    {
+      "source": "https://inkedmag.com/original-news/illenium",
+      "checked_at": "2026-12-17",
+      "status": "reviewed"
+    },
+    {
+      "source": "https://www.allmusic.com/artist/excision-mn0002464975/biography",
+      "checked_at": "2026-12-17",
+      "status": "reviewed"
+    },
+    {
+      "source": "https://music.apple.com/us/album/odyssey/1851368071",
+      "checked_at": "2026-12-17",
+      "status": "reviewed"
+    },
+    {
+      "source": "https://music.apple.com/us/album/dont-want-your-love/1851368154",
+      "checked_at": "2026-12-17",
+      "status": "reviewed"
+    },
+    {
+      "source": "https://lasvegasweekly.com//ae/music/2026/mar/03/illenium-odyssey-sphere-interview-edm/",
+      "checked_at": "2026-12-17",
+      "status": "reviewed"
+    },
+    {
+      "source": "https://musictech.com/features/interviews/interview-illenium-odyssey-las-vegas-sphere/",
+      "checked_at": "2026-12-17",
+      "status": "reviewed"
+    },
+    {
+      "source": "https://edm.com/events/inside-debut-illenium-odyssey-residency-vegas-sphere-review/",
+      "checked_at": "2026-12-17",
+      "status": "reviewed"
+    },
+    {
+      "source": "https://neon.reviewjournal.com/?p=3330694",
+      "checked_at": "2026-12-17",
+      "status": "reviewed"
+    },
+    {
+      "source": "https://www.qobuz.com/us-en/album/odyssey-illenium/sf4fxvhij6ma8",
+      "checked_at": "2026-12-17",
+      "status": "reviewed"
+    },
+    {
+      "source": "https://www.qobuz.com/us-en/album/odyssey-illenium/c5b69qayk652x",
+      "checked_at": "2026-12-17",
+      "status": "reviewed"
+    },
+    {
+      "source": "https://www.youtube.com/watch?v=p0Q1g6syrdI",
+      "checked_at": "2026-12-17",
+      "status": "reviewed"
+    },
+    {
+      "source": "https://music.apple.com/us/song/1701059382",
+      "checked_at": "2026-12-17",
+      "status": "reviewed"
+    },
+    {
+      "source": "https://www.qobuz.com/us-en/album/fractures-illenium-featuring-nevve/si2bo4t33egcb",
+      "checked_at": "2026-12-17",
+      "status": "reviewed"
+    },
+    {
+      "source": "https://www.universalmusic.ca/2026/02/06/grammy-nominated-artist-illenium-debuts-his-album-odyssey-out-today/",
+      "checked_at": "2026-12-17",
+      "status": "reviewed"
+    },
+    {
+      "source": "https://edmidentity.com/2026/03/05/illenium-sphere-jan-bitzer-interview/",
+      "checked_at": "2026-12-17",
+      "status": "reviewed"
+    },
+    {
+      "source": "https://www.allmusic.com/album/odyssey-mw0004652194",
+      "checked_at": "2026-12-17",
+      "status": "reviewed"
+    }
   ]
 }
