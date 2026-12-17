@@ -27,12 +27,13 @@
     {
       "artist_id": "jason-ross",
       "name": "Jason Ross",
-      "status": "DEEP_DIVE_DRAFT",
-      "revision": 2,
+      "status": "APP_READY",
+      "revision": 4,
       "draft": "research/drafts/jason-ross.json",
       "updated_at": "2026-12-17",
       "manuscript": "research/artists/jason-ross.md",
-      "assets": "research/visual-assets/jason-ross.json"
+      "assets": "research/visual-assets/jason-ross.json",
+      "export": "research/exports/jason-ross.json"
     },
     {
       "artist_id": "trivecta",
