@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-17",
+  "counts": {
+    "APP_READY": 2,
+    "DEEP_DIVE_DRAFT": 1,
+    "CORE_PROFILE_VERIFIED": 9,
+    "QUEUED": 88
+  },
+  "completed": "Jason Ross revision 2 manuscript, structured draft and rights manifest",
+  "writes": [
+    {
+      "path": "research/artists/jason-ross.md",
+      "commit": "f1a6956462d82874548f9e095870c77d2535f4d2",
+      "verified": true
+    },
+    {
+      "path": "research/drafts/jason-ross.json",
+      "commit": "57e6fbc072d6e0152be5b7a68dfdc47b16e42ca2",
+      "verified": true
+    },
+    {
+      "path": "research/visual-assets/jason-ross.json",
+      "commit": "221c1962458afc6b5171f4f538d5f5c13fcc5e5f",
+      "verified": true
+    },
+    {
+      "path": "research/progress/index.json",
+      "commit": "b3f832778391c37a881aaac7826170a63d95fdab",
+      "verified": true
+    }
+  ],
+  "new_core_profiles": 0,
+  "new_app_ready": 0,
+  "limitations": [
+    "Batch target not met; prioritized substantive manuscript.",
+    "Original Elements release date and primary True North credits pending.",
+    "No export created; optional Space mirror not updated."
+  ],
+  "next": "Complete Jason Ross release and track audit; develop Dabin and Trivecta manuscripts.",
+  "user_action_required": false
+}
