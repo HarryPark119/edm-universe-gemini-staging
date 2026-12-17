@@ -1,0 +1,42 @@
+{
+  "artist_id": "jason-ross",
+  "name": "Jason Ross",
+  "origin": "United States",
+  "aliases": [],
+  "genres": [
+    "Trance",
+    "Melodic bass"
+  ],
+  "summary": "His Anjunabeats period established a progressive trance vocabulary before collaborations with Seven Lions expanded his audience. Rooms appeared in 2019; 1000 Faces followed on Ophelia in 2020 and Atlas in 2022. The Atlas identity links his music and fan community.",
+  "tracks": [
+    {
+      "track_id": "jason-ross-cairo",
+      "title": "Cairo",
+      "reason": "An entry point to his trance catalog."
+    },
+    {
+      "track_id": "jason-ross-ocean",
+      "title": "Ocean",
+      "reason": "Seven Lions collaboration bridging trance and bass."
+    },
+    {
+      "track_id": "jason-ross-one-more-day",
+      "title": "One More Day",
+      "reason": "Blanke collaboration illustrating his later melodic bass direction."
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://jasonrossofficial.com/pages/about",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "url": "https://opheliarecords.com/artist/jasonross/",
+      "checked_at": "2026-12-16"
+    }
+  ],
+  "status": "CORE_PROFILE_VERIFIED",
+  "revision": 1,
+  "language": "en-US",
+  "export_eligible": false
+}
