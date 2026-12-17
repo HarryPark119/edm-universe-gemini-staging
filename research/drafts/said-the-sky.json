@@ -1,0 +1,60 @@
+{
+  "artist_id": "said-the-sky",
+  "name": "Said The Sky",
+  "origin": "Colorado, United States",
+  "aliases": [
+    "Trevor Christensen"
+  ],
+  "genres": [
+    "Melodic electronic",
+    "Melodic bass",
+    "Alternative pop"
+  ],
+  "summary": "A pianist and producer whose songwriting connects electronic arrangements with the intimacy of live instrumentation. After studying at Berklee, Christensen pursued music independently. Wide-Eyed (2018) and Sentiment (2022) established his album catalog; Closer to the Sun (2025) and Salt & Silence (2026) form an Icarus-inspired companion project. His collaborations with ILLENIUM and SLANDER connect his work to the American melodic bass scene.",
+  "tracks": [
+    {
+      "title": "All I Got",
+      "reason": "An accessible introduction to his vocal-led melodic writing."
+    },
+    {
+      "title": "Potions",
+      "reason": "Explore the collaborative sound with SLANDER and JT Roach."
+    },
+    {
+      "title": "Walk Me Home",
+      "reason": "Hear the songwriting connection with ILLENIUM and Chelsea Cutler."
+    }
+  ],
+  "related": [
+    "illenium",
+    "slander"
+  ],
+  "sources": [
+    {
+      "title": "Official artist website",
+      "url": "https://saidthesky.com/",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "title": "Management biography",
+      "url": "https://cindermgmt.com/artist/said-the-sky/",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "title": "AllMusic biography",
+      "url": "https://www.allmusic.com/artist/said-the-sky-mn0003610395",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "title": "Historical performance biography",
+      "url": "https://www.ticketmaster.com/said-the-sky-tickets/artist/2035640",
+      "checked_at": "2026-12-16"
+    }
+  ],
+  "schema_version": 1,
+  "revision": 1,
+  "language": "en-US",
+  "status": "CORE_PROFILE_VERIFIED",
+  "checked_at": "2026-12-16",
+  "export_eligible": false
+}
