@@ -12,7 +12,607 @@
       "draft": "research/drafts/seven-lions.json",
       "assets": "research/visual-assets/seven-lions.json",
       "updated_at": "2026-12-16"
+    },
+    {
+      "artist_id": "illenium",
+      "name": "ILLENIUM",
+      "status": "CORE_PROFILE_VERIFIED",
+      "revision": 1,
+      "draft": "research/drafts/illenium.json",
+      "updated_at": "2026-12-16"
+    },
+    {
+      "artist_id": "jason-ross",
+      "name": "Jason Ross",
+      "status": "CORE_PROFILE_VERIFIED",
+      "revision": 1,
+      "draft": "research/drafts/jason-ross.json",
+      "updated_at": "2026-12-16"
+    },
+    {
+      "artist_id": "trivecta",
+      "name": "Trivecta",
+      "status": "CORE_PROFILE_VERIFIED",
+      "revision": 1,
+      "draft": "research/drafts/trivecta.json",
+      "updated_at": "2026-12-16"
+    },
+    {
+      "artist_id": "dabin",
+      "name": "Dabin",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "said-the-sky",
+      "name": "Said The Sky",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "william-black",
+      "name": "William Black",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "slander",
+      "name": "SLANDER",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "sabai",
+      "name": "SABAI",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "excision",
+      "name": "Excision",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "ray-volpe",
+      "name": "Ray Volpe",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "wooli",
+      "name": "Wooli",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "sullivan-king",
+      "name": "Sullivan King",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "zeds-dead",
+      "name": "Zeds Dead",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "subtronics",
+      "name": "Subtronics",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "nghtmre",
+      "name": "NGHTMRE",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "skrillex",
+      "name": "Skrillex",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "blanke",
+      "name": "Blanke",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "isoxo",
+      "name": "ISOxo",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "inzo",
+      "name": "INZO",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "griz",
+      "name": "GRiZ",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "porter-robinson",
+      "name": "Porter Robinson",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "calvin-harris",
+      "name": "Calvin Harris",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "ninajirachi",
+      "name": "Ninajirachi",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "above-and-beyond",
+      "name": "Above & Beyond",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "armin-van-buuren",
+      "name": "Armin van Buuren",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "tiesto",
+      "name": "Tiësto",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "martin-garrix",
+      "name": "Martin Garrix",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "david-guetta",
+      "name": "David Guetta",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "kaskade",
+      "name": "Kaskade",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "deadmau5",
+      "name": "deadmau5",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "avicii",
+      "name": "Avicii",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "gryffin",
+      "name": "Gryffin",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "the-chainsmokers",
+      "name": "The Chainsmokers",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "marshmello",
+      "name": "Marshmello",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "zedd",
+      "name": "Zedd",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "alesso",
+      "name": "Alesso",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "madeon",
+      "name": "Madeon",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "odesza",
+      "name": "ODESZA",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "flume",
+      "name": "Flume",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "rezz",
+      "name": "REZZ",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "rl-grime",
+      "name": "RL Grime",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "knock2",
+      "name": "Knock2",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "juelz",
+      "name": "Juelz",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "g-jones",
+      "name": "G Jones",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "eprom",
+      "name": "EPROM",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "virtual-riot",
+      "name": "Virtual Riot",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "space-laces",
+      "name": "Space Laces",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "svdden-death",
+      "name": "SVDDEN DEATH",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "liquid-stranger",
+      "name": "Liquid Stranger",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "lsdream",
+      "name": "LSDREAM",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "clozee",
+      "name": "CloZee",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "of-the-trees",
+      "name": "Of The Trees",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "boogie-t",
+      "name": "Boogie T",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "ganja-white-night",
+      "name": "Ganja White Night",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "adventure-club",
+      "name": "Adventure Club",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "flux-pavilion",
+      "name": "Flux Pavilion",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "doctor-p",
+      "name": "Doctor P",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "kill-the-noise",
+      "name": "Kill The Noise",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "au5",
+      "name": "Au5",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "mitis",
+      "name": "MitiS",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "last-heroes",
+      "name": "Last Heroes",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "crystal-skies",
+      "name": "Crystal Skies",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "armnhmr",
+      "name": "ARMNHMR",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "nurko",
+      "name": "Nurko",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "fairlane",
+      "name": "Fairlane",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "fisher",
+      "name": "FISHER",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "chris-lake",
+      "name": "Chris Lake",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "john-summit",
+      "name": "John Summit",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "dom-dolla",
+      "name": "Dom Dolla",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "green-velvet",
+      "name": "Green Velvet",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "claude-vonstroke",
+      "name": "Claude VonStroke",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "duke-dumont",
+      "name": "Duke Dumont",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "disclosure",
+      "name": "Disclosure",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "fred-again",
+      "name": "Fred again..",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "four-tet",
+      "name": "Four Tet",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "jamie-xx",
+      "name": "Jamie xx",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "eric-prydz",
+      "name": "Eric Prydz",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "lane-8",
+      "name": "Lane 8",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "ben-bohmer",
+      "name": "Ben Böhmer",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "tinlicker",
+      "name": "Tinlicker",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "yotto",
+      "name": "Yotto",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "nora-en-pure",
+      "name": "Nora En Pure",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "charlotte-de-witte",
+      "name": "Charlotte de Witte",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "amelie-lens",
+      "name": "Amelie Lens",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "sara-landry",
+      "name": "Sara Landry",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "hardwell",
+      "name": "Hardwell",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "afrojack",
+      "name": "Afrojack",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "oliver-heldens",
+      "name": "Oliver Heldens",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "tchami",
+      "name": "Tchami",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "malaa",
+      "name": "Malaa",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "ac-slater",
+      "name": "AC Slater",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "sub-focus",
+      "name": "Sub Focus",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "dimension",
+      "name": "Dimension",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "wilkinson",
+      "name": "Wilkinson",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "chase-and-status",
+      "name": "Chase & Status",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "netsky",
+      "name": "Netsky",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "andy-c",
+      "name": "Andy C",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "pendulum",
+      "name": "Pendulum",
+      "status": "QUEUED",
+      "revision": 0
+    },
+    {
+      "artist_id": "noisia",
+      "name": "Noisia",
+      "status": "QUEUED",
+      "revision": 0
     }
   ],
-  "note": "Seven Lions revision 2 expands early career, album analysis and Journey trilogy; final verification pending."
+  "note": "Provisional editorial candidate queue, not a popularity ranking; candidate-specific market evidence remains to be researched. Seven Lions revision 2 pending final verification."
 }
