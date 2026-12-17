@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-16",
+  "direction": "First ten editorial profiles; Seven Lions remains first export priority.",
+  "counts": {
+    "DEEP_DIVE_DRAFT": 1,
+    "CORE_PROFILE_VERIFIED": 3,
+    "QUEUED": 96
+  },
+  "completed": [
+    {
+      "path": "research/drafts/illenium.json",
+      "commit": "c884a6a81dd9ddad553176205013463f0c2e9baa",
+      "verified": true
+    },
+    {
+      "path": "research/drafts/jason-ross.json",
+      "commit": "b15c7bd9c821caeea94b3903b568079abcec85bc",
+      "verified": true
+    },
+    {
+      "path": "research/drafts/trivecta.json",
+      "commit": "47fccc5b66ab19466ef12ad8cbd1a29a61569fd5",
+      "verified": true
+    },
+    {
+      "path": "research/progress/index.json",
+      "commit": "0a85dc22e095c14298656f703d75973423ba2300",
+      "verified": true
+    }
+  ],
+  "additional_verified_writes": [
+    "f582b9bebf0e9e6d0396c67752cd2b268e3e8dd1",
+    "06bc29f9a54f963005beddcb4763548052906"
+  ],
+  "blockers": "No authorization blocker. Seven Lions final track credits and historical Chronicles checks pending; no APP_READY export. Candidate queue is provisional, not ranked. Space mirror not attempted.",
+  "next": "Complete Seven Lions source audit and export validation; Dabin and additional priority profiles.",
+  "user_action_required": false
+}
