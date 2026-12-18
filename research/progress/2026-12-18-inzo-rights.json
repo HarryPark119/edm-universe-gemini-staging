@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-18",
+  "direction": "Expand core coverage and record conditional artwork display terms",
+  "counts": {
+    "APP_READY": 13,
+    "DEEP_DIVE_DRAFT": 3,
+    "QUEUED": 81,
+    "CORE_PROFILE_VERIFIED": 3
+  },
+  "completed": [
+    {
+      "path": "research/drafts/inzo.json",
+      "commit": "579b0b41121c13c9a2fa540cca54529cf82016af",
+      "verified": true
+    },
+    {
+      "path": "research/visual-assets/inzo.json",
+      "commit": "00a40b8a2e389adab6dde5af646c9f35bbc64b7a",
+      "verified": true
+    }
+  ],
+  "index_commit": "111b6bd6d2a35da02a43780675d898ed695d2a63",
+  "limitations": "One core profile; no new long-form or APP_READY export. No image rights cleared or services connected. Optional mirror not updated.",
+  "next": "Reconcile Zeds Dead, Subtronics and NGHTMRE drafts; continue INZO and remaining priority profiles.",
+  "user_action": "None"
+}
