@@ -1,0 +1,63 @@
+{
+  "artist_id": "zeds-dead",
+  "language": "en-US",
+  "status": "DEEP_DIVE_DRAFT",
+  "name": "Zeds Dead",
+  "origin": "Toronto, Ontario, Canada",
+  "aliases": [
+    "DC and Hooks",
+    "Mass Productions (predecessor project)"
+  ],
+  "genres": [
+    "Dubstep",
+    "Drum and bass",
+    "House",
+    "Trap"
+  ],
+  "members": [
+    "Dylan Mamid",
+    "Zachary Rapp-Rovan"
+  ],
+  "identifiers": {
+    "allmusic": "mn0002815836"
+  },
+  "timeline": [
+    {
+      "year": 2004,
+      "event": "Mass Productions collaboration begins"
+    },
+    {
+      "year": 2009,
+      "event": "Zeds Dead and Bassmentality begin"
+    },
+    {
+      "year": 2014,
+      "event": "DeadRocks begins"
+    },
+    {
+      "year": 2016,
+      "event": "Deadbeats and Northern Lights"
+    },
+    {
+      "year": 2025,
+      "event": "Return to the Spectrum of Intergalactic Happiness"
+    },
+    {
+      "year": 2026,
+      "event": "Return to the Return, July 2"
+    }
+  ],
+  "tracks": [
+    "Eyes on Fire (remix)",
+    "Lost You",
+    "Frontlines",
+    "Too Young",
+    "Out of Time"
+  ],
+  "related": [
+    "nghtmre",
+    "subtronics",
+    "rezz"
+  ],
+  "source_manuscript": "research/artists/zeds-dead.md"
+}
