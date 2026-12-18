@@ -1,0 +1,24 @@
+{
+  "artist_id": "griz",
+  "checked_at": "2026-12-18",
+  "assets": [
+    {
+      "kind": "portrait",
+      "source": "https://redlightmanagement.com/artists/griz/",
+      "rights": "pending",
+      "credit": "Photographer not established",
+      "placements": [],
+      "fallback": "abstract"
+    },
+    {
+      "kind": "album",
+      "source": "https://music.apple.com/us/album/ride-waves/1803820474",
+      "rights": "pending",
+      "credit": "Artwork owner not established",
+      "placements": [],
+      "fallback": "abstract"
+    }
+  ],
+  "requests_sent": [],
+  "note": "No explicit reuse grant verified; no downloads or independent display authorized."
+}
