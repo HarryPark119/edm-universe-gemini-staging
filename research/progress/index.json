@@ -82,11 +82,13 @@
     {
       "artist_id": "slander",
       "name": "SLANDER",
-      "status": "CORE_PROFILE_VERIFIED",
-      "revision": 1,
+      "status": "APP_READY",
+      "revision": 3,
       "draft": "research/drafts/slander.json",
       "assets": "research/visual-assets/slander.json",
-      "updated_at": "2026-12-17"
+      "updated_at": "2026-12-17",
+      "manuscript": "research/artists/slander.md",
+      "export": "research/exports/slander.json"
     },
     {
       "artist_id": "sabai",
