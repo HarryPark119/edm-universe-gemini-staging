@@ -137,8 +137,12 @@
     {
       "artist_id": "sullivan-king",
       "name": "Sullivan King",
-      "status": "QUEUED",
-      "revision": 0
+      "status": "APP_READY",
+      "revision": 1,
+      "updated_at": "2026-12-18",
+      "manuscript": "research/artists/sullivan-king.md",
+      "export": "research/exports/sullivan-king.json",
+      "assets": "research/visual-assets/sullivan-king.json"
     },
     {
       "artist_id": "zeds-dead",
