@@ -93,11 +93,13 @@
     {
       "artist_id": "sabai",
       "name": "SABAI",
-      "status": "CORE_PROFILE_VERIFIED",
-      "revision": 1,
+      "status": "APP_READY",
+      "revision": 2,
       "draft": "research/drafts/sabai.json",
       "assets": "research/visual-assets/sabai.json",
-      "updated_at": "2026-12-17"
+      "updated_at": "2026-12-17",
+      "manuscript": "research/artists/sabai.md",
+      "export": "research/exports/sabai.json"
     },
     {
       "artist_id": "excision",
