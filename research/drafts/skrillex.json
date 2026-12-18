@@ -1,0 +1,106 @@
+{
+  "artist_id": "skrillex",
+  "name": "Skrillex",
+  "language": "en-US",
+  "status": "CORE_PROFILE_VERIFIED",
+  "revision": 1,
+  "origin": "Los Angeles, California, United States",
+  "aliases": [
+    "Sonny John Moore",
+    "Twipz"
+  ],
+  "genres": [
+    "Dubstep",
+    "Electro house",
+    "Trap",
+    "Electronic"
+  ],
+  "summary": "A former post-hardcore vocalist who helped bring aggressive bass music into the American mainstream and subsequently broadened his work through pop production and international club collaborations.",
+  "timeline": [
+    {
+      "year": 2007,
+      "event": "Departed From First to Last after vocal problems."
+    },
+    {
+      "year": 2010,
+      "event": "Scary Monsters and Nice Sprites EP."
+    },
+    {
+      "year": 2012,
+      "event": "First Grammy wins."
+    },
+    {
+      "year": 2014,
+      "event": "Recess reaches number four on the Billboard 200."
+    },
+    {
+      "year": 2015,
+      "event": "Jack Ü album with Diplo."
+    },
+    {
+      "year": 2023,
+      "event": "Quest for Fire and Don't Get Too Close."
+    },
+    {
+      "year": 2024,
+      "event": "Rumble wins a Grammy."
+    },
+    {
+      "year": 2026,
+      "event": "SOMA released June 5; nominated for the 2027 Grammy awards."
+    }
+  ],
+  "tracks": [
+    {
+      "title": "Scary Monsters and Nice Sprites",
+      "reason": "Hear the sharp contrast between melodic passages and distorted bass."
+    },
+    {
+      "title": "Bangarang",
+      "reason": "An energetic example of his early festival-oriented production."
+    },
+    {
+      "title": "Where Are Ü Now",
+      "reason": "A bridge between experimental electronic textures and pop songwriting."
+    },
+    {
+      "title": "Rumble",
+      "reason": "A restrained rhythmic approach with Fred again.. and Flowdan."
+    },
+    {
+      "title": "Thistle",
+      "reason": "Explore the international club collaborations of SOMA."
+    }
+  ],
+  "related": [
+    "porter-robinson",
+    "isoxo",
+    "zedd"
+  ],
+  "sources": [
+    {
+      "url": "https://www.grammy.com/artists/skrillex/6363/",
+      "title": "Recording Academy artist record"
+    },
+    {
+      "url": "https://www.grammy.com/news/video-and-the-grammy-went-to-skrillex/",
+      "title": "Recording Academy early career retrospective",
+      "published": "2014-12-03"
+    },
+    {
+      "url": "https://www.grammy.com/news/2027-grammys-nominations-best-dance-electronic-album-nominees/",
+      "title": "2027 album nominees",
+      "published": "2026-11-21"
+    },
+    {
+      "url": "https://music.apple.com/us/album/soma/6776024723",
+      "title": "SOMA catalog"
+    },
+    {
+      "url": "https://www.allmusic.com/artist/skrillex-mn0002365087",
+      "title": "AllMusic biography"
+    }
+  ],
+  "checked_at": "2026-12-18",
+  "notes": "Nine wins and 21 nominations per current Recording Academy record. SOMA is a nomination, not a win. Earlier assertion that the 2025 album permanently ended the Atlantic relationship is not supported by the 2026 SOMA label listing. Recording IDs and full credits pending."
+}
