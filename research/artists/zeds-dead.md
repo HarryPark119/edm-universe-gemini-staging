@@ -33,3 +33,8 @@ The March 7, 2025 album Return to the Spectrum of Intergalactic Happiness emphas
 [6] https://www.insomniac.com/music/artists/zeds-dead/ — historical event and label evidence; same promoter biography as [1].
 
 Pending: independent awards and recording-credit audit, early personal chronology, ISRCs, rights clearance. No live schedule claims.
+
+## Recording-credit audit — December 18, 2026
+The 2016 album offers a useful map of the duo's collaborative method. Frontlines credits Tyler Marenyi (NGHTMRE) alongside the duo as producer and songwriter, with Georgia Magree and Paul Brandoli also credited as writers. Too Young credits Rivers Cuomo and Pusha T as featured performers and writers. Blame pairs the duo with Diplo as producers and Elliphant as featured performer. The album's quieter Stardust features Twin Shadow, whose songwriting credit appears under George Lewis Jr. These are recording-specific credits, not claims about who performed particular studio tasks. The original digital catalog lists Already Done with Ghetts; the anniversary announcement and official shop instead print Already Gone. Retain Already Done as the original digital title and record the discrepancy rather than treating these as separate recordings.
+
+Evidence: https://www.qobuz.com/au-en/album/northern-lights-zeds-dead/0004400318304 (catalog credits); https://open.spotify.com/album/2LZwWAjsqA2xIldp2c6kRX (original digital track list); https://shop.zedsdead.net/products/zeds-dead-northern-lights-cd (physical listing). All checked 2026-12-18. ISRCs and independent awards audit remain pending.
