@@ -1,0 +1,81 @@
+{
+  "artist_id": "blanke",
+  "name": "Blanke",
+  "origin": "Australia; Denver-based",
+  "aliases": [
+    "JP Orchison",
+    "ÆON:MODE"
+  ],
+  "genres": [
+    "dubstep",
+    "melodic bass",
+    "drum and bass"
+  ],
+  "summary": "Australian producer whose melodic collaborations and heavier bass catalog coexist with a dedicated drum and bass project.",
+  "timeline": [
+    {
+      "year": 2019,
+      "event": "Supported ILLENIUM's Ascend tour in North America."
+    },
+    {
+      "year": 2021,
+      "event": "Released collaborations on Ophelia Records."
+    },
+    {
+      "year": 2022,
+      "event": "Released Land of the Wayfarer and ÆON:ONE."
+    },
+    {
+      "year": 2023,
+      "event": "Developed ÆON:MODE as a separate project, collaborating with Metrik on Awake."
+    }
+  ],
+  "tracks": [
+    {
+      "title": "One More Day",
+      "reason": "Melodic collaboration with Jason Ross and Chandler Leighton."
+    },
+    {
+      "title": "Wild & Broken",
+      "reason": "Connects his sound with Seven Lions and Trivecta."
+    },
+    {
+      "title": "Breathe",
+      "reason": "Introduces the drum and bass project."
+    },
+    {
+      "title": "Awake",
+      "reason": "Shows the dedicated ÆON:MODE direction."
+    }
+  ],
+  "related": [
+    "illenium",
+    "seven-lions",
+    "trivecta",
+    "jason-ross",
+    "zeds-dead"
+  ],
+  "sources": [
+    {
+      "title": "Monstercat artist profile",
+      "url": "https://www.monstercat.com/artist/Blanke"
+    },
+    {
+      "title": "Hypnovizion artist profile",
+      "url": "https://www.hypnovizion.com/artists/blanke"
+    },
+    {
+      "title": "Deadbeats release",
+      "url": "https://deadbeatsofficial.com/releases/aeon-mode"
+    },
+    {
+      "title": "ABC artist profile",
+      "url": "https://www.abc.net.au/triplejunearthed/artist/aeon-mode"
+    }
+  ],
+  "language": "en-US",
+  "revision": 1,
+  "status": "CORE_PROFILE_VERIFIED",
+  "checked": "2026-12-18",
+  "editorial_notes": "Core only; current catalog, detailed chronology, recording IDs and visual rights pending."
+}
