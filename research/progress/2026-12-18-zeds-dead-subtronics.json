@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-18",
+  "direction": "Expand beyond initial ten",
+  "counts": {
+    "APP_READY": 13,
+    "DEEP_DIVE_DRAFT": 1,
+    "CORE_PROFILE_VERIFIED": 1,
+    "QUEUED": 85
+  },
+  "app_ready_delta": 0,
+  "completed": [
+    {
+      "path": "research/artists/zeds-dead.md",
+      "commit": "6f0769adff4fee43b7f882eec291ff90d4ec7804"
+    },
+    {
+      "path": "research/drafts/zeds-dead.json",
+      "commit": "31e2286a466ee8e4d253b1ff1b65c722e9c90fd2"
+    },
+    {
+      "path": "research/visual-assets/zeds-dead.json",
+      "commit": "0f2c57e5ab3a542a3d0a67c7f019628f8eecb16b"
+    },
+    {
+      "path": "research/drafts/subtronics.json",
+      "commit": "222f8939433fefc99cebf4e1a6084bcefc73f238"
+    },
+    {
+      "path": "research/progress/index.json",
+      "commit": "3f2856463c365ebf28743825039aa221598f8f0c"
+    }
+  ],
+  "index_verified": true,
+  "limitations": "One core profile and one manuscript draft; below batch targets. No export or app import test; rights pending. Optional Space not updated.",
+  "next": "Audit Zeds Dead credits, expand Subtronics manuscript and NGHTMRE core profile.",
+  "user_action_required": null
+}
