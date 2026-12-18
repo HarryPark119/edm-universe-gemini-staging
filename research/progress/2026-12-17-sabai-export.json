@@ -1,0 +1,32 @@
+{
+  "direction": "First ten verified exports",
+  "counts": {
+    "APP_READY": 9,
+    "CORE_PROFILE_VERIFIED": 3,
+    "QUEUED": 88
+  },
+  "completed": 1,
+  "new_core_profiles": 0,
+  "writes": [
+    {
+      "path": "research/artists/sabai.md",
+      "commit": "e4026170a1b762b6d9c8247c2002f62e0402be22"
+    },
+    {
+      "path": "research/drafts/sabai.json",
+      "commit": "212740844a4af66a3e1f6cc5401ee9f98fe17bdf"
+    },
+    {
+      "path": "research/exports/sabai.json",
+      "commit": "f4807f338f7f52fe38f03ebcf491af34e1d1c576"
+    },
+    {
+      "path": "research/progress/index.json",
+      "commit": "7a57524103c85421d9ba953559c2860eb36f3497"
+    }
+  ],
+  "validation": "Recursive schema checks and exact readback passed; independent app import not tested.",
+  "limitations": "Batch targets not met; optional mirror not updated; existing visual rights record retained.",
+  "next": "Excision",
+  "user_action": "None"
+}
