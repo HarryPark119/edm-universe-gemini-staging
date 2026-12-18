@@ -176,8 +176,11 @@
     {
       "artist_id": "skrillex",
       "name": "Skrillex",
-      "status": "QUEUED",
-      "revision": 0
+      "status": "CORE_PROFILE_VERIFIED",
+      "revision": 1,
+      "draft": "research/drafts/skrillex.json",
+      "assets": "research/visual-assets/skrillex.json",
+      "updated_at": "2026-12-18"
     },
     {
       "artist_id": "blanke",
