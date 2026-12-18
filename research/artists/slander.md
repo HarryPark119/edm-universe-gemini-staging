@@ -57,3 +57,14 @@ The available interviews establish the college and early professional years more
 - Primary Talent biography, March 2025: https://primarytalent.com/slander/mar2025/
 - EDM Maniac interview, October 15, 2026: https://edmmaniac.com/interview-slander-nejvex-booster-ignition/
 - Dance Music Northwest interview, 2015: https://www.dancemusicnw.com/5-questions-with-slander-a-lucky-favorite/
+
+## Catalog audit — revision 3
+
+Mad Decent's October 2015 Nuclear Bonds release and November 2016 Duality recording Love Again document the early partnership and vocal experimentation. Thrive arrived September 22, 2022, with ten tracks; the recording credits identify NGHTMRE on Monster and Dylan Matthew and RØRY on Walk On Water. The album's instrumental passages Before Dawn and Second Life offer a contrast to its vocal material. In 2026, Booster Ignition appeared September 25, followed by the five-track StarDisc EP on November 6 through Gud Vibrations. These releases demonstrate that the duo's heavier work continued alongside its melodic songwriting.
+
+- Mad Decent: Nuclear Bonds, October 13, 2015: https://maddecent.bandcamp.com/album/nuclear-bonds
+- Mad Decent: Love Again, November 18, 2016: https://maddecent.bandcamp.com/track/love-again-feat-wavz
+- Thrive recording credits, September 22, 2022: https://www.qobuz.com/us-en/album/thrive-slander/dyfr47y4x4rhc
+- Apple Music artist catalog: https://music.apple.com/us/artist/slander/1051421487
+- StarDisc EP, November 6, 2026: https://music.apple.com/us/album/stardisc-ep/6830842402
+- Amazon Music recording catalog: https://music.amazon.com/artists/B00HZW2U6S/slander
