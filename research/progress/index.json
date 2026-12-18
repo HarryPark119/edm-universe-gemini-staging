@@ -219,8 +219,12 @@
     {
       "artist_id": "porter-robinson",
       "name": "Porter Robinson",
-      "status": "QUEUED",
-      "revision": 0
+      "status": "DEEP_DIVE_DRAFT",
+      "revision": 1,
+      "updated_at": "2026-12-18",
+      "manuscript": "research/artists/porter-robinson.md",
+      "draft": "research/drafts/porter-robinson.json",
+      "assets": "research/visual-assets/porter-robinson.json"
     },
     {
       "artist_id": "calvin-harris",
