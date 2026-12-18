@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-18",
+  "direction": "Expand verified core coverage",
+  "counts": {
+    "APP_READY": 13,
+    "DEEP_DIVE_DRAFT": 2,
+    "CORE_PROFILE_VERIFIED": 1,
+    "QUEUED": 84
+  },
+  "new_core": 1,
+  "new_app_ready": 0,
+  "writes": [
+    {
+      "path": "research/drafts/nghtmre.json",
+      "commit": "4916080d9e67be3588cabd538bd3c41e966bae0e"
+    },
+    {
+      "path": "research/visual-assets/nghtmre.json",
+      "commit": "9248cf074ae1ea81ac51e548dffbed2afefd370f"
+    },
+    {
+      "path": "research/progress/index.json",
+      "commit": "f2b7d6a39cebd86652a989301635646cc373dff7"
+    }
+  ],
+  "limitations": "Below batch targets; Zeds Dead and Subtronics export work not completed; no application import test or Space mirror update. Visual rights pending.",
+  "next": "Complete Zeds Dead export and Subtronics reconciliation; research Skrillex.",
+  "user_action_required": false
+}
