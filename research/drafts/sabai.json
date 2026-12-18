@@ -1,13 +1,14 @@
 {
   "schema_version": 1,
-  "revision": 1,
+  "revision": 2,
   "language": "en-US",
-  "status": "CORE_PROFILE_VERIFIED",
+  "status": "APP_READY",
   "artist_id": "sabai",
   "name": "SABAI",
   "origin": "Thailand; based in Vancouver, Canada",
   "aliases": [
-    "Gene"
+    "Gene",
+    "Siraparn Takviriyanan"
   ],
   "genres": [
     "Future bass",
@@ -27,6 +28,18 @@
     {
       "heading": "Building a live identity",
       "body": "Insomniac documents his 2024 full-band presentation at the Hollywood Palladium and his North Star album on IKIGAI. The live instrumentation provides a way to connect his recorded melodies with a performance identity beyond DJ mixing. His official 2026 documentary One In A Million revisits his friendship and creative relationship with Hoang, and the official channel documents their renewed collaboration on Second Chance."
+    },
+    {
+      "heading": "An identity built around belonging",
+      "body": "In his Neon Owl interview, SABAI describes the isolation he experienced after moving from Thailand to Canada as a teenager, and how playing instruments offered a refuge. Published accounts differ on the precise immigration year, so it is left unresolved. The Thai stage name expresses an aspiration toward ease and acceptance. His music makes that idea tangible through vocal melodies that remain recognizable even when the arrangement shifts from a restrained verse into a large electronic chorus."
+    },
+    {
+      "heading": "The independent album era",
+      "body": "North Star arrived on July 12, 2024 through IKIGAI. Its fourteen tracks place collaborators including Fuslie, Linney and Elephante alongside recurring partners Hoang and Casey Cook. The closing sequence uses year-like suffixes in several titles, suggesting a retrospective structure without proving when those recordings were made. The album is a useful counterpoint to his early singles: it allows contrasting moods to coexist rather than requiring every track to serve as an isolated festival anthem. His catalog subsequently lists F**k It, I'm Alright in 2025 and a remix edition in 2026."
+    },
+    {
+      "heading": "A partnership revisited",
+      "body": "The official 2026 documentary One In A Million presents SABAI's own account of his relationship with Hoang. Their renewed partnership produced Second Chance with Rosie Darling on August 21, followed by a six-track EP on December 4 through IKIGAI MUSIC. December 8 coverage connects the project to their repaired friendship. That context makes the record a particularly useful example of how an electronic collaboration can carry a narrative beyond its production credits. The account is attributed to the artists and reporting rather than independently adjudicating their private disagreements."
     }
   ],
   "timeline": [
@@ -47,8 +60,20 @@
       "event": "Full-band performance at Hollywood Palladium."
     },
     {
+      "year": 2024,
+      "event": "North Star album released July 12 on IKIGAI."
+    },
+    {
+      "year": 2025,
+      "event": "F**k It, I'm Alright album."
+    },
+    {
       "year": 2026,
       "event": "One In A Million documentary and Second Chance collaboration."
+    },
+    {
+      "year": 2026,
+      "event": "Second Chance single August 21; six-track EP December 4."
     }
   ],
   "tracks": [
@@ -66,6 +91,16 @@
       "track_id": "sabai-second-chance",
       "title": "Second Chance",
       "reason": "With Hoang and Rosie Darling; connects the later collaboration to the documentary's account of reconciliation."
+    },
+    {
+      "track_id": "sabai-daydream",
+      "title": "Daydream",
+      "reason": "With Hoang and Ridgely; revisits the melodic partnership in the album era."
+    },
+    {
+      "track_id": "sabai-memories",
+      "title": "Memories",
+      "reason": "A reflective closing chapter to the relationship narrative of the debut EP."
     }
   ],
   "related": [
@@ -106,12 +141,41 @@
     {
       "title": "Official artist channel",
       "url": "https://www.youtube.com/channel/UCf5MJEY3GuzLA2nXHVV8XPg"
+    },
+    {
+      "title": "Monstercat Million Days release",
+      "url": "https://www.monstercat.com/release/MCS957"
+    },
+    {
+      "title": "North Star catalog",
+      "url": "https://open.spotify.com/album/7eP2OC3vqDPo4LxhKG4aZj"
+    },
+    {
+      "title": "Apple Music artist catalog",
+      "url": "https://music.apple.com/us/artist/sabai/1462475034"
+    },
+    {
+      "title": "Second Chance EP",
+      "url": "https://music.apple.com/us/album/second-chance-ep/6836072620"
+    },
+    {
+      "title": "Second Chance credits",
+      "url": "https://www.qobuz.com/us-en/album/second-chance-sabai-hoang-rosie-darling/fw8s72eksa1yi"
+    },
+    {
+      "title": "Neon Owl interview",
+      "url": "https://neonowl.co/neon-owl-countdown-sabai-interview/"
+    },
+    {
+      "title": "December 8 reunion coverage",
+      "url": "https://www.raveconnects.com/articles/sabai-and-hoang-second-chance-ep"
     }
   ],
   "identifiers": {
-    "youtube": "UCf5MJEY3GuzLA2nXHVV8XPg"
+    "youtube": "UCf5MJEY3GuzLA2nXHVV8XPg",
+    "apple_music": "1462475034"
   },
-  "editorial_notes": "2019 remix predates the label biography's approximate 2020 project start. Exact album release date and additional recording credits remain to be audited.",
+  "editorial_notes": "Immigration year, ISRCs and visual permissions unresolved; no image reuse authorized.",
   "checked_at": "2026-12-17",
-  "export_eligible": false
+  "export_eligible": true
 }
