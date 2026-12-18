@@ -147,14 +147,20 @@
     {
       "artist_id": "zeds-dead",
       "name": "Zeds Dead",
-      "status": "QUEUED",
-      "revision": 0
+      "status": "DEEP_DIVE_DRAFT",
+      "revision": 1,
+      "manuscript": "research/artists/zeds-dead.md",
+      "draft": "research/drafts/zeds-dead.json",
+      "assets": "research/visual-assets/zeds-dead.json",
+      "updated_at": "2026-12-18"
     },
     {
       "artist_id": "subtronics",
       "name": "Subtronics",
-      "status": "QUEUED",
-      "revision": 0
+      "status": "CORE_PROFILE_VERIFIED",
+      "revision": 1,
+      "draft": "research/drafts/subtronics.json",
+      "updated_at": "2026-12-18"
     },
     {
       "artist_id": "nghtmre",
