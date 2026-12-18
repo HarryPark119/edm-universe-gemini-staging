@@ -126,11 +126,13 @@
     {
       "artist_id": "wooli",
       "name": "Wooli",
-      "status": "CORE_PROFILE_VERIFIED",
-      "revision": 1,
+      "status": "APP_READY",
+      "revision": 2,
       "draft": "research/drafts/wooli.json",
-      "updated_at": "2026-12-17",
-      "assets": "research/visual-assets/wooli.json"
+      "updated_at": "2026-12-18",
+      "assets": "research/visual-assets/wooli.json",
+      "manuscript": "research/artists/wooli.md",
+      "export": "research/exports/wooli.json"
     },
     {
       "artist_id": "sullivan-king",
