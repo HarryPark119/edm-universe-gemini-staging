@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-17",
+  "direction": "First ten editorial exports complete; expand core coverage.",
+  "counts": {
+    "APP_READY": 10,
+    "CORE_PROFILE_VERIFIED": 2,
+    "QUEUED": 88
+  },
+  "total": 100,
+  "app_ready_delta": 1,
+  "new_core_profiles": 0,
+  "commits": {
+    "research/artists/excision.md": "28b673c9fb2ab2bf8a6896ee3d55c27fde7ac351",
+    "research/drafts/excision.json": "1b905ba230be551fe7d4fbb96b8f703c6b65ad87",
+    "research/exports/excision.json": "b5fdf2fb8b7f117d9b24eac9a6cdf371da0dfb8f",
+    "research/progress/index.json": "bec826235ce784355dbb44ac5a918f5c88b8e283"
+  },
+  "quality": "Schema structural checks passed; independent app import not performed. Existing rights manifest retained; no image permission claimed. Batch targets not met. Optional Space mirror not updated.",
+  "next": "Ray Volpe and Wooli manuscripts; Sullivan King and Zeds Dead core profiles.",
+  "user_action_required": null
+}
