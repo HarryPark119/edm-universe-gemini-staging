@@ -1,0 +1,23 @@
+{
+  "artist_id": "skrillex",
+  "checked_at": "2026-12-18",
+  "assets": [
+    {
+      "kind": "portrait",
+      "source": "https://www.grammy.com/artists/skrillex/6363/",
+      "rights": "pending",
+      "credit": "Unverified",
+      "placements": [],
+      "note": "Public portrait; no reuse permission established."
+    },
+    {
+      "kind": "album",
+      "source": "https://music.apple.com/us/album/soma/6776024723",
+      "rights": "pending",
+      "credit": "OWSLA/Atlantic release; artwork creator unverified",
+      "placements": [],
+      "note": "Catalog display does not authorize independent app reuse."
+    }
+  ],
+  "requests_sent": 0
+}
