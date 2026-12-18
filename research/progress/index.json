@@ -166,11 +166,12 @@
     {
       "artist_id": "nghtmre",
       "name": "NGHTMRE",
-      "status": "CORE_PROFILE_VERIFIED",
-      "revision": 1,
+      "status": "DEEP_DIVE_DRAFT",
+      "revision": 2,
       "draft": "research/drafts/nghtmre.json",
       "assets": "research/visual-assets/nghtmre.json",
-      "updated_at": "2026-12-18"
+      "updated_at": "2026-12-18",
+      "manuscript": "research/artists/nghtmre.md"
     },
     {
       "artist_id": "skrillex",
@@ -181,14 +182,20 @@
     {
       "artist_id": "blanke",
       "name": "Blanke",
-      "status": "QUEUED",
-      "revision": 0
+      "status": "CORE_PROFILE_VERIFIED",
+      "revision": 1,
+      "draft": "research/drafts/blanke.json",
+      "updated_at": "2026-12-18",
+      "assets": "research/visual-assets/blanke.json"
     },
     {
       "artist_id": "isoxo",
       "name": "ISOxo",
-      "status": "QUEUED",
-      "revision": 0
+      "status": "CORE_PROFILE_VERIFIED",
+      "revision": 1,
+      "draft": "research/drafts/isoxo.json",
+      "updated_at": "2026-12-18",
+      "assets": "research/visual-assets/isoxo.json"
     },
     {
       "artist_id": "inzo",
