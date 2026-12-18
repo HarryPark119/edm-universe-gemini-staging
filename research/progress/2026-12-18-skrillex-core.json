@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-18",
+  "direction": "Priority artist coverage and catalog correction",
+  "counts": {
+    "APP_READY": 13,
+    "DEEP_DIVE_DRAFT": 5,
+    "CORE_PROFILE_VERIFIED": 4,
+    "QUEUED": 78
+  },
+  "index_total": 100,
+  "target": 100,
+  "completed": [
+    {
+      "path": "research/drafts/skrillex.json",
+      "commit": "4d27ae624a8434dc82c7c641db9fb29584df77ef"
+    },
+    {
+      "path": "research/visual-assets/skrillex.json",
+      "commit": "eaf881ad938d3f7942b1eed7b9bf6332e4bfa35a"
+    },
+    {
+      "path": "research/progress/index.json",
+      "commit": "43438520ccf7c8e2f2a635bea59915c7015a91d4"
+    }
+  ],
+  "new_core": 1,
+  "new_app_ready": 0,
+  "limitations": "Below batch target; no new long-form manuscript or export. Index count is actual listed entries, not assumed target. Visual rights unresolved. No app changes or Space mirror.",
+  "next": "Reconcile Zeds Dead and Subtronics drafts and verify Skrillex recording credits.",
+  "user_action": "None"
+}
