@@ -1,0 +1,107 @@
+{
+  "artist_id": "inzo",
+  "name": "INZO",
+  "aliases": [
+    "Mike Inzano"
+  ],
+  "origin": "Chicago area, Illinois, United States",
+  "language": "en-US",
+  "revision": 1,
+  "status": "CORE_PROFILE_VERIFIED",
+  "genres": [
+    "future bass",
+    "experimental bass",
+    "downtempo"
+  ],
+  "summary": "INZO brings melodic composition and contemplative spoken-word textures into bass music. His Chicago-area upbringing included piano and drums, and his career developed through electronic production after playing in a metal band.",
+  "timeline": [
+    {
+      "year": 2016,
+      "event": "A May interview documents his work as a full-time producer and DJ."
+    },
+    {
+      "year": 2017,
+      "event": "Visionaries marks a stylistic turning point."
+    },
+    {
+      "year": 2018,
+      "event": "Overthinker becomes a signature recording."
+    },
+    {
+      "year": 2019,
+      "event": "Multiverse EP explores contrasting bass styles."
+    },
+    {
+      "year": 2022,
+      "event": "Earth Magic with Elohim is announced as his first Lowly release."
+    }
+  ],
+  "tracks": [
+    {
+      "track_id": "overthinker",
+      "title": "Overthinker",
+      "reason": "A philosophical spoken-word passage anchors an expansive bass arrangement."
+    },
+    {
+      "track_id": "visionaries",
+      "title": "Visionaries",
+      "reason": "An early example of his melodic identity."
+    },
+    {
+      "track_id": "solstice",
+      "title": "Solstice",
+      "reason": "A cinematic alternative to his heavier material."
+    },
+    {
+      "track_id": "faceplant-on-the-galaxy",
+      "title": "Faceplant on the Galaxy",
+      "reason": "The LSDREAM collaboration illustrates his experimental bass connections."
+    },
+    {
+      "track_id": "the-descent",
+      "title": "The Descent",
+      "reason": "The REZZ collaboration offers a darker contrast."
+    }
+  ],
+  "related": [
+    "lsdream",
+    "rezz",
+    "clozee"
+  ],
+  "sources": [
+    {
+      "title": "Artist biography",
+      "url": "https://www.inzomusic.com/about",
+      "checked_at": "2026-12-18"
+    },
+    {
+      "title": "2016 interview",
+      "url": "https://www.edmchicago.com/37995/",
+      "checked_at": "2026-12-18"
+    },
+    {
+      "title": "Insomniac biography",
+      "url": "https://www.insomniac.com/music/artists/inzo/",
+      "checked_at": "2026-12-18"
+    },
+    {
+      "title": "Local Void interview",
+      "url": "https://ukf.com/read/in-conversation-with-inzo/",
+      "checked_at": "2026-12-18"
+    },
+    {
+      "title": "Official channel",
+      "url": "https://www.youtube.com/channel/UCpCMrRnVkOUJxUGXxsVhwgg",
+      "checked_at": "2026-12-18"
+    },
+    {
+      "title": "Earth Magic single announcement",
+      "url": "https://www.broadwayworld.com/bwwmusic/article/Electronic-Artists-INZO-Elohim-Release-Earth-Magic-Single-20221007",
+      "checked_at": "2026-12-18"
+    }
+  ],
+  "notes": [
+    "UKF documents his Local Void label; exact launch date and later discography need further audit.",
+    "Official YouTube channel ID: UCpCMrRnVkOUJxUGXxsVhwgg. No current popularity ranking claimed."
+  ]
+}
