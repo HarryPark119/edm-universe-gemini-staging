@@ -1,0 +1,51 @@
+{
+  "artist_id": "isoxo",
+  "name": "ISOxo",
+  "origin": "San Diego, California, United States",
+  "aliases": [],
+  "genres": [
+    "trap",
+    "bass music"
+  ],
+  "summary": "San Diego producer associated with the resurgence of festival trap through Sable Valley and Brownies & Lemonade.",
+  "timeline": [
+    {
+      "year": 2021,
+      "event": "Released Stinger with RL Grime and the Nightrealm EP on Sable Valley; announced a Los Angeles headline debut."
+    }
+  ],
+  "tracks": [
+    {
+      "title": "Ground",
+      "reason": "Early entry into his bass catalog."
+    },
+    {
+      "title": "Radial",
+      "reason": "Another early example of his rhythmic production."
+    },
+    {
+      "title": "Stinger",
+      "reason": "Breakthrough collaboration with RL Grime."
+    }
+  ],
+  "related": [
+    "rl-grime",
+    "skrillex",
+    "excision"
+  ],
+  "sources": [
+    {
+      "title": "Insomniac artist profile",
+      "url": "https://www.insomniac.com/music/artists/isoxo/"
+    },
+    {
+      "title": "Nightrealm coverage, September 24, 2021",
+      "url": "https://dancingastronaut.com/2021/09/isoxo-takes-us-to-the-nightrealm-in-breathtaking-debut-ep/"
+    }
+  ],
+  "language": "en-US",
+  "revision": 1,
+  "status": "CORE_PROFILE_VERIFIED",
+  "checked": "2026-12-18",
+  "editorial_notes": "Core only; current catalog, detailed chronology, recording IDs and visual rights pending."
+}
