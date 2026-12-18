@@ -1,0 +1,20 @@
+{
+  "artist_id": "sullivan-king",
+  "checked_at": "2026-12-18",
+  "assets": [
+    {
+      "kind": "portrait",
+      "source": "https://www.insomniac.com/music/artists/sullivan-king/",
+      "credit": "Photographer not established; promoter page",
+      "rights": "pending",
+      "usage": "No redistribution permission established"
+    },
+    {
+      "kind": "album",
+      "source": "https://www.monstercat.com/artist/sullivanking",
+      "credit": "Monstercat catalog; artwork creator not established",
+      "rights": "pending",
+      "usage": "No redistribution permission established"
+    }
+  ]
+}
