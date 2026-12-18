@@ -1,0 +1,89 @@
+{
+  "artist_id": "subtronics",
+  "language": "en-US",
+  "status": "CORE_PROFILE_VERIFIED",
+  "name": "Subtronics",
+  "origin": "Philadelphia, Pennsylvania, United States",
+  "aliases": [
+    "Jesse Kardon"
+  ],
+  "genres": [
+    "Dubstep",
+    "Riddim"
+  ],
+  "identifiers": {
+    "allmusic": "mn0003802679"
+  },
+  "summary": "Kardon developed his production skills as a teenager and built an audience through dense mixes before establishing a label and album catalog. His work combines intricate bass design with melodic contrasts.",
+  "timeline": [
+    {
+      "year": 2014,
+      "event": "Early releases under Subtronics"
+    },
+    {
+      "year": 2017,
+      "event": "Now That's What I Call Riddim mix series begins"
+    },
+    {
+      "year": 2019,
+      "event": "Griztronics collaboration with GRiZ"
+    },
+    {
+      "year": 2020,
+      "event": "Cyclops Recordings founded"
+    },
+    {
+      "year": 2022,
+      "event": "FRACTALS"
+    },
+    {
+      "year": 2024,
+      "event": "TESSERACT"
+    },
+    {
+      "year": 2025,
+      "event": "FIBONACCI"
+    }
+  ],
+  "tracks": [
+    {
+      "title": "Griztronics",
+      "reason": "Breakthrough collaborative bass groove."
+    },
+    {
+      "title": "Bumpy Teeth",
+      "reason": "Connection to Zeds Dead."
+    },
+    {
+      "title": "Bounce!",
+      "reason": "Collaboration with dubstep pioneer Rusko."
+    },
+    {
+      "title": "Gassed Up",
+      "reason": "FRACTALS-era rhythmic energy."
+    }
+  ],
+  "related": [
+    "griz",
+    "zeds-dead"
+  ],
+  "sources": [
+    {
+      "url": "https://www.allmusic.com/artist/subtronics-mn0003802679",
+      "checked": "2026-12-18"
+    },
+    {
+      "url": "https://grammymuseum.org/event/a-conversation-with-subtronics-2/",
+      "checked": "2026-12-18"
+    },
+    {
+      "url": "https://soundcloud.com/stories/post/sound-advice-subtronics/",
+      "checked": "2026-12-18"
+    }
+  ],
+  "pending": [
+    "2026 catalog audit",
+    "ISRCs",
+    "long-form manuscript"
+  ]
+}
