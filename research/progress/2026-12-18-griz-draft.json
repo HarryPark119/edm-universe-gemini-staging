@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-18",
+  "direction": "Priority artist coverage",
+  "counts": {
+    "APP_READY": 13,
+    "DEEP_DIVE_DRAFT": 4,
+    "QUEUED": 80,
+    "CORE_PROFILE_VERIFIED": 3
+  },
+  "completed": [
+    {
+      "path": "research/drafts/griz.json",
+      "write": {
+        "result": {
+          "commit_sha": "74fd270e67226700dd57123f5db2065df72f8cad"
+        }
+      },
+      "verified": true
+    },
+    {
+      "path": "research/artists/griz.md",
+      "write": {
+        "result": {
+          "commit_sha": "f2ac7d063ddedde5c7253d0d86f609eed19c5bd5"
+        }
+      },
+      "verified": true
+    },
+    {
+      "path": "research/visual-assets/griz.json",
+      "write": {
+        "result": {
+          "commit_sha": "41326d862e10dcf92a813dbbd29b9b9c6281b94b"
+        }
+      },
+      "verified": true
+    }
+  ],
+  "index_commit": "0f9d9791d2e90b04e3652ac8f162e100e8853dbc",
+  "index_verified": true,
+  "limitations": [
+    "One editorial draft, below batch targets",
+    "No new APP_READY export",
+    "No visual clearance",
+    "Optional Space mirror not updated"
+  ],
+  "next": [
+    "Reconcile Zeds Dead export",
+    "Audit Subtronics draft",
+    "Expand Porter Robinson profile"
+  ],
+  "user_action_required": false
+}
