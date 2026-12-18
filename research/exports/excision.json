@@ -1,0 +1,210 @@
+{
+  "schema_version": 1,
+  "artists": [
+    {
+      "artist_id": "excision",
+      "revision": 2,
+      "language": "en-US",
+      "status": "APP_READY",
+      "name": "Excision",
+      "origin": "Kelowna, British Columbia, Canada",
+      "aliases": [
+        "Jeff Abel"
+      ],
+      "genres": [
+        "Dubstep",
+        "Heavy bass",
+        "EDM"
+      ],
+      "summary": "Canadian producer and festival organizer whose work connects heavy dubstep recordings with dedicated bass-music live infrastructure. Early Rottun releases and Shambhala mixes preceded his album career; his event and label work later expanded the platform for other producers.",
+      "deep_dive": [
+        {
+          "heading": "A scene built from the outside",
+          "body": "Jeff Abel's route into electronic music began in Kelowna, British Columbia. Image-Line's profile describes a self-directed education in production, with The Prodigy and Vex'd among his formative influences. FL Studio became his working environment. The interesting connection between these influences is not simply loudness: rhythmic disruption and unusual textures can carry a composition even when conventional melody takes a secondary role. Excision's subsequent career demonstrates how that approach could be translated into a communal dance-floor experience."
+        },
+        {
+          "heading": "From independent releases to albums",
+          "body": "Rottun Recordings and the annual Shambhala mixes helped establish his identity before the album era. X Rated arrived in 2011 through mau5trap. Codename X followed in 2015 and Virus in 2016, reaching third and second respectively on Billboard's Dance/Electronic Albums chart according to AllMusic. The records are useful snapshots of a scene in which the drop became a focal point for rhythmic invention. Apex (2018) and Onyx (2022) extended the studio catalog rather than replacing its core aesthetic."
+        },
+        {
+          "heading": "The stage as an instrument",
+          "body": "Destroid, formed with Downlink and KJ Sawka, released The Invasion in 2013. The project offered an alternative to the solitary DJ presentation by emphasizing a group performance identity. Excision's own productions developed through The Executioner, The Paradox, The Evolution and the Nexus Tour. The sequence suggests a deliberate attempt to make visual rhythm and physical scale part of the musical experience. The listener encounters not just a recording but an environment organized around its changes in tension."
+        },
+        {
+          "heading": "Creating a home for heavy bass",
+          "body": "Lost Lands began in Ohio in 2017; Bass Canyon followed at the Gorge in Washington in 2018. Paradise Blue expanded the concept into a resort setting in 2022. These are significant US-market indicators in their own right, without requiring an unsupported popularity ranking. The dinosaur imagery at Lost Lands provides a recognizable shared visual language for fans. The Crater, introduced in 2024, and the Couch Lands livestream demonstrate two different ways to extend that experience: spatial immersion and remote access."
+        },
+        {
+          "heading": "A network beyond the headliner",
+          "body": "Subsidia launched in 2020 and the Bass Music Initiative followed in 2022. Monstercat describes the label as a platform for emerging producers; the official biography documents funding and support for ten artists through the initiative. The significance is structural: a producer can influence which music reaches listeners by organizing releases and performances, not only by making records. That role distinguishes Excision from artists whose public identity is primarily a touring act."
+        },
+        {
+          "heading": "Contrasts inside the heavy sound",
+          "body": "The catalog is not uniformly abrasive. Feel Something with ILLENIUM and I Prevail brings melodic and metalcore approaches together, while the 2025 Raise the Dead project with Sullivan King emphasizes the metal connection. Bonebreaker also features Kai Wachi. In 2026, the official catalog records A.F.B.1. with Subtronics on February 12, Club XL with LEVEL UP on July 1, True Killers with Space Laces on October 2, and Give You Love with SLANDER and Blanke on November 6. The latter offers a useful contrast to the harder material. These are documented releases, not predictions about a future album."
+        },
+        {
+          "heading": "Why the legacy matters",
+          "body": "Excision's career is best understood as a feedback loop between production, performance and community infrastructure. A recording can become a festival moment, a festival can introduce listeners to another producer, and a label can give that producer a durable catalog. This is an editorial interpretation rather than a claim that any one person created North American dubstep. Detailed childhood chronology and private motivations are not established by the sources reviewed."
+        }
+      ],
+      "timeline": [
+        {
+          "year": 2011,
+          "event": "X Rated"
+        },
+        {
+          "year": 2013,
+          "event": "Destroid released The Invasion with Downlink and KJ Sawka"
+        },
+        {
+          "year": 2015,
+          "event": "Codename X"
+        },
+        {
+          "year": 2016,
+          "event": "Virus"
+        },
+        {
+          "year": 2017,
+          "event": "First Lost Lands"
+        },
+        {
+          "year": 2018,
+          "event": "Apex and inaugural Bass Canyon"
+        },
+        {
+          "year": 2020,
+          "event": "Subsidia Records launch"
+        },
+        {
+          "year": 2022,
+          "event": "Onyx"
+        },
+        {
+          "year": 2024,
+          "event": "Nexus Tour and Lost Lands Crater stage"
+        },
+        {
+          "year": 2025,
+          "event": "Raise the Dead EP with Sullivan King"
+        },
+        {
+          "year": 2026,
+          "event": "A.F.B.1., Club XL, True Killers and Give You Love released"
+        }
+      ],
+      "tracks": [
+        {
+          "track_id": "excision-robo-kitty",
+          "title": "Robo Kitty",
+          "reason": "An entry into the mechanical rhythmic vocabulary of Codename X."
+        },
+        {
+          "track_id": "excision-feel-something",
+          "title": "Feel Something",
+          "reason": "With ILLENIUM and I Prevail; a bridge between melodic bass and metalcore."
+        },
+        {
+          "track_id": "excision-bonebreaker",
+          "title": "Bonebreaker",
+          "reason": "With Sullivan King and Kai Wachi; explore the later metal-edged catalog."
+        },
+        {
+          "track_id": "excision-throwin-elbows",
+          "title": "Throwin' Elbows",
+          "reason": "The Space Laces collaboration showcases the jagged rhythmic character of Virus."
+        },
+        {
+          "track_id": "excision-give-you-love",
+          "title": "Give You Love",
+          "reason": "The 2026 SLANDER and Blanke collaboration offers a melodic contrast to the heavier catalog."
+        }
+      ],
+      "related": [
+        "illenium",
+        "sullivan-king",
+        "wooli",
+        "seven-lions",
+        "subtronics",
+        "space-laces",
+        "slander",
+        "blanke",
+        "dion-timmer"
+      ],
+      "sources": [
+        {
+          "title": "Official biography",
+          "url": "https://excision.ca/about/"
+        },
+        {
+          "title": "Production profile",
+          "url": "https://www.image-line.com/artists/excision"
+        },
+        {
+          "title": "AllMusic biography",
+          "url": "https://www.allmusic.com/artist/excision-mn0002464975/biography"
+        },
+        {
+          "title": "Official recording catalog",
+          "url": "https://excision.ca/music/"
+        },
+        {
+          "title": "Subsidia releases",
+          "url": "https://subsidia.ca/releases/"
+        },
+        {
+          "title": "Monstercat artist catalog",
+          "url": "https://www.monstercat.com/artist/excision"
+        },
+        {
+          "title": "Apple Music catalog",
+          "url": "https://music.apple.com/us/artist/excision/287726822"
+        }
+      ],
+      "verification_records": [
+        {
+          "title": "Official biography",
+          "url": "https://excision.ca/about/",
+          "checked_at": "2026-12-17",
+          "status": "checked"
+        },
+        {
+          "title": "Production profile",
+          "url": "https://www.image-line.com/artists/excision",
+          "checked_at": "2026-12-17",
+          "status": "checked"
+        },
+        {
+          "title": "AllMusic biography",
+          "url": "https://www.allmusic.com/artist/excision-mn0002464975/biography",
+          "checked_at": "2026-12-17",
+          "status": "checked"
+        },
+        {
+          "title": "Official recording catalog",
+          "url": "https://excision.ca/music/",
+          "checked_at": "2026-12-17",
+          "status": "checked"
+        },
+        {
+          "title": "Subsidia releases",
+          "url": "https://subsidia.ca/releases/",
+          "checked_at": "2026-12-17",
+          "status": "checked"
+        },
+        {
+          "title": "Monstercat artist catalog",
+          "url": "https://www.monstercat.com/artist/excision",
+          "checked_at": "2026-12-17",
+          "status": "checked"
+        },
+        {
+          "title": "Apple Music catalog",
+          "url": "https://music.apple.com/us/artist/excision/287726822",
+          "checked_at": "2026-12-17",
+          "status": "checked"
+        }
+      ]
+    }
+  ]
+}
