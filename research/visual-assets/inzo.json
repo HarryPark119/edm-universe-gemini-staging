@@ -1,0 +1,30 @@
+{
+  "artist_id": "inzo",
+  "checked_at": "2026-12-18",
+  "assets": [
+    {
+      "kind": "album",
+      "source": "https://inzomusic.bandcamp.com/album/earth-magic",
+      "rights": "pending",
+      "terms": "Page states all rights reserved; no independent app reuse permission established.",
+      "placements": [],
+      "fallback": "abstract"
+    },
+    {
+      "kind": "portrait",
+      "source": "https://www.inzomusic.com/about",
+      "rights": "pending",
+      "terms": "No explicit reuse grant established from biography.",
+      "placements": [],
+      "fallback": "abstract"
+    }
+  ],
+  "platform_candidate": {
+    "terms_url": "https://developer.spotify.com/business/documentation/policy",
+    "branding_url": "https://developer.spotify.com/documentation/design",
+    "status": "conditional_not_cleared",
+    "placement": "Linked track recommendation only if applicable platform terms and app eligibility are satisfied; not standalone gallery or hero.",
+    "requirements": "Spotify attribution and link to applicable content; preserve artwork without overlays, cropping or distortion; no standalone artwork service.",
+    "requests_sent": 0
+  }
+}
