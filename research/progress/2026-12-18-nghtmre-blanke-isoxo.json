@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-18",
+  "counts": {
+    "APP_READY": 13,
+    "DEEP_DIVE_DRAFT": 3,
+    "QUEUED": 82,
+    "CORE_PROFILE_VERIFIED": 2
+  },
+  "completed": [
+    {
+      "path": "research/artists/nghtmre.md",
+      "commit": "27c7bf8400c1688b9782d2f9e0fdc0d937e4c84d"
+    },
+    {
+      "path": "research/drafts/blanke.json",
+      "commit": "a5d79e03d71781aa5d0607c80f8794e8bf441eb7"
+    },
+    {
+      "path": "research/visual-assets/blanke.json",
+      "commit": "1db293714f214c41dd06ff9745e8d2eed4991fd3"
+    },
+    {
+      "path": "research/drafts/isoxo.json",
+      "commit": "5fe816f98296b70b329c409e24820a254e123595"
+    },
+    {
+      "path": "research/visual-assets/isoxo.json",
+      "commit": "7bc42b8fda9861012ed5356d5adaeb2bd30ad010"
+    },
+    {
+      "path": "research/progress/index.json",
+      "commit": "c37e3ace362cdf4d50d7d72b48cc11227e887c91"
+    }
+  ],
+  "limitations": "Two core profiles and one manuscript draft; below batch targets. No new exports. NGHTMRE structured draft reconciliation and Zeds Dead export remain pending. No image rights cleared. No app changes.",
+  "next": "Reconcile NGHTMRE draft, finalize Zeds Dead, expand ISOxo chronology.",
+  "user_action_required": false
+}
