@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "revision": 2,
+  "revision": 3,
   "language": "en-US",
-  "status": "DEEP_DIVE_DRAFT",
+  "status": "APP_READY",
   "artist_id": "slander",
   "name": "SLANDER",
   "origin": "Los Angeles, California, United States",
@@ -52,6 +52,10 @@
     {
       "heading": "Editorial boundaries",
       "body": "The available interviews establish the college and early professional years more clearly than childhood. Birthplaces, early instrumental instruction, private crises and a comprehensive account of fan-community organization are not established here. The artist spelling Andersen follows the Insomniac biography; the university uses Anderson. No claim of a definitive US popularity rank is made."
+    },
+    {
+      "heading": "The catalog as a record of two directions",
+      "body": "Mad Decent's October 2015 Nuclear Bonds release and November 2016 Duality recording Love Again document the early partnership and vocal experimentation. Thrive arrived September 22, 2022, with ten tracks; the recording credits identify NGHTMRE on Monster and Dylan Matthew and RØRY on Walk On Water. The album's instrumental passages Before Dawn and Second Life offer a contrast to its vocal material. In 2026, Booster Ignition appeared September 25, followed by the five-track StarDisc EP on November 6 through Gud Vibrations. These releases demonstrate that the duo's heavier work continued alongside its melodic songwriting."
     }
   ],
   "timeline": [
@@ -82,6 +86,10 @@
     {
       "year": 2026,
       "event": "Booster Ignition with Nejvex is released on Gud Vibrations."
+    },
+    {
+      "year": 2026,
+      "event": "StarDisc EP released November 6 through Gud Vibrations."
     }
   ],
   "tracks": [
@@ -103,12 +111,13 @@
     {
       "track_id": "slander-love-again",
       "title": "Love Again",
-      "reason": "Featuring WAVZ; an early example of vocal heaven trap."
+      "reason": "Featuring WAVZ; an early example of vocal heaven trap.",
+      "url": "https://maddecent.bandcamp.com/track/love-again-feat-wavz"
     },
     {
       "track_id": "slander-booster-ignition",
       "title": "Booster Ignition",
-      "reason": "With Nejvex; a heavier counterpart to the melodic catalog and a documented mentorship collaboration."
+      "reason": "With Nejvex, released September 25, 2026; a heavier counterpart to the melodic catalog and a documented mentorship collaboration."
     }
   ],
   "related": [
@@ -153,13 +162,53 @@
     {
       "title": "Dance Music Northwest interview, 2015",
       "url": "https://www.dancemusicnw.com/5-questions-with-slander-a-lucky-favorite/"
+    },
+    {
+      "title": "Mad Decent: Nuclear Bonds, October 13, 2015",
+      "url": "https://maddecent.bandcamp.com/album/nuclear-bonds"
+    },
+    {
+      "title": "Mad Decent: Love Again, November 18, 2016",
+      "url": "https://maddecent.bandcamp.com/track/love-again-feat-wavz"
+    },
+    {
+      "title": "Thrive recording credits, September 22, 2022",
+      "url": "https://www.qobuz.com/us-en/album/thrive-slander/dyfr47y4x4rhc"
+    },
+    {
+      "title": "Apple Music artist catalog",
+      "url": "https://music.apple.com/us/artist/slander/1051421487"
+    },
+    {
+      "title": "StarDisc EP, November 6, 2026",
+      "url": "https://music.apple.com/us/album/stardisc-ep/6830842402"
+    },
+    {
+      "title": "Amazon Music recording catalog",
+      "url": "https://music.amazon.com/artists/B00HZW2U6S/slander"
     }
   ],
   "identifiers": {
     "tidal": "6406914",
-    "official": "https://slanderofficial.com/"
+    "official": "https://slanderofficial.com/",
+    "apple_music": "1051421487"
   },
-  "editorial_notes": "Sources differ on Andersen/Anderson spelling; use Andersen provisionally, as in the EDM.com interview and AllMusic member listing. Further label, event and track metadata audit needed. New interview evidence added; export withheld until final catalog and manuscript audit.",
+  "editorial_notes": "Catalog audit completed December 17, 2026. Childhood details and ISRCs remain unverified. Image permissions pending. Independent application import not tested.",
   "checked_at": "2026-12-17",
-  "export_eligible": false
+  "export_eligible": true,
+  "verification_records": [
+    {
+      "checked_at": "2026-12-17",
+      "status": "verified",
+      "scope": "Release dates, featured artists and album track listing",
+      "sources": [
+        "https://maddecent.bandcamp.com/album/nuclear-bonds",
+        "https://maddecent.bandcamp.com/track/love-again-feat-wavz",
+        "https://www.qobuz.com/us-en/album/thrive-slander/dyfr47y4x4rhc",
+        "https://music.apple.com/us/artist/slander/1051421487",
+        "https://music.apple.com/us/album/stardisc-ep/6830842402",
+        "https://music.amazon.com/artists/B00HZW2U6S/slander"
+      ]
+    }
+  ]
 }
