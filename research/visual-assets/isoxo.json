@@ -1,0 +1,14 @@
+{
+  "artist_id": "isoxo",
+  "checked": "2026-12-18",
+  "assets": [
+    {
+      "kind": "portrait",
+      "source": "https://www.insomniac.com/music/artists/isoxo/",
+      "rights": "pending",
+      "credit": "Photographer and owner not established",
+      "license": "No reuse permission established",
+      "fallback": "abstract"
+    }
+  ]
+}
