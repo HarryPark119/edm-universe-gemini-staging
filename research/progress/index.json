@@ -166,8 +166,11 @@
     {
       "artist_id": "nghtmre",
       "name": "NGHTMRE",
-      "status": "QUEUED",
-      "revision": 0
+      "status": "CORE_PROFILE_VERIFIED",
+      "revision": 1,
+      "draft": "research/drafts/nghtmre.json",
+      "assets": "research/visual-assets/nghtmre.json",
+      "updated_at": "2026-12-18"
     },
     {
       "artist_id": "skrillex",
