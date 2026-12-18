@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-18",
+  "status": "DEEP_DIVE_DRAFT",
+  "artist": "zeds-dead",
+  "deliverable": "research/artists/zeds-dead.md",
+  "commit": "050bdd996ff19d68e4d64e4c821217733fbc34e5",
+  "verified": true,
+  "app_ready_delta": 0,
+  "limitations": "Awards audit, remaining track credits, export validation and batch targets pending. No user action required.",
+  "next": "Complete Zeds Dead export and Subtronics manuscript."
+}
