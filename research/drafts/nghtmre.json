@@ -1,0 +1,126 @@
+{
+  "artist_id": "nghtmre",
+  "name": "NGHTMRE",
+  "language": "en-US",
+  "revision": 1,
+  "status": "CORE_PROFILE_VERIFIED",
+  "origin": "Raleigh, North Carolina, United States",
+  "aliases": [
+    "Tyler Marenyi",
+    "T-air"
+  ],
+  "genres": [
+    "trap",
+    "dubstep",
+    "bass music",
+    "house"
+  ],
+  "summary": "A producer who connects festival bass music with hip-hop and melodic electronic songwriting. His education in finance preceded formal production training in Los Angeles.",
+  "identifiers": {
+    "apple_music": "910641213"
+  },
+  "timeline": [
+    {
+      "year": 2013,
+      "event": "Graduated from Elon University and moved to Los Angeles for music production training."
+    },
+    {
+      "year": 2015,
+      "event": "Street gained exposure through Skrillex at Ultra; Mad Decent released the single."
+    },
+    {
+      "year": 2016,
+      "event": "Need You with Dillon Francis and the self-titled EP broadened his catalog."
+    },
+    {
+      "year": 2022,
+      "event": "Released debut album DRMVRSE on September 9 via LOWLY, with an accompanying audiovisual narrative."
+    },
+    {
+      "year": 2023,
+      "event": "Released collaborative Gigantic NGHTMRE EP with Big Gigantic."
+    },
+    {
+      "year": 2025,
+      "event": "Released sophomore album MINDFULL on August 29."
+    },
+    {
+      "year": 2026,
+      "event": "Released Inhale with Arcando featuring Mougleta on December 4."
+    }
+  ],
+  "tracks": [
+    {
+      "title": "Street",
+      "reason": "The breakthrough offers a concise introduction to his festival trap vocabulary."
+    },
+    {
+      "title": "Need You",
+      "reason": "A dance-floor alternative to his heavier bass material."
+    },
+    {
+      "title": "Fall Into Me",
+      "reason": "Shows his melodic collaboration with SLANDER and Dylan Matthew."
+    },
+    {
+      "title": "Cyanide",
+      "reason": "An entry point into the MINDFULL era, with Viperactive and JT Roach."
+    },
+    {
+      "title": "Inhale",
+      "reason": "A recent collaboration that extends the listening path beyond his early catalog."
+    }
+  ],
+  "related": [
+    "slander",
+    "skrillex",
+    "zeds-dead",
+    "rezz",
+    "knock2"
+  ],
+  "sources": [
+    {
+      "title": "Elon University alumni profile",
+      "url": "https://www.elon.edu/u/news/2016/11/14/not-your-typical-nghtmre/",
+      "published": "2016-11-14",
+      "checked": "2026-12-18"
+    },
+    {
+      "title": "AllMusic biography",
+      "url": "https://www.allmusic.com/artist/nghtmre-mn0003329883/biography",
+      "published": null,
+      "checked": "2026-12-18"
+    },
+    {
+      "title": "Monstercat artist profile",
+      "url": "https://www.monstercat.com/artist/nghtmre",
+      "published": null,
+      "checked": "2026-12-18"
+    },
+    {
+      "title": "Apple Music artist catalog",
+      "url": "https://music.apple.com/us/artist/nghtmre/910641213",
+      "published": null,
+      "checked": "2026-12-18"
+    },
+    {
+      "title": "Beatportal debut album coverage",
+      "url": "https://www.beatportal.com/articles/368114-nghtmre-unveils-debut-full-length-album-drmvrse",
+      "published": "2022-09-09",
+      "checked": "2026-12-18"
+    },
+    {
+      "title": "CULTR sophomore album coverage",
+      "url": "https://www.cultr.com/news/nghtmre-delivers-with-sophomore-lp-mindfull/",
+      "published": "2025-08-29",
+      "checked": "2026-12-18"
+    },
+    {
+      "title": "Dear Media interview summary",
+      "url": "https://dearmedia.com/nghtmre-interview/",
+      "published": "2026-09-07",
+      "checked": "2026-12-18"
+    }
+  ],
+  "editorial_notes": "T-air was an earlier SoundCloud name per the 2026 interview summary. Full childhood chronology, recording identifiers and current album deluxe release date remain to be checked. No numerical popularity ranking asserted."
+}
