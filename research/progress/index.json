@@ -104,11 +104,13 @@
     {
       "artist_id": "excision",
       "name": "Excision",
-      "status": "CORE_PROFILE_VERIFIED",
-      "revision": 1,
+      "status": "APP_READY",
+      "revision": 2,
       "updated_at": "2026-12-17",
       "draft": "research/drafts/excision.json",
-      "assets": "research/visual-assets/excision.json"
+      "assets": "research/visual-assets/excision.json",
+      "manuscript": "research/artists/excision.md",
+      "export": "research/exports/excision.json"
     },
     {
       "artist_id": "ray-volpe",
