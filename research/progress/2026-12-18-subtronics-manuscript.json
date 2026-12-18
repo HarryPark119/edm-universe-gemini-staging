@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-18",
+  "direction": "Expand beyond initial ten",
+  "counts": {
+    "APP_READY": 13,
+    "DEEP_DIVE_DRAFT": 2,
+    "DEEP_DIVE_VERIFIED": 0,
+    "CORE_PROFILE_VERIFIED": 0,
+    "QUEUED": 85
+  },
+  "new_core": 0,
+  "new_app_ready": 0,
+  "deliverables": [
+    {
+      "path": "research/artists/subtronics.md",
+      "commit": "7bfef3a942d9b8e0f27b657fd4587740723f178e",
+      "verified": true
+    },
+    {
+      "path": "research/progress/index.json",
+      "commit": "481d64f819499e325af6836227f4cf5775cc3dd3",
+      "verified": true
+    }
+  ],
+  "additional_evidence": {
+    "artist_id": "zeds-dead",
+    "claim": "Northern Lights nominated for Dance Recording of the Year in 2017",
+    "source": "https://junoawards.ca/wp-content/uploads/2017/02/2017JUNONominees.pdf#page=5",
+    "checked": "2026-12-18"
+  },
+  "limitations": "Batch targets not met. Structured draft reconciliation, rights review and export pending. No app branch or Space changes.",
+  "next": "Finish Zeds Dead export and reconcile Subtronics draft; research NGHTMRE.",
+  "user_action": "None"
+}
