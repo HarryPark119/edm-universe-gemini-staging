@@ -1,0 +1,30 @@
+{
+  "direction": "First ten verified exports",
+  "counts": {
+    "APP_READY": 8,
+    "CORE_PROFILE_VERIFIED": 4,
+    "QUEUED": 88
+  },
+  "app_ready_increase": 1,
+  "completed": [
+    {
+      "path": "research/artists/slander.md",
+      "commit": "5a64341b6fb99f6deb855a8c4868bbcc00a4b9f8"
+    },
+    {
+      "path": "research/drafts/slander.json",
+      "commit": "2043cb3fc5e86b16ca0091ba7c899fac6556ce91"
+    },
+    {
+      "path": "research/exports/slander.json",
+      "commit": "005771356f586972aa85c6b607a0abfe33e2c3ff"
+    },
+    {
+      "path": "research/progress/index.json",
+      "commit": "a66bcfdeaf22a1f28c5ceb559aa2baa9b76d6dde"
+    }
+  ],
+  "quality": "Recursive schema checks passed; independent import not tested. No new core profiles; batch target not met. Existing rights manifest retained; no image clearance claimed.",
+  "next": "SABAI and Excision",
+  "user_action_required": null
+}
