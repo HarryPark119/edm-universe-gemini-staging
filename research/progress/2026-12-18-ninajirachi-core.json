@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-18",
+  "direction": "Expand verified coverage while retaining existing export queue",
+  "counts": {
+    "APP_READY": 14,
+    "DEEP_DIVE_DRAFT": 4,
+    "CORE_PROFILE_VERIFIED": 5,
+    "QUEUED": 77,
+    "DEEP_DIVE_VERIFIED": 0
+  },
+  "delta": {
+    "core": 1,
+    "app_ready": 0,
+    "deep_dive": 0
+  },
+  "completed": [
+    {
+      "path": "research/drafts/ninajirachi.json",
+      "commit": "b81e1e09697f47172103f31503806f6c85e2b0cb"
+    },
+    {
+      "path": "research/visual-assets/ninajirachi.json",
+      "commit": "284a2a9ac82d56ff5a232018affaf539b79a71dc"
+    },
+    {
+      "path": "research/progress/index.json",
+      "commit": "0fdd91d9d5464873e7fc9823cbfeb500a66a0c58"
+    }
+  ],
+  "verification": "All three writes matched readback. Current index already had Zeds Dead APP_READY before this run.",
+  "limitations": "Batch targets not met; no new manuscript or export. Early career, awards and individual track credits require further research. No artwork permission established. Space mirror not updated.",
+  "next": "Reconcile Subtronics and NGHTMRE drafts; expand Calvin Harris profile.",
+  "user_action_required": false
+}
