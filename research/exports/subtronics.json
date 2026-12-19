@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "artists": [
+    {
+      "artist_id": "subtronics",
+      "revision": 3,
+      "language": "en-US",
+      "status": "APP_READY",
+      "name": "Subtronics",
+      "origin": "Philadelphia, Pennsylvania, United States",
+      "aliases": [
+        "Jesse Kardon"
+      ],
+      "genres": [
+        "Dubstep",
+        "Riddim",
+        "Bass Music"
+      ],
+      "summary": "Philadelphia producer Jesse Kardon builds intricate bass music around rhythmic surprises, conceptual albums and a community fostered through Cyclops Recordings.",
+      "deep_dive": [
+        {
+          "heading": "From rhythm to sound design",
+          "body": "Jesse Kardon grew up in Philadelphia, played drums as a child and began learning electronic production in high school. His percussion background offers a useful lens for his later music: silence and abrupt accents are as important as the timbre of the bass."
+        },
+        {
+          "heading": "An online scene",
+          "body": "In his SoundCloud interview, Kardon describes the quarternote community and his Now That's What I Call Riddim mixes as formative. Rather than relying on a conventional band circuit, he developed a vocabulary through online exchange. Cyclops Recordings, established in 2020, extended that network into a label through which he could champion other producers."
+        },
+        {
+          "heading": "Albums as imagined environments",
+          "body": "FRACTALS (2022) and TESSERACT (2024) turned his sound-design experiments into longer listening experiences. In a 2024 interview he identified Porter Robinson as an influence on his approach to imagined worlds. The geometry of his album titles functions as a creative metaphor. The 2025 FIBONACCI project widened the emotional range: the first installment arrived April 4, while Apple Music dates the complete album December 5 (Qobuz lists December 4). The contrast between Lock In and Infinity demonstrates how aggressive rhythmic construction and vocal melody coexist within that project."
+        },
+        {
+          "heading": "A community beyond recordings",
+          "body": "His six-night sold-out Shrine Auditorium run in December 2025 illustrates the scale of his US audience without establishing a national ranking. His 2026 Coachella debut extended that reach. The Cyclops identity links recordings, visual concepts and recurring live experiences. In the SoundCloud interview, he credits visual creative director Ray Elemento with helping develop the FIBONACCI visual language."
+        },
+        {
+          "heading": "Listening across the catalog",
+          "body": "The most revealing approach is to alternate between the physical impact of his collaborative bass records and the more reflective passages of his albums. The latter are not departures from sound design but a different use of it: texture can establish an atmosphere rather than merely punctuate a drop."
+        }
+      ],
+      "timeline": [
+        {
+          "year": 2020,
+          "event": "Cyclops Recordings established."
+        },
+        {
+          "year": 2022,
+          "event": "FRACTALS released."
+        },
+        {
+          "year": 2024,
+          "event": "TESSERACT released February 16."
+        },
+        {
+          "year": 2025,
+          "event": "FIBONACCI released in two installments; six sold-out Shrine dates."
+        },
+        {
+          "year": 2026,
+          "event": "Coachella debut."
+        }
+      ],
+      "tracks": [
+        {
+          "track_id": "subtronics-reality-distortion",
+          "title": "Reality Distortion",
+          "reason": "An intricate TESSERACT-era texture study."
+        },
+        {
+          "track_id": "subtronics-amnesia",
+          "title": "Amnesia",
+          "reason": "Compare its rhythmic construction with Reality Distortion."
+        },
+        {
+          "track_id": "subtronics-lock-in",
+          "title": "Lock In (with Wooli)",
+          "reason": "A forceful entry into the heavier FIBONACCI material."
+        },
+        {
+          "track_id": "subtronics-infinity",
+          "title": "Infinity (feat. Grabbitz)",
+          "reason": "A vocal-led contrast to the album's heavier passages."
+        },
+        {
+          "track_id": "subtronics-oblivion",
+          "title": "Oblivion",
+          "reason": "An entry into the more reflective side of the project."
+        }
+      ],
+      "related": [
+        "griz",
+        "zeds-dead",
+        "wooli",
+        "porter-robinson",
+        "illenium"
+      ],
+      "sources": [
+        {
+          "title": "GRAMMY Museum biography",
+          "url": "https://grammymuseum.org/event/a-conversation-with-subtronics-2/"
+        },
+        {
+          "title": "SoundCloud artist interview",
+          "url": "https://soundcloud.com/stories/post/sound-advice-subtronics/"
+        },
+        {
+          "title": "FRACTALS review",
+          "url": "https://edm.com/music-releases/subtronics-fractals-debut-album-review/"
+        },
+        {
+          "title": "TESSERACT interview",
+          "url": "https://edm.com/music-releases/subtronics-interview-new-album-tesseract/"
+        },
+        {
+          "title": "TESSERACT release",
+          "url": "https://music.apple.com/us/album/tesseract/1727874942"
+        },
+        {
+          "title": "FIBONACCI announcement",
+          "url": "https://edm.com/news/subtronics-announces-third-album-fibonacci-pt-2-infinity/"
+        },
+        {
+          "title": "FIBONACCI release",
+          "url": "https://music.apple.com/us/album/fibonacci/1850610250"
+        },
+        {
+          "title": "FIBONACCI credits",
+          "url": "https://www.qobuz.com/us-en/album/fibonacci-subtronics/p41e9j5q1871t"
+        },
+        {
+          "title": "Coachella interview",
+          "url": "https://www.b-sides.tv/video-interview-subtronics-talks-anxiety-before-performing-at-coachella-2026/"
+        },
+        {
+          "title": "Tour reporting",
+          "url": "https://news.pollstar.com/2025/10/15/subtronics-announces-fibonacci-north-american-tour/"
+        }
+      ],
+      "verification_records": [
+        {
+          "checked": "2026-12-18",
+          "note": "Release dates differ by distributor; Apple Music December 5 and Qobuz December 4. External ISRCs not verified; internal stable track IDs used."
+        }
+      ]
+    }
+  ]
+}
