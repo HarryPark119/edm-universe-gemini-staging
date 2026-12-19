@@ -33,3 +33,22 @@ In June 2023 GRiZ announced an open-ended touring break beginning that October, 
 - Official artist channel: https://www.youtube.com/channel/UCkEsnx-qZuVMwRJrH-GXmVg
 
 Editorial draft; not APP_READY.
+
+## Editorial supplement — December 19, 2026
+
+### The roots of future funk
+
+In a June 2026 interview with Katie Bain, GRiZ traced his musical vocabulary to hip-hop, glitch-hop and IDM alongside the soul records familiar from his parents' listening. He identified Pretty Lights and Skrillex as reference points for a sound that combines groove with aggressive bass. This is a useful way to hear his catalog: the rhythmic pocket is as important as the impact of the drop. Local reporting places his formative DJ performances in East Lansing while attending Michigan State University.
+
+### Rebuilding a career around community
+
+The March 2025 GEMiNI EP marked a recording comeback before the October Seven Stars festival. Management describes the inaugural Virginia gathering as attracting more than 22,000 fans. In his June 2026 interview, GRiZ explained that time away allowed him to write without immediate performance deadlines and develop a life outside his professional identity. Future Funk Volume 1, released June 5, 2026, consolidated his approach to funk and bass into a more deliberately unified album statement.
+
+### Seven Stars and accountability
+
+The festival's second edition took place in October 2026. On October 29, GRiZ announced a pause for the festival and a search for a different site after learning of the former plantation history of Oak Ridge Farm. Reporting the following day documented his public apology and account that members of his team had previously known about the history. This is a reported account, not an independent determination of individual responsibility. The festival pause is distinct from his earlier personal touring hiatus. No return date is established by that report.
+
+- Katie Bain interview, June 4, 2026 (syndicated Billboard): https://979wvok.com/2026/06/04/so-what-was-griz-doing-during-all-that-time-off-i-just-needed-to-figure-out-who-i-am-to-me/
+- Beatportal, March 26, 2025: https://www.beatportal.com/articles/880761-griz-returns-from-hiatus-gemini-ep
+- EDM.com, October 30, 2026: https://edm.com/news/griz-announces-seven-stars-festival-hiatus/
+- WDIV, March 12, 2025: https://www.clickondetroit.com/news/local/2025/03/12/local-michigan-dj-griz-teases-his-return-to-music/
