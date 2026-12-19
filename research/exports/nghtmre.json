@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "artists": [
+    {
+      "artist_id": "nghtmre",
+      "revision": 4,
+      "language": "en-US",
+      "status": "APP_READY",
+      "name": "NGHTMRE",
+      "origin": "Raleigh, North Carolina, United States",
+      "aliases": [
+        "Tyler Marenyi",
+        "T-air"
+      ],
+      "genres": [
+        "trap",
+        "dubstep",
+        "bass music",
+        "house"
+      ],
+      "summary": "A producer who connects festival bass music with hip-hop and melodic electronic songwriting. His education in finance preceded formal production training in Los Angeles.",
+      "deep_dive": [
+        {
+          "heading": "Learning two professions",
+          "body": "Tyler Marenyi grew up in Raleigh, North Carolina, and graduated from Elon University in 2013. His finance education preceded his move into music production in Los Angeles. The university's 2016 alumni profile documents the transition from business student to touring electronic musician. At ICON, he met SLANDER, a relationship that would extend beyond recording into label ownership."
+        },
+        {
+          "heading": "The breakthrough",
+          "body": "Early online remixes allowed Marenyi to experiment with trap and house before his own productions reached a wider audience. In 2015 Skrillex played the unreleased Street at Ultra, and Mad Decent subsequently issued the recording. The track is an instructive example of how a DJ's public support could accelerate the circulation of a new producer's work. Its sparse rhythmic framework makes the bass accents particularly prominent."
+        },
+        {
+          "heading": "Beyond one genre",
+          "body": "Need You with Dillon Francis in 2016 and Save Yourself with The Chainsmokers in 2018 illustrate different routes into mainstream dance music. Bang with Shaquille O'Neal and Lil Jon in 2019 expanded his rap collaborations. Rather than treating trap and dubstep as fixed boundaries, his catalog makes rhythmic production a common language between singers, rappers and electronic producers."
+        },
+        {
+          "heading": "Building an institution",
+          "body": "Gud Vibrations, co-founded with SLANDER, transformed a creative partnership into a platform for releases and live events. In a December 2018 interview Marenyi discussed his ambitions in hip-hop and the experience of touring as an introvert. This provides a more grounded account of his public persona than speculation about his private life."
+        },
+        {
+          "heading": "Albums and performance",
+          "body": "DRMVRSE arrived in 2022 as his first studio album. Its audiovisual concept was developed further through the 2023 deluxe edition and accompanying documentary. The same year brought the Gigantic NGHTMRE EP with Big Gigantic, an example of how his collaborative projects can operate alongside solo album cycles. His historical appearances at Coachella, Bonnaroo and Electric Forest establish a substantial American live footprint without implying a numerical popularity ranking."
+        },
+        {
+          "heading": "A second album",
+          "body": "In an August 22, 2025 interview Marenyi explained the double meaning behind MINDFULL: the tension between being attentive to one's well-being and being mentally overloaded. The title offers an interpretive framework for the album rather than a diagnosis or a claim about every track. The album was released August 29, 2025 through Gud Vibrations under exclusive license to BMG."
+        },
+        {
+          "heading": "Peer networks and the album format",
+          "body": "Marenyi's college experiments included GarageBand and a small-label opportunity while studying in Florence. Snails helped circulate Street to Skrillex. The 13-track DRMVRSE album includes collaborations with Virtual Riot, Zeds Dead and SLANDER; the 14-track MINDFULL includes Blanke and Viperactive. These records show how he uses collaborations to connect distinct production communities rather than limiting his identity to festival trap."
+        },
+        {
+          "heading": "Recent recordings",
+          "body": "Inhale with Arcando and Mougleta arrived December 4, 2026 on Monstercat. The label also lists STFU, a collaboration involving T-Pain, DJ Diesel, San Holo, NGHTMRE, Kompany, Samplifire and Ivory; Beatport dates it December 18, 2026. These releases document continued cross-genre activity without implying a popularity ranking."
+        }
+      ],
+      "timeline": [
+        {
+          "year": 2013,
+          "event": "Graduated from Elon University and moved to Los Angeles for music production training."
+        },
+        {
+          "year": 2015,
+          "event": "Street gained exposure through Skrillex at Ultra; Mad Decent released the single."
+        },
+        {
+          "year": 2016,
+          "event": "Need You with Dillon Francis and the self-titled EP broadened his catalog."
+        },
+        {
+          "year": 2022,
+          "event": "Released debut album DRMVRSE on September 9 via LOWLY, with an accompanying audiovisual narrative."
+        },
+        {
+          "year": 2023,
+          "event": "Released collaborative Gigantic NGHTMRE EP with Big Gigantic."
+        },
+        {
+          "year": 2025,
+          "event": "Released sophomore album MINDFULL on August 29."
+        },
+        {
+          "year": 2026,
+          "event": "Released Inhale with Arcando featuring Mougleta on December 4."
+        },
+        {
+          "year": 2026,
+          "event": "Monstercat catalog and Beatport list the multi-artist single STFU on December 18."
+        }
+      ],
+      "tracks": [
+        {
+          "title": "Street",
+          "reason": "The breakthrough offers a concise introduction to his festival trap vocabulary.",
+          "track_id": "nghtmre-street"
+        },
+        {
+          "title": "Need You",
+          "reason": "A dance-floor alternative to his heavier bass material.",
+          "track_id": "nghtmre-need-you"
+        },
+        {
+          "title": "Fall Into Me",
+          "reason": "Shows his melodic collaboration with SLANDER and Dylan Matthew.",
+          "track_id": "nghtmre-fall-into-me",
+          "url": "https://music.apple.com/us/song/1644435422"
+        },
+        {
+          "title": "Cyanide",
+          "reason": "An entry point into the MINDFULL era, with Viperactive and JT Roach.",
+          "track_id": "nghtmre-cyanide",
+          "url": "https://music.apple.com/us/song/1831818172"
+        },
+        {
+          "title": "Inhale",
+          "reason": "A recent collaboration that extends the listening path beyond his early catalog.",
+          "track_id": "nghtmre-inhale",
+          "url": "https://monstercatmedia.bandcamp.com/track/inhale"
+        }
+      ],
+      "related": [
+        "slander",
+        "skrillex",
+        "zeds-dead",
+        "rezz",
+        "knock2"
+      ],
+      "sources": [
+        {
+          "title": "Elon University alumni profile",
+          "url": "https://www.elon.edu/u/news/2016/11/14/not-your-typical-nghtmre/"
+        },
+        {
+          "title": "AllMusic biography",
+          "url": "https://www.allmusic.com/artist/nghtmre-mn0003329883/biography"
+        },
+        {
+          "title": "Monstercat artist profile",
+          "url": "https://www.monstercat.com/artist/nghtmre"
+        },
+        {
+          "title": "Apple Music artist catalog",
+          "url": "https://music.apple.com/us/artist/nghtmre/910641213"
+        },
+        {
+          "title": "Beatportal debut album coverage",
+          "url": "https://www.beatportal.com/articles/368114-nghtmre-unveils-debut-full-length-album-drmvrse"
+        },
+        {
+          "title": "CULTR sophomore album coverage",
+          "url": "https://www.cultr.com/news/nghtmre-delivers-with-sophomore-lp-mindfull/"
+        },
+        {
+          "title": "Dear Media interview summary",
+          "url": "https://dearmedia.com/nghtmre-interview/"
+        },
+        {
+          "title": "Elon News Network interview",
+          "url": "https://www.elonnewsnetwork.com/article/2015/06/elon-graduate-signed-to-lollapalooza-taking-edm-by-storm"
+        },
+        {
+          "title": "MINDFULL catalog",
+          "url": "https://music.apple.com/us/album/mindfull/1831818160"
+        },
+        {
+          "title": "MINDFULL independent coverage",
+          "url": "https://edm.com/music-releases/nghtmre-new-album-mindfull/"
+        },
+        {
+          "title": "Inhale catalog",
+          "url": "https://music.apple.com/us/album/inhale-single/6834563853"
+        },
+        {
+          "title": "Monstercat Bandcamp release",
+          "url": "https://monstercatmedia.bandcamp.com/track/inhale"
+        },
+        {
+          "title": "Qobuz DRMVRSE recording credits",
+          "url": "https://www.qobuz.com/no-en/album/drmvrse-nghtmre/iktvnn06xvals"
+        },
+        {
+          "title": "Official MINDFULL release landing page",
+          "url": "https://nghtmre.lnk.to/mindfull"
+        },
+        {
+          "title": "Beatport NGHTMRE catalog",
+          "url": "https://www.beatport.com/artist/nghtmre/429368/tracks?page=1&per_page=150"
+        }
+      ],
+      "verification_records": [
+        {
+          "checked": "2026-12-19",
+          "scope": "Catalog, recording credits and editorial review; external ISRCs not verified."
+        }
+      ]
+    }
+  ]
+}
