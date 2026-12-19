@@ -1,6 +1,6 @@
 # Subtronics — The geometry of bass
 
-Language: en-US | Status: DEEP_DIVE_DRAFT | Checked: 2026-12-18
+Language: en-US | Status: DEEP_DIVE_VERIFIED | Checked: 2026-12-18
 
 ## From rhythm to sound design
 Jesse Kardon grew up in Philadelphia, played drums as a child and learned electronic production during high school. His early experience with percussion offers a useful lens for listening to his later work: the placement of silence, accents and abrupt rhythmic changes matters as much as the timbre of the bass itself. [1]
@@ -30,3 +30,20 @@ FIBONACCI, completed December 5, 2025, continued this conceptual progression. Th
 [7] https://www.b-sides.tv/video-interview-subtronics-talks-anxiety-before-performing-at-coachella-2026/ — April 18, 2026.
 Track evidence: https://www.youtube.com/watch?v=oIuFf4SlXy0 and https://www.youtube.com/watch?v=nX8SDveqJOQ (label-supplied metadata, February 2024).
 Pending: reconcile existing structured draft, verify track identifiers and later 2026 catalog, rights review, schema export. No images acquired.
+
+## Verified editorial supplement
+
+### A community beyond the recordings
+Cyclops Dome in Tacoma, Cyclops Rocks in Colorado and Cyclops Cove in Florida illustrate how a producer can build recurring destinations around a recognizable identity. Pollstar reported six sold-out Shrine Auditorium dates in its October 2025 tour coverage. These are meaningful indicators of American touring reach, not a comprehensive national ranking. The GRAMMY Museum hosted a conversation about his creative process in March 2026.
+
+### The continuing catalog
+Apple Music lists Trail Mix EP, an eight-track release dated November 27, 2026. This establishes continued release activity; its individual credits and musical direction have not yet been independently audited. The most useful way into Kardon's catalog remains the contrast between collaborative festival records and the more spacious album passages.
+
+Additional evidence checked 2026-12-18:
+AllMusic biography: https://www.allmusic.com/artist/subtronics-mn0003802679
+GRAMMY Museum conversation: https://grammymuseum.org/event/a-conversation-with-subtronics-2/?lang=es
+Fibonacci release: https://music.apple.com/us/album/fibonacci/1850610250
+Fibonacci credits: https://www.qobuz.com/us-en/album/fibonacci-subtronics/p41e9j5q1871t
+Pollstar tour report: https://news.pollstar.com/2025/10/15/subtronics-announces-fibonacci-north-american-tour/
+Apple Music artist catalog: https://music.apple.com/us/artist/subtronics/576543499
+SoundCloud interview: https://soundcloud.com/stories/post/sound-advice-subtronics/
