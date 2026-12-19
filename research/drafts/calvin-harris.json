@@ -1,8 +1,8 @@
 {
   "artist_id": "calvin-harris",
-  "revision": 1,
+  "revision": 2,
   "language": "en-US",
-  "status": "CORE_PROFILE_VERIFIED",
+  "status": "DEEP_DIVE_DRAFT",
   "name": "Calvin Harris",
   "origin": "Dumfries, Scotland, United Kingdom",
   "aliases": [
@@ -113,6 +113,16 @@
       "title": "Official artist channel",
       "url": "https://www.youtube.com/channel/UCIjYyZxkFucP_W-tmXg_9Ow",
       "checked_at": "2026-12-18"
+    },
+    {
+      "title": "Sony Music artist biography",
+      "url": "https://www.sonymusic.co.uk/artist/calvin-harris/",
+      "checked_at": "2026-12-18"
+    },
+    {
+      "title": "Sony Music Canada release announcement, August 5, 2022",
+      "url": "https://www.sonymusic.ca/press_release/calvin-harris-releases-new-album",
+      "checked_at": "2026-12-18"
     }
   ],
   "verification_records": [
@@ -131,9 +141,31 @@
     "youtube": "UCIjYyZxkFucP_W-tmXg_9Ow"
   },
   "gaps": [
-    "Full early career interview research",
-    "US chart and historical festival evidence",
-    "Recording identifiers",
-    "Long-form editorial verification"
+    "Independent US chart and historical festival evidence",
+    "Full recording credits and identifiers",
+    "Early career interview corroboration",
+    "Final editorial and schema validation"
+  ],
+  "deep_dive": [
+    {
+      "heading": "From Dumfries to the dance floor",
+      "body": "Adam Richard Wiles began making electronic music in Scotland before his international career. His early computer-based production and online distribution offer a contrast to the later arena-scale enterprise. I Created Disco (2007) and Ready for the Weekend (2009) feature Harris as a singer as well as a producer. The clipped vocal delivery and deliberately synthetic textures of his debut make it a useful document of an era when bedroom electronic production could become pop without disguising its origins."
+    },
+    {
+      "heading": "The producer becomes the headline act",
+      "body": "Around 2010 Harris moved away from fronting a live band and toward DJ performances and collaborations. Rihanna's We Found Love (2011) became a US crossover landmark. The Recording Academy credits both artists for the music video's 2013 Grammy win. On 18 Months (2012), Harris built a coherent album around different singers rather than a single vocal persona. Sweet Nothing with Florence Welch illustrates how a distinctive voice can remain central even when the arrangement is designed for a large dance floor. Motion (2014) extended this approach."
+    },
+    {
+      "heading": "A different kind of summer record",
+      "body": "Funk Wav Bounces Vol. 1 (2017) shifted the emphasis from dramatic build-ups toward groove, bass lines and vocal interplay. Slide, featuring Frank Ocean and Migos, is a particularly clear example. The second volume arrived August 5, 2022, through Columbia, with a broad roster of collaborators. These records are not simply quieter versions of his festival music: their rhythmic architecture leaves room for singers and rappers to shape the foreground."
+    },
+    {
+      "heading": "Returning to club vocabulary",
+      "body": "One Kiss with Dua Lipa (2018) demonstrates how repetition and a restrained house arrangement can support a memorable pop chorus. Later collaborations with Ellie Goulding revisited faster dance idioms. Miracle received a 2024 Grammy nomination, and the 2024 compilation 96 Months collects material from this later period. His Love Regenerator alias offers another route into club-oriented work."
+    },
+    {
+      "heading": "Live identity and continuing work",
+      "body": "A Coachella headline appearance and a Las Vegas residency are evidence of his historical US market presence, rather than a basis for a current popularity ranking. Sony's artist biography lists Blessings with Clementine Douglas, Ocean with Jessie Reyez and Release the Pressure with Kasabian among his more recent collaborations. Apple Music lists a July 10, 2026 remix of Satisfy. The recurring pattern is an ability to move between pop and club contexts without requiring a single fixed sonic identity. His influence is best understood through this producer-led model rather than an unsupported claim that he invented dance-pop."
+    }
   ]
 }
