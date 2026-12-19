@@ -158,11 +158,12 @@
     {
       "artist_id": "subtronics",
       "name": "Subtronics",
-      "status": "DEEP_DIVE_DRAFT",
-      "revision": 2,
+      "status": "APP_READY",
+      "revision": 3,
       "draft": "research/drafts/subtronics.json",
       "updated_at": "2026-12-18",
-      "manuscript": "research/artists/subtronics.md"
+      "manuscript": "research/artists/subtronics.md",
+      "export": "research/exports/subtronics.json"
     },
     {
       "artist_id": "nghtmre",
