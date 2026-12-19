@@ -42,3 +42,22 @@ Released July 26, 2024 through Mom + Pop, SMILE! :D examines the tension between
 - NME interview, 2024-07-30 — https://www.nme.com/features/music-interviews/porter-robinson-smile-interview-3779178 (checked 2026-12-18)
 - Live Nation tour biography — https://www.livenation.asia/porterrobinson (checked 2026-12-18)
 - Apple Music artist catalog — https://music.apple.com/us/artist/porter-robinson/282330711 (checked 2026-12-18)
+
+## Editorial supplement — December 19, 2026
+
+### The internet as a musical hometown
+
+In a September 2020 British GQ interview, Robinson traced his early production experiments to age twelve and the rhythm game Dance Dance Revolution. His 2026 Rolling Stone Philippines interview adds an important distinction: online games and communities mattered more to the imaginative setting of Worlds than his geographic surroundings. The record can therefore be heard as an attempt to turn the emotional significance of digital places into music, rather than simply as a collection of festival melodies.
+
+### Virtual Self as a parallel creative language
+
+In his February 2018 FADER interview, Robinson explained that work on Virtual Self began in 2015, well before its public debut in November 2017. His reference points included Japanese game music and internet-distributed dance recordings, as well as trance, jungle and hardcore. The project reconstructed an imagined turn-of-the-century rave culture from the perspective of someone who had encountered much of it through a computer. Its separation from his main name allowed him to explore a more accelerated rhythmic vocabulary without presenting it as a sequel to Worlds.
+
+### Songwriting and the changing role of the audience
+
+The contrast between Nurture and SMILE! :D is not simply acoustic versus electronic. In his July 2024 NME interview Robinson discussed the complicated obligations that accompany intense fandom. His Tape Notes production discussion of Cheerleader, Russian Roulette and Is There Really No Happiness? offers a complementary view of the craft behind the album, including guitar and synthesizer choices. The 2026 Rolling Stone Philippines interview connects these two albums to different communities and experiences: everyday physical life on one hand, internet culture on the other. Editorially, the recurring thread is his willingness to reconsider what a Porter Robinson record is supposed to accomplish.
+
+- British GQ interview, 2020-09-05 — https://www.gq-magazine.co.uk/culture/article/porter-robinson-interview-2020 (checked 2026-12-19)
+- The FADER interview, 2018-02-28 — https://www.thefader.com/2018/02/28/porter-robinson-virtual-self-interview (checked 2026-12-19)
+- Tape Notes production interview — https://tapenotes.co.uk/project/tn153-porter-robinson (checked 2026-12-19)
+- Rolling Stone Philippines interview, 2026 — https://rollingstonephilippines.com/music/porter-robinson-child-of-the-internet/ (checked 2026-12-19)
