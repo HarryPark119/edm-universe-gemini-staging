@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-19",
+  "direction": "NGHTMRE editorial reconciliation",
+  "counts": {
+    "APP_READY": 15,
+    "DEEP_DIVE_DRAFT": 4,
+    "CORE_PROFILE_VERIFIED": 5,
+    "QUEUED": 76
+  },
+  "new_core_profiles": 0,
+  "new_app_ready": 0,
+  "writes": [
+    {
+      "path": "research/artists/nghtmre.md",
+      "commit": "639c77e411c0328bab98c0c5cc57b50f19055f98",
+      "verified": true
+    },
+    {
+      "path": "research/drafts/nghtmre.json",
+      "commit": "f1251bb516f1fc3f647777969bc3975417deba5b",
+      "verified": true
+    },
+    {
+      "path": "research/progress/index.json",
+      "commit": "980732b905f673859dfde973abf8297a98e5e32d",
+      "verified": true
+    }
+  ],
+  "limitations": "Batch targets not met; export review, external identifiers and visual rights remain pending. Space mirror not updated.",
+  "next": "Validate NGHTMRE export and continue priority drafts.",
+  "user_action_required": null
+}
