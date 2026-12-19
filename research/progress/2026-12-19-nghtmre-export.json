@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-19",
+  "direction": "Priority artist export",
+  "counts": {
+    "APP_READY": 16,
+    "CORE_PROFILE_VERIFIED": 5,
+    "DEEP_DIVE_DRAFT": 3,
+    "QUEUED": 76
+  },
+  "total": 100,
+  "app_ready_delta": 1,
+  "new_core": 0,
+  "completed": [
+    {
+      "path": "research/exports/nghtmre.json",
+      "commit": "c3a0ce31818bab1c83e35087f9de21515776457f"
+    },
+    {
+      "path": "research/drafts/nghtmre.json",
+      "commit": "08934b739fadd31874169d06f3cdf5df4c26f181"
+    },
+    {
+      "path": "research/artists/nghtmre.md",
+      "commit": "0e40191330c6338ba6c2732bc736ef520e29610a"
+    },
+    {
+      "path": "research/progress/index.json",
+      "commit": "c71cec6a6878060c1ae31690e660dbc768bdec6a"
+    }
+  ],
+  "limitations": "One export; batch targets not met. Structural schema check, not application import test. ISRC and visual permissions pending. Space mirror not updated.",
+  "next": "GRiZ and Porter Robinson editorial reconciliation",
+  "user_action": "None"
+}
