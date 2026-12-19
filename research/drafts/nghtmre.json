@@ -2,8 +2,8 @@
   "artist_id": "nghtmre",
   "name": "NGHTMRE",
   "language": "en-US",
-  "revision": 3,
-  "status": "DEEP_DIVE_DRAFT",
+  "revision": 4,
+  "status": "APP_READY",
   "origin": "Raleigh, North Carolina, United States",
   "aliases": [
     "Tyler Marenyi",
@@ -47,6 +47,10 @@
     {
       "year": 2026,
       "event": "Released Inhale with Arcando featuring Mougleta on December 4."
+    },
+    {
+      "year": 2026,
+      "event": "Monstercat catalog and Beatport list the multi-artist single STFU on December 18."
     }
   ],
   "tracks": [
@@ -150,7 +154,25 @@
       "url": "https://monstercatmedia.bandcamp.com/track/inhale",
       "published": "2026-12-04",
       "checked": "2026-12-19"
+    },
+    {
+      "title": "Qobuz DRMVRSE recording credits",
+      "url": "https://www.qobuz.com/no-en/album/drmvrse-nghtmre/iktvnn06xvals",
+      "checked": "2026-12-19",
+      "published": null
+    },
+    {
+      "title": "Official MINDFULL release landing page",
+      "url": "https://nghtmre.lnk.to/mindfull",
+      "checked": "2026-12-19",
+      "published": null
+    },
+    {
+      "title": "Beatport NGHTMRE catalog",
+      "url": "https://www.beatport.com/artist/nghtmre/429368/tracks?page=1&per_page=150",
+      "checked": "2026-12-19",
+      "published": null
     }
   ],
-  "editorial_notes": "T-air was an earlier SoundCloud name per the 2026 interview summary. Full childhood chronology, recording identifiers and current album deluxe release date remain to be checked. No numerical popularity ranking asserted. December 19: MINDFULL and Inhale dates independently confirmed; manuscript supplemented with college and peer-network evidence. Export review remains pending."
+  "editorial_notes": "T-air was an earlier SoundCloud name per the 2026 interview summary. Full childhood chronology, recording identifiers and current album deluxe release date remain to be checked. No numerical popularity ranking asserted. December 19: MINDFULL and Inhale dates independently confirmed; manuscript supplemented with college and peer-network evidence. Export review remains pending. Export validated against current schema; ISRCs and image permissions remain pending."
 }
