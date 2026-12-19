@@ -24,7 +24,7 @@ Second Sky began in 2019, followed by online Secret Sky editions in 2020 and 202
 
 ## Smile and the audience relationship
 
-Released July 26, 2024 through Mom + Pop, SMILE! :D examines the tension between public attention and private identity. Cheerleader uses pop-rock urgency to make that tension audible. Rather than treating fandom as uniformly positive or negative, the album explores the unstable relationship between the performer and the people who invest emotionally in his work. Apple Music lists SMILE! :D plus+ on November 6, 2026; its expanded track credits still require independent checking.
+Released July 26, 2024 through Mom + Pop, SMILE! :D examines the tension between public attention and private identity. Cheerleader uses pop-rock urgency to make that tension audible. Rather than treating fandom as uniformly positive or negative, the album explores the unstable relationship between the performer and the people who invest emotionally in his work. The 2026 remix collection extends this experiment through other artists' interpretations.
 
 ## Listening guide
 
@@ -61,3 +61,16 @@ The contrast between Nurture and SMILE! :D is not simply acoustic versus electro
 - The FADER interview, 2018-02-28 — https://www.thefader.com/2018/02/28/porter-robinson-virtual-self-interview (checked 2026-12-19)
 - Tape Notes production interview — https://tapenotes.co.uk/project/tn153-porter-robinson (checked 2026-12-19)
 - Rolling Stone Philippines interview, 2026 — https://rollingstonephilippines.com/music/porter-robinson-child-of-the-internet/ (checked 2026-12-19)
+
+## The songs become shared material
+
+The November 6, 2026 release of SMILE! :D plus+ is a separate sixteen-track reinterpretation collection, not simply the original album with bonus songs. Sony Music Japan identifies contributions from G Jones, Nitepunk, Ninajirachi and underscores, among others, alongside a Galileo Galilei cover and a Hatsune Miku collaboration with Jamie Paige. The project makes the songs a meeting point between electronic subcultures: a pop composition can survive radical changes in rhythm, texture and vocal identity. It also reconnects Robinson's current songwriting with the collaborative internet culture that informed his earliest work. This is an editorial interpretation, not a claim about his private intentions.
+
+Recording evidence checked December 19, 2026: Sad Machine (2014), Look at the Sky (2021) and Cheerleader (2024) credit Robinson as producer and songwriter; Shelter is a joint Madeon release dated August 12, 2016. Language is confirmed in the Apple artist catalog as a 2012 single. External ISRCs remain unresolved.
+
+- Sony Music Japan release announcement, 2026-11-06 — https://www.sonymusic.co.jp/artist/porterrobinson/info/588326
+- Apple Music remix album — https://music.apple.com/us/album/smile-d-plus/6828383740
+- Worlds recording credits — https://www.qobuz.com/us-en/album/worlds-porter-robinson/0060253770732
+- Shelter single — https://music.apple.com/us/album/shelter-single/6800831451
+- Nurture recording credits — https://www.qobuz.com/us-en/album/nurture-porter-robinson/oz1f6jozdu8da
+- Cheerleader recording credits — https://www.qobuz.com/us-en/album/cheerleader-porter-robinson/o7zcl7ldb6dkc
