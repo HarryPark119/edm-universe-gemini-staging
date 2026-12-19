@@ -238,10 +238,10 @@
       "artist_id": "calvin-harris",
       "name": "Calvin Harris",
       "status": "DEEP_DIVE_DRAFT",
-      "revision": 2,
+      "revision": 3,
       "draft": "research/drafts/calvin-harris.json",
       "assets": "research/visual-assets/calvin-harris.json",
-      "updated_at": "2026-12-18",
+      "updated_at": "2026-12-19",
       "manuscript": "research/artists/calvin-harris.md"
     },
     {
