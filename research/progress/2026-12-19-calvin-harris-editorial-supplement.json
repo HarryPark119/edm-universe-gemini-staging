@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-19",
+  "direction": "Calvin Harris editorial reconciliation",
+  "counts": {
+    "APP_READY": 18,
+    "CORE_PROFILE_VERIFIED": 5,
+    "DEEP_DIVE_DRAFT": 1,
+    "QUEUED": 76
+  },
+  "new_core": 0,
+  "new_app_ready": 0,
+  "commits": [
+    {
+      "path": "research/artists/calvin-harris.md",
+      "commit": "b5d9d52731a58070f5fb1f8ffabec42ae652d609",
+      "verified": true
+    },
+    {
+      "path": "research/drafts/calvin-harris.json",
+      "commit": "5efc2d7dcaa738d92ab7a52f9412c49156fa30e7",
+      "verified": true
+    },
+    {
+      "path": "research/progress/index.json",
+      "commit": "d7ce846ed5225cb56d15335e5c0a3b3962ecdb62",
+      "verified": true
+    }
+  ],
+  "limitations": [
+    "Recording credits and final export validation pending",
+    "Batch targets not met",
+    "Optional Space mirror not updated"
+  ],
+  "next": "Verify recording credits and prepare export; continue priority core profiles",
+  "user_action": "None"
+}
