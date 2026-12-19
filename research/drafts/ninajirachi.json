@@ -1,0 +1,68 @@
+{
+  "artist_id": "ninajirachi",
+  "language": "en-US",
+  "status": "CORE_PROFILE_VERIFIED",
+  "name": "Ninajirachi",
+  "origin": "Central Coast, Australia",
+  "aliases": [
+    "Nina Wilson"
+  ],
+  "genres": [
+    "electro",
+    "dance-pop",
+    "trance",
+    "electronic"
+  ],
+  "summary": "Ninajirachi treats the computer as a musical instrument and a subject of songwriting. Her 2025 debut connects childhood digital experiences with contemporary club production; its 2026 remix companion opens that personal vocabulary to other producers.",
+  "timeline": [
+    {
+      "year": 2025,
+      "event": "I Love My Computer released August 8 via NLV Records."
+    },
+    {
+      "year": 2026,
+      "event": "Remix companion released November 25, including Madeon and Dylan Brady interpretations."
+    }
+  ],
+  "tracks": [
+    {
+      "title": "iPod Touch",
+      "reason": "A melodic entry point into her digital nostalgia."
+    },
+    {
+      "title": "CSIRAC",
+      "reason": "A club-oriented contrast to the pop material."
+    },
+    {
+      "title": "Infohazard",
+      "reason": "Explore the trance side of her production."
+    },
+    {
+      "title": "Battery Death",
+      "reason": "Hear the emotional dimension of the album."
+    },
+    {
+      "title": "iPod Touch (Madeon Remix)",
+      "reason": "Compare how another producer reframes the original."
+    }
+  ],
+  "official_url": "https://www.ninajirachi.com/",
+  "sources": [
+    {
+      "url": "https://music.apple.com/us/album/i-love-my-computer/1824602984",
+      "checked": "2026-12-18"
+    },
+    {
+      "url": "https://nlvrecords.com/ninajirachi-re-codes-debut-album/",
+      "checked": "2026-12-18"
+    },
+    {
+      "url": "https://nlvrecords.com/ninajirachi-i-love-my-computer/",
+      "checked": "2026-12-18"
+    },
+    {
+      "url": "https://ninajirachi.bandcamp.com/album/i-love-my-computer?action=embed",
+      "checked": "2026-12-18"
+    }
+  ]
+}
