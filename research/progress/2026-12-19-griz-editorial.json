@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-19",
+  "direction": "GRiZ editorial reconciliation",
+  "counts": {
+    "APP_READY": 16,
+    "CORE_PROFILE_VERIFIED": 5,
+    "DEEP_DIVE_DRAFT": 3,
+    "QUEUED": 76
+  },
+  "new_app_ready": 0,
+  "manuscript_verified": true,
+  "draft_verified": true,
+  "sources": [
+    {
+      "title": "Katie Bain interview, June 4, 2026 (syndicated Billboard)",
+      "url": "https://979wvok.com/2026/06/04/so-what-was-griz-doing-during-all-that-time-off-i-just-needed-to-figure-out-who-i-am-to-me/",
+      "checked_at": "2026-12-19"
+    },
+    {
+      "title": "Beatportal, March 26, 2025",
+      "url": "https://www.beatportal.com/articles/880761-griz-returns-from-hiatus-gemini-ep",
+      "checked_at": "2026-12-19"
+    },
+    {
+      "title": "EDM.com, October 30, 2026",
+      "url": "https://edm.com/news/griz-announces-seven-stars-festival-hiatus/",
+      "checked_at": "2026-12-19"
+    },
+    {
+      "title": "WDIV, March 12, 2025",
+      "url": "https://www.clickondetroit.com/news/local/2025/03/12/local-michigan-dj-griz-teases-his-return-to-music/",
+      "checked_at": "2026-12-19"
+    }
+  ],
+  "limitations": "Recording credits, rights and final schema review pending. Batch targets not met. No app branch changes or Space mirror update.",
+  "next": "Verify recording credits and export; Porter Robinson reconciliation.",
+  "user_action": "None"
+}
