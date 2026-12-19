@@ -2,8 +2,8 @@
   "artist_id": "nghtmre",
   "name": "NGHTMRE",
   "language": "en-US",
-  "revision": 1,
-  "status": "CORE_PROFILE_VERIFIED",
+  "revision": 3,
+  "status": "DEEP_DIVE_DRAFT",
   "origin": "Raleigh, North Carolina, United States",
   "aliases": [
     "Tyler Marenyi",
@@ -120,7 +120,37 @@
       "url": "https://dearmedia.com/nghtmre-interview/",
       "published": "2026-09-07",
       "checked": "2026-12-18"
+    },
+    {
+      "title": "Elon News Network interview",
+      "url": "https://www.elonnewsnetwork.com/article/2015/06/elon-graduate-signed-to-lollapalooza-taking-edm-by-storm",
+      "published": "2015-06-19",
+      "checked": "2026-12-19"
+    },
+    {
+      "title": "MINDFULL catalog",
+      "url": "https://music.apple.com/us/album/mindfull/1831818160",
+      "published": "2025-08-29",
+      "checked": "2026-12-19"
+    },
+    {
+      "title": "MINDFULL independent coverage",
+      "url": "https://edm.com/music-releases/nghtmre-new-album-mindfull/",
+      "published": "2025-08-29",
+      "checked": "2026-12-19"
+    },
+    {
+      "title": "Inhale catalog",
+      "url": "https://music.apple.com/us/album/inhale-single/6834563853",
+      "published": "2026-12-04",
+      "checked": "2026-12-19"
+    },
+    {
+      "title": "Monstercat Bandcamp release",
+      "url": "https://monstercatmedia.bandcamp.com/track/inhale",
+      "published": "2026-12-04",
+      "checked": "2026-12-19"
     }
   ],
-  "editorial_notes": "T-air was an earlier SoundCloud name per the 2026 interview summary. Full childhood chronology, recording identifiers and current album deluxe release date remain to be checked. No numerical popularity ranking asserted."
+  "editorial_notes": "T-air was an earlier SoundCloud name per the 2026 interview summary. Full childhood chronology, recording identifiers and current album deluxe release date remain to be checked. No numerical popularity ranking asserted. December 19: MINDFULL and Inhale dates independently confirmed; manuscript supplemented with college and peer-network evidence. Export review remains pending."
 }
