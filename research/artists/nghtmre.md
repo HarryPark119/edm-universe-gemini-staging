@@ -37,3 +37,21 @@ Inhale — a later collaboration with Arcando featuring Mougleta, listed in the 
 [7] https://valliue.com/2025/08/22/interview-nghtmre-fr-en/ (2025-08-22)
 
 Pending: independent album release metadata, recording identifiers, early childhood detail, rights clearance. No current event schedule collected.
+
+## Verification supplement — December 19, 2026
+
+The college years were not simply a detour. In a June 2015 interview with Elon News Network, Marenyi recalled experimenting with GarageBand at university and securing a small-label release while studying in Florence. His finance major and accounting minor offer context for the later combination of independent production and label management, although they do not prove that his degree caused his business success. [8]
+
+The route to Ultra was also collaborative: in his 2016 university interview, Marenyi explained that Snails passed Street to Skrillex with his permission. This is a documented example of peer-to-peer circulation before formal release, rather than a story of overnight discovery. [1]
+
+MINDFULL is now independently confirmed as a 14-track album released August 29, 2025 through Gud Vibrations under exclusive license to BMG. The opening Torch and its VIP variation demonstrate how one musical idea can be recast for different dance-floor intensities. Mind Full with Blanke connects two producers already represented in the archive. The album's attention to digital distraction is supported by contemporary coverage; the contrast between aggressive production and reflective subject matter is an editorial interpretation. [9,10]
+
+On December 4, 2026, Monstercat released Inhale with Arcando and Mougleta. Its drum-and-bass framing extends the listening guide beyond the half-time rhythms associated with his breakthrough. [11,12]
+
+[8] https://www.elonnewsnetwork.com/article/2015/06/elon-graduate-signed-to-lollapalooza-taking-edm-by-storm (2015-06-19)
+[9] https://music.apple.com/us/album/mindfull/1831818160 (release 2025-08-29)
+[10] https://edm.com/music-releases/nghtmre-new-album-mindfull/ (2025-08-29)
+[11] https://music.apple.com/us/album/inhale-single/6834563853 (release 2026-12-04)
+[12] https://monstercatmedia.bandcamp.com/track/inhale (release 2026-12-04; all rights reserved)
+
+Remaining: external recording identifiers and early childhood details. No asset reuse permission inferred.
