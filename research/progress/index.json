@@ -168,12 +168,13 @@
     {
       "artist_id": "nghtmre",
       "name": "NGHTMRE",
-      "status": "DEEP_DIVE_DRAFT",
-      "revision": 3,
+      "status": "APP_READY",
+      "revision": 4,
       "draft": "research/drafts/nghtmre.json",
       "assets": "research/visual-assets/nghtmre.json",
       "updated_at": "2026-12-19",
-      "manuscript": "research/artists/nghtmre.md"
+      "manuscript": "research/artists/nghtmre.md",
+      "export": "research/exports/nghtmre.json"
     },
     {
       "artist_id": "skrillex",
