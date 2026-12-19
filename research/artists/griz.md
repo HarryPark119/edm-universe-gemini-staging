@@ -32,7 +32,7 @@ In June 2023 GRiZ announced an open-ended touring break beginning that October, 
 - 2023 hiatus announcement: https://edm.com/news/griz-announces-indefinite-hiatus-touring/
 - Official artist channel: https://www.youtube.com/channel/UCkEsnx-qZuVMwRJrH-GXmVg
 
-Editorial draft; not APP_READY.
+Editorial text verified December 19, 2026.
 
 ## Editorial supplement — December 19, 2026
 
@@ -60,3 +60,12 @@ The June 5, 2026 album Future Funk Volume 1 reunites GRiZ with Big Gigantic on R
 - Artist Bandcamp album listing: https://mynameisgriz.bandcamp.com/album/future-funk-volume-1 (checked December 19, 2026)
 - Qobuz recording credits: https://www.qobuz.com/ie-en/album/future-funk-volume-1-griz/hd6nlw4livqjt (checked December 19, 2026)
 - Apple Music artist catalog: https://music.apple.com/us/artist/griz/980722716 (checked December 19, 2026)
+
+## Five recordings, one musical vocabulary
+
+Bustin’ Out, released on Ride Waves on April 5, 2019, credits Bootsy Collins alongside GRiZ; the distributor identifies both as writers. Griztronics II (Another Level), issued by Cyclops Recordings on November 19, 2021, emphasizes the heavier side of his catalog. Color of Your Soul, with CloZee, followed on Odyzey Music on February 4, 2022. Funkonaut with LSDREAM offers another bridge between rhythmic funk and experimental bass. Rump Shaker with Big Gigantic brings the listening path into 2026. These selections are an editorial route through his range, not a popularity ranking.
+
+- Official Bustin’ Out recording credits: https://www.youtube.com/watch?v=k4n-G_ZpedY (checked December 19, 2026)
+- Beatport release catalog: https://www.beatport.com/artist/griz/158430/releases?page=1&per_page=50&preorders=false (checked December 19, 2026)
+- Official music catalog: https://www.mynameisgriz.com/music (checked December 19, 2026)
+- MusicBrainz artist identifier: https://musicbrainz.org/artist/c62327d3-df81-46ce-bd94-5bd3040f8699 (checked December 19, 2026)
