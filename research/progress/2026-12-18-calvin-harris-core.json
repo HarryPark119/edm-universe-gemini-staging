@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-18",
+  "direction": "Expand core coverage while retaining unfinished priority manuscripts",
+  "counts": {
+    "APP_READY": 14,
+    "DEEP_DIVE_DRAFT": 4,
+    "CORE_PROFILE_VERIFIED": 6,
+    "QUEUED": 76
+  },
+  "completed": {
+    "core": 1,
+    "deep_dive": 0,
+    "app_ready": 0
+  },
+  "writes": [
+    {
+      "path": "research/drafts/calvin-harris.json",
+      "commit": "d0bded5890a6d390983b1c8438cbdfa5e0180be6"
+    },
+    {
+      "path": "research/visual-assets/calvin-harris.json",
+      "commit": "20751d45fe8b1bd44786bd719d26893bd3af1377"
+    },
+    {
+      "path": "research/progress/index.json",
+      "commit": "6ce0ef23a01ce3640fef486ae79ec0b87b48d7a4"
+    }
+  ],
+  "limitations": [
+    "Below batch target; no export or long-form completion",
+    "Visual permissions unresolved; no requests sent",
+    "Space mirror not updated"
+  ],
+  "next": [
+    "Subtronics and NGHTMRE reconciliation",
+    "Calvin Harris long-form research"
+  ],
+  "user_action_required": null
+}
