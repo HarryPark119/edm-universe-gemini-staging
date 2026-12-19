@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-19",
+  "direction": "Priority draft reconciliation",
+  "counts": {
+    "APP_READY": 17,
+    "CORE_PROFILE_VERIFIED": 5,
+    "DEEP_DIVE_DRAFT": 2,
+    "QUEUED": 76
+  },
+  "app_ready_delta": 0,
+  "new_core_profiles": 0,
+  "editorial_supplements": 1,
+  "commits": {
+    "research/artists/porter-robinson.md": "4e2e1b8a591d0f5c7e845162aa13e6a542c14734",
+    "research/drafts/porter-robinson.json": "dd58de9b5b7a5a3049a057d3696aa3a758c9f277",
+    "research/progress/index.json": "67b70acfaed0a63ba577071d58dc81ba5249a44e"
+  },
+  "limitations": "Batch targets not met; no export; expanded release credits, identifiers and visual permissions pending; Space not updated.",
+  "next": "Verify recording credits and reconcile export against current schema.",
+  "user_action_required": false
+}
