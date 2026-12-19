@@ -2,7 +2,7 @@
   "artist_id": "griz",
   "name": "GRiZ",
   "language": "en-US",
-  "revision": 2,
+  "revision": 3,
   "status": "DEEP_DIVE_DRAFT",
   "origin": "Southfield, Michigan, United States",
   "aliases": [
@@ -43,6 +43,10 @@
     {
       "heading": "Seven Stars and accountability",
       "body": "The festival's second edition took place in October 2026. On October 29, GRiZ announced a pause for the festival and a search for a different site after learning of the former plantation history of Oak Ridge Farm. Reporting the following day documented his public apology and account that members of his team had previously known about the history. This is a reported account, not an independent determination of individual responsibility. The festival pause is distinct from his earlier personal touring hiatus. No return date is established by that report."
+    },
+    {
+      "heading": "The collaborative architecture of Future Funk",
+      "body": "The June 5, 2026 album Future Funk Volume 1 reunites GRiZ with Big Gigantic on Rump Shaker and brings ProbCause into Rainbow Machine, When I'm Hot and iLLest In The Game. Effin also shares the artist credit on When I'm Hot. Distributor credits identify Grant Kwiecinski as a writer throughout the ten-track album, with Dominic Lalli, Colin Grimm and John Douglas Bowden credited on their respective collaborations. The recurring collaborators illustrate how the project connects instrumental funk, rap and contemporary bass production. Apple Music lists Waiting as a December 4, 2026 single; this establishes a later catalog entry without implying a new album."
     }
   ],
   "timeline": [
@@ -77,6 +81,10 @@
     {
       "year": 2026,
       "event": "Future Funk Volume 1 released June 5; Seven Stars festival announces venue-search hiatus in October."
+    },
+    {
+      "year": 2026,
+      "event": "Waiting single released December 4."
     }
   ],
   "tracks": [
@@ -161,6 +169,21 @@
     {
       "title": "WDIV, March 12, 2025",
       "url": "https://www.clickondetroit.com/news/local/2025/03/12/local-michigan-dj-griz-teases-his-return-to-music/",
+      "checked_at": "2026-12-19"
+    },
+    {
+      "title": "Artist Bandcamp album listing",
+      "url": "https://mynameisgriz.bandcamp.com/album/future-funk-volume-1",
+      "checked_at": "2026-12-19"
+    },
+    {
+      "title": "Qobuz recording credits",
+      "url": "https://www.qobuz.com/ie-en/album/future-funk-volume-1-griz/hd6nlw4livqjt",
+      "checked_at": "2026-12-19"
+    },
+    {
+      "title": "Apple Music artist catalog",
+      "url": "https://music.apple.com/us/artist/griz/980722716",
       "checked_at": "2026-12-19"
     }
   ],
