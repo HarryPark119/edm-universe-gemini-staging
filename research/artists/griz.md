@@ -52,3 +52,11 @@ The festival's second edition took place in October 2026. On October 29, GRiZ an
 - Beatportal, March 26, 2025: https://www.beatportal.com/articles/880761-griz-returns-from-hiatus-gemini-ep
 - EDM.com, October 30, 2026: https://edm.com/news/griz-announces-seven-stars-festival-hiatus/
 - WDIV, March 12, 2025: https://www.clickondetroit.com/news/local/2025/03/12/local-michigan-dj-griz-teases-his-return-to-music/
+
+## The collaborative architecture of Future Funk
+
+The June 5, 2026 album Future Funk Volume 1 reunites GRiZ with Big Gigantic on Rump Shaker and brings ProbCause into Rainbow Machine, When I'm Hot and iLLest In The Game. Effin also shares the artist credit on When I'm Hot. Distributor credits identify Grant Kwiecinski as a writer throughout the ten-track album, with Dominic Lalli, Colin Grimm and John Douglas Bowden credited on their respective collaborations. The recurring collaborators illustrate how the project connects instrumental funk, rap and contemporary bass production. Apple Music lists Waiting as a December 4, 2026 single; this establishes a later catalog entry without implying a new album.
+
+- Artist Bandcamp album listing: https://mynameisgriz.bandcamp.com/album/future-funk-volume-1 (checked December 19, 2026)
+- Qobuz recording credits: https://www.qobuz.com/ie-en/album/future-funk-volume-1-griz/hd6nlw4livqjt (checked December 19, 2026)
+- Apple Music artist catalog: https://music.apple.com/us/artist/griz/980722716 (checked December 19, 2026)
