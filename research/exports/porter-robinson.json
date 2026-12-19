@@ -1,0 +1,220 @@
+{
+  "schema_version": 1,
+  "artists": [
+    {
+      "artist_id": "porter-robinson",
+      "name": "Porter Robinson",
+      "language": "en-US",
+      "revision": 3,
+      "status": "APP_READY",
+      "origin": "Chapel Hill, North Carolina, United States (raised); Atlanta, Georgia (birthplace)",
+      "aliases": [
+        "Virtual Self",
+        "Ekowraith"
+      ],
+      "genres": [
+        "Electronic",
+        "Electro house",
+        "Indie electronic",
+        "Electropop"
+      ],
+      "summary": "An American producer and songwriter whose career moves between festival dance music, imagined digital landscapes, introspective songwriting and pop-rock performance.",
+      "deep_dive": [
+        {
+          "heading": "From game music to the festival circuit",
+          "body": "Raised in Chapel Hill, North Carolina, Robinson began making electronic music as a teenager, drawing inspiration from rhythm games. His early Ekowraith alias preceded his own-name releases. Spitfire arrived on OWSLA in 2011; Language followed in 2012. The early records treated sound design as a rhythmic instrument, with rapidly changing synthesizer timbres and emphatic dance-floor structures."
+        },
+        {
+          "heading": "Worlds and the escape from functional dance music",
+          "body": "Worlds (2014) placed atmosphere and melodic storytelling ahead of the demands of a conventional DJ set. Sad Machine illustrates the shift: its synthetic vocal character and expansive arrangement invite the listener into an imagined environment. The album is best understood as a change in artistic purpose rather than an abandonment of electronic production."
+        },
+        {
+          "heading": "Collaboration and alternate identities",
+          "body": "Shelter (2016), made with Madeon, united a pop-oriented melody with an animated narrative and a joint live tour. Virtual Self, introduced in 2017, gave Robinson a separate outlet for his fascination with older rave aesthetics. Ghost Voices earned a Grammy nomination in 2019. These projects demonstrate that stylistic reinvention need not require erasing earlier identities."
+        },
+        {
+          "heading": "Nurture and creative recovery",
+          "body": "In his 2021 Recording Academy interview, Robinson discussed depression, creative pressure and the struggle to make music again. Nurture, released that year, redirected his attention toward everyday experience. Its piano textures, processed singing and imperfect surfaces make intimacy part of the production itself. Look at the Sky is a useful entry point into this era."
+        },
+        {
+          "heading": "From virtual gatherings to a live band",
+          "body": "Second Sky began in 2019, followed by online Secret Sky editions in 2020 and 2021. Live Nation reports that the 2021 Nurture North American tour sold more than 150,000 tickets; this is a promoter-reported figure, not an independently audited market ranking. The 2024 Smile tour moved toward a full-band format, extending experiments at Second Sky 2022 and Coachella 2023."
+        },
+        {
+          "heading": "Smile and the audience relationship",
+          "body": "Released July 26, 2024 through Mom + Pop, SMILE! :D examines the tension between public attention and private identity. Cheerleader uses pop-rock urgency to make that tension audible. Rather than treating fandom as uniformly positive or negative, the album explores the unstable relationship between the performer and the people who invest emotionally in his work. The 2026 remix collection extends this experiment through other artists' interpretations."
+        },
+        {
+          "heading": "The internet as a musical hometown",
+          "body": "In a September 2020 British GQ interview, Robinson traced his early production experiments to age twelve and the rhythm game Dance Dance Revolution. His 2026 Rolling Stone Philippines interview adds an important distinction: online games and communities mattered more to the imaginative setting of Worlds than his geographic surroundings. The record can therefore be heard as an attempt to turn the emotional significance of digital places into music, rather than simply as a collection of festival melodies."
+        },
+        {
+          "heading": "Virtual Self as a parallel creative language",
+          "body": "In his February 2018 FADER interview, Robinson explained that work on Virtual Self began in 2015, well before its public debut in November 2017. His reference points included Japanese game music and internet-distributed dance recordings, as well as trance, jungle and hardcore. The project reconstructed an imagined turn-of-the-century rave culture from the perspective of someone who had encountered much of it through a computer. Its separation from his main name allowed him to explore a more accelerated rhythmic vocabulary without presenting it as a sequel to Worlds."
+        },
+        {
+          "heading": "Songwriting and the changing role of the audience",
+          "body": "The contrast between Nurture and SMILE! :D is not simply acoustic versus electronic. In his July 2024 NME interview Robinson discussed the complicated obligations that accompany intense fandom. His Tape Notes production discussion of Cheerleader, Russian Roulette and Is There Really No Happiness? offers a complementary view of the craft behind the album, including guitar and synthesizer choices. The 2026 Rolling Stone Philippines interview connects these two albums to different communities and experiences: everyday physical life on one hand, internet culture on the other. Editorially, the recurring thread is his willingness to reconsider what a Porter Robinson record is supposed to accomplish."
+        },
+        {
+          "heading": "The songs become shared material",
+          "body": "The November 6, 2026 release of SMILE! :D plus+ is a separate sixteen-track reinterpretation collection, not simply the original album with bonus songs. Sony Music Japan identifies contributions from G Jones, Nitepunk, Ninajirachi and underscores, among others, alongside a Galileo Galilei cover and a Hatsune Miku collaboration with Jamie Paige. The project makes the songs a meeting point between electronic subcultures: a pop composition can survive radical changes in rhythm, texture and vocal identity. It also reconnects Robinson's current songwriting with the collaborative internet culture that informed his earliest work. This is an editorial interpretation, not a claim about his private intentions."
+        }
+      ],
+      "timeline": [
+        {
+          "year": 2011,
+          "event": "Spitfire EP"
+        },
+        {
+          "year": 2012,
+          "event": "Language"
+        },
+        {
+          "year": 2014,
+          "event": "Worlds"
+        },
+        {
+          "year": 2016,
+          "event": "Shelter with Madeon"
+        },
+        {
+          "year": 2017,
+          "event": "Virtual Self project"
+        },
+        {
+          "year": 2019,
+          "event": "Second Sky launch and Grammy nomination for Ghost Voices"
+        },
+        {
+          "year": 2021,
+          "event": "Nurture"
+        },
+        {
+          "year": 2024,
+          "event": "SMILE! :D"
+        },
+        {
+          "year": 2026,
+          "event": "November 6: SMILE! :D plus+, a sixteen-track remix and reinterpretation collection"
+        }
+      ],
+      "tracks": [
+        {
+          "track_id": "porter-robinson-language",
+          "title": "Language",
+          "reason": "A bridge between early electro-house and the melodic ambitions of his later work."
+        },
+        {
+          "track_id": "porter-robinson-sad-machine",
+          "title": "Sad Machine",
+          "reason": "A clear introduction to the imagined worlds and synthetic voices of the 2014 album."
+        },
+        {
+          "track_id": "porter-robinson-shelter",
+          "title": "Shelter",
+          "reason": "The Madeon collaboration connects electronic production with concise pop storytelling."
+        },
+        {
+          "track_id": "porter-robinson-look-at-the-sky",
+          "title": "Look at the Sky",
+          "reason": "An accessible example of Nurture's hopeful songwriting."
+        },
+        {
+          "track_id": "porter-robinson-cheerleader",
+          "title": "Cheerleader",
+          "reason": "The guitar-like energy and direct chorus illustrate the Smile era."
+        }
+      ],
+      "related": [
+        "madeon",
+        "skrillex",
+        "ninajirachi",
+        "g-jones"
+      ],
+      "sources": [
+        {
+          "title": "AllMusic biography",
+          "url": "https://www.allmusic.com/artist/porter-robinson-mn0002614218"
+        },
+        {
+          "title": "Recording Academy interview, 2021-06-07",
+          "url": "https://www.grammy.com/news/porter-robinson-interview-passionate-new-album-nurture/"
+        },
+        {
+          "title": "Mom + Pop artist profile",
+          "url": "https://momandpopmusic.com/artists/porter-robinson"
+        },
+        {
+          "title": "NME interview, 2024-07-30",
+          "url": "https://www.nme.com/features/music-interviews/porter-robinson-smile-interview-3779178"
+        },
+        {
+          "title": "Live Nation tour biography",
+          "url": "https://www.livenation.asia/porterrobinson"
+        },
+        {
+          "title": "Apple Music artist catalog",
+          "url": "https://music.apple.com/us/artist/porter-robinson/282330711"
+        },
+        {
+          "title": "British GQ interview, 2020-09-05",
+          "url": "https://www.gq-magazine.co.uk/culture/article/porter-robinson-interview-2020"
+        },
+        {
+          "title": "The FADER interview, 2018-02-28",
+          "url": "https://www.thefader.com/2018/02/28/porter-robinson-virtual-self-interview"
+        },
+        {
+          "title": "Tape Notes production interview",
+          "url": "https://tapenotes.co.uk/project/tn153-porter-robinson"
+        },
+        {
+          "title": "Rolling Stone Philippines interview, 2026",
+          "url": "https://rollingstonephilippines.com/music/porter-robinson-child-of-the-internet/"
+        },
+        {
+          "title": "Sony Music Japan release announcement, 2026-11-06",
+          "url": "https://www.sonymusic.co.jp/artist/porterrobinson/info/588326"
+        },
+        {
+          "title": "Apple Music remix album",
+          "url": "https://music.apple.com/us/album/smile-d-plus/6828383740"
+        },
+        {
+          "title": "Worlds recording credits",
+          "url": "https://www.qobuz.com/us-en/album/worlds-porter-robinson/0060253770732"
+        },
+        {
+          "title": "Shelter single",
+          "url": "https://music.apple.com/us/album/shelter-single/6800831451"
+        },
+        {
+          "title": "Nurture recording credits",
+          "url": "https://www.qobuz.com/us-en/album/nurture-porter-robinson/oz1f6jozdu8da"
+        },
+        {
+          "title": "Cheerleader recording credits",
+          "url": "https://www.qobuz.com/us-en/album/cheerleader-porter-robinson/o7zcl7ldb6dkc"
+        }
+      ],
+      "verification_records": [
+        {
+          "checked_at": "2026-12-18",
+          "status": "draft",
+          "note": "Historical claims cross-checked where possible; 2026 release catalog only; full credits and independent awards audit pending."
+        },
+        {
+          "checked_at": "2026-12-19",
+          "status": "partial_verified",
+          "note": "Direct interviews substantiate early influences, Virtual Self development and album themes. Expanded 2026 release credits and recording identifiers remain pending."
+        },
+        {
+          "checked_at": "2026-12-19",
+          "status": "verified",
+          "note": "Sony and Apple confirm remix release and count; catalog confirms five recommended titles. Qobuz credits Robinson as producer and songwriter on Sad Machine, Look at the Sky and Cheerleader; Apple confirms Shelter with Madeon, August 12, 2016. External ISRCs not established."
+        }
+      ]
+    }
+  ]
+}
