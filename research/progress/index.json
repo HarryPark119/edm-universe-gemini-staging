@@ -233,8 +233,11 @@
     {
       "artist_id": "calvin-harris",
       "name": "Calvin Harris",
-      "status": "QUEUED",
-      "revision": 0
+      "status": "CORE_PROFILE_VERIFIED",
+      "revision": 1,
+      "draft": "research/drafts/calvin-harris.json",
+      "assets": "research/visual-assets/calvin-harris.json",
+      "updated_at": "2026-12-18"
     },
     {
       "artist_id": "ninajirachi",
