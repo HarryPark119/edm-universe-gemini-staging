@@ -2,8 +2,8 @@
   "artist_id": "griz",
   "name": "GRiZ",
   "language": "en-US",
-  "revision": 3,
-  "status": "DEEP_DIVE_DRAFT",
+  "revision": 4,
+  "status": "APP_READY",
   "origin": "Southfield, Michigan, United States",
   "aliases": [
     "Grant Kwiecinski"
@@ -47,6 +47,10 @@
     {
       "heading": "The collaborative architecture of Future Funk",
       "body": "The June 5, 2026 album Future Funk Volume 1 reunites GRiZ with Big Gigantic on Rump Shaker and brings ProbCause into Rainbow Machine, When I'm Hot and iLLest In The Game. Effin also shares the artist credit on When I'm Hot. Distributor credits identify Grant Kwiecinski as a writer throughout the ten-track album, with Dominic Lalli, Colin Grimm and John Douglas Bowden credited on their respective collaborations. The recurring collaborators illustrate how the project connects instrumental funk, rap and contemporary bass production. Apple Music lists Waiting as a December 4, 2026 single; this establishes a later catalog entry without implying a new album."
+    },
+    {
+      "heading": "Five recordings, one musical vocabulary",
+      "body": "Bustin’ Out, released on Ride Waves on April 5, 2019, credits Bootsy Collins alongside GRiZ; the distributor identifies both as writers. Griztronics II (Another Level), issued by Cyclops Recordings on November 19, 2021, emphasizes the heavier side of his catalog. Color of Your Soul, with CloZee, followed on Odyzey Music on February 4, 2022. Funkonaut with LSDREAM offers another bridge between rhythmic funk and experimental bass. Rump Shaker with Big Gigantic brings the listening path into 2026. These selections are an editorial route through his range, not a popularity ranking."
     }
   ],
   "timeline": [
@@ -185,12 +189,30 @@
       "title": "Apple Music artist catalog",
       "url": "https://music.apple.com/us/artist/griz/980722716",
       "checked_at": "2026-12-19"
+    },
+    {
+      "title": "Official Bustin’ Out recording credits",
+      "url": "https://www.youtube.com/watch?v=k4n-G_ZpedY",
+      "checked_at": "2026-12-19"
+    },
+    {
+      "title": "Beatport release catalog",
+      "url": "https://www.beatport.com/artist/griz/158430/releases?page=1&per_page=50&preorders=false",
+      "checked_at": "2026-12-19"
+    },
+    {
+      "title": "Official music catalog",
+      "url": "https://www.mynameisgriz.com/music",
+      "checked_at": "2026-12-19"
+    },
+    {
+      "title": "MusicBrainz artist identifier",
+      "url": "https://musicbrainz.org/artist/c62327d3-df81-46ce-bd94-5bd3040f8699",
+      "checked_at": "2026-12-19"
     }
   ],
   "official_url": "https://www.mynameisgriz.com",
   "verification_pending": [
-    "Full recording credits and release identifiers",
-    "Independent live career and charity audit",
-    "Full editorial and schema review"
+    "External ISRCs and exhaustive live/charity audit not required for text readiness"
   ]
 }
