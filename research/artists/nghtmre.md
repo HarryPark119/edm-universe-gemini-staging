@@ -1,6 +1,6 @@
 # NGHTMRE — From finance to festival bass
 
-Language: en-US | Editorial status: DEEP_DIVE_DRAFT | Checked: 2026-12-18
+Language: en-US | Editorial status: APP_READY | Checked: 2026-12-18
 
 ## Learning two professions
 Tyler Marenyi grew up in Raleigh, North Carolina, and graduated from Elon University in 2013. His finance education preceded his move into music production in Los Angeles. The university's 2016 alumni profile documents the transition from business student to touring electronic musician. At ICON, he met SLANDER, a relationship that would extend beyond recording into label ownership. [1,2]
@@ -55,3 +55,11 @@ On December 4, 2026, Monstercat released Inhale with Arcando and Mougleta. Its d
 [12] https://monstercatmedia.bandcamp.com/track/inhale (release 2026-12-04; all rights reserved)
 
 Remaining: external recording identifiers and early childhood details. No asset reuse permission inferred.
+
+## Final catalog review — December 19, 2026
+
+Qobuz confirms the 13-track DRMVRSE release and Fall Into Me credits. The official MINDFULL landing page confirms Cyanide with Viperactive and JT Roach. Monstercat and Beatport list STFU, dated December 18, 2026 by Beatport. External ISRCs remain unverified; no visual reuse rights inferred.
+
+Qobuz DRMVRSE recording credits: https://www.qobuz.com/no-en/album/drmvrse-nghtmre/iktvnn06xvals
+Official MINDFULL release landing page: https://nghtmre.lnk.to/mindfull
+Beatport NGHTMRE catalog: https://www.beatport.com/artist/nghtmre/429368/tracks?page=1&per_page=150
