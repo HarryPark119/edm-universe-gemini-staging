@@ -2,7 +2,7 @@
   "artist_id": "porter-robinson",
   "name": "Porter Robinson",
   "language": "en-US",
-  "revision": 1,
+  "revision": 2,
   "status": "DEEP_DIVE_DRAFT",
   "origin": "Chapel Hill, North Carolina, United States (raised); Atlanta, Georgia (birthplace)",
   "aliases": [
@@ -40,6 +40,18 @@
     {
       "heading": "Smile and the audience relationship",
       "body": "Released July 26, 2024 through Mom + Pop, SMILE! :D examines the tension between public attention and private identity. Cheerleader uses pop-rock urgency to make that tension audible. Rather than treating fandom as uniformly positive or negative, the album explores the unstable relationship between the performer and the people who invest emotionally in his work. Apple Music lists SMILE! :D plus+ on November 6, 2026; its expanded track credits still require independent checking."
+    },
+    {
+      "heading": "The internet as a musical hometown",
+      "body": "In a September 2020 British GQ interview, Robinson traced his early production experiments to age twelve and the rhythm game Dance Dance Revolution. His 2026 Rolling Stone Philippines interview adds an important distinction: online games and communities mattered more to the imaginative setting of Worlds than his geographic surroundings. The record can therefore be heard as an attempt to turn the emotional significance of digital places into music, rather than simply as a collection of festival melodies."
+    },
+    {
+      "heading": "Virtual Self as a parallel creative language",
+      "body": "In his February 2018 FADER interview, Robinson explained that work on Virtual Self began in 2015, well before its public debut in November 2017. His reference points included Japanese game music and internet-distributed dance recordings, as well as trance, jungle and hardcore. The project reconstructed an imagined turn-of-the-century rave culture from the perspective of someone who had encountered much of it through a computer. Its separation from his main name allowed him to explore a more accelerated rhythmic vocabulary without presenting it as a sequel to Worlds."
+    },
+    {
+      "heading": "Songwriting and the changing role of the audience",
+      "body": "The contrast between Nurture and SMILE! :D is not simply acoustic versus electronic. In his July 2024 NME interview Robinson discussed the complicated obligations that accompany intense fandom. His Tape Notes production discussion of Cheerleader, Russian Roulette and Is There Really No Happiness? offers a complementary view of the craft behind the album, including guitar and synthesizer choices. The 2026 Rolling Stone Philippines interview connects these two albums to different communities and experiences: everyday physical life on one hand, internet culture on the other. Editorially, the recurring thread is his willingness to reconsider what a Porter Robinson record is supposed to accomplish."
     }
   ],
   "timeline": [
@@ -135,6 +147,22 @@
     {
       "title": "Apple Music artist catalog",
       "url": "https://music.apple.com/us/artist/porter-robinson/282330711"
+    },
+    {
+      "title": "British GQ interview, 2020-09-05",
+      "url": "https://www.gq-magazine.co.uk/culture/article/porter-robinson-interview-2020"
+    },
+    {
+      "title": "The FADER interview, 2018-02-28",
+      "url": "https://www.thefader.com/2018/02/28/porter-robinson-virtual-self-interview"
+    },
+    {
+      "title": "Tape Notes production interview",
+      "url": "https://tapenotes.co.uk/project/tn153-porter-robinson"
+    },
+    {
+      "title": "Rolling Stone Philippines interview, 2026",
+      "url": "https://rollingstonephilippines.com/music/porter-robinson-child-of-the-internet/"
     }
   ],
   "verification_records": [
@@ -142,6 +170,11 @@
       "checked_at": "2026-12-18",
       "status": "draft",
       "note": "Historical claims cross-checked where possible; 2026 release catalog only; full credits and independent awards audit pending."
+    },
+    {
+      "checked_at": "2026-12-19",
+      "status": "partial_verified",
+      "note": "Direct interviews substantiate early influences, Virtual Self development and album themes. Expanded 2026 release credits and recording identifiers remain pending."
     }
   ],
   "official_identifiers": {
