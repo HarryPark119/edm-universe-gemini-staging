@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-18",
+  "run_type": "manual inline run",
+  "overall_status": "Continue verified long-form editorial coverage; 14 of 100 ready.",
+  "completed_this_run": [
+    {
+      "artist_id": "zeds-dead",
+      "status": "APP_READY",
+      "revision": 2,
+      "manuscript": "research/artists/zeds-dead.md",
+      "export": "research/exports/zeds-dead.json",
+      "manuscript_commit": "dfa487cd4652beccbec25ca75b3fa6a7e95116a7",
+      "export_commit": "90e007787e86b2a5bff20d8a5ba8d7d3b47943bf"
+    }
+  ],
+  "progress": {
+    "APP_READY": 14,
+    "DEEP_DIVE_DRAFT": 4,
+    "CORE_PROFILE_VERIFIED": 4,
+    "QUEUED": 78
+  },
+  "new_core_profiles": 0,
+  "new_verified_long_forms": 1,
+  "new_app_ready": 1,
+  "schema_version": 1,
+  "quality_and_blockers": [
+    "Current app JSON Schema validation passed; exact manuscript/export/index readback passed.",
+    "Nomination independently verified; inconsistent remix date not asserted. ISRCs and visual permissions pending.",
+    "Throughput below target; no new core profiles this run. Space mirror not updated."
+  ],
+  "next_run_plan": [
+    "Finish Subtronics draft, then reconcile Skrillex recording credits and complete long-form manuscript."
+  ],
+  "user_action_required": "None — no action required."
+}
