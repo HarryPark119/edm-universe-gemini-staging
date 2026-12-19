@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-18",
+  "direction": "Reconcile verified priority artist manuscript and export",
+  "counts": {
+    "APP_READY": 15,
+    "DEEP_DIVE_DRAFT": 4,
+    "CORE_PROFILE_VERIFIED": 5,
+    "QUEUED": 76
+  },
+  "new_app_ready": 1,
+  "new_core_profiles": 0,
+  "commits": {
+    "draft": "ab6fe947a06eb21d9608acda3b3ae73c0a2a6b8a",
+    "manuscript": "0b2b2c405e463344c481bda74a0faa6ac0c61b00",
+    "export": "697e1417e5387bb716805b39f10de5fc71aa3357",
+    "index": "ac46a515b3360af9a1fd2bfab999b9869c156dfd"
+  },
+  "validation": "Current schema checked with recursive structural validator; readback verified.",
+  "limitations": "Batch targets not met; external ISRCs and image permissions unresolved; optional Space mirror not updated.",
+  "next": "NGHTMRE reconciliation and remaining priority drafts",
+  "user_action_required": false
+}
