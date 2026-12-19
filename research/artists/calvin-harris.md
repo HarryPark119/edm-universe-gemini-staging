@@ -43,3 +43,26 @@ A Coachella headline appearance and a Las Vegas residency are evidence of his hi
 ## Editorial limitations
 
 Independent US chart and historical festival evidence; Full recording credits and identifiers; Early career interview corroboration; Final editorial and schema validation. Visual rights remain separate; no asset reuse authorized.
+
+## December 19 editorial supplement
+
+### Learning to finish a record
+
+Harris recalled in a MusicRadar interview that his first production setup was an inherited Amiga 500 Plus running OctaMED. Fatboy Slim was an early reference point. Working with sampled material on limited equipment taught him to construct music from short repeating units. AllMusic documents his 2002 releases under Stouffer, including Da Bongos and Brighter Days. These recordings establish that his professional history predates his familiar stage name. His 2008 Sydney Unleashed interview identifies EMI Publishing contact Felix Howard as a connection made through MySpace. The lesson is not that an online profile automatically produces a career: it is that completed recordings gave a young producer something concrete to circulate.
+
+### The voice as a production decision
+
+In a 2016 interview later republished by British GQ, Harris identified his work with Dizzee Rascal on Dance Wiv Me in 2008 as a turning point in his preference for working with other vocalists. His subsequent move toward DJing gave him a different performance role. The same interview documents the ten-week US Hot 100 run of We Found Love and his 2016 Coachella headline appearance. These are historical indicators of US crossover, not a current market ranking. The artistic consequence is that the singer can change from track to track while the producer supplies continuity through arrangement, harmonic pacing and rhythm.
+
+### A club record without the pop brief
+
+The 2020 Love Regenerator project brought rave-era textures into the foreground. In January 2020 MusicRadar reported Harris's emphasis on period synthesizer sounds and early rave, breaks, techno and house. Defected announced Live Without Your Love with Steve Lacy on May 29, 2020, for July 16 release. The label also recalled receiving a demo from Harris during his teenage years. That connection makes the release a useful historical bookend. Compared with his crossover singles, the alias offers a listening route in which rhythmic repetition and timbre can carry the arrangement without depending on a large vocal chorus.
+
+### Additional sources (checked December 19, 2026)
+
+- MusicRadar production interview: https://www.musicradar.com/news/tech/interview-calvin-harris-on-software-hardware-and-hit-making-530744
+- AllMusic biography: https://www.allmusic.com/artist/calvin-harris-mn0000945951/awards
+- Sydney Unleashed 2008 interview: https://www.sydneyunleashed.com/2008-qa-with-calvin-harris/
+- British GQ 2016 interview, republished January 31, 2020: https://www.gq-magazine.co.uk/culture/article/calvin-harris-interview-2016
+- MusicRadar January 29, 2020: https://www.musicradar.com/news/calvin-harris-went-back-to-his-90s-synths-for-new-love-regenerator-ep
+- Defected May 29, 2020: https://defected.com/news/post/full-circle-moment%3A-calvin-harris-makes-his-defected-debut
