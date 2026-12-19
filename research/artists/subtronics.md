@@ -1,6 +1,6 @@
 # Subtronics — The geometry of bass
 
-Language: en-US | Status: DEEP_DIVE_VERIFIED | Checked: 2026-12-18
+Language: en-US | Status: APP_READY | Checked: 2026-12-18
 
 ## From rhythm to sound design
 Jesse Kardon grew up in Philadelphia, played drums as a child and learned electronic production during high school. His early experience with percussion offers a useful lens for listening to his later work: the placement of silence, accents and abrupt rhythmic changes matters as much as the timbre of the bass itself. [1]
@@ -29,7 +29,7 @@ FIBONACCI, completed December 5, 2025, continued this conceptual progression. Th
 [6] https://hashtagmagazine.net/home/2025/12/6/subtronics-unveils-imaginative-third-studio-album-fibonacci-on-cyclops-recordings-north-american-tour-kicks-off-january — December 6, 2025.
 [7] https://www.b-sides.tv/video-interview-subtronics-talks-anxiety-before-performing-at-coachella-2026/ — April 18, 2026.
 Track evidence: https://www.youtube.com/watch?v=oIuFf4SlXy0 and https://www.youtube.com/watch?v=nX8SDveqJOQ (label-supplied metadata, February 2024).
-Pending: reconcile existing structured draft, verify track identifiers and later 2026 catalog, rights review, schema export. No images acquired.
+Editorial reconciliation: stable internal track IDs assigned; external ISRCs and visual reuse rights remain unresolved. No images acquired.
 
 ## Verified editorial supplement
 
@@ -47,3 +47,6 @@ Fibonacci credits: https://www.qobuz.com/us-en/album/fibonacci-subtronics/p41e9j
 Pollstar tour report: https://news.pollstar.com/2025/10/15/subtronics-announces-fibonacci-north-american-tour/
 Apple Music artist catalog: https://music.apple.com/us/artist/subtronics/576543499
 SoundCloud interview: https://soundcloud.com/stories/post/sound-advice-subtronics/
+
+## Release metadata reconciliation
+Apple Music dates the complete FIBONACCI release December 5, 2025; Qobuz lists December 4. The announced release date was December 5. The first installment was released April 4, 2025. Sources checked December 18, 2026: https://edm.com/news/subtronics-announces-third-album-fibonacci-pt-2-infinity/ and https://www.qobuz.com/us-en/album/fibonacci-pt-1-oblivion-subtronics/wiw9okw88yheg. External ISRCs are not asserted.
