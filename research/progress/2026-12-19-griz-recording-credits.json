@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-19",
+  "counts": {
+    "APP_READY": 16,
+    "CORE_PROFILE_VERIFIED": 5,
+    "DEEP_DIVE_DRAFT": 3,
+    "QUEUED": 76
+  },
+  "app_ready_delta": 0,
+  "completed": {
+    "research/artists/griz.md": "67602e3d3abb347e1fe3a939178982d45cecb1d7",
+    "research/drafts/griz.json": "c22d38bbdee21f79b78790c1f3b1bb59fdad421c",
+    "research/visual-assets/griz-future-funk-rights.json": "1e6512bf34cf56bf90fad68d0faeb84499dc559e",
+    "research/progress/index.json": "c78071fb2830dc426d706341d89dbcb997a76344"
+  },
+  "limitations": "Earlier recommended recording credits and full export review remain pending. Batch targets not met; no app changes or Space mirror update.",
+  "next": "Verify earlier GRiZ recommendations and finish export, then Porter Robinson.",
+  "user_action_required": false
+}
