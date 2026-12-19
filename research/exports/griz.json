@@ -1,0 +1,289 @@
+{
+  "schema_version": 1,
+  "artists": [
+    {
+      "artist_id": "griz",
+      "revision": 4,
+      "language": "en-US",
+      "status": "APP_READY",
+      "name": "GRiZ",
+      "origin": "Southfield, Michigan, United States",
+      "aliases": [
+        "Grant Kwiecinski"
+      ],
+      "genres": [
+        "future funk",
+        "electro-soul",
+        "dubstep",
+        "bass music"
+      ],
+      "summary": "Detroit-area saxophonist and electronic producer combining live musicianship, funk and bass music.",
+      "deep_dive": [
+        {
+          "heading": "A musician inside the machine",
+          "body": "Grant Kwiecinski grew up in the Detroit area and learned saxophone and piano before pursuing electronic production. His time at Michigan State University preceded a move into music full time. The GRiZ project combines the phrasing of a horn player with the repetition and manipulation available to a producer. Rather than treating funk as a historical costume, his arrangements use it as a rhythmic framework for modern bass music."
+        },
+        {
+          "heading": "From samples to ensemble",
+          "body": "End of the World Party (2011), Mad Liberation (2012) and Rebel Era (2013) trace his early recording career. Say It Loud (2015) and Good Will Prevail (2016) moved toward fuller instrumental arrangements. The latter reached the Billboard 200. Ride Waves (2019) broadened the collaborative palette with guests including Bootsy Collins and Snoop Dogg. In an Apple Music interview, he described a deliberate effort to write music that could help listeners through difficult periods."
+        },
+        {
+          "heading": "Parallel musical identities",
+          "body": "The Chasing the Golden Hour series offers a quieter counterweight to the heavier Bangers releases. Rainbow Brain (2021) placed bass music at the center of a full-length project. Collaborations with Subtronics, CloZee and LSDREAM show how the same artist can work across festival dubstep and more spacious electronic styles without abandoning his melodic identity."
+        },
+        {
+          "heading": "A return on his own terms",
+          "body": "In June 2023 GRiZ announced an open-ended touring break beginning that October, explaining that he wanted more time for his personal life. His management confirms a return to live performance at the inaugural Seven Stars festival in Virginia in 2025. The GEMiNI EP and Side Quest Vol. 1 accompanied that return. His official channel subsequently documented Future Funk Volume 1 in 2026. The contrast between the hiatus and comeback illustrates that a touring career and a recording career need not move at the same pace."
+        },
+        {
+          "heading": "The roots of future funk",
+          "body": "In a June 2026 interview with Katie Bain, GRiZ traced his musical vocabulary to hip-hop, glitch-hop and IDM alongside the soul records familiar from his parents' listening. He identified Pretty Lights and Skrillex as reference points for a sound that combines groove with aggressive bass. This is a useful way to hear his catalog: the rhythmic pocket is as important as the impact of the drop. Local reporting places his formative DJ performances in East Lansing while attending Michigan State University."
+        },
+        {
+          "heading": "Rebuilding a career around community",
+          "body": "The March 2025 GEMiNI EP marked a recording comeback before the October Seven Stars festival. Management describes the inaugural Virginia gathering as attracting more than 22,000 fans. In his June 2026 interview, GRiZ explained that time away allowed him to write without immediate performance deadlines and develop a life outside his professional identity. Future Funk Volume 1, released June 5, 2026, consolidated his approach to funk and bass into a more deliberately unified album statement."
+        },
+        {
+          "heading": "Seven Stars and accountability",
+          "body": "The festival's second edition took place in October 2026. On October 29, GRiZ announced a pause for the festival and a search for a different site after learning of the former plantation history of Oak Ridge Farm. Reporting the following day documented his public apology and account that members of his team had previously known about the history. This is a reported account, not an independent determination of individual responsibility. The festival pause is distinct from his earlier personal touring hiatus. No return date is established by that report."
+        },
+        {
+          "heading": "The collaborative architecture of Future Funk",
+          "body": "The June 5, 2026 album Future Funk Volume 1 reunites GRiZ with Big Gigantic on Rump Shaker and brings ProbCause into Rainbow Machine, When I'm Hot and iLLest In The Game. Effin also shares the artist credit on When I'm Hot. Distributor credits identify Grant Kwiecinski as a writer throughout the ten-track album, with Dominic Lalli, Colin Grimm and John Douglas Bowden credited on their respective collaborations. The recurring collaborators illustrate how the project connects instrumental funk, rap and contemporary bass production. Apple Music lists Waiting as a December 4, 2026 single; this establishes a later catalog entry without implying a new album."
+        },
+        {
+          "heading": "Five recordings, one musical vocabulary",
+          "body": "Bustin’ Out, released on Ride Waves on April 5, 2019, credits Bootsy Collins alongside GRiZ; the distributor identifies both as writers. Griztronics II (Another Level), issued by Cyclops Recordings on November 19, 2021, emphasizes the heavier side of his catalog. Color of Your Soul, with CloZee, followed on Odyzey Music on February 4, 2022. Funkonaut with LSDREAM offers another bridge between rhythmic funk and experimental bass. Rump Shaker with Big Gigantic brings the listening path into 2026. These selections are an editorial route through his range, not a popularity ranking."
+        }
+      ],
+      "timeline": [
+        {
+          "year": 2011,
+          "event": "End of the World Party debut"
+        },
+        {
+          "year": 2016,
+          "event": "Good Will Prevail reaches Billboard 200"
+        },
+        {
+          "year": 2019,
+          "event": "Ride Waves"
+        },
+        {
+          "year": 2021,
+          "event": "Rainbow Brain"
+        },
+        {
+          "year": 2023,
+          "event": "Touring hiatus begins"
+        },
+        {
+          "year": 2025,
+          "event": "GEMiNI and Seven Stars comeback"
+        },
+        {
+          "year": 2026,
+          "event": "Future Funk Volume 1 official visualizers"
+        },
+        {
+          "year": 2026,
+          "event": "Future Funk Volume 1 released June 5; Seven Stars festival announces venue-search hiatus in October."
+        },
+        {
+          "year": 2026,
+          "event": "Waiting single released December 4."
+        }
+      ],
+      "tracks": [
+        {
+          "track_id": "bustin-out",
+          "title": "Bustin’ Out",
+          "reason": "Bootsy Collins collaboration; a direct entry into the funk lineage."
+        },
+        {
+          "track_id": "griztronics-ii",
+          "title": "Griztronics II (Another Level)",
+          "reason": "Subtronics collaboration; illustrates the heavier festival vocabulary."
+        },
+        {
+          "track_id": "color-of-your-soul",
+          "title": "Color of Your Soul",
+          "reason": "CloZee collaboration; a more expansive melodic alternative."
+        },
+        {
+          "track_id": "funkonaut",
+          "title": "Funkonaut",
+          "reason": "LSDREAM collaboration; connects groove and experimental bass."
+        },
+        {
+          "track_id": "rump-shaker",
+          "title": "Rump Shaker",
+          "reason": "Big Gigantic collaboration documented on the official 2026 album visualizer; a later example of his funk-oriented direction."
+        }
+      ],
+      "related": [
+        "subtronics",
+        "clozee",
+        "lsdream",
+        "wooli"
+      ],
+      "sources": [
+        {
+          "title": "Management biography",
+          "url": "https://redlightmanagement.com/artists/griz/"
+        },
+        {
+          "title": "Label biography",
+          "url": "https://www.deadbeats.com/artists/griz"
+        },
+        {
+          "title": "Career discography",
+          "url": "https://www.allmusic.com/artist/griz-mn0003439458"
+        },
+        {
+          "title": "2019 artist interview",
+          "url": "https://music.apple.com/us/album/ride-waves/1803820474"
+        },
+        {
+          "title": "2023 hiatus announcement",
+          "url": "https://edm.com/news/griz-announces-indefinite-hiatus-touring/"
+        },
+        {
+          "title": "Official artist channel",
+          "url": "https://www.youtube.com/channel/UCkEsnx-qZuVMwRJrH-GXmVg"
+        },
+        {
+          "title": "Katie Bain interview, June 4, 2026 (syndicated Billboard)",
+          "url": "https://979wvok.com/2026/06/04/so-what-was-griz-doing-during-all-that-time-off-i-just-needed-to-figure-out-who-i-am-to-me/"
+        },
+        {
+          "title": "Beatportal, March 26, 2025",
+          "url": "https://www.beatportal.com/articles/880761-griz-returns-from-hiatus-gemini-ep"
+        },
+        {
+          "title": "EDM.com, October 30, 2026",
+          "url": "https://edm.com/news/griz-announces-seven-stars-festival-hiatus/"
+        },
+        {
+          "title": "WDIV, March 12, 2025",
+          "url": "https://www.clickondetroit.com/news/local/2025/03/12/local-michigan-dj-griz-teases-his-return-to-music/"
+        },
+        {
+          "title": "Artist Bandcamp album listing",
+          "url": "https://mynameisgriz.bandcamp.com/album/future-funk-volume-1"
+        },
+        {
+          "title": "Qobuz recording credits",
+          "url": "https://www.qobuz.com/ie-en/album/future-funk-volume-1-griz/hd6nlw4livqjt"
+        },
+        {
+          "title": "Apple Music artist catalog",
+          "url": "https://music.apple.com/us/artist/griz/980722716"
+        },
+        {
+          "title": "Official Bustin’ Out recording credits",
+          "url": "https://www.youtube.com/watch?v=k4n-G_ZpedY"
+        },
+        {
+          "title": "Beatport release catalog",
+          "url": "https://www.beatport.com/artist/griz/158430/releases?page=1&per_page=50&preorders=false"
+        },
+        {
+          "title": "Official music catalog",
+          "url": "https://www.mynameisgriz.com/music"
+        },
+        {
+          "title": "MusicBrainz artist identifier",
+          "url": "https://musicbrainz.org/artist/c62327d3-df81-46ce-bd94-5bd3040f8699"
+        }
+      ],
+      "verification_records": [
+        {
+          "title": "Management biography",
+          "url": "https://redlightmanagement.com/artists/griz/",
+          "checked_at": "2026-12-18"
+        },
+        {
+          "title": "Label biography",
+          "url": "https://www.deadbeats.com/artists/griz",
+          "checked_at": "2026-12-18"
+        },
+        {
+          "title": "Career discography",
+          "url": "https://www.allmusic.com/artist/griz-mn0003439458",
+          "checked_at": "2026-12-18"
+        },
+        {
+          "title": "2019 artist interview",
+          "url": "https://music.apple.com/us/album/ride-waves/1803820474",
+          "checked_at": "2026-12-18"
+        },
+        {
+          "title": "2023 hiatus announcement",
+          "url": "https://edm.com/news/griz-announces-indefinite-hiatus-touring/",
+          "checked_at": "2026-12-18"
+        },
+        {
+          "title": "Official artist channel",
+          "url": "https://www.youtube.com/channel/UCkEsnx-qZuVMwRJrH-GXmVg",
+          "checked_at": "2026-12-18"
+        },
+        {
+          "title": "Katie Bain interview, June 4, 2026 (syndicated Billboard)",
+          "url": "https://979wvok.com/2026/06/04/so-what-was-griz-doing-during-all-that-time-off-i-just-needed-to-figure-out-who-i-am-to-me/",
+          "checked_at": "2026-12-19"
+        },
+        {
+          "title": "Beatportal, March 26, 2025",
+          "url": "https://www.beatportal.com/articles/880761-griz-returns-from-hiatus-gemini-ep",
+          "checked_at": "2026-12-19"
+        },
+        {
+          "title": "EDM.com, October 30, 2026",
+          "url": "https://edm.com/news/griz-announces-seven-stars-festival-hiatus/",
+          "checked_at": "2026-12-19"
+        },
+        {
+          "title": "WDIV, March 12, 2025",
+          "url": "https://www.clickondetroit.com/news/local/2025/03/12/local-michigan-dj-griz-teases-his-return-to-music/",
+          "checked_at": "2026-12-19"
+        },
+        {
+          "title": "Artist Bandcamp album listing",
+          "url": "https://mynameisgriz.bandcamp.com/album/future-funk-volume-1",
+          "checked_at": "2026-12-19"
+        },
+        {
+          "title": "Qobuz recording credits",
+          "url": "https://www.qobuz.com/ie-en/album/future-funk-volume-1-griz/hd6nlw4livqjt",
+          "checked_at": "2026-12-19"
+        },
+        {
+          "title": "Apple Music artist catalog",
+          "url": "https://music.apple.com/us/artist/griz/980722716",
+          "checked_at": "2026-12-19"
+        },
+        {
+          "title": "Official Bustin’ Out recording credits",
+          "url": "https://www.youtube.com/watch?v=k4n-G_ZpedY",
+          "checked_at": "2026-12-19"
+        },
+        {
+          "title": "Beatport release catalog",
+          "url": "https://www.beatport.com/artist/griz/158430/releases?page=1&per_page=50&preorders=false",
+          "checked_at": "2026-12-19"
+        },
+        {
+          "title": "Official music catalog",
+          "url": "https://www.mynameisgriz.com/music",
+          "checked_at": "2026-12-19"
+        },
+        {
+          "title": "MusicBrainz artist identifier",
+          "url": "https://musicbrainz.org/artist/c62327d3-df81-46ce-bd94-5bd3040f8699",
+          "checked_at": "2026-12-19"
+        }
+      ]
+    }
+  ]
+}
