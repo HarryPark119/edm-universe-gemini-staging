@@ -147,12 +147,13 @@
     {
       "artist_id": "zeds-dead",
       "name": "Zeds Dead",
-      "status": "DEEP_DIVE_DRAFT",
-      "revision": 1,
+      "status": "APP_READY",
+      "revision": 2,
       "manuscript": "research/artists/zeds-dead.md",
       "draft": "research/drafts/zeds-dead.json",
       "assets": "research/visual-assets/zeds-dead.json",
-      "updated_at": "2026-12-18"
+      "updated_at": "2026-12-18",
+      "export": "research/exports/zeds-dead.json"
     },
     {
       "artist_id": "subtronics",
