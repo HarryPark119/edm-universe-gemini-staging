@@ -216,11 +216,11 @@
       "artist_id": "griz",
       "name": "GRiZ",
       "status": "DEEP_DIVE_DRAFT",
-      "revision": 1,
+      "revision": 2,
       "draft": "research/drafts/griz.json",
       "manuscript": "research/artists/griz.md",
       "assets": "research/visual-assets/griz.json",
-      "updated_at": "2026-12-18"
+      "updated_at": "2026-12-19"
     },
     {
       "artist_id": "porter-robinson",
