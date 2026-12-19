@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-18",
+  "direction": "Develop existing verified profiles into manuscripts",
+  "counts": {
+    "APP_READY": 14,
+    "DEEP_DIVE_DRAFT": 5,
+    "CORE_PROFILE_VERIFIED": 5,
+    "QUEUED": 76
+  },
+  "app_ready_delta": 0,
+  "new_core_profiles": 0,
+  "new_manuscripts": 1,
+  "verified_long_form": 0,
+  "completed": [
+    {
+      "path": "research/artists/calvin-harris.md",
+      "commit": "2ec6008668b4d1ca6a43dc51cee1c52419a11e4e"
+    },
+    {
+      "path": "research/drafts/calvin-harris.json",
+      "commit": "c7d2afa6aadb170f2bfac12e5771cc9f88237776"
+    },
+    {
+      "path": "research/progress/index.json",
+      "commit": "ba96c6c6484242134f45b6c8be160621b19120a0"
+    }
+  ],
+  "limitations": [
+    "Below batch targets",
+    "No new export",
+    "Visual rights unchanged; optional mirror not updated"
+  ],
+  "next": [
+    "Reconcile Subtronics and NGHTMRE drafts",
+    "Verify Calvin Harris historical evidence"
+  ],
+  "user_action_required": null
+}
