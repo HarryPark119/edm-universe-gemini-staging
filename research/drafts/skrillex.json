@@ -2,8 +2,8 @@
   "artist_id": "skrillex",
   "name": "Skrillex",
   "language": "en-US",
-  "status": "DEEP_DIVE_DRAFT",
-  "revision": 2,
+  "status": "APP_READY",
+  "revision": 3,
   "origin": "Los Angeles, California, United States",
   "aliases": [
     "Sonny John Moore",
@@ -19,7 +19,7 @@
   "timeline": [
     {
       "year": 2007,
-      "event": "Departed From First to Last after vocal problems."
+      "event": "Departed From First to Last."
     },
     {
       "year": 2010,
@@ -78,7 +78,8 @@
     {
       "title": "Thistle",
       "reason": "Explore the international club collaborations of SOMA.",
-      "track_id": "skrillex-thistle"
+      "track_id": "skrillex-thistle",
+      "url": "https://www.youtube.com/watch?v=hCilv5HoAQk"
     }
   ],
   "related": [
@@ -112,10 +113,32 @@
     {
       "title": "Recording Academy 2026 album category",
       "url": "https://www.grammy.com/awards/categories/best-dance-electronic-album/2026/"
+    },
+    {
+      "title": "Resident Advisor: Skrillex unveils surprise album SOMA",
+      "url": "https://ra.co/news/85345",
+      "published": "2026-06-05"
+    },
+    {
+      "title": "OWSLA/Atlantic recording credits: Thistle",
+      "url": "https://www.youtube.com/watch?v=hCilv5HoAQk",
+      "published": "2026-06-04"
+    },
+    {
+      "title": "Recording Academy: SOMA nomination",
+      "url": "https://www.grammy.com/albums/soma/"
+    },
+    {
+      "title": "Recording Academy: Rumble award",
+      "url": "https://www.grammy.com/songs/rumble/"
+    },
+    {
+      "title": "Qobuz label-supplied recording metadata",
+      "url": "https://www.qobuz.com/us-en/playlists/skrillex/66810984"
     }
   ],
-  "checked_at": "2026-12-19",
-  "notes": "Nine wins and 21 nominations per current Recording Academy record. SOMA is a nomination, not a win. Earlier assertion that the 2025 album permanently ended the Atlantic relationship is not supported by the 2026 SOMA label listing. Recording IDs and full credits pending.",
+  "checked_at": "2026-12-20",
+  "notes": "Nine wins and 21 nominations per current Recording Academy record. SOMA is a nomination, not a win. Earlier assertion that the 2025 album permanently ended the Atlantic relationship is not supported by the 2026 SOMA label listing. Recording IDs and full credits pending. Full recording credits and ISRCs are optional and not asserted; Rumble and Thistle credits cross-checked December 20.",
   "deep_dive": [
     {
       "heading": "From the microphone to the sampler",
@@ -140,6 +163,10 @@
     {
       "heading": "The 2025–2026 turn",
       "body": "The 2025 album uses rapid transitions and a densely assembled presentation to revisit and rearrange earlier bass-music ideas. SOMA, released June 5, 2026, shifts the emphasis toward sustained club movement. Its collaborations span several national scenes, and its release followed the introduction of CONTRA, a platform developed with Berlin Atonal. Thistle, featuring Blawan, Randomer and MC Dricka alongside Skrillex, is a particularly useful entry into this phase. The November 2026 Grammy announcement lists SOMA as a nominee for the 2027 ceremony; no award outcome is implied."
+    },
+    {
+      "heading": "The collaborative studio behind SOMA",
+      "body": "The June 2026 album makes the division of creative labor unusually visible. On Thistle, the label's recording credits identify Randomer and Blawan as co-producers, MC Dricka as vocalist, and ISOxo as a contributor to mixing and mastering. This is a useful corrective to the idea that a headline artist necessarily makes every sound alone. The record also connects directly to the archive's younger generation of bass producers: ISOxo shares the artist billing on Smoke and Anybody. The Berlin debut of CONTRA, in partnership with Berlin Atonal, provides a live counterpart to this network of collaborators. These are documented connections, not evidence that Skrillex originated the regional musical traditions represented on the album."
     },
     {
       "heading": "Listening across the catalog",
