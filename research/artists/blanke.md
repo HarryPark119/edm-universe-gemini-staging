@@ -24,13 +24,17 @@ The two identities also became a practical concert format. Hypnovizion describes
 
 The 2026 album campaign developed through EXODUS, SKYFIRE and AWAKENING. The July 10 AWAKENING release pairs Sunrise featuring JEX with Synchronise, contrasting a melodic approach with a heavier one. On August 21, EDM.com reported the release of the 19-track EDGE OF THE WORLD. The full-length format gives his contrasting styles room to function as chapters rather than isolated singles. The narrative moves through destruction and renewal toward human connection. This is an editorial reading of the documented album concept, not a claim that every listener will interpret it identically.
 
+## The collaborative catalog as a listening map
+
+The March 2021 One More Day and June 2021 Wild & Broken singles place Blanke inside Ophelia's collaborative network. Spark offers another vocal-led route into that period. In contrast, the October 2023 Awake single with Metrik places the faster project within Hospital Records' catalog; it later became the opening track of Metrik's 2025 album of the same name. These recordings illustrate how a producer can retain an emotional vocabulary while changing rhythmic architecture.
+
 ## Listening guide
 
 - **One More Day** — Melodic collaboration with Jason Ross and Chandler Leighton.
 - **Wild & Broken** — Connects his sound with Seven Lions and Trivecta.
-- **Breathe** — Introduces the drum and bass project.
+- **Spark** — With Dia Frampton; vocal-led Ophelia work.
 - **Awake** — Shows the dedicated ÆON:MODE direction.
-- **Sunrise** — Featuring JEX; a melodic entry into the 2026 album narrative.
+- **Gorgeous** — With ILLENIUM and Bipolar Sunshine; song-centered bass.
 
 ## Internal sources (checked 2026-12-20)
 
@@ -45,4 +49,12 @@ The 2026 album campaign developed through EXODUS, SKYFIRE and AWAKENING. The Jul
 - Magnetic interview, July 24, 2026: https://magneticmag.com/2026/07/blanke-interview/
 - EDM.com album report, August 21, 2026: https://edm.com/music-releases/blanke-debut-album-edge-of-the-world/
 
-Editorial status: DEEP_DIVE_DRAFT. Visual rights unresolved; no assets reused.
+Editorial status: APP_READY. Visual rights unresolved; no assets reused.
+
+## Final recording evidence
+
+- Beatport One More Day release credits: https://www.beatport.com/track/t/15056145?currency=USD
+- Beatport release catalog: https://www.beatport.com/artist/blanke/403246/releases?page=2&per_page=50&preorders=false
+- Hospital Records single metadata via Apple Music: https://music.apple.com/us/album/awake-single/1705763347
+- Ophelia Odyssey 17 official tracklist: https://www.youtube.com/watch?v=wmidaS70qHw
+- Metrik Awake album catalog: https://open.spotify.com/album/1EA86wBxvfN4bmznzhURvd
