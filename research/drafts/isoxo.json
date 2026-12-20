@@ -7,7 +7,7 @@
     "trap",
     "bass music"
   ],
-  "summary": "San Diego producer associated with the resurgence of festival trap through Sable Valley and Brownies & Lemonade.",
+  "summary": "San Diego producer Julian Isorena connects festival trap, experimental bass and harder dance forms through Nightrealm, kidsgonemad! and HARDCORE DIVA.",
   "timeline": [
     {
       "year": 2015,
@@ -32,28 +32,51 @@
     {
       "year": 2025,
       "event": "Two KGM(irl)* performances at First Avenue in January."
+    },
+    {
+      "year": 2025,
+      "event": "Released fuze with Skrillex in October."
+    },
+    {
+      "year": 2026,
+      "event": "Released second solo album HARDCORE DIVA in October through H.C.D."
     }
   ],
   "tracks": [
     {
       "title": "Stinger",
-      "reason": "Breakthrough collaboration with RL Grime."
+      "reason": "Breakthrough collaboration with RL Grime.",
+      "track_id": "isoxo-stinger"
     },
     {
       "title": "Aarena",
-      "reason": "Entry into the Nightrealm era."
+      "reason": "Entry into the Nightrealm era.",
+      "track_id": "isoxo-aarena"
     },
     {
       "title": "dontstopme!",
-      "reason": "Aggressive opening statement for the album campaign."
+      "reason": "Aggressive opening statement for the album campaign.",
+      "track_id": "isoxo-dontstopme"
     },
     {
       "title": "SHYPOP",
-      "reason": "Ninajirachi collaboration highlighting the brighter experimental direction."
+      "reason": "Ninajirachi collaboration highlighting the brighter experimental direction.",
+      "track_id": "isoxo-shypop"
     },
     {
       "title": "i promise",
-      "reason": "A contrasting solo recording from the deluxe era."
+      "reason": "A contrasting solo recording from the deluxe era.",
+      "track_id": "isoxo-i-promise"
+    },
+    {
+      "title": "KILLZ",
+      "reason": "Control Freak collaboration demonstrating the shift from trap to hard dance.",
+      "track_id": "isoxo-killz"
+    },
+    {
+      "title": "fuze",
+      "reason": "Skrillex collaboration connecting two generations of bass production.",
+      "track_id": "isoxo-fuze"
     }
   ],
   "related": [
@@ -78,7 +101,7 @@
     },
     {
       "title": "EDM.com interview, October 20, 2023",
-      "url": "https://edm.com/features/isoxo-interview-kidsgonemad-new-album/"
+      "url": "https://edm.com/interviews/isoxo-interview-kidsgonemad-new-album/"
     },
     {
       "title": "AllMusic biography",
@@ -95,13 +118,25 @@
     {
       "title": "Apple Music artist catalog",
       "url": "https://music.apple.com/us/artist/isoxo/1480858530"
+    },
+    {
+      "title": "EDM.com HARDCORE DIVA review, October 9, 2026",
+      "url": "https://edm.com/music-releases/isoxo-new-album-hardcore-diva/"
+    },
+    {
+      "title": "Qobuz catalog",
+      "url": "https://www.qobuz.com/us-en/interpreter/isoxo/2606349"
+    },
+    {
+      "title": "EDM MAXX album coverage, October 11, 2026",
+      "url": "https://edmmaxx.com/news/65937"
     }
   ],
   "language": "en-US",
-  "revision": 2,
-  "status": "DEEP_DIVE_DRAFT",
+  "revision": 3,
+  "status": "APP_READY",
   "checked": "2026-12-20",
-  "editorial_notes": "Draft; final recording metadata, later career coverage and schema export pending. No visual rights asserted.",
+  "editorial_notes": "Month-level dating retained for HARDCORE DIVA; exact release date and optional ISRCs unresolved. Visual rights pending.",
   "deep_dive": [
     {
       "heading": "The local circuit",
@@ -121,7 +156,28 @@
     },
     {
       "heading": "Reworking the record onstage",
-      "body": "The October 2024 KGM(irl)* release preserved the relationship between studio recordings and touring by including alternate versions and demos. The bonus track i promise offers a more introspective counterpoint. First Avenue's archive documents two January 2025 performances of the project in Minneapolis. This chronology ends with verified historical material rather than speculative claims about current activity."
+      "body": "The October 2024 KGM(irl)* release preserved the relationship between studio recordings and touring by including alternate versions and demos. The bonus track i promise offers a more introspective counterpoint. First Avenue's archive documents two January 2025 performances of the project in Minneapolis."
+    },
+    {
+      "heading": "HARDCORE DIVA: distortion as a compositional language",
+      "body": "The October 2026 second solo album HARDCORE DIVA extends the experimentation of kidsgonemad! rather than simply repeating its festival successes. Its production places abrasive timbres alongside rap-derived rhythmic patterns and faster dance structures. KILLZ with Control Freak is a useful example of how a trap foundation can give way to a different rhythmic architecture within a single recording. SSKY with Syzy and kuru brings a contrasting vocal-centered approach, while FUN with Knock2 and Nitepunk closes the record with a return to collective bass-music energy. The album also includes MOLLY TALK with Madeon and SPIRAL with Brutalismus 3000. These pairings make the record a meeting point for different electronic scenes rather than a claim that those scenes are interchangeable. Qobuz lists October 8 and contemporary EDM.com coverage appeared October 9; the archive retains month-level dating. The catalog credits H.C.D. as the releasing label."
+    },
+    {
+      "heading": "Listening across generations",
+      "body": "The Skrillex collaboration fuze, cataloged in October 2025, offers a useful link between the earlier American bass-music breakthrough and ISOxo's generation. The relationship is documented through released recordings rather than inferred mentorship. ISOxo's catalog can be approached through the contrast between Stinger, SHYPOP and KILLZ: the first foregrounds trap's rhythmic impact, the second expands the melodic palette, and the third illustrates the later interest in changing rhythmic frameworks. This is an editorial listening route, not a popularity ranking."
+    }
+  ],
+  "verification_records": [
+    {
+      "checked": "2026-12-20",
+      "scope": "2026 album, collaborations and catalog",
+      "status": "verified",
+      "date_precision": "month",
+      "source_urls": [
+        "https://edm.com/music-releases/isoxo-new-album-hardcore-diva/",
+        "https://www.qobuz.com/us-en/interpreter/isoxo/2606349",
+        "https://edmmaxx.com/news/65937"
+      ]
     }
   ]
 }
