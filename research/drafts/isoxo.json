@@ -10,28 +10,58 @@
   "summary": "San Diego producer associated with the resurgence of festival trap through Sable Valley and Brownies & Lemonade.",
   "timeline": [
     {
+      "year": 2015,
+      "event": "Met future collaborator Knock2 in San Diego."
+    },
+    {
       "year": 2021,
       "event": "Released Stinger with RL Grime and the Nightrealm EP on Sable Valley; announced a Los Angeles headline debut."
+    },
+    {
+      "year": 2022,
+      "event": "Niteharts remix project with Knock2."
+    },
+    {
+      "year": 2023,
+      "event": "Released kidsgonemad! via 88rising."
+    },
+    {
+      "year": 2024,
+      "event": "Released 4EVR as ISOKNOCK and KGM(irl)*."
+    },
+    {
+      "year": 2025,
+      "event": "Two KGM(irl)* performances at First Avenue in January."
     }
   ],
   "tracks": [
     {
-      "title": "Ground",
-      "reason": "Early entry into his bass catalog."
-    },
-    {
-      "title": "Radial",
-      "reason": "Another early example of his rhythmic production."
-    },
-    {
       "title": "Stinger",
       "reason": "Breakthrough collaboration with RL Grime."
+    },
+    {
+      "title": "Aarena",
+      "reason": "Entry into the Nightrealm era."
+    },
+    {
+      "title": "dontstopme!",
+      "reason": "Aggressive opening statement for the album campaign."
+    },
+    {
+      "title": "SHYPOP",
+      "reason": "Ninajirachi collaboration highlighting the brighter experimental direction."
+    },
+    {
+      "title": "i promise",
+      "reason": "A contrasting solo recording from the deluxe era."
     }
   ],
   "related": [
     "rl-grime",
     "skrillex",
-    "excision"
+    "excision",
+    "knock2",
+    "ninajirachi"
   ],
   "sources": [
     {
@@ -41,11 +71,57 @@
     {
       "title": "Nightrealm coverage, September 24, 2021",
       "url": "https://dancingastronaut.com/2021/09/isoxo-takes-us-to-the-nightrealm-in-breathtaking-debut-ep/"
+    },
+    {
+      "title": "Pollstar interview, August 15, 2024",
+      "url": "https://news.pollstar.com/2024/08/15/isoknock-4evr-from-san-diegos-county-fair-to-coachella/"
+    },
+    {
+      "title": "EDM.com interview, October 20, 2023",
+      "url": "https://edm.com/features/isoxo-interview-kidsgonemad-new-album/"
+    },
+    {
+      "title": "AllMusic biography",
+      "url": "https://www.allmusic.com/artist/isoxo-mn0003918081"
+    },
+    {
+      "title": "EDM.com deluxe release, October 18, 2024",
+      "url": "https://edm.com/music-releases/isoxo-kidsgonemad-album-deluxe-version/"
+    },
+    {
+      "title": "First Avenue performance archive",
+      "url": "https://first-avenue.com/performer/isoxo/"
+    },
+    {
+      "title": "Apple Music artist catalog",
+      "url": "https://music.apple.com/us/artist/isoxo/1480858530"
     }
   ],
   "language": "en-US",
-  "revision": 1,
-  "status": "CORE_PROFILE_VERIFIED",
-  "checked": "2026-12-18",
-  "editorial_notes": "Core only; current catalog, detailed chronology, recording IDs and visual rights pending."
+  "revision": 2,
+  "status": "DEEP_DIVE_DRAFT",
+  "checked": "2026-12-20",
+  "editorial_notes": "Draft; final recording metadata, later career coverage and schema export pending. No visual rights asserted.",
+  "deep_dive": [
+    {
+      "heading": "The local circuit",
+      "body": "Julian Isorena emerged from San Diego's club community rather than from an established festival headliner network. In a 2024 Pollstar interview, he and Richard Nakhonethap (Knock2) recalled meeting in 2015 as teenagers. Their complementary interests in production and DJing made their friendship a practical creative partnership. Isorena's early club appearances offered a place to develop material before national recognition."
+    },
+    {
+      "heading": "Nightrealm and the trap revival",
+      "body": "The 2021 collaboration Stinger with RL Grime and the Nightrealm EP on Sable Valley connected ISOxo with an established American trap audience. His approach emphasizes rhythmic interruption, sharply defined percussion and contrasting synth textures. Brownies & Lemonade helped translate that recorded identity into a headline concert format. The early Los Angeles premiere moved to a larger venue after strong demand, according to Dancing Astronaut."
+    },
+    {
+      "heading": "An album rather than a formula",
+      "body": "Released October 20, 2023 through 88rising, kidsgonemad! widened the project's vocabulary. In his EDM.com interview, Isorena described the record as a personal statement and explained the contrast between dontstopme! and the hyperpop-influenced SHYPOP with Ninajirachi. The album's shifts in tempo and texture are best understood as deliberate experimentation, not a departure from bass music. STARsound provides a bridge between those extremes."
+    },
+    {
+      "heading": "ISOKNOCK and the concert as a shared identity",
+      "body": "The 2024 joint album 4EVR with Knock2 formalized a partnership that had already developed through performances and the Niteharts remix project. Pollstar documented 7,500 attendees at their May 18, 2024 Brooklyn show and two Seattle dates that May. Those figures support US live-market relevance without implying a national ranking. The duo is a distinct collaborative project, not an alternate solo name."
+    },
+    {
+      "heading": "Reworking the record onstage",
+      "body": "The October 2024 KGM(irl)* release preserved the relationship between studio recordings and touring by including alternate versions and demos. The bonus track i promise offers a more introspective counterpoint. First Avenue's archive documents two January 2025 performances of the project in Minneapolis. This chronology ends with verified historical material rather than speculative claims about current activity."
+    }
+  ]
 }
