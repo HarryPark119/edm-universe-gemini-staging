@@ -237,12 +237,13 @@
     {
       "artist_id": "calvin-harris",
       "name": "Calvin Harris",
-      "status": "DEEP_DIVE_DRAFT",
-      "revision": 3,
+      "status": "APP_READY",
+      "revision": 4,
       "draft": "research/drafts/calvin-harris.json",
       "assets": "research/visual-assets/calvin-harris.json",
       "updated_at": "2026-12-19",
-      "manuscript": "research/artists/calvin-harris.md"
+      "manuscript": "research/artists/calvin-harris.md",
+      "export": "research/exports/calvin-harris.json"
     },
     {
       "artist_id": "ninajirachi",
