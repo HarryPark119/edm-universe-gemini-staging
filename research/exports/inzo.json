@@ -1,0 +1,231 @@
+{
+  "schema_version": 1,
+  "artists": [
+    {
+      "artist_id": "inzo",
+      "revision": 3,
+      "language": "en-US",
+      "status": "APP_READY",
+      "name": "INZO",
+      "origin": "Chicago area, Illinois, United States",
+      "aliases": [
+        "Mike Inzano"
+      ],
+      "genres": [
+        "future bass",
+        "experimental bass",
+        "downtempo"
+      ],
+      "summary": "INZO brings melodic composition and contemplative spoken-word textures into bass music. His Chicago-area upbringing included piano and drums, and his career developed through electronic production after playing in a metal band.",
+      "deep_dive": [
+        {
+          "heading": "Before the bass drops",
+          "body": "INZO's music is built around a tension between contemplation and physical movement. The Chicago-raised, Denver-based producer Mike Inzano arrived at electronic music through instrumental training rather than a single dance genre. His official biography describes childhood piano and drum lessons, a high-school metal band and an abandoned plan to pursue medicine. College introduced him to rave culture and gave him access to a studio where he learned production. Those experiences offer a useful lens on his catalog: harmony supplies emotional direction, while percussion and sound design determine how that emotion moves."
+        },
+        {
+          "heading": "Finding a vocabulary",
+          "body": "Early singles such as High Above and Brocaine Camaro explored house music, while Young Heart crossed into pop-oriented songwriting. Visionaries, featuring Novet, arrived in 2017 and marked a turning point in his own account of his artistic development. Its significance is not that he abandoned dance music's conventions, but that he found a way to make melodic atmosphere the organizing principle of a bass record."
+        },
+        {
+          "heading": "The philosophical breakthrough",
+          "body": "Overthinker (2018) placed a recording of Alan Watts within a dramatic electronic arrangement. The spoken passage creates a conceptual frame before the musical release, giving listeners a reason to interpret the drop as more than a rhythmic climax. This is an editorial interpretation, not a claim that every listener experiences the song identically. Multiverse (2019) widened the palette: Let It Slide, with Blookah, offered a different rhythmic emphasis from the heavier Y. The contrast helped establish a career that could survive beyond one signature single."
+        },
+        {
+          "heading": "Earth Magic and the return to house",
+          "body": "Released through Lowly in July 2023, Earth Magic brought cinematic and quieter textures into the foreground. Elohim appears on the title track, Blookah on Tripitaka, and Drift Like a Cloud, Flow Like Water revisits the use of philosophical speech. Solstice is especially useful for understanding the project's scale beyond festival bass. In the same year, Sidequest redirected attention toward house rhythms, including Dopamine with LSDREAM. The two projects work as complementary studies in listening and dancing rather than evidence of a permanent genre switch."
+        },
+        {
+          "heading": "Collaboration as a compositional method",
+          "body": "Visionquest (2024) made the collaborative network especially visible. Faceplant on the Galaxy pairs INZO with LSDREAM; Hideaway features Lhasa Petik. The separately released REZZ collaboration The Descent offers a darker entry point. Nexum (2025), a joint project with Blookah, extends a relationship already documented in the earlier catalog. The official Red Rocks set includes both established INZO material and numerous Blookah collaborations, showing how that partnership also informs the live repertoire."
+        },
+        {
+          "heading": "A stage and a label of his own",
+          "body": "The official recording of INZO's 2025 Red Rocks performance, published December 18, documents a production that combines visual design, lasers and a broad selection of bass and melodic material. Its tracklist moves between original recordings, collaborative work and music by other producers. His official website identifies Local Void as his own label, with a mission centered on creative freedom across electronic styles. These are tangible signs of an artist developing a platform around his musical interests, rather than simply accumulating releases. No quantitative US popularity ranking is inferred."
+        },
+        {
+          "heading": "Mirrorverse and the cost of touring",
+          "body": "In January 2026, INZO introduced Mirrorverse as a new single and publicly discussed taking a break from touring after a demanding period on the road. EDM.com's January 17 report documents his stated exhaustion and desire to regain creative capacity. This is a reported personal decision, not a medical diagnosis or evidence that he permanently retired. Apple Music also lists Nexum (Remixes), dated January 23, 2026. The eventual release status of the proposed Mirrorverse EP remains unconfirmed in the sources checked here."
+        },
+        {
+          "heading": "From Nexum to Mirrorverse: a label in practice",
+          "body": "The Local Void catalog gives a concrete picture of INZO's approach to independence. Nexum with Blookah appeared August 8, 2025, followed by a deluxe edition on October 24 and a remix collection on January 23, 2026. The project spans contrasting rhythmic approaches, from the house-oriented Go Mode with DijahSB to the more atmospheric Bells. Mirrorverse, released January 16, 2026, is a single rather than a verified full EP: Qobuz lists one recording lasting four minutes and fifteen seconds and credits Michael Inzano as composer. His official channel published the first installment of a Mirrorverse documentary on March 2. Together these releases show how recorded music and documentary storytelling can reinforce a creative identity without requiring a fixed genre. The announced full EP remains unconfirmed; the label's precise founding date is not established here."
+        },
+        {
+          "heading": "Listening across the catalog",
+          "body": "Start with Overthinker for the philosophical framing, then Visionaries for the earlier melodic vocabulary. Solstice reveals a cinematic side that is less dependent on dance-floor impact. Faceplant on the Galaxy demonstrates the shared experimental vocabulary with LSDREAM, while The Descent offers a darker counterpoint through REZZ. For a later chapter, try Nexum with Blookah. Together these recordings show why a single genre tag is inadequate: the continuity lies in the relationship between atmosphere, rhythmic surprise and emotional resolution."
+        }
+      ],
+      "timeline": [
+        {
+          "year": 2016,
+          "event": "A May interview documents his work as a full-time producer and DJ."
+        },
+        {
+          "year": 2017,
+          "event": "Visionaries marks a stylistic turning point."
+        },
+        {
+          "year": 2018,
+          "event": "Overthinker becomes a signature recording."
+        },
+        {
+          "year": 2019,
+          "event": "Multiverse EP explores contrasting bass styles."
+        },
+        {
+          "year": 2022,
+          "event": "Earth Magic with Elohim is announced as his first Lowly release."
+        },
+        {
+          "year": 2023,
+          "event": "Earth Magic and Sidequest explore contrasting approaches."
+        },
+        {
+          "year": 2024,
+          "event": "Visionquest expands the collaborative catalog."
+        },
+        {
+          "year": 2025,
+          "event": "Nexum with Blookah and documented Red Rocks performance."
+        },
+        {
+          "year": 2026,
+          "event": "Mirrorverse single and Nexum remixes; announces intention to take a touring break."
+        }
+      ],
+      "tracks": [
+        {
+          "track_id": "overthinker",
+          "title": "Overthinker",
+          "reason": "A philosophical spoken-word passage anchors an expansive bass arrangement."
+        },
+        {
+          "track_id": "visionaries",
+          "title": "Visionaries",
+          "reason": "An early example of his melodic identity."
+        },
+        {
+          "track_id": "solstice",
+          "title": "Solstice",
+          "reason": "A cinematic alternative to his heavier material."
+        },
+        {
+          "track_id": "faceplant-on-the-galaxy",
+          "title": "Faceplant on the Galaxy",
+          "reason": "The LSDREAM collaboration illustrates his experimental bass connections."
+        },
+        {
+          "track_id": "the-descent",
+          "title": "The Descent",
+          "reason": "The REZZ collaboration offers a darker contrast."
+        },
+        {
+          "track_id": "nexum",
+          "title": "Nexum",
+          "reason": "A later Blookah collaboration that connects the studio partnership to the live repertoire."
+        },
+        {
+          "track_id": "mirrorverse",
+          "title": "Mirrorverse",
+          "reason": "A later example of his cinematic melodic bass vocabulary."
+        }
+      ],
+      "related": [
+        "lsdream",
+        "rezz",
+        "clozee"
+      ],
+      "sources": [
+        {
+          "title": "Artist biography",
+          "url": "https://www.inzomusic.com/about"
+        },
+        {
+          "title": "2016 interview",
+          "url": "https://www.edmchicago.com/37995/"
+        },
+        {
+          "title": "Insomniac biography",
+          "url": "https://www.insomniac.com/music/artists/inzo/"
+        },
+        {
+          "title": "Local Void interview",
+          "url": "https://ukf.com/read/in-conversation-with-inzo/"
+        },
+        {
+          "title": "Official channel",
+          "url": "https://www.youtube.com/channel/UCpCMrRnVkOUJxUGXxsVhwgg"
+        },
+        {
+          "title": "Earth Magic single announcement",
+          "url": "https://www.broadwayworld.com/bwwmusic/article/Electronic-Artists-INZO-Elohim-Release-Earth-Magic-Single-20221007"
+        },
+        {
+          "title": "Official biography",
+          "url": "https://www.inzomusic.com/about/"
+        },
+        {
+          "title": "Insomniac artist biography",
+          "url": "https://www.insomniac.com/music/artists/inzo/"
+        },
+        {
+          "title": "Apple Music catalog",
+          "url": "https://music.apple.com/us/artist/inzo/1316205596"
+        },
+        {
+          "title": "Earth Magic release coverage",
+          "url": "https://dancingastronaut.com/2023/07/inzo-delivers-biggest-project-to-date-with-genre-bending-ep-on-lowly-earth-magic/"
+        },
+        {
+          "title": "Official Red Rocks recording",
+          "url": "https://www.youtube.com/watch?v=B4D884onUSk"
+        },
+        {
+          "title": "Mirrorverse and touring hiatus",
+          "url": "https://edm.com/music-releases/inzo-mirrorverse-tour-hiatus/"
+        },
+        {
+          "title": "Official Local Void description",
+          "url": "https://www.inzomusic.com/"
+        },
+        {
+          "title": "Official artist channel",
+          "url": "https://www.youtube.com/channel/UCpCMrRnVkOUJxUGXxsVhwgg"
+        },
+        {
+          "title": "MusicBrainz catalog",
+          "url": "https://musicbrainz.org/artist/dc783897-8ee2-46a3-9df9-af2a37494877"
+        },
+        {
+          "title": "Local Void official release catalog",
+          "url": "https://www.localvoid.com/releases"
+        },
+        {
+          "title": "Qobuz Mirrorverse single credits",
+          "url": "https://www.qobuz.com/au-en/album/mirrorverse-inzo/ow9wijybqz9nj"
+        },
+        {
+          "title": "Beatport release catalog",
+          "url": "https://www.beatport.com/artist/inzo/32815/releases?page=1&per_page=25"
+        },
+        {
+          "title": "Mirrorverse documentary part one",
+          "url": "https://www.youtube.com/watch?v=3yQ0WWvDHgE"
+        }
+      ],
+      "verification_records": [
+        {
+          "checked_at": "2026-12-20",
+          "scope": "Release dates, single format, credits and documentary",
+          "sources": [
+            "https://www.localvoid.com/releases",
+            "https://www.qobuz.com/au-en/album/mirrorverse-inzo/ow9wijybqz9nj",
+            "https://www.beatport.com/artist/inzo/32815/releases?page=1&per_page=25",
+            "https://www.youtube.com/watch?v=3yQ0WWvDHgE"
+          ],
+          "limitations": "Full Mirrorverse EP and exact label founding date unconfirmed; no ISRC audit."
+        }
+      ]
+    }
+  ]
+}
