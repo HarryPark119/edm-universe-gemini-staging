@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-20",
+  "direction": "Finalize ISOxo before advancing remaining priority artists",
+  "counts": {
+    "APP_READY": 22,
+    "CORE_PROFILE_VERIFIED": 2,
+    "QUEUED": 76
+  },
+  "app_ready_delta": 1,
+  "new_core_profiles": 0,
+  "completed": {
+    "research/artists/isoxo.md": "1cd887b990ffcec612d0764e29ec95b85c09bf56",
+    "research/drafts/isoxo.json": "d99512ff291c6ae94f96a7a038bbfdde1e2b6621",
+    "research/exports/isoxo.json": "5dc4b78d5f3478abc639db01e7e526f1eed110a7",
+    "research/progress/index.json": "49a0af06d4287b2e61719bd51fbf5b9c38fd9651"
+  },
+  "schema_sha": "bad8fca84ded40eab3fd669633119ce1345c75f6",
+  "validation": "Local recursive structural checks against retrieved schema; external validator not run.",
+  "limitations": [
+    "Batch targets not met",
+    "Exact October release day and optional ISRCs unresolved",
+    "Existing visual manifest retained; no reuse permission established",
+    "Optional Space mirror not updated"
+  ],
+  "next": "INZO and remaining priority profiles",
+  "user_action_required": "None"
+}
