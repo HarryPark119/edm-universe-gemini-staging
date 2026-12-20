@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-20",
+  "direction": "Complete remaining priority artist manuscripts",
+  "counts": {
+    "APP_READY": 20,
+    "DEEP_DIVE_DRAFT": 1,
+    "CORE_PROFILE_VERIFIED": 3,
+    "QUEUED": 76
+  },
+  "target": 100,
+  "actual_index_entries": 100,
+  "new_core_profiles": 0,
+  "new_verified_deep_dives": 0,
+  "new_drafts": 1,
+  "app_ready_delta": 0,
+  "completed": [
+    {
+      "artist_id": "blanke",
+      "manuscript": "research/artists/blanke.md",
+      "manuscript_commit": "bfd0d5c27a5c2cdb5a1efc88f0513189ce034dbb",
+      "draft": "research/drafts/blanke.json",
+      "draft_commit": "3ea5935609f4668ba160be2c5fc761f6378000a6",
+      "readback_verified": true
+    }
+  ],
+  "quality": "Fresh research confirms August 21 2026 album report; final recording review and schema validation pending. No export or image reuse. Batch targets not met. Optional Space mirror not updated. Index contains fewer than 100 entries; reconcile missing candidates without inventing statuses.",
+  "next": "Finish Blanke recording checks and export, then ISOxo and INZO; reconcile index coverage.",
+  "user_action_required": false
+}
