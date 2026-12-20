@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-20",
+  "direction": "Finalize INZO and proceed to remaining core profile",
+  "counts": {
+    "APP_READY": 23,
+    "CORE_PROFILE_VERIFIED": 1,
+    "QUEUED": 76
+  },
+  "app_ready_delta": 1,
+  "new_core_profiles": 0,
+  "completed": [
+    {
+      "path": "research/artists/inzo.md",
+      "commit": "04e13b3268954a988269ab12bc06dccef15e5a74"
+    },
+    {
+      "path": "research/drafts/inzo.json",
+      "commit": "d1f74a6863c0d70ed7e4b47fb4e099651c82bb3a"
+    },
+    {
+      "path": "research/exports/inzo.json",
+      "commit": "92dc039ba5f2103e1b1d7335fce3a4484beb7fd3"
+    },
+    {
+      "path": "research/progress/index.json",
+      "commit": "47c1f6e803301177c4a95fafb449c2e134ea0ef0"
+    }
+  ],
+  "quality": "Schema structural checks passed using current schema; no external validator. Full EP, label founding date and visual rights unresolved. Batch targets not met. No Space mirror update.",
+  "next": [
+    "ninajirachi"
+  ],
+  "user_action_required": null
+}
