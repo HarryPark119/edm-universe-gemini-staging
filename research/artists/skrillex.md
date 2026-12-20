@@ -24,6 +24,10 @@ Quest for Fire and Don't Get Too Close arrived in 2023. Heard together, they inv
 
 The 2025 album uses rapid transitions and a densely assembled presentation to revisit and rearrange earlier bass-music ideas. SOMA, released June 5, 2026, shifts the emphasis toward sustained club movement. Its collaborations span several national scenes, and its release followed the introduction of CONTRA, a platform developed with Berlin Atonal. Thistle, featuring Blawan, Randomer and MC Dricka alongside Skrillex, is a particularly useful entry into this phase. The November 2026 Grammy announcement lists SOMA as a nominee for the 2027 ceremony; no award outcome is implied.
 
+## The collaborative studio behind SOMA
+
+The June 2026 album makes the division of creative labor unusually visible. On Thistle, the label's recording credits identify Randomer and Blawan as co-producers, MC Dricka as vocalist, and ISOxo as a contributor to mixing and mastering. This is a useful corrective to the idea that a headline artist necessarily makes every sound alone. The record also connects directly to the archive's younger generation of bass producers: ISOxo shares the artist billing on Smoke and Anybody. The Berlin debut of CONTRA, in partnership with Berlin Atonal, provides a live counterpart to this network of collaborators. These are documented connections, not evidence that Skrillex originated the regional musical traditions represented on the album.
+
 ## Listening across the catalog
 
 The through-line is not a single tempo or genre. It is the manipulation of expectation: a familiar sound becomes unfamiliar through editing, placement or contrast. Fans of the early records may approach the later club material by listening for rhythmic tension rather than waiting for the same kind of drop. Listeners arriving through pop can travel in the opposite direction. The archive treats these as listening suggestions, not claims about a uniform fan community. ISOxo offers a related route into modern hybrid bass, while Porter Robinson and Zedd offer contrasting approaches to melodic electronic production.
@@ -48,3 +52,11 @@ The archive does not infer private motivations, medical history or a definitive 
 - SOMA catalog: https://music.apple.com/us/album/soma/6776024723
 - AllMusic biography: https://www.allmusic.com/artist/skrillex-mn0002365087
 - Recording Academy 2026 album category: https://www.grammy.com/awards/categories/best-dance-electronic-album/2026/
+
+## Additional evidence checked December 20, 2026
+
+- Resident Advisor: Skrillex unveils surprise album SOMA: https://ra.co/news/85345
+- OWSLA/Atlantic recording credits: Thistle: https://www.youtube.com/watch?v=hCilv5HoAQk
+- Recording Academy: SOMA nomination: https://www.grammy.com/albums/soma/
+- Recording Academy: Rumble award: https://www.grammy.com/songs/rumble/
+- Qobuz label-supplied recording metadata: https://www.qobuz.com/us-en/playlists/skrillex/66810984
