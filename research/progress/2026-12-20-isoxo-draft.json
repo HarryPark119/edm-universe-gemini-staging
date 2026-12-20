@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-20",
+  "direction": "Advance remaining priority artists",
+  "counts": {
+    "APP_READY": 21,
+    "DEEP_DIVE_DRAFT": 1,
+    "CORE_PROFILE_VERIFIED": 2,
+    "QUEUED": 76
+  },
+  "indexed": 100,
+  "target": 100,
+  "completed": [
+    {
+      "path": "research/artists/isoxo.md",
+      "commit": "73d63d1cff4faccc55a830d47ecb38947a6af08f"
+    },
+    {
+      "path": "research/drafts/isoxo.json",
+      "commit": "1e37b8354773d70fb98a1e847ff48f9afd488600"
+    },
+    {
+      "path": "research/progress/index.json",
+      "commit": "f23cc59933664e61a4356609cdc53b2770bb60c8"
+    }
+  ],
+  "new_app_ready": 0,
+  "limitations": "ISOxo draft only; no export or visual clearance. Batch targets not met. Index may contain fewer than target; count is actual array length. Blanke already APP_READY on read.",
+  "next": "Verify ISOxo recording metadata and later career; then INZO.",
+  "user_action_required": false
+}
