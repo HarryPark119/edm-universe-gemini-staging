@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-20",
+  "direction": "Complete INZO editorial manuscript before final export",
+  "counts": {
+    "APP_READY": 22,
+    "DEEP_DIVE_DRAFT": 1,
+    "CORE_PROFILE_VERIFIED": 1,
+    "QUEUED": 76
+  },
+  "total": 100,
+  "new_app_ready": 0,
+  "new_core_profiles": 0,
+  "manuscripts_advanced": 1,
+  "writes": [
+    {
+      "path": "research/artists/inzo.md",
+      "commit": "a5a9104f6030f8218eb78e116e9de9def1163c3e",
+      "verified": true
+    },
+    {
+      "path": "research/drafts/inzo.json",
+      "commit": "997d7f835c74950aa894570a19bd84d99349bb9d",
+      "verified": true
+    },
+    {
+      "path": "research/progress/index.json",
+      "commit": "eb80775fd96a786dfedf47db8f4d40cc16c67bb7",
+      "verified": true
+    }
+  ],
+  "limitations": [
+    "Batch targets not met",
+    "Final export validation pending; no draft exported",
+    "Visual permissions unresolved; existing manifest retained",
+    "Optional Space mirror not updated"
+  ],
+  "next": "Finalize INZO verification and export; advance remaining core profile",
+  "user_action_required": null
+}
