@@ -1,8 +1,8 @@
 {
   "artist_id": "calvin-harris",
-  "revision": 3,
+  "revision": 4,
   "language": "en-US",
-  "status": "DEEP_DIVE_DRAFT",
+  "status": "APP_READY",
   "name": "Calvin Harris",
   "origin": "Dumfries, Scotland, United Kingdom",
   "aliases": [
@@ -68,8 +68,16 @@
       "event": "Miracle received a Grammy nomination; 96 Months collected singles."
     },
     {
+      "year": 2025,
+      "event": "Released Smoke the Pain Away, Blessings and Ocean."
+    },
+    {
       "year": 2026,
       "event": "Sony reported two sold-out Hampden Park homecoming shows on November 3."
+    },
+    {
+      "year": 2026,
+      "event": "Released Release the Pressure with Kasabian and Satisfy."
     }
   ],
   "tracks": [
@@ -170,6 +178,21 @@
       "title": "Defected May 29, 2020",
       "url": "https://defected.com/news/post/full-circle-moment%3A-calvin-harris-makes-his-defected-debut",
       "checked_at": "2026-12-19"
+    },
+    {
+      "title": "Sony Music Japan release catalog",
+      "url": "https://www.sonymusic.co.jp/artist/calvinharris/",
+      "checked_at": "2026-12-19"
+    },
+    {
+      "title": "AllMusic artist biography",
+      "url": "https://www.allmusic.com/artist/calvin-harris-mn0000945951",
+      "checked_at": "2026-12-19"
+    },
+    {
+      "title": "Spotify official artist catalog",
+      "url": "https://open.spotify.com/embed/artist/7CajNmpbOovFoOoasH2HaY?locale=en",
+      "checked_at": "2026-12-19"
     }
   ],
   "verification_records": [
@@ -181,15 +204,20 @@
       "claim": "2026 Scottish homecoming",
       "source": "https://www.sonymusic.co.uk/calvin-harris-celebrates-record-breaking-summer/",
       "qualification": "Label report; no independent attendance audit."
+    },
+    {
+      "claim": "2025–2026 release chronology",
+      "source": "https://www.sonymusic.co.jp/artist/calvinharris/",
+      "checked_at": "2026-12-19"
     }
   ],
   "identifiers": {
     "apple_music": "201955086",
-    "youtube": "UCIjYyZxkFucP_W-tmXg_9Ow"
+    "youtube": "UCIjYyZxkFucP_W-tmXg_9Ow",
+    "spotify": "7CajNmpbOovFoOoasH2HaY"
   },
   "gaps": [
-    "Full recording credits and identifiers",
-    "Final editorial and schema validation"
+    "Optional full songwriter splits and ISRCs not independently reconciled; no such claims included in export."
   ],
   "deep_dive": [
     {
@@ -223,6 +251,10 @@
     {
       "heading": "A club record without the pop brief",
       "body": "The 2020 Love Regenerator project brought rave-era textures into the foreground. In January 2020 MusicRadar reported Harris's emphasis on period synthesizer sounds and early rave, breaks, techno and house. Defected announced Live Without Your Love with Steve Lacy on May 29, 2020, for July 16 release. The label also recalled receiving a demo from Harris during his teenage years. That connection makes the release a useful historical bookend. Compared with his crossover singles, the alias offers a listening route in which rhythmic repetition and timbre can carry the arrangement without depending on a large vocal chorus."
+    },
+    {
+      "heading": "The 2025–2026 chapter",
+      "body": "The recent singles show how Harris continues to treat genre as a production choice rather than a permanent identity. Smoke the Pain Away arrived on March 14, 2025; Blessings with Clementine Douglas followed on May 9, and Ocean with Jessie Reyez on September 5. Release the Pressure with Kasabian appeared on February 6, 2026, followed by Satisfy on May 8. The contrast between a rock collaboration and a dance single extends the same producer-led approach that shaped his earlier albums. These dates come from Sony's Japanese catalog; they are release milestones, not claims about current US popularity."
     }
   ]
 }
