@@ -212,12 +212,13 @@
     {
       "artist_id": "inzo",
       "name": "INZO",
-      "status": "DEEP_DIVE_DRAFT",
-      "revision": 2,
+      "status": "APP_READY",
+      "revision": 3,
       "draft": "research/drafts/inzo.json",
       "assets": "research/visual-assets/inzo.json",
       "updated_at": "2026-12-20",
-      "manuscript": "research/artists/inzo.md"
+      "manuscript": "research/artists/inzo.md",
+      "export": "research/exports/inzo.json"
     },
     {
       "artist_id": "griz",
