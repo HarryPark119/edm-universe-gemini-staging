@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "artists": [
+    {
+      "artist_id": "isoxo",
+      "name": "ISOxo",
+      "origin": "San Diego, California, United States",
+      "aliases": [],
+      "genres": [
+        "trap",
+        "bass music"
+      ],
+      "summary": "San Diego producer Julian Isorena connects festival trap, experimental bass and harder dance forms through Nightrealm, kidsgonemad! and HARDCORE DIVA.",
+      "timeline": [
+        {
+          "year": 2015,
+          "event": "Met future collaborator Knock2 in San Diego."
+        },
+        {
+          "year": 2021,
+          "event": "Released Stinger with RL Grime and the Nightrealm EP on Sable Valley; announced a Los Angeles headline debut."
+        },
+        {
+          "year": 2022,
+          "event": "Niteharts remix project with Knock2."
+        },
+        {
+          "year": 2023,
+          "event": "Released kidsgonemad! via 88rising."
+        },
+        {
+          "year": 2024,
+          "event": "Released 4EVR as ISOKNOCK and KGM(irl)*."
+        },
+        {
+          "year": 2025,
+          "event": "Two KGM(irl)* performances at First Avenue in January."
+        },
+        {
+          "year": 2025,
+          "event": "Released fuze with Skrillex in October."
+        },
+        {
+          "year": 2026,
+          "event": "Released second solo album HARDCORE DIVA in October through H.C.D."
+        }
+      ],
+      "tracks": [
+        {
+          "title": "Stinger",
+          "reason": "Breakthrough collaboration with RL Grime.",
+          "track_id": "isoxo-stinger"
+        },
+        {
+          "title": "Aarena",
+          "reason": "Entry into the Nightrealm era.",
+          "track_id": "isoxo-aarena"
+        },
+        {
+          "title": "dontstopme!",
+          "reason": "Aggressive opening statement for the album campaign.",
+          "track_id": "isoxo-dontstopme"
+        },
+        {
+          "title": "SHYPOP",
+          "reason": "Ninajirachi collaboration highlighting the brighter experimental direction.",
+          "track_id": "isoxo-shypop"
+        },
+        {
+          "title": "i promise",
+          "reason": "A contrasting solo recording from the deluxe era.",
+          "track_id": "isoxo-i-promise"
+        },
+        {
+          "title": "KILLZ",
+          "reason": "Control Freak collaboration demonstrating the shift from trap to hard dance.",
+          "track_id": "isoxo-killz"
+        },
+        {
+          "title": "fuze",
+          "reason": "Skrillex collaboration connecting two generations of bass production.",
+          "track_id": "isoxo-fuze"
+        }
+      ],
+      "related": [
+        "rl-grime",
+        "skrillex",
+        "excision",
+        "knock2",
+        "ninajirachi"
+      ],
+      "sources": [
+        {
+          "title": "Insomniac artist profile",
+          "url": "https://www.insomniac.com/music/artists/isoxo/"
+        },
+        {
+          "title": "Nightrealm coverage, September 24, 2021",
+          "url": "https://dancingastronaut.com/2021/09/isoxo-takes-us-to-the-nightrealm-in-breathtaking-debut-ep/"
+        },
+        {
+          "title": "Pollstar interview, August 15, 2024",
+          "url": "https://news.pollstar.com/2024/08/15/isoknock-4evr-from-san-diegos-county-fair-to-coachella/"
+        },
+        {
+          "title": "EDM.com interview, October 20, 2023",
+          "url": "https://edm.com/interviews/isoxo-interview-kidsgonemad-new-album/"
+        },
+        {
+          "title": "AllMusic biography",
+          "url": "https://www.allmusic.com/artist/isoxo-mn0003918081"
+        },
+        {
+          "title": "EDM.com deluxe release, October 18, 2024",
+          "url": "https://edm.com/music-releases/isoxo-kidsgonemad-album-deluxe-version/"
+        },
+        {
+          "title": "First Avenue performance archive",
+          "url": "https://first-avenue.com/performer/isoxo/"
+        },
+        {
+          "title": "Apple Music artist catalog",
+          "url": "https://music.apple.com/us/artist/isoxo/1480858530"
+        },
+        {
+          "title": "EDM.com HARDCORE DIVA review, October 9, 2026",
+          "url": "https://edm.com/music-releases/isoxo-new-album-hardcore-diva/"
+        },
+        {
+          "title": "Qobuz catalog",
+          "url": "https://www.qobuz.com/us-en/interpreter/isoxo/2606349"
+        },
+        {
+          "title": "EDM MAXX album coverage, October 11, 2026",
+          "url": "https://edmmaxx.com/news/65937"
+        }
+      ],
+      "language": "en-US",
+      "revision": 3,
+      "status": "APP_READY",
+      "deep_dive": [
+        {
+          "heading": "The local circuit",
+          "body": "Julian Isorena emerged from San Diego's club community rather than from an established festival headliner network. In a 2024 Pollstar interview, he and Richard Nakhonethap (Knock2) recalled meeting in 2015 as teenagers. Their complementary interests in production and DJing made their friendship a practical creative partnership. Isorena's early club appearances offered a place to develop material before national recognition."
+        },
+        {
+          "heading": "Nightrealm and the trap revival",
+          "body": "The 2021 collaboration Stinger with RL Grime and the Nightrealm EP on Sable Valley connected ISOxo with an established American trap audience. His approach emphasizes rhythmic interruption, sharply defined percussion and contrasting synth textures. Brownies & Lemonade helped translate that recorded identity into a headline concert format. The early Los Angeles premiere moved to a larger venue after strong demand, according to Dancing Astronaut."
+        },
+        {
+          "heading": "An album rather than a formula",
+          "body": "Released October 20, 2023 through 88rising, kidsgonemad! widened the project's vocabulary. In his EDM.com interview, Isorena described the record as a personal statement and explained the contrast between dontstopme! and the hyperpop-influenced SHYPOP with Ninajirachi. The album's shifts in tempo and texture are best understood as deliberate experimentation, not a departure from bass music. STARsound provides a bridge between those extremes."
+        },
+        {
+          "heading": "ISOKNOCK and the concert as a shared identity",
+          "body": "The 2024 joint album 4EVR with Knock2 formalized a partnership that had already developed through performances and the Niteharts remix project. Pollstar documented 7,500 attendees at their May 18, 2024 Brooklyn show and two Seattle dates that May. Those figures support US live-market relevance without implying a national ranking. The duo is a distinct collaborative project, not an alternate solo name."
+        },
+        {
+          "heading": "Reworking the record onstage",
+          "body": "The October 2024 KGM(irl)* release preserved the relationship between studio recordings and touring by including alternate versions and demos. The bonus track i promise offers a more introspective counterpoint. First Avenue's archive documents two January 2025 performances of the project in Minneapolis."
+        },
+        {
+          "heading": "HARDCORE DIVA: distortion as a compositional language",
+          "body": "The October 2026 second solo album HARDCORE DIVA extends the experimentation of kidsgonemad! rather than simply repeating its festival successes. Its production places abrasive timbres alongside rap-derived rhythmic patterns and faster dance structures. KILLZ with Control Freak is a useful example of how a trap foundation can give way to a different rhythmic architecture within a single recording. SSKY with Syzy and kuru brings a contrasting vocal-centered approach, while FUN with Knock2 and Nitepunk closes the record with a return to collective bass-music energy. The album also includes MOLLY TALK with Madeon and SPIRAL with Brutalismus 3000. These pairings make the record a meeting point for different electronic scenes rather than a claim that those scenes are interchangeable. Qobuz lists October 8 and contemporary EDM.com coverage appeared October 9; the archive retains month-level dating. The catalog credits H.C.D. as the releasing label."
+        },
+        {
+          "heading": "Listening across generations",
+          "body": "The Skrillex collaboration fuze, cataloged in October 2025, offers a useful link between the earlier American bass-music breakthrough and ISOxo's generation. The relationship is documented through released recordings rather than inferred mentorship. ISOxo's catalog can be approached through the contrast between Stinger, SHYPOP and KILLZ: the first foregrounds trap's rhythmic impact, the second expands the melodic palette, and the third illustrates the later interest in changing rhythmic frameworks. This is an editorial listening route, not a popularity ranking."
+        }
+      ],
+      "verification_records": [
+        {
+          "checked": "2026-12-20",
+          "scope": "2026 album, collaborations and catalog",
+          "status": "verified",
+          "date_precision": "month",
+          "source_urls": [
+            "https://edm.com/music-releases/isoxo-new-album-hardcore-diva/",
+            "https://www.qobuz.com/us-en/interpreter/isoxo/2606349",
+            "https://edmmaxx.com/news/65937"
+          ]
+        }
+      ]
+    }
+  ]
+}
