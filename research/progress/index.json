@@ -256,11 +256,13 @@
     {
       "artist_id": "ninajirachi",
       "name": "Ninajirachi",
-      "status": "CORE_PROFILE_VERIFIED",
-      "revision": 1,
+      "status": "APP_READY",
+      "revision": 2,
       "draft": "research/drafts/ninajirachi.json",
       "assets": "research/visual-assets/ninajirachi.json",
-      "updated_at": "2026-12-18"
+      "updated_at": "2026-12-20",
+      "manuscript": "research/artists/ninajirachi.md",
+      "export": "research/exports/ninajirachi.json"
     },
     {
       "artist_id": "above-and-beyond",
