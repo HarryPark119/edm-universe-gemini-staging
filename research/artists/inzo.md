@@ -28,6 +28,10 @@ The official recording of INZO's 2025 Red Rocks performance, published December 
 
 In January 2026, INZO introduced Mirrorverse as a new single and publicly discussed taking a break from touring after a demanding period on the road. EDM.com's January 17 report documents his stated exhaustion and desire to regain creative capacity. This is a reported personal decision, not a medical diagnosis or evidence that he permanently retired. Apple Music also lists Nexum (Remixes), dated January 23, 2026. The eventual release status of the proposed Mirrorverse EP remains unconfirmed in the sources checked here.
 
+## From Nexum to Mirrorverse: a label in practice
+
+The Local Void catalog gives a concrete picture of INZO's approach to independence. Nexum with Blookah appeared August 8, 2025, followed by a deluxe edition on October 24 and a remix collection on January 23, 2026. The project spans contrasting rhythmic approaches, from the house-oriented Go Mode with DijahSB to the more atmospheric Bells. Mirrorverse, released January 16, 2026, is a single rather than a verified full EP: Qobuz lists one recording lasting four minutes and fifteen seconds and credits Michael Inzano as composer. His official channel published the first installment of a Mirrorverse documentary on March 2. Together these releases show how recorded music and documentary storytelling can reinforce a creative identity without requiring a fixed genre. The announced full EP remains unconfirmed; the label's precise founding date is not established here.
+
 ## Listening across the catalog
 
 Start with Overthinker for the philosophical framing, then Visionaries for the earlier melodic vocabulary. Solstice reveals a cinematic side that is less dependent on dance-floor impact. Faceplant on the Galaxy demonstrates the shared experimental vocabulary with LSDREAM, while The Descent offers a darker counterpoint through REZZ. For a later chapter, try Nexum with Blookah. Together these recordings show why a single genre tag is inadequate: the continuity lies in the relationship between atmosphere, rhythmic surprise and emotional resolution.
@@ -44,4 +48,9 @@ Start with Overthinker for the philosophical framing, then Visionaries for the e
 - Official artist channel: https://www.youtube.com/channel/UCpCMrRnVkOUJxUGXxsVhwgg | Published: undated | Checked: 2026-12-20
 - MusicBrainz catalog: https://musicbrainz.org/artist/dc783897-8ee2-46a3-9df9-af2a37494877 | Published: undated | Checked: 2026-12-20
 
-Editorial status: DEEP_DIVE_DRAFT. Visual rights remain pending in the separate manifest.
+- Local Void official release catalog: https://www.localvoid.com/releases | Checked: 2026-12-20
+- Qobuz Mirrorverse single credits: https://www.qobuz.com/au-en/album/mirrorverse-inzo/ow9wijybqz9nj | Checked: 2026-12-20
+- Beatport release catalog: https://www.beatport.com/artist/inzo/32815/releases?page=1&per_page=25 | Checked: 2026-12-20
+- Mirrorverse documentary part one: https://www.youtube.com/watch?v=3yQ0WWvDHgE | Checked: 2026-12-20
+
+Editorial status: APP_READY. Visual rights remain pending in the separate manifest.
