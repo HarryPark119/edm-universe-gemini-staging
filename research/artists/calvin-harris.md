@@ -1,6 +1,6 @@
 # Calvin Harris — The producer as pop architect
 
-Editorial draft · en-US · December 18, 2026
+Verified editorial edition · en-US · December 19, 2026
 
 ## From Dumfries to the dance floor
 
@@ -42,7 +42,7 @@ A Coachella headline appearance and a Las Vegas residency are evidence of his hi
 
 ## Editorial limitations
 
-Independent US chart and historical festival evidence; Full recording credits and identifiers; Early career interview corroboration; Final editorial and schema validation. Visual rights remain separate; no asset reuse authorized.
+Historical US market evidence is not a current ranking. Full songwriter splits and ISRCs are optional and remain unverified. Visual rights remain separate; no asset reuse authorized.
 
 ## December 19 editorial supplement
 
@@ -66,3 +66,9 @@ The 2020 Love Regenerator project brought rave-era textures into the foreground.
 - British GQ 2016 interview, republished January 31, 2020: https://www.gq-magazine.co.uk/culture/article/calvin-harris-interview-2016
 - MusicRadar January 29, 2020: https://www.musicradar.com/news/calvin-harris-went-back-to-his-90s-synths-for-new-love-regenerator-ep
 - Defected May 29, 2020: https://defected.com/news/post/full-circle-moment%3A-calvin-harris-makes-his-defected-debut
+
+## The 2025–2026 chapter
+
+The recent singles show how Harris continues to treat genre as a production choice rather than a permanent identity. Smoke the Pain Away arrived on March 14, 2025; Blessings with Clementine Douglas followed on May 9, and Ocean with Jessie Reyez on September 5. Release the Pressure with Kasabian appeared on February 6, 2026, followed by Satisfy on May 8. The contrast between a rock collaboration and a dance single extends the same producer-led approach that shaped his earlier albums. These dates come from Sony's Japanese catalog; they are release milestones, not claims about current US popularity.
+
+Source: https://www.sonymusic.co.jp/artist/calvinharris/ (checked December 19, 2026).
