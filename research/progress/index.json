@@ -201,12 +201,13 @@
     {
       "artist_id": "isoxo",
       "name": "ISOxo",
-      "status": "DEEP_DIVE_DRAFT",
-      "revision": 2,
+      "status": "APP_READY",
+      "revision": 3,
       "draft": "research/drafts/isoxo.json",
       "updated_at": "2026-12-20",
       "assets": "research/visual-assets/isoxo.json",
-      "manuscript": "research/artists/isoxo.md"
+      "manuscript": "research/artists/isoxo.md",
+      "export": "research/exports/isoxo.json"
     },
     {
       "artist_id": "inzo",
