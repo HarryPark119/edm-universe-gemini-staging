@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-20",
+  "counts": {
+    "APP_READY": 24,
+    "QUEUED": 76
+  },
+  "app_ready_delta": 1,
+  "commits": {
+    "research/artists/ninajirachi.md": "d2fecf0a8bd2c0fb002e7cf4ed18dba421bec886",
+    "research/drafts/ninajirachi.json": "4dc958398cd812f719402dc49571835701ce7917",
+    "research/exports/ninajirachi.json": "a5be2004e81a393c81929bd3ee0d3d6e8c5734a4",
+    "research/progress/index.json": "80ec7109f3ce07aa783a2d679f03b92bd7a4076d"
+  },
+  "validation": "Custom recursive structural checks; no external validator.",
+  "limitations": [
+    "Batch target not met",
+    "Visual rights pending; no reuse",
+    "Exact remix release day unresolved",
+    "Optional Space mirror not updated"
+  ],
+  "next": "Above & Beyond and other queued artists",
+  "user_action": "None"
+}
