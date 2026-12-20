@@ -190,12 +190,13 @@
     {
       "artist_id": "blanke",
       "name": "Blanke",
-      "status": "DEEP_DIVE_DRAFT",
-      "revision": 2,
+      "status": "APP_READY",
+      "revision": 3,
       "draft": "research/drafts/blanke.json",
       "updated_at": "2026-12-20",
       "assets": "research/visual-assets/blanke.json",
-      "manuscript": "research/artists/blanke.md"
+      "manuscript": "research/artists/blanke.md",
+      "export": "research/exports/blanke.json"
     },
     {
       "artist_id": "isoxo",
