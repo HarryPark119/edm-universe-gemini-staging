@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-20",
+  "direction": "Finalize Blanke before ISOxo and INZO",
+  "counts": {
+    "APP_READY": 21,
+    "CORE_PROFILE_VERIFIED": 3,
+    "QUEUED": 76
+  },
+  "indexed": 100,
+  "app_ready_delta": 1,
+  "new_core_profiles": 0,
+  "completed": {
+    "research/artists/blanke.md": "921cd3a3e382c1707aac1c289228ecbc713b713a",
+    "research/drafts/blanke.json": "5cccc17c1fa3e8a9c3891a9bd6cfb19a89b7042f",
+    "research/exports/blanke.json": "a1df462f0d9aa8a0bc57f921ecb30ed699a585b5",
+    "research/progress/index.json": "cb116c4717c1d6d995b1fe0f06b62f0151c764e0"
+  },
+  "quality": "Structural schema checks passed in JavaScript; no external validator; optional ISRCs and visual rights unresolved; batch target not met.",
+  "next": "ISOxo and INZO manuscripts",
+  "user_action": "None"
+}
