@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-19",
+  "direction": "Complete priority artist manuscripts",
+  "counts": {
+    "APP_READY": 19,
+    "DEEP_DIVE_DRAFT": 1,
+    "CORE_PROFILE_VERIFIED": 4,
+    "QUEUED": 76
+  },
+  "completed": [
+    {
+      "path": "research/artists/skrillex.md",
+      "commit": "cf641ddfbc0371c61868a151859114c368f70538",
+      "verified": true
+    },
+    {
+      "path": "research/drafts/skrillex.json",
+      "commit": "d01310667ec3cc5a29b7aafc2984aed327dd8eb6",
+      "verified": true
+    },
+    {
+      "path": "research/progress/index.json",
+      "commit": "b1ffa6f1e19e0b383e6de6de61c42917bb7981a2",
+      "verified": true
+    }
+  ],
+  "new_core_profiles": 0,
+  "new_app_ready": 0,
+  "limitations": "Draft only; independent track credit reconciliation and export validation outstanding. Batch targets not met. Space mirror not updated.",
+  "next": "Validate Skrillex recordings and export; advance Blanke and ISOxo.",
+  "user_action": "None"
+}
