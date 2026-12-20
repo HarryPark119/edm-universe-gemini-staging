@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-20",
+  "direction": "Complete existing priority draft",
+  "counts": {
+    "APP_READY": 20,
+    "CORE_PROFILE_VERIFIED": 4,
+    "QUEUED": 76
+  },
+  "target": 100,
+  "app_ready_delta": 1,
+  "new_core_profiles": 0,
+  "completed_deep_dives": 1,
+  "writes": [
+    {
+      "path": "research/artists/skrillex.md",
+      "commit": "bf77e3b743af97e79861d21f522082f1878d4093"
+    },
+    {
+      "path": "research/drafts/skrillex.json",
+      "commit": "f5f1c253435c2e1afeaa815e8a0d6ea9e41ec50f"
+    },
+    {
+      "path": "research/exports/skrillex.json",
+      "commit": "7f705c603a4d82a67da5bffaf4b81241a9c8b3d4"
+    },
+    {
+      "path": "research/progress/index.json",
+      "commit": "ffd183df47e6940815dff2dc551951f0902485d4"
+    }
+  ],
+  "quality": "Recursive structural schema checks passed; URI format checked by schema pattern only, no external validator. Full recording credits and visual rights unresolved. Batch targets not met; Space mirror not updated.",
+  "next": "Advance Blanke, ISOxo and INZO; expand queued core profiles.",
+  "user_action_required": false
+}
