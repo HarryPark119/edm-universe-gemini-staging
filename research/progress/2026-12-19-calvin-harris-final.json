@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-19",
+  "counts": {
+    "APP_READY": 19,
+    "CORE_PROFILE_VERIFIED": 5,
+    "QUEUED": 76
+  },
+  "app_ready_delta": 1,
+  "new_core_profiles": 0,
+  "completed": [
+    "calvin-harris"
+  ],
+  "commits": {
+    "manuscript": "ed093afd49280a89fbba7a3ff657ec11149d69fa",
+    "draft": "84ccdd7c1a3da5868dd8cfc6115579222da6d822",
+    "export": "43fd2a19414524b50c9fab75d406b81ec11623be",
+    "index": "045cd6bccc33e2e5e9574a44fa82020534c4e6ea"
+  },
+  "schema_sha": "bad8fca84ded40eab3fd669633119ce1345c75f6",
+  "validation": "Recursive checks against current schema for types, required fields, additional properties, patterns, uniqueness and bounds; exact readback. No external validator run.",
+  "limitations": [
+    "Batch targets not met",
+    "Visual rights not cleared; no assets distributed",
+    "Optional full recording credits and ISRCs deferred"
+  ],
+  "next": "Advance next priority core profile to deep dive.",
+  "user_action_required": false
+}
