@@ -6,8 +6,8 @@
   ],
   "origin": "Chicago area, Illinois, United States",
   "language": "en-US",
-  "revision": 2,
-  "status": "DEEP_DIVE_DRAFT",
+  "revision": 3,
+  "status": "APP_READY",
   "genres": [
     "future bass",
     "experimental bass",
@@ -82,6 +82,11 @@
       "track_id": "nexum",
       "title": "Nexum",
       "reason": "A later Blookah collaboration that connects the studio partnership to the live repertoire."
+    },
+    {
+      "track_id": "mirrorverse",
+      "title": "Mirrorverse",
+      "reason": "A later example of his cinematic melodic bass vocabulary."
     }
   ],
   "related": [
@@ -173,6 +178,26 @@
       "url": "https://musicbrainz.org/artist/dc783897-8ee2-46a3-9df9-af2a37494877",
       "published_at": null,
       "checked_at": "2026-12-20"
+    },
+    {
+      "title": "Local Void official release catalog",
+      "url": "https://www.localvoid.com/releases",
+      "checked_at": "2026-12-20"
+    },
+    {
+      "title": "Qobuz Mirrorverse single credits",
+      "url": "https://www.qobuz.com/au-en/album/mirrorverse-inzo/ow9wijybqz9nj",
+      "checked_at": "2026-12-20"
+    },
+    {
+      "title": "Beatport release catalog",
+      "url": "https://www.beatport.com/artist/inzo/32815/releases?page=1&per_page=25",
+      "checked_at": "2026-12-20"
+    },
+    {
+      "title": "Mirrorverse documentary part one",
+      "url": "https://www.youtube.com/watch?v=3yQ0WWvDHgE",
+      "checked_at": "2026-12-20"
     }
   ],
   "notes": [
@@ -210,8 +235,25 @@
       "body": "In January 2026, INZO introduced Mirrorverse as a new single and publicly discussed taking a break from touring after a demanding period on the road. EDM.com's January 17 report documents his stated exhaustion and desire to regain creative capacity. This is a reported personal decision, not a medical diagnosis or evidence that he permanently retired. Apple Music also lists Nexum (Remixes), dated January 23, 2026. The eventual release status of the proposed Mirrorverse EP remains unconfirmed in the sources checked here."
     },
     {
+      "heading": "From Nexum to Mirrorverse: a label in practice",
+      "body": "The Local Void catalog gives a concrete picture of INZO's approach to independence. Nexum with Blookah appeared August 8, 2025, followed by a deluxe edition on October 24 and a remix collection on January 23, 2026. The project spans contrasting rhythmic approaches, from the house-oriented Go Mode with DijahSB to the more atmospheric Bells. Mirrorverse, released January 16, 2026, is a single rather than a verified full EP: Qobuz lists one recording lasting four minutes and fifteen seconds and credits Michael Inzano as composer. His official channel published the first installment of a Mirrorverse documentary on March 2. Together these releases show how recorded music and documentary storytelling can reinforce a creative identity without requiring a fixed genre. The announced full EP remains unconfirmed; the label's precise founding date is not established here."
+    },
+    {
       "heading": "Listening across the catalog",
       "body": "Start with Overthinker for the philosophical framing, then Visionaries for the earlier melodic vocabulary. Solstice reveals a cinematic side that is less dependent on dance-floor impact. Faceplant on the Galaxy demonstrates the shared experimental vocabulary with LSDREAM, while The Descent offers a darker counterpoint through REZZ. For a later chapter, try Nexum with Blookah. Together these recordings show why a single genre tag is inadequate: the continuity lies in the relationship between atmosphere, rhythmic surprise and emotional resolution."
+    }
+  ],
+  "verification_records": [
+    {
+      "checked_at": "2026-12-20",
+      "scope": "Release dates, single format, credits and documentary",
+      "sources": [
+        "https://www.localvoid.com/releases",
+        "https://www.qobuz.com/au-en/album/mirrorverse-inzo/ow9wijybqz9nj",
+        "https://www.beatport.com/artist/inzo/32815/releases?page=1&per_page=25",
+        "https://www.youtube.com/watch?v=3yQ0WWvDHgE"
+      ],
+      "limitations": "Full Mirrorverse EP and exact label founding date unconfirmed; no ISRC audit."
     }
   ]
 }
