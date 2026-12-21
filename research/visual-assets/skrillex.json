@@ -1,6 +1,6 @@
 {
   "artist_id": "skrillex",
-  "checked_at": "2026-12-18",
+  "checked_at": "2026-12-21",
   "assets": [
     {
       "kind": "portrait",
@@ -17,6 +17,25 @@
       "credit": "OWSLA/Atlantic release; artwork creator unverified",
       "placements": [],
       "note": "Catalog display does not authorize independent app reuse."
+    },
+    {
+      "kind": "performance",
+      "source": "https://commons.wikimedia.org/wiki/File:Skrillex.jpg",
+      "rights": "verified",
+      "credit": "Michael Nusbaum / Weekly Dig",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "identity_evidence": "Commons identifies Skrillex, July 7, 2011; Flickr license confirmed November 6, 2011; existing crop.",
+      "acquisition_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Skrillex.jpg",
+      "acquisition_method": "Resolve Commons original-file redirect; verify bytes and record SHA-256 before import.",
+      "placements": [
+        "card",
+        "gallery"
+      ],
+      "usage": "Editorial artist identification; commercial copying and adaptation allowed under stated copyright license. No endorsement or advertising implication. Link source and license, credit creator, disclose changes. ",
+      "publication_ready": false,
+      "checked_at": "2026-12-21",
+      "fallback": "abstract"
     }
   ],
   "requests_sent": 0
