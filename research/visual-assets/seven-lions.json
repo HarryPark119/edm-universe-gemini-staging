@@ -1,6 +1,6 @@
 {
   "artist_id": "seven-lions",
-  "checked_at": "2026-12-16",
+  "checked_at": "2026-12-21",
   "assets": [
     {
       "kind": "portrait",
@@ -15,6 +15,25 @@
       "rights": "pending",
       "credit": "Unconfirmed",
       "usage": "No redistribution authorized"
+    },
+    {
+      "kind": "performance",
+      "source": "https://commons.wikimedia.org/wiki/File:Seven_Lions_Spring_Awakening_Music_Festival,_Chicago_June_12_2015_pic_3_(cropped).jpg",
+      "rights": "verified",
+      "credit": "swimfinfan; crop by Cubnorth",
+      "license": "CC BY SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "identity_evidence": "Commons identifies Seven Lions at Spring Awakening, June 12, 2015; crop recorded October 29, 2026.",
+      "acquisition_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Seven_Lions_Spring_Awakening_Music_Festival%2C_Chicago_June_12_2015_pic_3_(cropped).jpg",
+      "acquisition_method": "Resolve Commons original-file redirect; verify bytes and record SHA-256 before import.",
+      "placements": [
+        "card",
+        "gallery"
+      ],
+      "usage": "Editorial artist identification; commercial copying and adaptation allowed under stated copyright license. No endorsement or advertising implication. Link source and license, credit creator, disclose changes. Distribute adapted image under same or compatible license.",
+      "publication_ready": false,
+      "checked_at": "2026-12-21",
+      "fallback": "abstract"
     }
   ]
 }
