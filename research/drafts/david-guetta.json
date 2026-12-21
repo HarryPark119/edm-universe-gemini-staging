@@ -1,6 +1,6 @@
 {
   "artist_id": "david-guetta",
-  "revision": 2,
+  "revision": 3,
   "language": "en-US",
   "status": "DEEP_DIVE_DRAFT",
   "name": "David Guetta",
@@ -38,6 +38,10 @@
     {
       "heading": "From nightclub to stadium",
       "body": "Le Monde's June 12, 2026 review documents the opening night of his three-show Stade de France engagement, with guest appearances by Jennifer Lopez and Akon. The repertoire connected older crossover records with recent material. The stadium format magnifies the collective singing that his vocal-centered production encourages, while the club remains a separate environment for experimentation."
+    },
+    {
+      "heading": "Collaboration as composition",
+      "body": "The Recording Academy's January 2024 interview supplies a useful counterpoint to the idea of the solitary superstar producer. Guetta describes the importance of Kelly Rowland in recognizing the potential of his instrumental, and explains how Sia's performance became central to Titanium. These accounts highlight the contribution of vocalists to the finished work. The 2012 nomination for Sunshine with Avicii also demonstrates recognition for his instrumental output. His two Grammy wins were for remixes, in 2010 and 2011, rather than for the original versions of his crossover singles."
     }
   ],
   "timeline": [
@@ -90,6 +94,11 @@
       "track_id": "im-good-blue",
       "title": "I'm Good (Blue) (with Bebe Rexha)",
       "reason": "An example of reworking familiar dance melodies for a new audience."
+    },
+    {
+      "track_id": "one-in-a-million",
+      "title": "One In A Million (with Bebe Rexha)",
+      "reason": "A piano-driven example of his recurring vocal house approach."
     }
   ],
   "related": [
@@ -138,6 +147,11 @@
       "checked_at": "2026-12-21",
       "status": "draft_expanded",
       "notes": "Fresh published evidence added; final editorial and credit review pending."
+    },
+    {
+      "checked_at": "2026-12-21",
+      "status": "credit_review_partial",
+      "notes": "Recording Academy corroborates recommended credits and remix awards; full editorial review still pending."
     }
   ]
 }
