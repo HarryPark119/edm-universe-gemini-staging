@@ -311,20 +311,22 @@
     {
       "artist_id": "david-guetta",
       "name": "David Guetta",
-      "status": "CORE_PROFILE_VERIFIED",
-      "revision": 1,
+      "status": "DEEP_DIVE_DRAFT",
+      "revision": 2,
       "draft": "research/drafts/david-guetta.json",
       "assets": "research/visual-assets/david-guetta.json",
-      "updated_at": "2026-12-21"
+      "updated_at": "2026-12-21",
+      "manuscript": "research/artists/david-guetta.md"
     },
     {
       "artist_id": "kaskade",
       "name": "Kaskade",
-      "status": "CORE_PROFILE_VERIFIED",
-      "revision": 1,
+      "status": "DEEP_DIVE_DRAFT",
+      "revision": 2,
       "draft": "research/drafts/kaskade.json",
       "updated_at": "2026-12-21",
-      "assets": "research/visual-assets/kaskade.json"
+      "assets": "research/visual-assets/kaskade.json",
+      "manuscript": "research/artists/kaskade.md"
     },
     {
       "artist_id": "deadmau5",
