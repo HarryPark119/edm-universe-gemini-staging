@@ -289,12 +289,13 @@
     {
       "artist_id": "tiesto",
       "name": "Tiësto",
-      "status": "DEEP_DIVE_DRAFT",
-      "revision": 2,
+      "status": "APP_READY",
+      "revision": 3,
       "draft": "research/drafts/tiesto.json",
       "updated_at": "2026-12-20",
       "assets": "research/visual-assets/tiesto.json",
-      "manuscript": "research/artists/tiesto.md"
+      "manuscript": "research/artists/tiesto.md",
+      "export": "research/exports/tiesto.json"
     },
     {
       "artist_id": "martin-garrix",
