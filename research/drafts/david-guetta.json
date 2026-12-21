@@ -1,0 +1,114 @@
+{
+  "artist_id": "david-guetta",
+  "revision": 1,
+  "language": "en-US",
+  "status": "CORE_PROFILE_VERIFIED",
+  "name": "David Guetta",
+  "origin": "Paris, France",
+  "aliases": [
+    "Jack Back"
+  ],
+  "genres": [
+    "House",
+    "Dance-pop",
+    "EDM"
+  ],
+  "summary": "French DJ and producer connecting club music with international pop songwriting.",
+  "deep_dive": [
+    {
+      "heading": "Paris as a musical education",
+      "body": "Guetta recalls learning to DJ in Paris at seventeen, combining funk and disco with new wave to meet the needs of a club audience. His later crossover work can be understood as an extension of that practice: adapting production to different listeners without abandoning dance rhythms."
+    },
+    {
+      "heading": "From clubs to pop",
+      "body": "His 2002 debut album preceded the international breakthrough of One Love in 2009. Collaborations with Kelly Rowland and later Sia helped bring vocal-led dance music to mainstream audiences. The Recording Academy documents two wins and sixteen nominations, including a nomination for the 2027 ceremony, not yet a win."
+    },
+    {
+      "heading": "Continuity and reinvention",
+      "body": "The Jack Back identity and New Rave project show that his catalog is not confined to radio-oriented dance music. In 2026 the DJ Mag global poll placed him first. This measures participation in a global reader poll rather than US market share."
+    }
+  ],
+  "timeline": [
+    {
+      "year": 2002,
+      "event": "Debut album Just a Little More Love"
+    },
+    {
+      "year": 2009,
+      "event": "One Love and When Love Takes Over"
+    },
+    {
+      "year": 2011,
+      "event": "Nothing But the Beat era"
+    },
+    {
+      "year": 2020,
+      "event": "New Rave EP"
+    },
+    {
+      "year": 2022,
+      "event": "I'm Good (Blue) with Bebe Rexha"
+    },
+    {
+      "year": 2026,
+      "event": "First in DJ Mag global poll"
+    }
+  ],
+  "tracks": [
+    {
+      "track_id": "when-love-takes-over",
+      "title": "When Love Takes Over (with Kelly Rowland)",
+      "reason": "A piano-led bridge between house and pop vocals."
+    },
+    {
+      "track_id": "titanium",
+      "title": "Titanium (feat. Sia)",
+      "reason": "A dramatic vocal and festival-scale melodic arrangement."
+    },
+    {
+      "track_id": "sunshine",
+      "title": "Sunshine (with Avicii)",
+      "reason": "Instrumental melodic house beyond his vocal hits."
+    },
+    {
+      "track_id": "im-good-blue",
+      "title": "I'm Good (Blue) (with Bebe Rexha)",
+      "reason": "An example of reworking familiar dance melodies for a new audience."
+    }
+  ],
+  "related": [
+    "avicii",
+    "martin-garrix",
+    "afrojack",
+    "calvin-harris"
+  ],
+  "sources": [
+    {
+      "title": "Recording Academy awards",
+      "url": "https://www.grammy.com/artists/david-guetta/12848/"
+    },
+    {
+      "title": "Recording Academy interview, January 25 2024",
+      "url": "https://www.grammy.com/news/david-guetta-songs-interview-bebe-rexha-collaborations-2024-grammys/"
+    },
+    {
+      "title": "Rolling Stone interview, January 28 2026",
+      "url": "https://au.rollingstone.com/music/music-features/david-guetta-interview-sia-more-90305"
+    },
+    {
+      "title": "AllMusic biography",
+      "url": "https://www.allmusic.com/artist/david-guetta-mn0000213561"
+    },
+    {
+      "title": "DJ Mag Germany 2026 poll results",
+      "url": "https://www.djmag.de/einzelnews/top-100-djs-2026-david-guetta-rekord"
+    }
+  ],
+  "verification_records": [
+    {
+      "checked_at": "2026-12-21",
+      "status": "core_verified",
+      "notes": "Long-form expansion and detailed release credits pending."
+    }
+  ]
+}
