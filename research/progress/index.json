@@ -300,8 +300,12 @@
     {
       "artist_id": "martin-garrix",
       "name": "Martin Garrix",
-      "status": "QUEUED",
-      "revision": 0
+      "status": "DEEP_DIVE_DRAFT",
+      "revision": 1,
+      "manuscript": "research/artists/martin-garrix.md",
+      "draft": "research/drafts/martin-garrix.json",
+      "assets": "research/visual-assets/martin-garrix.json",
+      "updated_at": "2026-12-21"
     },
     {
       "artist_id": "david-guetta",
