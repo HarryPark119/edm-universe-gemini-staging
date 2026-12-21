@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-20",
+  "counts": {
+    "APP_READY": 24,
+    "DEEP_DIVE_DRAFT": 1,
+    "CORE_PROFILE_VERIFIED": 1,
+    "QUEUED": 74
+  },
+  "app_ready_delta": 0,
+  "core_profiles_added": 1,
+  "deep_dives_completed": 0,
+  "completed": [
+    "Above & Beyond award verification and manuscript/draft revision 2",
+    "Armin van Buuren core profile and rights manifest revision 1"
+  ],
+  "limitations": [
+    "Above & Beyond early chronology and acoustic history pending",
+    "No export produced; schema read but no export validation needed",
+    "Batch targets not met; optional Space mirror not updated"
+  ],
+  "next": "Complete Above & Beyond early chronology and acoustic history; expand Armin manuscript.",
+  "user_action_required": false
+}
