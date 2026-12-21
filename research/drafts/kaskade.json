@@ -1,8 +1,8 @@
 {
   "artist_id": "kaskade",
-  "revision": 1,
+  "revision": 2,
   "language": "en-US",
-  "status": "CORE_PROFILE_VERIFIED",
+  "status": "DEEP_DIVE_DRAFT",
   "name": "Kaskade",
   "origin": "Chicago, Illinois, United States",
   "aliases": [
@@ -26,6 +26,10 @@
     {
       "heading": "American visibility",
       "body": "Insomniac documents his 2024 Super Bowl in-game DJ appearance. The Recording Academy lists eight nominations and no wins, including Kx5 in 2024. These are evidence of recognition, not a numerical US popularity ranking."
+    },
+    {
+      "heading": "A new collaborative vocabulary",
+      "body": "Released September 25, 2026, ORIGIN // extends Kaskade's work beyond a single house template. Its collaborators include Layton Giordani, BUNT., Crankdat and Wooli. The contrast between melodic house and bass-oriented collaborators is especially useful for understanding how a producer associated with vocal house can remain connected to newer electronic scenes. The album follows undux rather than replacing the reflective side of his catalog."
     }
   ],
   "timeline": [
@@ -56,6 +60,10 @@
     {
       "year": 2025,
       "event": "undux album"
+    },
+    {
+      "year": 2026,
+      "event": "ORIGIN // album released September 25"
     }
   ],
   "tracks": [
@@ -106,6 +114,10 @@
     {
       "title": "Insomniac artist profile",
       "url": "https://www.insomniac.com/music/artists/kaskade/"
+    },
+    {
+      "title": "EDMTunes album report, September 25 2026",
+      "url": "https://www.edmtunes.com/2026/09/25/kaskade-rewrites-his-blueprint-with-album-origin/"
     }
   ],
   "verification_records": [
@@ -113,6 +125,11 @@
       "checked_at": "2026-12-21",
       "status": "core_verified",
       "notes": "Career and award records corroborated; full editorial manuscript and 2026 release review pending."
+    },
+    {
+      "checked_at": "2026-12-21",
+      "status": "draft_expanded",
+      "notes": "Fresh published evidence added; final editorial and credit review pending."
     }
   ]
 }
