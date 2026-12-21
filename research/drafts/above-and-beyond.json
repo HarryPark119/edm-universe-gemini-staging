@@ -1,0 +1,134 @@
+{
+  "artist_id": "above-and-beyond",
+  "revision": 1,
+  "language": "en-US",
+  "status": "DEEP_DIVE_DRAFT",
+  "name": "Above & Beyond",
+  "origin": "United Kingdom",
+  "aliases": [],
+  "genres": [
+    "Trance",
+    "Progressive trance",
+    "Progressive house"
+  ],
+  "summary": "A British-based electronic trio whose songwriting, labels and radio programming connect multiple generations of melodic dance music.",
+  "deep_dive": [
+    {
+      "heading": "Three voices, one identity",
+      "body": "Jono Grant, Tony McGuinness and Paavo Siljamäki operate as a songwriting collective as much as a DJ act. Their catalog offers an alternative to the idea that electronic music must be defined by a single producer's personality. The continuity of their collaborators and melodic language gives listeners a recognizable point of entry even when the tempo changes."
+    },
+    {
+      "heading": "A catalog built for memory",
+      "body": "Tri-State, Group Therapy, We Are All We Need and Common Ground trace the transition from club-oriented trance toward a broader album format. The OceanLab project provides another route into the group's history. In the official 2025 anniversary broadcast, older OceanLab recordings sit alongside contemporary label releases, making the show a useful historical document rather than merely a greatest-hits compilation."
+    },
+    {
+      "heading": "The label as a musical ecosystem",
+      "body": "Anjunabeats, Anjunadeep and Anjunachill connect different listening contexts. The Group Therapy radio program offers a recurring meeting place for audiences and a discovery channel for producers. The editorial significance is that the group's influence can be understood through curation as well as composition. The anniversary broadcast places Seven Lions and Jason Ross alongside Lane 8 and other artists, demonstrating the breadth of that network without implying that every artist is a direct protégé."
+    },
+    {
+      "heading": "Recognition and reach",
+      "body": "Common Ground reached number three on the Billboard 200 in 2018 according to the label biography. Northern Soul and We're All We Need earned Grammy nominations. These are useful indicators of reach beyond specialist trance audiences, not evidence of a current numerical US popularity rank."
+    },
+    {
+      "heading": "Rebuilding the collaborative process",
+      "body": "In the Apple Music interview for Bigger Than All Of Us, McGuinness describes the disruption of lockdown and the challenge of working after Siljamäki moved away from the UK. Dave Dresden helped evaluate material as an external A&R contributor. The account illustrates that a mature group's challenge can be selecting and coordinating ideas rather than simply generating more music."
+    },
+    {
+      "heading": "A return to the electronic album",
+      "body": "The July 18, 2025 album brings familiar singers together with newer collaborators. The February 5, 2026 expanded edition provides longer arrangements for DJ use. Comparing Carry Me Home with Blood From A Stone reveals how a consistent emphasis on melody and vocal phrasing can survive a change in rhythmic framework. The album and its extended counterpart are distinct catalog products; the latter should not replace the original release date."
+    },
+    {
+      "heading": "Listening across eras",
+      "body": "Good For Me and Sun & Moon offer contrasting entrances into the group's vocal repertoire. Sun In Your Eyes gives the instrumental side room to breathe. Northern Soul represents the later anthem tradition, while Ride At Dawn and Blood From A Stone provide a route into the recent catalog. These selections are editorial recommendations, not a popularity ranking."
+    },
+    {
+      "heading": "Open research questions",
+      "body": "The early individual biographies, precise formation chronology, acoustic concert history and independent award records require additional primary-source checks. No claim is made about current touring schedules. The archive should retain the distinction between the band's collective identity and OceanLab rather than treating all related recordings as interchangeable."
+    }
+  ],
+  "timeline": [
+    {
+      "year": 2018,
+      "event": "Common Ground reaches number three on Billboard 200."
+    },
+    {
+      "year": 2025,
+      "event": "Bigger Than All Of Us released July 18; Anjuna25 retrospective broadcast November 28."
+    },
+    {
+      "year": 2026,
+      "event": "Expanded album edition released February 5."
+    }
+  ],
+  "tracks": [
+    {
+      "track_id": "good-for-me",
+      "title": "Good For Me",
+      "reason": "An intimate vocal entry point."
+    },
+    {
+      "track_id": "sun-and-moon",
+      "title": "Sun & Moon",
+      "reason": "A defining contrast between vulnerable vocals and festival-scale energy."
+    },
+    {
+      "track_id": "sun-in-your-eyes",
+      "title": "Sun In Your Eyes",
+      "reason": "A quieter instrumental counterpoint."
+    },
+    {
+      "track_id": "northern-soul",
+      "title": "Northern Soul",
+      "reason": "A later vocal anthem."
+    },
+    {
+      "track_id": "ride-at-dawn",
+      "title": "Ride At Dawn",
+      "reason": "A recent example of vocal trance."
+    },
+    {
+      "track_id": "blood-from-a-stone",
+      "title": "Blood From A Stone",
+      "reason": "A drum and bass departure within the album."
+    }
+  ],
+  "related": [
+    "seven-lions",
+    "jason-ross",
+    "lane-8",
+    "armin-van-buuren"
+  ],
+  "sources": [
+    {
+      "title": "Anjunabeats artist biography",
+      "url": "https://anjunabeats.com/artists/57287-above-beyond"
+    },
+    {
+      "title": "Original album catalog",
+      "url": "https://anjunabeats.com/products/502160-bigger-than-all-of-us"
+    },
+    {
+      "title": "Extended mixes catalog",
+      "url": "https://anjunabeats.com/products/570085-bigger-than-all-of-us"
+    },
+    {
+      "title": "Apple Music artist interview",
+      "url": "https://music.apple.com/us/album/bigger-than-all-of-us/1862238124"
+    },
+    {
+      "title": "Official Anjuna25 retrospective",
+      "url": "https://www.youtube.com/watch?v=bqmcdmNU2wI"
+    },
+    {
+      "title": "Bandcamp rights notice",
+      "url": "https://aboveandbeyond.bandcamp.com/album/bigger-than-all-of-us-album-extended-mixes"
+    }
+  ],
+  "verification_records": [
+    {
+      "checked_at": "2026-12-20",
+      "status": "partial",
+      "notes": "Early chronology and independent award evidence pending."
+    }
+  ]
+}
