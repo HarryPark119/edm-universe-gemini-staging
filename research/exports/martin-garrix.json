@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "artists": [
+    {
+      "artist_id": "martin-garrix",
+      "revision": 3,
+      "language": "en-US",
+      "status": "APP_READY",
+      "name": "Martin Garrix",
+      "origin": "Amstelveen, Netherlands",
+      "aliases": [
+        "Martijn Garritsen"
+      ],
+      "genres": [
+        "Big room house",
+        "Progressive house",
+        "Dance-pop"
+      ],
+      "summary": "Dutch producer whose instrumental festival breakthrough developed into a collaborative pop catalog and independent label ecosystem.",
+      "deep_dive": [
+        {
+          "heading": "Learning to translate scale",
+          "body": "Martijn Garritsen grew up in the Netherlands and was inspired by Tiësto's appearance at the Athens Olympics in 2004. The spectacle suggested that a DJ could command the attention normally reserved for a stadium band. He developed production skills at home and through specialist schooling. By 2012 he was releasing music with Julian Jordan and remixing Christina Aguilera. These early credits reveal a producer learning both club arrangement and the demands of existing vocal material."
+        },
+        {
+          "heading": "The architecture of Animals",
+          "body": "Animals, released June 17, 2013, made the teenage producer an international name. Its sparse percussion and sharply defined lead motif offer an unusually clear example of big-room house: the arrangement creates anticipation, then replaces harmonic density with a rhythmically recognizable hook. The record's success illustrates how an instrumental can travel between festival sets, online clips and mainstream radio. Its significance is not that Garrix invented the genre, but that he gave its emerging audience a particularly portable musical signature."
+        },
+        {
+          "heading": "From festival hooks to songs",
+          "body": "Garrix's later collaborations shifted the center of gravity toward singers. In the Name of Love with Bebe Rexha and Scared to Be Lonely with Dua Lipa use electronic production to frame a vocal narrative rather than treating the voice as a brief introduction to a drop. Ocean with Khalid further broadens that palette. Summer Days takes a different route, using a funk-inflected groove and contrasting vocal deliveries. These are not replacements for his festival sound; they demonstrate parallel approaches to writing for different listening environments."
+        },
+        {
+          "heading": "Building an independent ecosystem",
+          "body": "STMPD RCRDS, founded in 2016, expanded Garrix's role from recording artist to label operator. Its Amsterdam studio infrastructure gives the project a physical production center as well as a release platform. The label roster includes collaborators such as Julian Jordan and Matisse & Sadko. The editorial significance is the continuity between Garrix's own collaborative catalog and an institution that can support other producers. His first full-length solo album Sentio appeared in 2022, followed by the IDEM EP in 2024 and ORIGO in 2025."
+        },
+        {
+          "heading": "Performance and international reach",
+          "body": "Appearances at Coachella, Ultra and the 2018 Winter Olympics demonstrate the variety of settings in which his music operates. The UEFA Euro 2020 project with Bono and the Edge connected his production to a sporting audience. His stage identity relies on the contrast between melodic anticipation and collective release. These documented bookings support substantial US and global visibility, but do not establish a numerical US popularity rank."
+        },
+        {
+          "heading": "The 2026 catalog",
+          "body": "His official discography lists Repeat It with Ed Sheeran on May 15, Bizarre with Madonna on July 2, Fireflies with U2 on July 24, This Dream Of You on October 2 and Not Giving Up On Us with Aitana on December 4. The range of collaborators reinforces the coexistence of dance production and pop songwriting in his career. The release list establishes collaborations, not a detailed assessment of each recording."
+        },
+        {
+          "heading": "Recognition and its limits",
+          "body": "The 2026 DJ Mag global reader poll placed Garrix second behind David Guetta. This is evidence of international fan engagement, not a measurement of US ticket sales or an objective assessment of musical quality. His sustained visibility is better understood alongside his release catalog, festival appearances and label activity."
+        },
+        {
+          "heading": "The collaborators behind the sound",
+          "body": "The recording credits make clear that the Garrix name does not imply solitary production. Scared to Be Lonely credits Giorgio Tuinfort, Valley Girl and Lorna Blackwood among its producers, alongside Garrix. High on Life features Bonn and credits Matisse & Sadko as producers alongside Garrix. The latter recording offers a useful contrast with Animals: a sustained melodic ascent and sung refrain carry the emotional weight rather than a short instrumental motif. These credits help distinguish the artist's public identity from the collective labor behind individual records."
+        }
+      ],
+      "timeline": [
+        {
+          "year": 2004,
+          "event": "Inspired by Tiësto at the Athens Olympics"
+        },
+        {
+          "year": 2012,
+          "event": "Early releases and remix work"
+        },
+        {
+          "year": 2013,
+          "event": "Animals breakthrough"
+        },
+        {
+          "year": 2016,
+          "event": "Founded STMPD RCRDS"
+        },
+        {
+          "year": 2018,
+          "event": "Winter Olympics performance"
+        },
+        {
+          "year": 2022,
+          "event": "Sentio"
+        },
+        {
+          "year": 2024,
+          "event": "IDEM"
+        },
+        {
+          "year": 2025,
+          "event": "ORIGO"
+        },
+        {
+          "year": 2026,
+          "event": "Not Giving Up On Us with Aitana, December 4"
+        },
+        {
+          "year": 2026,
+          "event": "Second in DJ Mag global reader poll"
+        }
+      ],
+      "tracks": [
+        {
+          "track_id": "animals",
+          "title": "Animals",
+          "reason": "The defining minimalist big-room hook."
+        },
+        {
+          "track_id": "in-the-name-of-love",
+          "title": "In the Name of Love (with Bebe Rexha)",
+          "reason": "A vocal-centered crossover."
+        },
+        {
+          "track_id": "scared-to-be-lonely",
+          "title": "Scared to Be Lonely (with Dua Lipa)",
+          "reason": "Melodic tension organized around a vocal narrative."
+        },
+        {
+          "track_id": "summer-days",
+          "title": "Summer Days (with Macklemore and Patrick Stump)",
+          "reason": "A groove-led alternative to festival arrangements."
+        },
+        {
+          "track_id": "repeat-it",
+          "title": "Repeat It (with Ed Sheeran)",
+          "reason": "A recent collaboration connecting his pop and dance catalog."
+        },
+        {
+          "track_id": "high-on-life",
+          "title": "High on Life (feat. Bonn)",
+          "reason": "A melodic festival anthem that illustrates his collaborative progressive-house approach.",
+          "url": "https://www.youtube.com/watch?v=K2UAIvQ_lNY"
+        }
+      ],
+      "related": [
+        "tiesto",
+        "david-guetta",
+        "armin-van-buuren",
+        "alesso"
+      ],
+      "sources": [
+        {
+          "title": "AllMusic biography",
+          "url": "https://www.allmusic.com/artist/mn0003011915"
+        },
+        {
+          "title": "Amsterdam Dance Event artist profile",
+          "url": "https://www.amsterdam-dance-event.nl/en/artists-speakers/martin-garrix/20332/"
+        },
+        {
+          "title": "Official Animals release",
+          "url": "https://martingarrix.com/music/animals/"
+        },
+        {
+          "title": "Official discography",
+          "url": "https://martingarrix.com/music/"
+        },
+        {
+          "title": "Insomniac artist profile",
+          "url": "https://www.insomniac.com/music/artists/martin-garrix/"
+        },
+        {
+          "title": "Sony Music artist profile",
+          "url": "https://www.sonymusic.co.uk/artist/martin-garrix/"
+        },
+        {
+          "title": "DJ Mag Germany 2026 poll results",
+          "url": "https://www.djmag.de/einzelnews/top-100-djs-2026-david-guetta-rekord"
+        },
+        {
+          "title": "Epic Amsterdam supplied recording credits: High on Life",
+          "url": "https://www.youtube.com/watch?v=K2UAIvQ_lNY"
+        },
+        {
+          "title": "Epic Amsterdam supplied recording credits: Scared to Be Lonely",
+          "url": "https://www.youtube.com/watch?v=vFFT1iAUNDE"
+        }
+      ],
+      "verification_records": [
+        {
+          "checked_at": "2026-12-21",
+          "status": "draft",
+          "notes": "Official discography and independent biography checked; detailed track credits, early chronology and awards review pending."
+        },
+        {
+          "checked_at": "2026-12-21",
+          "status": "partial",
+          "notes": "2026 poll and official release dates checked; final credit review pending."
+        },
+        {
+          "checked_at": "2026-12-21",
+          "status": "verified",
+          "notes": "Reviewed existing manuscript and label-supplied credits for two recordings; no unsupported individual production attribution. Visual rights remain pending."
+        }
+      ]
+    }
+  ]
+}
