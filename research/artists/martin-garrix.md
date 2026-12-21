@@ -1,6 +1,6 @@
 # Martin Garrix — From festival motif to independent ecosystem
 
-Editorial draft, revision 1 — December 21, 2026
+Editorial draft, revision 2 — December 21, 2026
 
 ## Learning to translate scale
 
@@ -26,6 +26,10 @@ Appearances at Coachella, Ultra and the 2018 Winter Olympics demonstrate the var
 
 His official discography lists Repeat It with Ed Sheeran on May 15, Bizarre with Madonna on July 2, Fireflies with U2 on July 24, This Dream Of You on October 2 and Not Giving Up On Us with Aitana on December 4. The range of collaborators reinforces the coexistence of dance production and pop songwriting in his career. The next editorial pass should examine the recordings individually rather than infer their sound from collaborators alone.
 
+## Recognition and its limits
+
+The 2026 DJ Mag global reader poll placed Garrix second behind David Guetta. This is evidence of international fan engagement, not a measurement of US ticket sales or an objective assessment of musical quality. His sustained visibility is better understood alongside his release catalog, festival appearances and label activity.
+
 ## Sources
 
 - AllMusic biography: https://www.allmusic.com/artist/mn0003011915
@@ -34,3 +38,5 @@ His official discography lists Repeat It with Ed Sheeran on May 15, Bizarre with
 - Official discography: https://martingarrix.com/music/
 - Insomniac artist profile: https://www.insomniac.com/music/artists/martin-garrix/
 - Sony Music artist profile: https://www.sonymusic.co.uk/artist/martin-garrix/
+
+- DJ Mag Germany 2026 poll results: https://www.djmag.de/einzelnews/top-100-djs-2026-david-guetta-rekord
