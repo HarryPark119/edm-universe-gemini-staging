@@ -1,0 +1,25 @@
+{
+  "artist_id": "martin-garrix",
+  "checked_at": "2026-12-21",
+  "assets": [
+    {
+      "kind": "portrait",
+      "source": "https://www.insomniac.com/music/artists/martin-garrix/",
+      "owner": "Unconfirmed",
+      "credit": "Unconfirmed",
+      "rights": "pending",
+      "placements": [],
+      "terms_url": null
+    },
+    {
+      "kind": "album",
+      "source": "https://martingarrix.com/music/",
+      "owner": "Unconfirmed",
+      "credit": "Unconfirmed",
+      "rights": "pending",
+      "placements": [],
+      "terms_url": null
+    }
+  ],
+  "notes": "Public display is not permission. No downloads or outreach."
+}
