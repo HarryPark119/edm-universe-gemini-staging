@@ -301,7 +301,7 @@
       "artist_id": "martin-garrix",
       "name": "Martin Garrix",
       "status": "DEEP_DIVE_DRAFT",
-      "revision": 1,
+      "revision": 2,
       "manuscript": "research/artists/martin-garrix.md",
       "draft": "research/drafts/martin-garrix.json",
       "assets": "research/visual-assets/martin-garrix.json",
@@ -310,8 +310,11 @@
     {
       "artist_id": "david-guetta",
       "name": "David Guetta",
-      "status": "QUEUED",
-      "revision": 0
+      "status": "CORE_PROFILE_VERIFIED",
+      "revision": 1,
+      "draft": "research/drafts/david-guetta.json",
+      "assets": "research/visual-assets/david-guetta.json",
+      "updated_at": "2026-12-21"
     },
     {
       "artist_id": "kaskade",
