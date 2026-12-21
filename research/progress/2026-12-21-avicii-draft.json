@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-21",
+  "direction": "Persist Avicii manuscript and structured draft",
+  "counts": {
+    "APP_READY": 28,
+    "DEEP_DIVE_DRAFT": 4,
+    "QUEUED": 68
+  },
+  "app_ready_delta": 0,
+  "commits": {
+    "research/artists/avicii.md": "6a7d17c50297ee7c4d1ccafd2f0865cd72fb71dd",
+    "research/drafts/avicii.json": "7ce38b25f03c4e62793e81baa6f9dac6294505a5",
+    "research/visual-assets/avicii.json": "9837b6b74e536a012c2e0d7592e635c7be27091e",
+    "research/progress/index.json": "9122548bd98e213d9b92695cdfae4d6313d0a015"
+  },
+  "limitations": [
+    "Batch targets unmet",
+    "Guetta and Kaskade final review pending",
+    "Avicii credits and final validation pending",
+    "Visual rights unresolved",
+    "Optional Space mirror not updated"
+  ],
+  "next": "Finalize Guetta and Kaskade; review deadmau5 and Avicii",
+  "user_action_required": null
+}
