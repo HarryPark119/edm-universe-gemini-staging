@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-21",
+  "counts": {
+    "APP_READY": 27,
+    "DEEP_DIVE_DRAFT": 1,
+    "QUEUED": 72
+  },
+  "app_ready_delta": 0,
+  "new_drafts": 1,
+  "writes": [
+    {
+      "path": "research/artists/martin-garrix.md",
+      "commit": "a7b1f0cc6e35988b0ac906c9cdb022d59e20d7a9",
+      "verified": true
+    },
+    {
+      "path": "research/drafts/martin-garrix.json",
+      "commit": "57e5d6139f20c3f6ca849906d3e9fa53ec313577",
+      "verified": true
+    },
+    {
+      "path": "research/visual-assets/martin-garrix.json",
+      "commit": "05bde125598a77d403f199fb865ee8245214b479",
+      "verified": true
+    },
+    {
+      "path": "research/progress/index.json",
+      "commit": "aee726c58f64dc33f9e622ba55a88f552d1ceba9",
+      "verified": true
+    }
+  ],
+  "limitations": [
+    "Batch targets not met; no final export or external schema validation; rights unresolved; optional mirror not updated."
+  ],
+  "next": "Verify Garrix and research David Guetta",
+  "user_action_required": false
+}
