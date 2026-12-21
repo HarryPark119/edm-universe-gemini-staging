@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-21",
+  "direction": "Expand core coverage while retaining existing Guetta and Kaskade drafts",
+  "counts": {
+    "APP_READY": 28,
+    "DEEP_DIVE_DRAFT": 3,
+    "QUEUED": 69
+  },
+  "app_ready_delta": 0,
+  "new_profiles": 1,
+  "completed_deep_dives": 0,
+  "writes": [
+    {
+      "path": "research/artists/deadmau5.md",
+      "commit": "9cdf06ea077f28cc82037d19d3b8964d9d0fddb8",
+      "verified": true
+    },
+    {
+      "path": "research/drafts/deadmau5.json",
+      "commit": "d2aa129f306e3327b8f56a0488462c347f1c845f",
+      "verified": true
+    },
+    {
+      "path": "research/visual-assets/deadmau5.json",
+      "commit": "dcb28d2a8056a86e5d05004d1821ea030bb9b29f",
+      "verified": true
+    },
+    {
+      "path": "research/progress/index.json",
+      "commit": "1f8914c9c6418209f1b3e5e3df518334aa0565fd",
+      "verified": true
+    }
+  ],
+  "limitations": [
+    "Batch targets not met",
+    "Guetta and Kaskade final credit review not completed",
+    "deadmau5 draft requires further editorial verification; no export",
+    "Visual rights pending; Space mirror not updated"
+  ],
+  "next": [
+    "Finalize David Guetta and Kaskade",
+    "Expand deadmau5 early career and recording credits",
+    "Begin Avicii"
+  ],
+  "user_action_required": null
+}
