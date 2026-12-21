@@ -1,0 +1,148 @@
+{
+  "artist_id": "avicii",
+  "revision": 1,
+  "language": "en-US",
+  "status": "DEEP_DIVE_DRAFT",
+  "name": "Avicii",
+  "origin": "Stockholm, Sweden",
+  "aliases": [
+    "Tim Berg",
+    "Tim Bergling"
+  ],
+  "genres": [
+    "Progressive house",
+    "Dance-pop",
+    "House"
+  ],
+  "summary": "Swedish producer whose melodic house records and acoustic crossover songwriting helped reshape mainstream electronic dance music.",
+  "deep_dive": [
+    {
+      "heading": "A melody before a brand",
+      "body": "Tim Bergling grew up in Stockholm, where electronic production became a way to turn a broad musical appetite into a recognizable personal language. His early records were built for DJs rather than radio programmers. A 2008 production competition associated with Pete Tong helped open a professional route, and releases under Tim Berg preceded the international Avicii breakthrough. Seek Bromance illustrates how a simple melodic idea could sustain an entire dance record. The important continuity is not a particular synthesizer but the ability to make a tune memorable before the arrangement reaches its climax."
+    },
+    {
+      "heading": "The festival breakthrough",
+      "body": "Levels (2011) made the melodic hook the central event. Its repeated figure gives the listener a point of orientation even as the arrangement builds and releases energy. The record became a signature of the period when electronic dance music expanded into American mainstream entertainment. Sunshine, made with David Guetta, connects that development to the wider European producer network. I Could Be the One with Nicky Romero offers another example of melody functioning as a shared vocabulary across producers."
+    },
+    {
+      "heading": "Making the acoustic and electronic coexist",
+      "body": "The 2013 Ultra Miami presentation of material from True challenged the expectation that a festival producer should repeat a successful formula. Wake Me Up places acoustic strumming and a soulful vocal against a dance pulse. The contrast is structural: the quieter sections establish a human-scale song before the instrumental sections enlarge it into a communal experience. Hey Brother explores a related approach through a different vocal and instrumental palette. Rather than treating folk instrumentation as a novelty, these records make it integral to their identity."
+    },
+    {
+      "heading": "The songwriter's studio",
+      "body": "Stories (2015) extended the experiment beyond a single crossover hit. Its collaborations brought together musicians from outside the conventional house circuit. The album can be heard as a search for different ways to connect an electronic arrangement to a song, rather than a rejection of dance music. Waiting for Love is an accessible example of how piano-led harmony and a festival-scale arrangement can reinforce each other. The catalog rewards listening to the transitions and vocal phrasing as much as the drops."
+    },
+    {
+      "heading": "The person and the performance",
+      "body": "Bergling retired from touring in 2016, with his final show at Ushuaïa in Ibiza on August 28. Levan Tsikurishvili's True Stories documents the pressures surrounding his career. It is important to distinguish documented experiences from speculation about private motives or a single explanation for his death in 2018. His decision to stop touring also illustrates that a recording career and a demanding live schedule need not be inseparable."
+    },
+    {
+      "heading": "A living archive rather than a continuing touring act",
+      "body": "The official memorial site collects listeners' memories and continues to present historical material. Netflix released I'm Tim and My Last Show on December 31, 2024, giving later audiences access to archival testimony and performance footage. The Tim Bergling Foundation carries forward a separate public mission focused on young people's mental health and suicide prevention. In 2026 the official artist site highlighted the fifteenth anniversary of Levels and the tenth anniversary of his final performance. These are archival activities, not new appearances by the artist. His enduring musical contribution is a model of dance production in which a memorable song can remain recognizable across acoustic, radio and festival settings."
+    }
+  ],
+  "timeline": [
+    {
+      "year": 2008,
+      "event": "Pete Tong competition"
+    },
+    {
+      "year": 2011,
+      "event": "Levels breakthrough"
+    },
+    {
+      "year": 2013,
+      "event": "True and Wake Me Up"
+    },
+    {
+      "year": 2015,
+      "event": "Stories"
+    },
+    {
+      "year": 2016,
+      "event": "Final live performance in Ibiza"
+    },
+    {
+      "year": 2018,
+      "event": "Death of Tim Bergling"
+    },
+    {
+      "year": 2024,
+      "event": "Netflix archival documentaries released"
+    },
+    {
+      "year": 2026,
+      "event": "Official archive commemorates Levels and final show anniversaries"
+    }
+  ],
+  "tracks": [
+    {
+      "track_id": "avicii-seek-bromance",
+      "title": "Seek Bromance",
+      "reason": "Early Tim Berg melodic vocabulary."
+    },
+    {
+      "track_id": "avicii-levels",
+      "title": "Levels",
+      "reason": "Signature repeated melodic hook."
+    },
+    {
+      "track_id": "avicii-wake-me-up",
+      "title": "Wake Me Up",
+      "reason": "Acoustic and electronic crossover."
+    },
+    {
+      "track_id": "avicii-hey-brother",
+      "title": "Hey Brother",
+      "reason": "A contrasting approach to folk-inflected dance songwriting."
+    },
+    {
+      "track_id": "avicii-waiting-for-love",
+      "title": "Waiting for Love",
+      "reason": "Piano-led melodic festival production."
+    }
+  ],
+  "related": [
+    "david-guetta",
+    "nicky-romero",
+    "alesso"
+  ],
+  "sources": [
+    {
+      "title": "Insomniac artist biography",
+      "url": "https://www.insomniac.com/music/artists/Avicii/"
+    },
+    {
+      "title": "Official artist memorial",
+      "url": "https://avicii.com/"
+    },
+    {
+      "title": "True Stories documentary",
+      "url": "https://aviciitruestories.com/"
+    },
+    {
+      "title": "Netflix announcement, November 4, 2024",
+      "url": "https://about.netflix.com/en/news/netflix-announces-release-of-the-documentary-avicii-im-tim-and-aviciis-last"
+    },
+    {
+      "title": "Tim Bergling Foundation",
+      "url": "https://www.timberglingfoundation.org/?lang=en_gb"
+    },
+    {
+      "title": "AllMusic discography",
+      "url": "https://www.allmusic.com/artist/avicii-mn0002393596/discography"
+    }
+  ],
+  "verification_records": [
+    {
+      "checked_at": "2026-12-21",
+      "status": "draft",
+      "pending": [
+        "Detailed recording credits",
+        "Posthumous album chronology",
+        "Final editorial review",
+        "Related ID validation"
+      ]
+    }
+  ]
+}
