@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-20",
+  "direction": "Finalize Tiesto before next queued profiles",
+  "counts": {
+    "APP_READY": 27,
+    "QUEUED": 73
+  },
+  "completed": 1,
+  "new_core_profiles": 0,
+  "export": {
+    "result": {
+      "commit_sha": "72feca1d72a4af2de11c9dd9f020b3fc6aa3ecef"
+    }
+  },
+  "validation": "Custom recursive schema checks and exact readback",
+  "limitations": "Batch targets unmet; visual rights remain unresolved; Space not updated; no external validator; album date not established.",
+  "next": "Martin Garrix and David Guetta",
+  "user_action": "None"
+}
