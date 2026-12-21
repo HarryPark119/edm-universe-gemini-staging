@@ -1,0 +1,225 @@
+{
+  "schema_version": 1,
+  "artists": [
+    {
+      "artist_id": "above-and-beyond",
+      "revision": 3,
+      "language": "en-US",
+      "status": "APP_READY",
+      "name": "Above & Beyond",
+      "origin": "London, England, United Kingdom",
+      "aliases": [],
+      "genres": [
+        "Trance",
+        "Progressive trance",
+        "Progressive house"
+      ],
+      "summary": "A British-based electronic trio whose songwriting, labels and radio programming connect multiple generations of melodic dance music.",
+      "deep_dive": [
+        {
+          "heading": "Three voices, one identity",
+          "body": "Jono Grant, Tony McGuinness and Paavo Siljamäki operate as a songwriting collective as much as a DJ act. Their catalog offers an alternative to the idea that electronic music must be defined by a single producer's personality. The continuity of their collaborators and melodic language gives listeners a recognizable point of entry even when the tempo changes."
+        },
+        {
+          "heading": "From remix commissions to original songs",
+          "body": "The trio formed in London in 2000. Its early reputation came from transforming existing songs into club records, including Madonna's What It Feels Like for a Girl in 2001. Far From In Love followed in 2002 as an original single. In a later SoundCloud interview the group described the reception of its Chakra remix as encouragement to pursue original songwriting. This transition helps explain why the vocal melody, rather than the production effect alone, became central to its identity. The first Anjunabeats compilation, released October 13, 2003, also documents the group's emerging role as selectors of other producers' music."
+        },
+        {
+          "heading": "A catalog built for memory",
+          "body": "Tri-State, Group Therapy, We Are All We Need and Common Ground trace the transition from club-oriented trance toward a broader album format. The OceanLab project provides another route into the group's history. In the official 2025 anniversary broadcast, older OceanLab recordings sit alongside contemporary label releases, making the show a useful historical document rather than merely a greatest-hits compilation."
+        },
+        {
+          "heading": "The label as a musical ecosystem",
+          "body": "Anjunabeats, Anjunadeep and Anjunachill connect different listening contexts. The Group Therapy radio program offers a recurring meeting place for audiences and a discovery channel for producers. The editorial significance is that the group's influence can be understood through curation as well as composition. The anniversary broadcast places Seven Lions and Jason Ross alongside Lane 8 and other artists, demonstrating the breadth of that network without implying that every artist is a direct protégé."
+        },
+        {
+          "heading": "The acoustic experiment",
+          "body": "In 2013 the trio brought its repertoire to London's Porchester Hall with a live ensemble, followed by performances at the Greek Theatre in Los Angeles. The 2014 Acoustic album and the 2016 Acoustic II project made the experiment a recurring part of its artistic identity. At the Hollywood Bowl in 2016, an orchestral performance recast familiar songs for a seated concert audience. The recording appeared as a live album in April 2018. The acoustic arrangements reveal how much of the emotional effect survives when the club kick and synthesizer buildup disappear: the chord progression, vocal delivery and pacing carry the song. This is an editorial interpretation, not a claim that the acoustic versions supersede the originals."
+        },
+        {
+          "heading": "Recognition and reach",
+          "body": "Common Ground reached number three on the Billboard 200 in 2018 according to the label biography. Northern Soul and We're All We Need earned Grammy nominations. These are useful indicators of reach beyond specialist trance audiences, not evidence of a current numerical US popularity rank. The Recording Academy confirms nominations in 2016 for We're All We Need with Zoë Johnston and in 2019 for Northern Soul with Richard Bedford; neither won. The distinction matters because nominations and wins are not interchangeable."
+        },
+        {
+          "heading": "Rebuilding the collaborative process",
+          "body": "In the Apple Music interview for Bigger Than All Of Us, McGuinness describes the disruption of lockdown and the challenge of working after Siljamäki moved away from the UK. Dave Dresden helped evaluate material as an external A&R contributor. The account illustrates that a mature group's challenge can be selecting and coordinating ideas rather than simply generating more music."
+        },
+        {
+          "heading": "A return to the electronic album",
+          "body": "The July 18, 2025 album brings familiar singers together with newer collaborators. The February 5, 2026 expanded edition provides longer arrangements for DJ use. Comparing Carry Me Home with Blood From A Stone reveals how a consistent emphasis on melody and vocal phrasing can survive a change in rhythmic framework. The album and its extended counterpart are distinct catalog products; the latter should not replace the original release date."
+        },
+        {
+          "heading": "Listening across eras",
+          "body": "Good For Me and Sun & Moon offer contrasting entrances into the group's vocal repertoire. Sun In Your Eyes gives the instrumental side room to breathe. Northern Soul represents the later anthem tradition, while Ride At Dawn and Blood From A Stone provide a route into the recent catalog. These selections are editorial recommendations, not a popularity ranking."
+        }
+      ],
+      "timeline": [
+        {
+          "year": 2000,
+          "event": "Trio forms in London; Anjunabeats begins releasing music."
+        },
+        {
+          "year": 2001,
+          "event": "Madonna remix brings wider attention."
+        },
+        {
+          "year": 2002,
+          "event": "Far From In Love released."
+        },
+        {
+          "year": 2003,
+          "event": "Anjunabeats Volume 1 released October 13."
+        },
+        {
+          "year": 2013,
+          "event": "Acoustic performances in London and Los Angeles."
+        },
+        {
+          "year": 2014,
+          "event": "Acoustic album released."
+        },
+        {
+          "year": 2016,
+          "event": "We're All We Need receives a Grammy nomination."
+        },
+        {
+          "year": 2016,
+          "event": "Acoustic II and Hollywood Bowl orchestral concert."
+        },
+        {
+          "year": 2018,
+          "event": "Common Ground reaches number three on Billboard 200."
+        },
+        {
+          "year": 2018,
+          "event": "Hollywood Bowl live album released April 17."
+        },
+        {
+          "year": 2019,
+          "event": "Northern Soul receives a Grammy nomination."
+        },
+        {
+          "year": 2025,
+          "event": "Bigger Than All Of Us released July 18; Anjuna25 retrospective broadcast November 28."
+        },
+        {
+          "year": 2026,
+          "event": "Expanded album edition released February 5."
+        }
+      ],
+      "tracks": [
+        {
+          "track_id": "good-for-me",
+          "title": "Good For Me",
+          "reason": "An intimate vocal entry point."
+        },
+        {
+          "track_id": "sun-and-moon",
+          "title": "Sun & Moon",
+          "reason": "A defining contrast between vulnerable vocals and festival-scale energy."
+        },
+        {
+          "track_id": "sun-in-your-eyes",
+          "title": "Sun In Your Eyes",
+          "reason": "A quieter instrumental counterpoint."
+        },
+        {
+          "track_id": "northern-soul",
+          "title": "Northern Soul",
+          "reason": "A later vocal anthem."
+        },
+        {
+          "track_id": "ride-at-dawn",
+          "title": "Ride At Dawn",
+          "reason": "A recent example of vocal trance."
+        },
+        {
+          "track_id": "blood-from-a-stone",
+          "title": "Blood From A Stone",
+          "reason": "A drum and bass departure within the album."
+        }
+      ],
+      "related": [
+        "seven-lions",
+        "jason-ross",
+        "lane-8",
+        "armin-van-buuren"
+      ],
+      "sources": [
+        {
+          "title": "Anjunabeats artist biography",
+          "url": "https://anjunabeats.com/artists/57287-above-beyond"
+        },
+        {
+          "title": "Original album catalog",
+          "url": "https://anjunabeats.com/products/502160-bigger-than-all-of-us"
+        },
+        {
+          "title": "Extended mixes catalog",
+          "url": "https://anjunabeats.com/products/570085-bigger-than-all-of-us"
+        },
+        {
+          "title": "Apple Music artist interview",
+          "url": "https://music.apple.com/us/album/bigger-than-all-of-us/1862238124"
+        },
+        {
+          "title": "Official Anjuna25 retrospective",
+          "url": "https://www.youtube.com/watch?v=bqmcdmNU2wI"
+        },
+        {
+          "title": "Bandcamp rights notice",
+          "url": "https://aboveandbeyond.bandcamp.com/album/bigger-than-all-of-us-album-extended-mixes"
+        },
+        {
+          "title": "Recording Academy award history",
+          "url": "https://www.grammy.com/artists/above-beyond/19436/"
+        },
+        {
+          "title": "AllMusic biography",
+          "url": "https://www.allmusic.com/artist/mn0000924859"
+        },
+        {
+          "title": "SoundCloud artist interview",
+          "url": "https://soundcloud.com/stories/post/above-and-beyond-interview-sound-advice"
+        },
+        {
+          "title": "Anjunabeats Volume 1 catalog",
+          "url": "https://anjunabeats.com/us/products/80504-anjunabeats-volume-1"
+        },
+        {
+          "title": "Official Porchester Hall performance",
+          "url": "https://www.youtube.com/watch?v=4QAbl3sbHVo"
+        },
+        {
+          "title": "Mix magazine acoustic concert reporting",
+          "url": "https://www.mixonline.com/live-sound/live-sound-showcase-going-above-beyond-at-the-hollywood-bowl"
+        },
+        {
+          "title": "Official Hollywood Bowl concert film",
+          "url": "https://www.youtube.com/watch?v=-8VC7P3i244"
+        },
+        {
+          "title": "Apple Music live album catalog",
+          "url": "https://music.apple.com/us/album/acoustic-live-at-the-hollywood-bowl/1361622719"
+        }
+      ],
+      "verification_records": [
+        {
+          "checked_at": "2026-12-20",
+          "status": "partial",
+          "notes": "Early chronology and independent award evidence pending."
+        },
+        {
+          "checked_at": "2026-12-20",
+          "status": "verified",
+          "notes": "Recording Academy confirms two nominations and zero wins; early chronology and acoustic history remain open."
+        },
+        {
+          "checked_at": "2026-12-20",
+          "status": "verified",
+          "notes": "Formation, early remix chronology and acoustic concert history corroborated; individual childhood details remain unverified and omitted. No live schedule or visual clearance claimed."
+        }
+      ]
+    }
+  ]
+}
