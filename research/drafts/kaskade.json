@@ -1,0 +1,118 @@
+{
+  "artist_id": "kaskade",
+  "revision": 1,
+  "language": "en-US",
+  "status": "CORE_PROFILE_VERIFIED",
+  "name": "Kaskade",
+  "origin": "Chicago, Illinois, United States",
+  "aliases": [
+    "Ryan Gary Raddon"
+  ],
+  "genres": [
+    "House",
+    "Progressive house",
+    "Deep house"
+  ],
+  "summary": "American producer connecting intimate house songwriting with large-scale dance performances.",
+  "deep_dive": [
+    {
+      "heading": "The record-store education",
+      "body": "Ryan Raddon developed his career in Salt Lake City and later worked in San Francisco at OM Records. His experience selecting records and working with other musicians preceded his own 2003 album debut. That background helps explain the emphasis on patient grooves and vocal expression in his early catalog."
+    },
+    {
+      "heading": "Two scales of house",
+      "body": "His work with deadmau5 and the Fire & Ice album brought melodic house to larger audiences. The Redux series retained a club-oriented alternative, while Kx5 renewed the deadmau5 partnership. His 2025 album undux extends the more reflective side of his catalog."
+    },
+    {
+      "heading": "American visibility",
+      "body": "Insomniac documents his 2024 Super Bowl in-game DJ appearance. The Recording Academy lists eight nominations and no wins, including Kx5 in 2024. These are evidence of recognition, not a numerical US popularity ranking."
+    }
+  ],
+  "timeline": [
+    {
+      "year": 2003,
+      "event": "It's You, It's Me album"
+    },
+    {
+      "year": 2008,
+      "event": "Strobelight Seduction"
+    },
+    {
+      "year": 2011,
+      "event": "Fire & Ice"
+    },
+    {
+      "year": 2013,
+      "event": "Atmosphere"
+    },
+    {
+      "year": 2023,
+      "event": "Kx5 album with deadmau5"
+    },
+    {
+      "year": 2024,
+      "event": "Super Bowl in-game DJ"
+    },
+    {
+      "year": 2025,
+      "event": "undux album"
+    }
+  ],
+  "tracks": [
+    {
+      "track_id": "steppin-out",
+      "title": "Steppin' Out",
+      "reason": "Early vocal house and a useful introduction to his club roots."
+    },
+    {
+      "track_id": "move-for-me",
+      "title": "Move for Me (with deadmau5)",
+      "reason": "A bridge between his early house style and progressive production."
+    },
+    {
+      "track_id": "lick-it",
+      "title": "Lick It (with Skrillex)",
+      "reason": "A more abrasive collaboration from Fire & Ice."
+    },
+    {
+      "track_id": "atmosphere",
+      "title": "Atmosphere",
+      "reason": "An example of his expansive melodic songwriting."
+    },
+    {
+      "track_id": "escape",
+      "title": "Escape (Kx5)",
+      "reason": "A later collaboration that revisits the emotional language of progressive house."
+    }
+  ],
+  "related": [
+    "deadmau5",
+    "skrillex",
+    "tiesto"
+  ],
+  "sources": [
+    {
+      "title": "Recording Academy awards",
+      "url": "https://www.grammy.com/artists/kaskade/9205/"
+    },
+    {
+      "title": "Recording Academy museum feature, December 3, 2014",
+      "url": "https://www.grammy.com/news/video-kaskade-visits-the-grammy-museum/"
+    },
+    {
+      "title": "AllMusic biography",
+      "url": "https://www.allmusic.com/artist/kaskade-mn0000854866"
+    },
+    {
+      "title": "Insomniac artist profile",
+      "url": "https://www.insomniac.com/music/artists/kaskade/"
+    }
+  ],
+  "verification_records": [
+    {
+      "checked_at": "2026-12-21",
+      "status": "core_verified",
+      "notes": "Career and award records corroborated; full editorial manuscript and 2026 release review pending."
+    }
+  ]
+}
