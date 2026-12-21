@@ -300,12 +300,13 @@
     {
       "artist_id": "martin-garrix",
       "name": "Martin Garrix",
-      "status": "DEEP_DIVE_DRAFT",
-      "revision": 2,
+      "status": "APP_READY",
+      "revision": 3,
       "manuscript": "research/artists/martin-garrix.md",
       "draft": "research/drafts/martin-garrix.json",
       "assets": "research/visual-assets/martin-garrix.json",
-      "updated_at": "2026-12-21"
+      "updated_at": "2026-12-21",
+      "export": "research/exports/martin-garrix.json"
     },
     {
       "artist_id": "david-guetta",
@@ -319,8 +320,11 @@
     {
       "artist_id": "kaskade",
       "name": "Kaskade",
-      "status": "QUEUED",
-      "revision": 0
+      "status": "CORE_PROFILE_VERIFIED",
+      "revision": 1,
+      "draft": "research/drafts/kaskade.json",
+      "updated_at": "2026-12-21",
+      "assets": "research/visual-assets/kaskade.json"
     },
     {
       "artist_id": "deadmau5",
