@@ -1,0 +1,16 @@
+{
+  "artist_id": "armin-van-buuren",
+  "checked_at": "2026-12-20",
+  "assets": [
+    {
+      "kind": "portrait",
+      "source": "https://www.armadamusic.com/artists/armin-van-buuren",
+      "rights": "pending",
+      "placements": [],
+      "fallback": "abstract",
+      "credit": "Not established",
+      "license": "No app reuse permission established"
+    }
+  ],
+  "outreach": false
+}
