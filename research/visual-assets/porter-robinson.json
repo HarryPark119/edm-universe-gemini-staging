@@ -1,6 +1,6 @@
 {
   "artist_id": "porter-robinson",
-  "checked_at": "2026-12-18",
+  "checked_at": "2026-12-21",
   "assets": [
     {
       "kind": "portrait",
@@ -18,6 +18,25 @@
       "credit": "Rights holder not verified",
       "license": "Catalog listing is not an independent reuse license",
       "placements": [],
+      "fallback": "abstract"
+    },
+    {
+      "kind": "performance",
+      "source": "https://commons.wikimedia.org/wiki/File:Porter_Robinson_at_Forest_Hills_Stadium_02.jpg",
+      "rights": "verified",
+      "credit": "SWinxy",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "identity_evidence": "Uploader's own work, August 31, 2024; Commons structured depicts statement identifies Porter Robinson.",
+      "acquisition_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Porter_Robinson_at_Forest_Hills_Stadium_02.jpg",
+      "acquisition_method": "Resolve Commons original-file redirect; verify bytes and record SHA-256 before import.",
+      "placements": [
+        "card",
+        "gallery"
+      ],
+      "usage": "Editorial artist identification; commercial copying and adaptation allowed under stated copyright license. No endorsement or advertising implication. Link source and license, credit creator, disclose changes. ",
+      "publication_ready": false,
+      "checked_at": "2026-12-21",
       "fallback": "abstract"
     }
   ],
