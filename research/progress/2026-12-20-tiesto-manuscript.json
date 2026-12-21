@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-20",
+  "direction": "Expand Tiësto from verified core to editorial draft; Armin already APP_READY in canonical index.",
+  "counts": {
+    "APP_READY": 26,
+    "DEEP_DIVE_DRAFT": 1,
+    "QUEUED": 73
+  },
+  "new_app_ready": 0,
+  "new_core_profiles": 0,
+  "expanded_manuscripts": 1,
+  "verified_commits": {
+    "research/artists/tiesto.md": "6588ffbdd055adbdfc2a60d3ad9c6282e4c0f2ad",
+    "research/drafts/tiesto.json": "ce3249817096081b07e722f9043a9af0c9dee32f",
+    "research/progress/index.json": "3e59933afd9ce12382339360341c6a0069ef8ed0"
+  },
+  "limitations": [
+    "Batch targets not met",
+    "Current 2026 activity and final export review pending",
+    "Existing visual rights records unchanged; no permissions claimed",
+    "Optional Space mirror not updated"
+  ],
+  "next": "Verify Tiësto latest releases and finalize export; expand next queued profiles.",
+  "user_action_required": null
+}
