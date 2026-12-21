@@ -1,8 +1,8 @@
 {
   "artist_id": "david-guetta",
-  "revision": 1,
+  "revision": 2,
   "language": "en-US",
-  "status": "CORE_PROFILE_VERIFIED",
+  "status": "DEEP_DIVE_DRAFT",
   "name": "David Guetta",
   "origin": "Paris, France",
   "aliases": [
@@ -26,6 +26,18 @@
     {
       "heading": "Continuity and reinvention",
       "body": "The Jack Back identity and New Rave project show that his catalog is not confined to radio-oriented dance music. In 2026 the DJ Mag global poll placed him first. This measures participation in a global reader poll rather than US market share."
+    },
+    {
+      "heading": "The club as a laboratory",
+      "body": "The 2026 Rolling Stone interview describes a working rhythm in Ibiza in which studio ideas are tested in front of dancers on the same day. This feedback loop helps explain why Guetta's recordings often balance a recognizable vocal motif with a direct rhythmic architecture. The audience is not merely the endpoint of production; it can help shape the arrangement before release."
+    },
+    {
+      "heading": "A reunion across eras",
+      "body": "On April 10, 2026, Guetta, Afrojack and Sia released Awake Tonight. Afrojack told PEOPLE that a shared Ultra performance the previous year helped revive the unfinished collaboration. The reunion illustrates how relationships formed during the early 2010s crossover era remain productive rather than simply nostalgic."
+    },
+    {
+      "heading": "From nightclub to stadium",
+      "body": "Le Monde's June 12, 2026 review documents the opening night of his three-show Stade de France engagement, with guest appearances by Jennifer Lopez and Akon. The repertoire connected older crossover records with recent material. The stadium format magnifies the collective singing that his vocal-centered production encourages, while the club remains a separate environment for experimentation."
     }
   ],
   "timeline": [
@@ -52,6 +64,10 @@
     {
       "year": 2026,
       "event": "First in DJ Mag global poll"
+    },
+    {
+      "year": 2026,
+      "event": "Awake Tonight collaboration and Stade de France performances"
     }
   ],
   "tracks": [
@@ -102,6 +118,14 @@
     {
       "title": "DJ Mag Germany 2026 poll results",
       "url": "https://www.djmag.de/einzelnews/top-100-djs-2026-david-guetta-rekord"
+    },
+    {
+      "title": "PEOPLE interview with Afrojack, April 10 2026",
+      "url": "https://people.com/sia-afrojack-and-david-guetta-reunite-for-awake-tonight-exclusive-11947188"
+    },
+    {
+      "title": "Le Monde concert review, June 12 2026",
+      "url": "https://www.lemonde.fr/en/culture/article/2026/06/12/at-stade-de-france-david-guetta-invites-jennifer-lopez-and-akon-to-celebrate-25-years-of-hits_6754396_30.html"
     }
   ],
   "verification_records": [
@@ -109,6 +133,11 @@
       "checked_at": "2026-12-21",
       "status": "core_verified",
       "notes": "Long-form expansion and detailed release credits pending."
+    },
+    {
+      "checked_at": "2026-12-21",
+      "status": "draft_expanded",
+      "notes": "Fresh published evidence added; final editorial and credit review pending."
     }
   ]
 }
