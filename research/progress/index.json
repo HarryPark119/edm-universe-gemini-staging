@@ -278,11 +278,12 @@
     {
       "artist_id": "armin-van-buuren",
       "name": "Armin van Buuren",
-      "status": "CORE_PROFILE_VERIFIED",
-      "revision": 1,
+      "status": "DEEP_DIVE_DRAFT",
+      "revision": 2,
       "draft": "research/drafts/armin-van-buuren.json",
       "assets": "research/visual-assets/armin-van-buuren.json",
-      "updated_at": "2026-12-20"
+      "updated_at": "2026-12-20",
+      "manuscript": "research/artists/armin-van-buuren.md"
     },
     {
       "artist_id": "tiesto",
