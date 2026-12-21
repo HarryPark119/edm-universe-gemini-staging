@@ -18,6 +18,10 @@ Insomniac documents his 2024 Super Bowl in-game DJ appearance. The Recording Aca
 
 Released September 25, 2026, ORIGIN // extends Kaskade's work beyond a single house template. Its collaborators include Layton Giordani, BUNT., Crankdat and Wooli. The contrast between melodic house and bass-oriented collaborators is especially useful for understanding how a producer associated with vocal house can remain connected to newer electronic scenes. The album follows undux rather than replacing the reflective side of his catalog.
 
+## The album as a meeting place
+
+The September 25, 2026 Arkade release ORIGIN // contains twelve tracks. Its collaborations provide a way to hear the different scales of Kaskade's work within one album. Comes Back Around with BUNT. emphasizes rhythmic vocal fragmentation, while Hear Me Now with Wooli and MAXINE brings a melodic build into a heavier bass setting. The contrast is not a departure from his emphasis on emotional melody so much as a change in the rhythmic and textural vocabulary surrounding it. The Recording Academy's eight nominations include both the solo Atmosphere recording and album, as well as the collaborative Kx5 album.
+
 ## Recommended listening
 
 - Steppin' Out: Early vocal house and a useful introduction to his club roots.
@@ -25,6 +29,7 @@ Released September 25, 2026, ORIGIN // extends Kaskade's work beyond a single ho
 - Lick It (with Skrillex): A more abrasive collaboration from Fire & Ice.
 - Atmosphere: An example of his expansive melodic songwriting.
 - Escape (Kx5): A later collaboration that revisits the emotional language of progressive house.
+- Hear Me Now (with Wooli and MAXINE): Shows how his melodic approach translates to contemporary bass music.
 
 ## Internal sources
 
@@ -33,5 +38,6 @@ Released September 25, 2026, ORIGIN // extends Kaskade's work beyond a single ho
 - AllMusic biography: https://www.allmusic.com/artist/kaskade-mn0000854866
 - Insomniac artist profile: https://www.insomniac.com/music/artists/kaskade/
 - EDMTunes album report, September 25 2026: https://www.edmtunes.com/2026/09/25/kaskade-rewrites-his-blueprint-with-album-origin/
+- Apple Music ORIGIN // release metadata, September 25 2026: https://music.apple.com/us/album/origin/6810048215
 
 Checked 2026-12-21. Visual rights unresolved; no assets reused.
