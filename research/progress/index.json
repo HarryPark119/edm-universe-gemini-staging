@@ -267,12 +267,13 @@
     {
       "artist_id": "above-and-beyond",
       "name": "Above & Beyond",
-      "status": "DEEP_DIVE_DRAFT",
-      "revision": 2,
+      "status": "APP_READY",
+      "revision": 3,
       "manuscript": "research/artists/above-and-beyond.md",
       "draft": "research/drafts/above-and-beyond.json",
       "assets": "research/visual-assets/above-and-beyond.json",
-      "updated_at": "2026-12-20"
+      "updated_at": "2026-12-20",
+      "export": "research/exports/above-and-beyond.json"
     },
     {
       "artist_id": "armin-van-buuren",
