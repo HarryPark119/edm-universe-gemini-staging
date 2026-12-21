@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "artists": [
+    {
+      "artist_id": "tiesto",
+      "revision": 3,
+      "language": "en-US",
+      "status": "APP_READY",
+      "name": "Tiësto",
+      "origin": "Breda, Netherlands",
+      "aliases": [
+        "DJ Tiësto",
+        "Tijs Verwest",
+        "DJ Limited",
+        "Da Joker"
+      ],
+      "genres": [
+        "Trance",
+        "Electro house",
+        "Dance pop"
+      ],
+      "summary": "Dutch DJ and producer whose career connects early trance, arena-scale DJ performance and mainstream dance music.",
+      "deep_dive": [
+        {
+          "heading": "The DJ as a recording artist",
+          "body": "Tiësto's early career emerged from the Dutch club ecosystem, where the ability to sustain a room over an extended set mattered as much as the production of an individual record. His early hardcore aliases DJ Limited and Da Joker complicate the familiar picture of a musician who began exclusively in melodic trance. Black Hole Recordings, established with Arny Bink, gave him a way to connect record production with the selection and sequencing of other artists' work. The Magik and In Search of Sunrise series made that curatorial identity portable: listeners could experience a carefully shaped progression outside the club."
+        },
+        {
+          "heading": "A language of tension",
+          "body": "The 2000 remix of Delerium's Silence, featuring Sarah McLachlan, is a useful demonstration of the relationship between vocal intimacy and dance-floor scale. The vocal remains the emotional center while the arrangement gradually builds momentum around it. In My Memory, issued in 2001, presents a complementary instrumental vocabulary. Flight 643 and Lethal Industry rely on repetition, changing texture and rhythmic insistence rather than conventional verse-and-chorus storytelling. These are editorial observations about the recordings, not claims about private creative intentions."
+        },
+        {
+          "heading": "Collaboration and the arena",
+          "body": "The Gouryella partnership with Ferry Corsten and Kamaya Painters with Benno de Goeij place Tiësto within a network of Dutch producers rather than an isolated origin story. He also worked with Armin van Buuren under the Alibi and Major League credits. By 2003 his GelreDome concert demonstrated that a DJ-centered performance could function as the principal attraction in an arena. The 2004 Athens Olympic opening ceremony extended his public visibility beyond the club audience. His early appearances at Ultra and Coachella are concrete evidence of US market reach, but do not establish a present-day popularity rank."
+        },
+        {
+          "heading": "Reinvention rather than a straight line",
+          "body": "Elements of Life (2007) retained a strong melodic identity while making room for vocal collaborators. Kaleidoscope (2009) marked a more conspicuous move toward electronic pop, alongside the Musical Freedom label. During the following decade his music became increasingly compatible with American festival main stages and radio formats. The distinction is audible in the compact songwriting of Red Lights compared with the extended development of his earlier trance records. Drive (2023) continued the crossover approach. The 2025 Bring Me To Life release suggests renewed interest in melodic material; it should not be treated as proof that he permanently abandoned his other styles."
+        },
+        {
+          "heading": "Recognition and legacy",
+          "body": "The Recording Academy records three nominations and one win: Elements of Life at the 2008 awards, the winning remix of John Legend's All of Me at the 2015 awards, and The Business at the 2022 awards. The three entries span album production, reinterpretation and original dance singles. His career offers a case study in the changing commercial possibilities of DJ culture, from specialist mix compilations to arena concerts and mainstream singles. That breadth also explains why different generations of listeners may identify him with very different sounds."
+        },
+        {
+          "heading": "Prismatic: revisiting the roots",
+          "body": "The Prismatic project makes the renewed melodic direction tangible rather than merely nostalgic. Atlantic Records announced Bring Me To Life with FORS on November 21, 2025, connecting the single to the response to his Mexico City Prismatic performance earlier that year. In 2026 the project became a radio format. The official October 23 upload of episode 042 juxtaposes a new remix of his own Magik Journey with updated versions of older trance records and contemporary club productions. Episode 048, uploaded December 4, includes his collaboration with Reflekt featuring Delline Bass alongside newer club selections. The programming suggests an artist using his own catalog as material for contemporary DJ practice rather than attempting to reproduce a historical set. The official website also promotes Beautiful Places and Hard To Be Around. A full album release date is not established by these sources."
+        }
+      ],
+      "timeline": [
+        {
+          "year": 1997,
+          "event": "Black Hole Recordings co-founded with Arny Bink."
+        },
+        {
+          "year": 2001,
+          "event": "In My Memory album."
+        },
+        {
+          "year": 2003,
+          "event": "GelreDome concert."
+        },
+        {
+          "year": 2004,
+          "event": "Athens Olympics opening ceremony performance."
+        },
+        {
+          "year": 2008,
+          "event": "Elements of Life receives Grammy nomination."
+        },
+        {
+          "year": 2009,
+          "event": "Kaleidoscope and Musical Freedom era."
+        },
+        {
+          "year": 2015,
+          "event": "Wins Grammy for All of Me (Tiësto's Birthday Treatment Remix)."
+        },
+        {
+          "year": 2022,
+          "event": "The Business receives Grammy nomination."
+        },
+        {
+          "year": 2023,
+          "event": "Drive album."
+        },
+        {
+          "year": 2025,
+          "event": "Bring Me To Life signals renewed melodic direction."
+        },
+        {
+          "year": 2026,
+          "event": "Prismatic radio series documents renewed trance and progressive programming."
+        }
+      ],
+      "tracks": [
+        {
+          "track_id": "silence-remix",
+          "title": "Silence (In Search of Sunrise Remix)",
+          "reason": "Early trance reinterpretation of Delerium and Sarah McLachlan."
+        },
+        {
+          "track_id": "flight-643",
+          "title": "Flight 643",
+          "reason": "Instrumental trance energy."
+        },
+        {
+          "track_id": "red-lights",
+          "title": "Red Lights",
+          "reason": "Accessible crossover songwriting."
+        },
+        {
+          "track_id": "the-motto",
+          "title": "The Motto (with Ava Max)",
+          "reason": "Later dance-pop economy."
+        },
+        {
+          "track_id": "lethal-industry",
+          "title": "Lethal Industry",
+          "reason": "Hear how a repeated motif gains force through changing texture."
+        },
+        {
+          "track_id": "the-business",
+          "title": "The Business",
+          "reason": "Compact contemporary club songwriting and Grammy-nominated recording."
+        },
+        {
+          "track_id": "bring-me-to-life",
+          "title": "Bring Me To Life (with FORS)",
+          "reason": "A bridge between the contemporary production palette and the melodic direction of Prismatic."
+        }
+      ],
+      "related": [
+        "armin-van-buuren",
+        "above-and-beyond"
+      ],
+      "sources": [
+        {
+          "title": "Recording Academy retrospective",
+          "url": "https://www.grammy.com/news/2021-for-the-record-tiesto-in-my-memory-20th-anniversary/"
+        },
+        {
+          "title": "Amsterdam Dance Event profile",
+          "url": "https://www.amsterdam-dance-event.nl/en/artists-speakers/ti%C3%ABsto/12431/"
+        },
+        {
+          "title": "Recording Academy 2023 interview",
+          "url": "https://www.grammy.com/news/tiesto-drive-new-album-interview-las-vegas-inspirations-career-success-tour-the-motto-ava-max-dont-be-shy-karol-g-collaborators/"
+        },
+        {
+          "title": "Atlantic Records November 21 2025 release announcement",
+          "url": "https://press.atlanticrecords.com/sites/g/files/g2000014001/files/2026-01/Tie%CC%88sto%20-%20_BMTL_%20-%2011.21.25.pdf"
+        },
+        {
+          "title": "Recording Academy awards record",
+          "url": "https://www.grammy.com/artists/tiesto/12687/"
+        },
+        {
+          "title": "Insomniac artist profile",
+          "url": "https://www.insomniac.com/music/artists/tiesto/"
+        },
+        {
+          "title": "Official Prismatic episode 042, October 23, 2026",
+          "url": "https://www.youtube.com/watch?v=kr7_BLOwQ_w"
+        },
+        {
+          "title": "Official Prismatic episode 048, December 4, 2026",
+          "url": "https://www.youtube.com/watch?v=rPIOROiK1sk"
+        },
+        {
+          "title": "Official artist website",
+          "url": "https://www.tiesto.com/"
+        }
+      ],
+      "verification_records": [
+        {
+          "checked_at": "2026-12-20",
+          "status": "core_verified",
+          "notes": "Birth day omitted due to conflicting secondary sources; current 2026 activity and award details pending."
+        },
+        {
+          "checked_at": "2026-12-20",
+          "status": "draft_expanded",
+          "notes": "Awards independently checked; 2026 activity and early biographical detail remain pending."
+        },
+        {
+          "checked_at": "2026-12-20",
+          "status": "verified",
+          "notes": "2026 activity verified through official channel; album date and childhood details omitted where unresolved."
+        }
+      ]
+    }
+  ]
+}
