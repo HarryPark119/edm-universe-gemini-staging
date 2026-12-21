@@ -1,0 +1,143 @@
+{
+  "artist_id": "deadmau5",
+  "revision": 1,
+  "language": "en-US",
+  "status": "DEEP_DIVE_DRAFT",
+  "name": "deadmau5",
+  "origin": "Niagara Falls, Ontario, Canada",
+  "aliases": [
+    "Joel Zimmerman",
+    "TESTPILOT"
+  ],
+  "genres": [
+    "Progressive house",
+    "Electro house",
+    "Techno"
+  ],
+  "summary": "Canadian producer whose patient melodic arrangements, independent label and technology-driven performances connect club music with electronic experimentation.",
+  "deep_dive": [
+    {
+      "heading": "The architecture of anticipation",
+      "body": "Joel Zimmerman emerged from Ontario into international club culture through Faxing Berlin and the support of Pete Tong. Random Album Title (2008) established a vocabulary of gradual harmonic development. Rather than relying exclusively on abrupt drops, his arrangements often invite listeners to notice small changes in texture over extended passages. This is an editorial reading of the music, not a claim about his private intentions."
+    },
+    {
+      "heading": "From instrumental music to collaboration",
+      "body": "For Lack of a Better Name (2009) and 4x4=12 (2010) demonstrate how extended melodic structures and more forceful club rhythms can coexist. The Veldt with Chris James offers a different entry point, with a vocal melody sitting inside a slowly unfolding electronic arrangement. His work with Kaskade eventually developed into Kx5, whose 2023 album renewed a partnership already familiar to progressive house listeners."
+    },
+    {
+      "heading": "A label as a creative ecosystem",
+      "body": "mau5trap, founded in 2007, provided a platform for music beyond Zimmerman's own releases. The catalog became a significant business asset: Create Music Group announced a $55 million transaction in March 2025 covering the artist and label catalogs, including publishing and recordings for more than 4,000 songs, alongside a joint venture for future releases. This was a catalog transaction, not evidence of personal net worth."
+    },
+    {
+      "heading": "Performance as an engineering problem",
+      "body": "The mouse helmet supplies an immediately recognizable visual identity, while the cube stage production makes spatial design part of the concert. His 2019–20 cubev3 tour and Kx5's December 2022 Los Angeles Memorial Coliseum performance illustrate the scale of his American touring presence. These examples establish market relevance without asserting a numerical US popularity ranking."
+    },
+    {
+      "heading": "Beyond the main identity",
+      "body": "TESTPILOT provides an outlet for techno, and REZZMAU5 connects him with REZZ. His official release catalog documents both projects. The September 10, 2026 Pollstar report on his Independent Artist Group representation also identifies Auto/Pilot performance software and Oberhasli Games as areas of business development. His 2026 vocal release Science features Stevie Appleton; Pollstar reports that it reached number one at US dance radio."
+    }
+  ],
+  "timeline": [
+    {
+      "year": 2007,
+      "event": "Founded mau5trap"
+    },
+    {
+      "year": 2008,
+      "event": "Random Album Title"
+    },
+    {
+      "year": 2009,
+      "event": "For Lack of a Better Name"
+    },
+    {
+      "year": 2010,
+      "event": "4x4=12"
+    },
+    {
+      "year": 2022,
+      "event": "Kx5 Coliseum performance"
+    },
+    {
+      "year": 2023,
+      "event": "Kx5 album"
+    },
+    {
+      "year": 2025,
+      "event": "Create Music Group catalog acquisition"
+    },
+    {
+      "year": 2026,
+      "event": "Science featuring Stevie Appleton; IAG representation announced September 10"
+    }
+  ],
+  "tracks": [
+    {
+      "track_id": "faxing-berlin",
+      "title": "Faxing Berlin",
+      "reason": "Early progressive house with gradual layering."
+    },
+    {
+      "track_id": "strobe",
+      "title": "Strobe",
+      "reason": "An extended study in tension and melodic arrival."
+    },
+    {
+      "track_id": "i-remember",
+      "title": "I Remember (with Kaskade)",
+      "reason": "A vocal-centered introduction to the collaborative sound."
+    },
+    {
+      "track_id": "the-veldt",
+      "title": "The Veldt (feat. Chris James)",
+      "reason": "Patient melodic development and vocal storytelling."
+    },
+    {
+      "track_id": "escape",
+      "title": "Escape (Kx5 feat. Hayla)",
+      "reason": "A later reinterpretation of progressive house songwriting."
+    }
+  ],
+  "related": [
+    "kaskade",
+    "rezz",
+    "skrillex"
+  ],
+  "sources": [
+    {
+      "title": "AllMusic biography",
+      "url": "https://www.allmusic.com/artist/deadmau5-mn0000879144"
+    },
+    {
+      "title": "Milton Walk of Fame 2026",
+      "url": "https://www.milton.ca/en/arts-and-recreation/resources/Milton-Walk-of-Fame-PPT---2026.pdf"
+    },
+    {
+      "title": "Official releases",
+      "url": "https://deadmau5.com/releases/"
+    },
+    {
+      "title": "Create Music Group, March 6 2025",
+      "url": "https://createmusicgroup.com/news/deadmau5-catalog-acquired-by-create-music-group-in-deal-valued-at-55-million"
+    },
+    {
+      "title": "Pollstar, September 10 2026",
+      "url": "https://news.pollstar.com/2026/09/10/independent-artist-group-signs-deadmau5-for-worldwide-agency-representation/"
+    },
+    {
+      "title": "Official artist channel",
+      "url": "https://www.youtube.com/@deadmau5"
+    },
+    {
+      "title": "Bucks Music Group biography",
+      "url": "https://www.bucksmusicgroup.com/artists/209-deadmau5"
+    }
+  ],
+  "verification_records": [
+    {
+      "checked_at": "2026-12-21",
+      "status": "draft",
+      "notes": "Career sources cross-checked; early life, exact recording credits, award totals and final editorial review remain pending."
+    }
+  ]
+}
