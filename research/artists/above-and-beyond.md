@@ -45,3 +45,24 @@ The early individual biographies, precise formation chronology, acoustic concert
 Common Ground reached number three on the Billboard 200 in 2018 according to the label biography. Northern Soul and We're All We Need earned Grammy nominations. These are useful indicators of reach beyond specialist trance audiences, not evidence of a current numerical US popularity rank. The Recording Academy confirms nominations in 2016 for We're All We Need with Zoë Johnston and in 2019 for Northern Soul with Richard Bedford; neither won. The distinction matters because nominations and wins are not interchangeable.
 
 Source: https://www.grammy.com/artists/above-beyond/19436/
+
+
+## Revision 3 — early chronology and acoustic history
+
+### From remix commissions to original songs
+
+The trio formed in London in 2000. Its early reputation came from transforming existing songs into club records, including Madonna's What It Feels Like for a Girl in 2001. Far From In Love followed in 2002 as an original single. In a later SoundCloud interview the group described the reception of its Chakra remix as encouragement to pursue original songwriting. This transition helps explain why the vocal melody, rather than the production effect alone, became central to its identity. The first Anjunabeats compilation, released October 13, 2003, also documents the group's emerging role as selectors of other producers' music.
+
+### The acoustic experiment
+
+In 2013 the trio brought its repertoire to London's Porchester Hall with a live ensemble, followed by performances at the Greek Theatre in Los Angeles. The 2014 Acoustic album and the 2016 Acoustic II project made the experiment a recurring part of its artistic identity. At the Hollywood Bowl in 2016, an orchestral performance recast familiar songs for a seated concert audience. The recording appeared as a live album in April 2018. The acoustic arrangements reveal how much of the emotional effect survives when the club kick and synthesizer buildup disappear: the chord progression, vocal delivery and pacing carry the song. This is an editorial interpretation, not a claim that the acoustic versions supersede the originals.
+
+The earlier open research note is superseded for formation, acoustic history and awards. Individual childhood details remain unverified.
+
+- AllMusic biography: https://www.allmusic.com/artist/mn0000924859
+- SoundCloud artist interview: https://soundcloud.com/stories/post/above-and-beyond-interview-sound-advice
+- Anjunabeats Volume 1 catalog: https://anjunabeats.com/us/products/80504-anjunabeats-volume-1
+- Official Porchester Hall performance: https://www.youtube.com/watch?v=4QAbl3sbHVo
+- Mix magazine acoustic concert reporting: https://www.mixonline.com/live-sound/live-sound-showcase-going-above-beyond-at-the-hollywood-bowl
+- Official Hollywood Bowl concert film: https://www.youtube.com/watch?v=-8VC7P3i244
+- Apple Music live album catalog: https://music.apple.com/us/album/acoustic-live-at-the-hollywood-bowl/1361622719
