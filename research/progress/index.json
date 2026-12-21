@@ -268,7 +268,7 @@
       "artist_id": "above-and-beyond",
       "name": "Above & Beyond",
       "status": "DEEP_DIVE_DRAFT",
-      "revision": 1,
+      "revision": 2,
       "manuscript": "research/artists/above-and-beyond.md",
       "draft": "research/drafts/above-and-beyond.json",
       "assets": "research/visual-assets/above-and-beyond.json",
@@ -277,8 +277,11 @@
     {
       "artist_id": "armin-van-buuren",
       "name": "Armin van Buuren",
-      "status": "QUEUED",
-      "revision": 0
+      "status": "CORE_PROFILE_VERIFIED",
+      "revision": 1,
+      "draft": "research/drafts/armin-van-buuren.json",
+      "assets": "research/visual-assets/armin-van-buuren.json",
+      "updated_at": "2026-12-20"
     },
     {
       "artist_id": "tiesto",
