@@ -26,12 +26,17 @@ On April 10, 2026, Guetta, Afrojack and Sia released Awake Tonight. Afrojack tol
 
 Le Monde's June 12, 2026 review documents the opening night of his three-show Stade de France engagement, with guest appearances by Jennifer Lopez and Akon. The repertoire connected older crossover records with recent material. The stadium format magnifies the collective singing that his vocal-centered production encourages, while the club remains a separate environment for experimentation.
 
+## Collaboration as composition
+
+The Recording Academy's January 2024 interview supplies a useful counterpoint to the idea of the solitary superstar producer. Guetta describes the importance of Kelly Rowland in recognizing the potential of his instrumental, and explains how Sia's performance became central to Titanium. These accounts highlight the contribution of vocalists to the finished work. The 2012 nomination for Sunshine with Avicii also demonstrates recognition for his instrumental output. His two Grammy wins were for remixes, in 2010 and 2011, rather than for the original versions of his crossover singles.
+
 ## Recommended listening
 
 - When Love Takes Over (with Kelly Rowland): A piano-led bridge between house and pop vocals.
 - Titanium (feat. Sia): A dramatic vocal and festival-scale melodic arrangement.
 - Sunshine (with Avicii): Instrumental melodic house beyond his vocal hits.
 - I'm Good (Blue) (with Bebe Rexha): An example of reworking familiar dance melodies for a new audience.
+- One In A Million (with Bebe Rexha): A piano-driven example of his recurring vocal house approach.
 
 ## Internal sources
 
