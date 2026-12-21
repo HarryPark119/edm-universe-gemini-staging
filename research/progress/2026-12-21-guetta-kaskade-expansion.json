@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-21",
+  "counts": {
+    "APP_READY": 28,
+    "DEEP_DIVE_DRAFT": 2,
+    "QUEUED": 70
+  },
+  "app_ready_delta": 0,
+  "new_core_profiles": 0,
+  "expanded_drafts": 2,
+  "writes": [
+    {
+      "path": "research/artists/david-guetta.md",
+      "commit": "ad6cbcf1149f0df246616c0b9432fa89d57b68d3"
+    },
+    {
+      "path": "research/drafts/david-guetta.json",
+      "commit": "039c1652dc1ed670b990d3dac79ada380d35c174"
+    },
+    {
+      "path": "research/artists/kaskade.md",
+      "commit": "0c35f806bed403e04c670d5b32c2d15f534ae4c8"
+    },
+    {
+      "path": "research/drafts/kaskade.json",
+      "commit": "d8e2b84987b64800d3eb56ca017db00dd9d1bac3"
+    },
+    {
+      "path": "research/progress/index.json",
+      "commit": "76369e408a9956950fa3cf9f5ded27ef3054cd95"
+    }
+  ],
+  "limitations": "Batch core target not met; final credit review and export validation pending. Existing rights manifests retained; Space not updated.",
+  "next": "Finalize Guetta and Kaskade; begin deadmau5.",
+  "user_action_required": false
+}
