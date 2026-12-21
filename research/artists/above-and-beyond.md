@@ -39,3 +39,9 @@ The early individual biographies, precise formation chronology, acoustic concert
 - Apple Music artist interview: https://music.apple.com/us/album/bigger-than-all-of-us/1862238124
 - Official Anjuna25 retrospective: https://www.youtube.com/watch?v=bqmcdmNU2wI
 - Bandcamp rights notice: https://aboveandbeyond.bandcamp.com/album/bigger-than-all-of-us-album-extended-mixes
+
+## Independent award verification — December 20, 2026
+
+Common Ground reached number three on the Billboard 200 in 2018 according to the label biography. Northern Soul and We're All We Need earned Grammy nominations. These are useful indicators of reach beyond specialist trance audiences, not evidence of a current numerical US popularity rank. The Recording Academy confirms nominations in 2016 for We're All We Need with Zoë Johnston and in 2019 for Northern Soul with Richard Bedford; neither won. The distinction matters because nominations and wins are not interchangeable.
+
+Source: https://www.grammy.com/artists/above-beyond/19436/
