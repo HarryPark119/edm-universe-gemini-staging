@@ -1,0 +1,25 @@
+{
+  "artist_id": "deadmau5",
+  "checked_at": "2026-12-21",
+  "assets": [
+    {
+      "kind": "portrait",
+      "source": "https://news.pollstar.com/2026/09/10/independent-artist-group-signs-deadmau5-for-worldwide-agency-representation/",
+      "credit": "Matt Barnes",
+      "rights": "pending",
+      "terms_url": null,
+      "placements": [],
+      "fallback": "abstract"
+    },
+    {
+      "kind": "album",
+      "source": "https://deadmau5.com/releases/",
+      "credit": "Rights holder not established",
+      "rights": "pending",
+      "terms_url": null,
+      "placements": [],
+      "fallback": "abstract"
+    }
+  ],
+  "notes": "No explicit app reuse terms established; no downloads or requests sent."
+}
