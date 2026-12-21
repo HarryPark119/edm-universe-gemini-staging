@@ -1,0 +1,112 @@
+{
+  "artist_id": "armin-van-buuren",
+  "revision": 1,
+  "language": "en-US",
+  "status": "CORE_PROFILE_VERIFIED",
+  "name": "Armin van Buuren",
+  "origin": "Leiden, Netherlands",
+  "aliases": [],
+  "genres": [
+    "Trance",
+    "Progressive trance",
+    "Electronic dance music"
+  ],
+  "summary": "Dutch producer, DJ, radio curator and Armada Music co-founder whose career links club records with a global discovery platform.",
+  "deep_dive": [
+    {
+      "heading": "From computer experiments to a radio institution",
+      "body": "Born December 25, 1976, van Buuren developed an interest in computers and music as a child. His official biography identifies Jean-Michel Jarre and Ben Liebrand as formative influences. He completed law studies while building his musical career. The launch of A State of Trance in 2001 and Armada Music in 2003 gave his work a durable institutional foundation."
+    },
+    {
+      "heading": "Melody beyond the dance floor",
+      "body": "The two-part Breathe project reached completion on June 27, 2025. Piano followed with an Apple-exclusive release on October 31 and wider distribution November 7. Its acoustic arrangements make melodic composition audible without the machinery of a festival drop. In August 2026 the Ibiza compilation returned to the curatorial side of his practice, organizing progressive and trance selections into three mixes."
+    }
+  ],
+  "timeline": [
+    {
+      "year": 2001,
+      "event": "A State of Trance launches."
+    },
+    {
+      "year": 2003,
+      "event": "Armada Music co-founded with Maykel Piron and David Lewis; debut album 76."
+    },
+    {
+      "year": 2005,
+      "event": "Shivers album."
+    },
+    {
+      "year": 2013,
+      "event": "Intense album."
+    },
+    {
+      "year": 2025,
+      "event": "Breathe completed June 27; Piano released October 31, wider release November 7."
+    },
+    {
+      "year": 2026,
+      "event": "A State of Trance Ibiza compilation released August 28."
+    }
+  ],
+  "tracks": [
+    {
+      "track_id": "blue-fear",
+      "title": "Blue Fear",
+      "reason": "Early trance vocabulary."
+    },
+    {
+      "track_id": "communication",
+      "title": "Communication",
+      "reason": "Long-form melodic development."
+    },
+    {
+      "track_id": "shivers",
+      "title": "Shivers",
+      "reason": "Vocal trance entry point."
+    },
+    {
+      "track_id": "this-is-what-it-feels-like",
+      "title": "This Is What It Feels Like (feat. Trevor Guthrie)",
+      "reason": "Crossover songwriting and Grammy-nominated recording."
+    },
+    {
+      "track_id": "sonic-samba",
+      "title": "Sonic Samba",
+      "reason": "Acoustic contrast to the club catalog."
+    }
+  ],
+  "related": [
+    "above-and-beyond",
+    "tiesto",
+    "jason-ross"
+  ],
+  "sources": [
+    {
+      "title": "Official biography",
+      "url": "https://www.arminvanbuuren.com/biography/"
+    },
+    {
+      "title": "Armada artist profile",
+      "url": "https://www.armadamusic.com/artists/armin-van-buuren"
+    },
+    {
+      "title": "Piano announcement, October 24 2025",
+      "url": "https://news.armadamusic.com/255991-armin-van-buuren-announces-first-acoustic-album-piano/"
+    },
+    {
+      "title": "Breathe release, June 27 2025",
+      "url": "https://news.armadamusic.com/251463-armin-van-buuren-reclaims-himself-on-ninth-studio-album-breathe-out/"
+    },
+    {
+      "title": "Ibiza 2026 compilation",
+      "url": "https://www.arminvanbuuren.com/music/a-state-of-trance-ibiza-2026-mixed-by-armin-van-buuren/"
+    }
+  ],
+  "verification_records": [
+    {
+      "checked_at": "2026-12-20",
+      "status": "core_verified",
+      "notes": "Official artist and label evidence; independent award and early release chronology still needed."
+    }
+  ]
+}
