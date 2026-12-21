@@ -1,0 +1,16 @@
+{
+  "artist_id": "avicii",
+  "checked_at": "2026-12-21",
+  "assets": [
+    {
+      "kind": "portrait",
+      "source": "https://about.netflix.com/en/news/netflix-announces-release-of-the-documentary-avicii-im-tim-and-aviciis-last",
+      "credit": "Candamo Film / Avicii Music AB",
+      "rights": "pending",
+      "terms": "Press download offered; app reuse not established.",
+      "placements": [],
+      "fallback": "abstract"
+    }
+  ],
+  "requests_sent": []
+}
