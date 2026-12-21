@@ -1,6 +1,6 @@
 # Armin van Buuren — From Record Collector to Trance Institution
 
-Editorial draft, revision 2 | en-US
+Verified editorial manuscript, revision 3 | en-US
 
 ## From computer experiments to a radio institution
 
@@ -17,6 +17,10 @@ Blue Fear (1997) and Communication (1999) established a vocabulary of gradually 
 ## A parallel catalog
 
 His Rising Star and Perpetuous Dreamer names offered additional outlets for club material. The 2009 retrospective also identifies Gaia as the original credit for 4 Elements. Burned With Desire, featuring Justine Suissa, illustrates how a quieter vocal composition could be reshaped for DJ use. Shivers, featuring Susana, brings the tension between instrumental development and vocal melody into particularly clear focus. These are distinct creative approaches rather than separate stages of a linear abandonment of trance.
+
+## Recognition without a change of identity
+
+The 2013 album Intense brought a particularly visible crossover moment. At the 56th Grammy Awards in 2014, This Is What It Feels Like, featuring Trevor Guthrie, received a Best Dance Recording nomination. The Recording Academy lists one nomination and no wins for van Buuren. Its recording entry credits Benno de Goeij as producer. The song’s compact vocal structure offers a different entry point from the extended instrumental catalog; the distinction is one of arrangement and audience context, not a clean break with trance. The label revisited the recording with a more festival-oriented remix in 2023, illustrating how the same composition can serve different listening environments.
 
 ## The performance and the institution
 
@@ -48,3 +52,7 @@ The 2026 year mix is a particularly revealing anniversary artifact. Armada dates
 - Armada 2026 year mix: https://shop.armadamusic.com/collections/merchandise/products/a-state-of-trance-year-mix-2026-mixed-by-armin-van-buuren-cd
 - Official 2026 news: https://www.arminvanbuuren.com/2026/
 - Armada homepage announcement: https://www.armadamusic.com/
+
+- Recording Academy artist awards record: https://www.grammy.com/artists/armin-van-buuren/17785/
+- Recording Academy recording credits: https://www.grammy.com/songs/this-is-what-it-feels-like/
+- Armada 2023 anniversary remix: https://www.armadamusic.com/music/this-is-what-it-feels-like-19
