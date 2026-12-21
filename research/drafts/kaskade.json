@@ -1,6 +1,6 @@
 {
   "artist_id": "kaskade",
-  "revision": 2,
+  "revision": 3,
   "language": "en-US",
   "status": "DEEP_DIVE_DRAFT",
   "name": "Kaskade",
@@ -30,6 +30,10 @@
     {
       "heading": "A new collaborative vocabulary",
       "body": "Released September 25, 2026, ORIGIN // extends Kaskade's work beyond a single house template. Its collaborators include Layton Giordani, BUNT., Crankdat and Wooli. The contrast between melodic house and bass-oriented collaborators is especially useful for understanding how a producer associated with vocal house can remain connected to newer electronic scenes. The album follows undux rather than replacing the reflective side of his catalog."
+    },
+    {
+      "heading": "The album as a meeting place",
+      "body": "The September 25, 2026 Arkade release ORIGIN // contains twelve tracks. Its collaborations provide a way to hear the different scales of Kaskade's work within one album. Comes Back Around with BUNT. emphasizes rhythmic vocal fragmentation, while Hear Me Now with Wooli and MAXINE brings a melodic build into a heavier bass setting. The contrast is not a departure from his emphasis on emotional melody so much as a change in the rhythmic and textural vocabulary surrounding it. The Recording Academy's eight nominations include both the solo Atmosphere recording and album, as well as the collaborative Kx5 album."
     }
   ],
   "timeline": [
@@ -91,6 +95,11 @@
       "track_id": "escape",
       "title": "Escape (Kx5)",
       "reason": "A later collaboration that revisits the emotional language of progressive house."
+    },
+    {
+      "track_id": "hear-me-now",
+      "title": "Hear Me Now (with Wooli and MAXINE)",
+      "reason": "Shows how his melodic approach translates to contemporary bass music."
     }
   ],
   "related": [
@@ -118,6 +127,10 @@
     {
       "title": "EDMTunes album report, September 25 2026",
       "url": "https://www.edmtunes.com/2026/09/25/kaskade-rewrites-his-blueprint-with-album-origin/"
+    },
+    {
+      "title": "Apple Music ORIGIN // release metadata, September 25 2026",
+      "url": "https://music.apple.com/us/album/origin/6810048215"
     }
   ],
   "verification_records": [
@@ -130,6 +143,11 @@
       "checked_at": "2026-12-21",
       "status": "draft_expanded",
       "notes": "Fresh published evidence added; final editorial and credit review pending."
+    },
+    {
+      "checked_at": "2026-12-21",
+      "status": "credit_review_partial",
+      "notes": "Apple Music corroborates album date and selected collaborations; earlier recording credits still pending."
     }
   ]
 }
