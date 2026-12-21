@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-21",
+  "counts": {
+    "APP_READY": 27,
+    "DEEP_DIVE_DRAFT": 1,
+    "CORE_PROFILE_VERIFIED": 1,
+    "QUEUED": 71
+  },
+  "writes": [
+    {
+      "path": "research/artists/martin-garrix.md",
+      "commit": "7d87b543cb8813d0338b78469e27d07406ce8046"
+    },
+    {
+      "path": "research/drafts/martin-garrix.json",
+      "commit": "427eb069bf3e178e4d88487b70541774c24685c3"
+    },
+    {
+      "path": "research/drafts/david-guetta.json",
+      "commit": "6941f7df422313223616ea4c6965bb999e7f213d"
+    },
+    {
+      "path": "research/visual-assets/david-guetta.json",
+      "commit": "8ee51e28f128b9a87973da8bbf86494486bcbeaa"
+    },
+    {
+      "path": "research/progress/index.json",
+      "commit": "379a7f880868c01317c9d5dbfc2f7cf50260868a"
+    }
+  ],
+  "new_core": 1,
+  "new_app_ready": 0,
+  "limitations": "Batch targets not met; Garrix final credits and export validation pending; Guetta long-form and rights pending. Optional Space mirror not updated.",
+  "next": "Finalize Garrix; expand Guetta and Kaskade.",
+  "user_action": "None"
+}
