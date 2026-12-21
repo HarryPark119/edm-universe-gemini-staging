@@ -1,0 +1,16 @@
+{
+  "artist_id": "kaskade",
+  "checked_at": "2026-12-21",
+  "assets": [
+    {
+      "kind": "portrait",
+      "source": "https://www.insomniac.com/music/artists/kaskade/",
+      "rights": "pending",
+      "credit": "Photographer and owner not established",
+      "terms": null,
+      "placements": [],
+      "fallback": "abstract"
+    }
+  ],
+  "notes": "No permission established; no download or reuse."
+}
