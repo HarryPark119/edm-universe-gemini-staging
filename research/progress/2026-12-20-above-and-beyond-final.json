@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-20",
+  "direction": "Complete existing draft before expanding queue",
+  "counts": {
+    "APP_READY": 25,
+    "CORE_PROFILE_VERIFIED": 1,
+    "QUEUED": 74
+  },
+  "app_ready_delta": 1,
+  "new_core_profiles": 0,
+  "completed": [
+    {
+      "path": "research/artists/above-and-beyond.md",
+      "commit": "1fd404774b2e7dc7d586242e85ab8f7546daeb5e"
+    },
+    {
+      "path": "research/drafts/above-and-beyond.json",
+      "commit": "941392ff27b8d8981c4fe2eb6832b9656b3d1131"
+    },
+    {
+      "path": "research/exports/above-and-beyond.json",
+      "commit": "7a5a48ab5d8246c27399006680a8914c3e5fd409"
+    },
+    {
+      "path": "research/progress/index.json",
+      "commit": "443cf8bdf084cd03ae69729be292a8629672b885"
+    }
+  ],
+  "validation": "Custom recursive schema checks and exact readback; no external validator",
+  "limitations": [
+    "Individual childhood details omitted",
+    "Visual rights unresolved",
+    "Batch targets not met",
+    "Space mirror not updated"
+  ],
+  "next": "Expand Armin van Buuren manuscript",
+  "user_action_required": false
+}
