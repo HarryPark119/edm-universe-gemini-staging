@@ -1,6 +1,6 @@
 {
   "artist_id": "martin-garrix",
-  "revision": 1,
+  "revision": 2,
   "language": "en-US",
   "status": "DEEP_DIVE_DRAFT",
   "name": "Martin Garrix",
@@ -38,6 +38,10 @@
     {
       "heading": "The 2026 catalog",
       "body": "His official discography lists Repeat It with Ed Sheeran on May 15, Bizarre with Madonna on July 2, Fireflies with U2 on July 24, This Dream Of You on October 2 and Not Giving Up On Us with Aitana on December 4. The range of collaborators reinforces the coexistence of dance production and pop songwriting in his career. The next editorial pass should examine the recordings individually rather than infer their sound from collaborators alone."
+    },
+    {
+      "heading": "Recognition and its limits",
+      "body": "The 2026 DJ Mag global reader poll placed Garrix second behind David Guetta. This is evidence of international fan engagement, not a measurement of US ticket sales or an objective assessment of musical quality. His sustained visibility is better understood alongside his release catalog, festival appearances and label activity."
     }
   ],
   "timeline": [
@@ -76,6 +80,10 @@
     {
       "year": 2026,
       "event": "Not Giving Up On Us with Aitana, December 4"
+    },
+    {
+      "year": 2026,
+      "event": "Second in DJ Mag global reader poll"
     }
   ],
   "tracks": [
@@ -135,6 +143,10 @@
     {
       "title": "Sony Music artist profile",
       "url": "https://www.sonymusic.co.uk/artist/martin-garrix/"
+    },
+    {
+      "title": "DJ Mag Germany 2026 poll results",
+      "url": "https://www.djmag.de/einzelnews/top-100-djs-2026-david-guetta-rekord"
     }
   ],
   "verification_records": [
@@ -142,6 +154,11 @@
       "checked_at": "2026-12-21",
       "status": "draft",
       "notes": "Official discography and independent biography checked; detailed track credits, early chronology and awards review pending."
+    },
+    {
+      "checked_at": "2026-12-21",
+      "status": "partial",
+      "notes": "2026 poll and official release dates checked; final credit review pending."
     }
   ]
 }
