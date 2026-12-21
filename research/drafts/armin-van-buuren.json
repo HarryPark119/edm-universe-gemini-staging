@@ -1,8 +1,8 @@
 {
   "artist_id": "armin-van-buuren",
-  "revision": 2,
+  "revision": 3,
   "language": "en-US",
-  "status": "DEEP_DIVE_DRAFT",
+  "status": "APP_READY",
   "name": "Armin van Buuren",
   "origin": "Leiden, Netherlands",
   "aliases": [
@@ -32,6 +32,10 @@
     {
       "heading": "A parallel catalog",
       "body": "His Rising Star and Perpetuous Dreamer names offered additional outlets for club material. The 2009 retrospective also identifies Gaia as the original credit for 4 Elements. Burned With Desire, featuring Justine Suissa, illustrates how a quieter vocal composition could be reshaped for DJ use. Shivers, featuring Susana, brings the tension between instrumental development and vocal melody into particularly clear focus. These are distinct creative approaches rather than separate stages of a linear abandonment of trance."
+    },
+    {
+      "heading": "Recognition without a change of identity",
+      "body": "The 2013 album Intense brought a particularly visible crossover moment. At the 56th Grammy Awards in 2014, This Is What It Feels Like, featuring Trevor Guthrie, received a Best Dance Recording nomination. The Recording Academy lists one nomination and no wins for van Buuren. Its recording entry credits Benno de Goeij as producer. The song’s compact vocal structure offers a different entry point from the extended instrumental catalog; the distinction is one of arrangement and audience context, not a clean break with trance. The label revisited the recording with a more festival-oriented remix in 2023, illustrating how the same composition can serve different listening environments."
     },
     {
       "heading": "The performance and the institution",
@@ -66,6 +70,10 @@
     {
       "year": 2013,
       "event": "Intense album."
+    },
+    {
+      "year": 2014,
+      "event": "Best Dance Recording Grammy nomination for This Is What It Feels Like; no win."
     },
     {
       "year": 2025,
@@ -162,6 +170,18 @@
     {
       "title": "Armada homepage announcement",
       "url": "https://www.armadamusic.com/"
+    },
+    {
+      "title": "Recording Academy artist awards record",
+      "url": "https://www.grammy.com/artists/armin-van-buuren/17785/"
+    },
+    {
+      "title": "Recording Academy recording credits",
+      "url": "https://www.grammy.com/songs/this-is-what-it-feels-like/"
+    },
+    {
+      "title": "Armada 2023 anniversary remix",
+      "url": "https://www.armadamusic.com/music/this-is-what-it-feels-like-19"
     }
   ],
   "verification_records": [
@@ -174,6 +194,11 @@
       "checked_at": "2026-12-20",
       "status": "draft",
       "notes": "Early catalog corroborated by AllMusic and artist retrospective; 2026 year mix date and format from label. Independent Grammy verification and final editorial review pending."
+    },
+    {
+      "checked_at": "2026-12-20",
+      "status": "verified",
+      "notes": "Recording Academy independently confirms award category, year, nomination count and recording credit. Visual rights remain separate; no cleared images claimed."
     }
   ]
 }
