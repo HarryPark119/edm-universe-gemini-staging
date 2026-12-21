@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-20",
+  "direction": "Complete Armin editorial verification before export",
+  "counts": {
+    "APP_READY": 25,
+    "DEEP_DIVE_DRAFT": 1,
+    "QUEUED": 74
+  },
+  "app_ready_delta": 0,
+  "writes": [
+    {
+      "path": "research/artists/armin-van-buuren.md",
+      "commit": "0608f986c9eb36567efc44afc167bc59e0dae659"
+    },
+    {
+      "path": "research/drafts/armin-van-buuren.json",
+      "commit": "4a69104422fe28bbe189d90ec39e8a3c7de461a7"
+    },
+    {
+      "path": "research/progress/index.json",
+      "commit": "4f118fb6b169ec58d64dfc3e09dcd1272c9692e4"
+    }
+  ],
+  "limitations": [
+    "Independent award verification and final schema validation pending",
+    "Visual rights unresolved; existing manifest retained",
+    "Batch targets not met; optional Space mirror not updated"
+  ],
+  "next": "Verify Grammy record and finalize Armin; then Tiësto",
+  "user_action_required": false
+}
