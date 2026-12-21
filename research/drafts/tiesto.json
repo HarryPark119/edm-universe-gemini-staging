@@ -1,0 +1,105 @@
+{
+  "artist_id": "tiesto",
+  "revision": 1,
+  "language": "en-US",
+  "status": "CORE_PROFILE_VERIFIED",
+  "name": "Tiësto",
+  "origin": "Breda, Netherlands",
+  "aliases": [
+    "DJ Tiësto",
+    "Tijs Verwest"
+  ],
+  "genres": [
+    "Trance",
+    "Electro house",
+    "Dance pop"
+  ],
+  "summary": "Dutch DJ and producer whose career connects early trance, arena-scale DJ performance and mainstream dance music.",
+  "deep_dive": [
+    {
+      "heading": "From trance to crossover",
+      "body": "Early work in Dutch clubs and the Black Hole label established a platform for extended trance mixes. The 2001 In My Memory album and the 2003 GelreDome concert helped translate club culture into album and arena formats. His 2004 Athens Olympics performance broadened that visibility. Kaleidoscope and later dance-pop collaborations demonstrate a willingness to revise his musical vocabulary. The 2025 Bring Me To Life release revisited melodic roots, complicating the idea that his career followed a one-way departure from trance."
+    }
+  ],
+  "timeline": [
+    {
+      "year": 1997,
+      "event": "Black Hole Recordings co-founded with Arny Bink."
+    },
+    {
+      "year": 2001,
+      "event": "In My Memory album."
+    },
+    {
+      "year": 2003,
+      "event": "GelreDome concert."
+    },
+    {
+      "year": 2004,
+      "event": "Athens Olympics opening ceremony performance."
+    },
+    {
+      "year": 2009,
+      "event": "Kaleidoscope and Musical Freedom era."
+    },
+    {
+      "year": 2023,
+      "event": "Drive album."
+    },
+    {
+      "year": 2025,
+      "event": "Bring Me To Life signals renewed melodic direction."
+    }
+  ],
+  "tracks": [
+    {
+      "track_id": "silence-remix",
+      "title": "Silence (In Search of Sunrise Remix)",
+      "reason": "Early trance reinterpretation of Delerium and Sarah McLachlan."
+    },
+    {
+      "track_id": "flight-643",
+      "title": "Flight 643",
+      "reason": "Instrumental trance energy."
+    },
+    {
+      "track_id": "red-lights",
+      "title": "Red Lights",
+      "reason": "Accessible crossover songwriting."
+    },
+    {
+      "track_id": "the-motto",
+      "title": "The Motto (with Ava Max)",
+      "reason": "Later dance-pop economy."
+    }
+  ],
+  "related": [
+    "armin-van-buuren",
+    "above-and-beyond"
+  ],
+  "sources": [
+    {
+      "title": "Recording Academy retrospective",
+      "url": "https://www.grammy.com/news/2021-for-the-record-tiesto-in-my-memory-20th-anniversary/"
+    },
+    {
+      "title": "Amsterdam Dance Event profile",
+      "url": "https://www.amsterdam-dance-event.nl/en/artists-speakers/ti%C3%ABsto/12431/"
+    },
+    {
+      "title": "Recording Academy 2023 interview",
+      "url": "https://www.grammy.com/news/tiesto-drive-new-album-interview-las-vegas-inspirations-career-success-tour-the-motto-ava-max-dont-be-shy-karol-g-collaborators/"
+    },
+    {
+      "title": "Atlantic Records November 21 2025 release announcement",
+      "url": "https://press.atlanticrecords.com/sites/g/files/g2000014001/files/2026-01/Tie%CC%88sto%20-%20_BMTL_%20-%2011.21.25.pdf"
+    }
+  ],
+  "verification_records": [
+    {
+      "checked_at": "2026-12-20",
+      "status": "core_verified",
+      "notes": "Birth day omitted due to conflicting secondary sources; current 2026 activity and award details pending."
+    }
+  ]
+}
