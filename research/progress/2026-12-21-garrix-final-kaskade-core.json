@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-21",
+  "direction": "Finalize verified exports and expand core coverage",
+  "counts": {
+    "APP_READY": 28,
+    "CORE_PROFILE_VERIFIED": 2,
+    "QUEUED": 70
+  },
+  "app_ready_delta": 1,
+  "new_core_profiles": 1,
+  "verified_deep_dives": 1,
+  "writes": [
+    {
+      "path": "research/artists/martin-garrix.md",
+      "commit": "0da42dad889496b3fbfff01185616cdd48fb8bd3"
+    },
+    {
+      "path": "research/drafts/martin-garrix.json",
+      "commit": "b0c74dbb3323dcc7b984aa1828aa8b45b08def9b"
+    },
+    {
+      "path": "research/exports/martin-garrix.json",
+      "commit": "cba586ec6d3d9f521084c438e835ce5649279fbe"
+    },
+    {
+      "path": "research/drafts/kaskade.json",
+      "commit": "10b25f54ec2375583f28824f67637bab4c02fd01"
+    },
+    {
+      "path": "research/visual-assets/kaskade.json",
+      "commit": "84f91a66a503a41cff8b383b6ae6f59581413d6e"
+    },
+    {
+      "path": "research/progress/index.json",
+      "commit": "8ed327045eef4efe1be4f6b4bc235f98be56bfcc"
+    }
+  ],
+  "validation": "Custom recursive schema validation and exact readback; no external validator.",
+  "limitations": [
+    "Batch targets not met",
+    "Guetta manuscript not expanded this run",
+    "Visual permissions unresolved",
+    "Space mirror not updated"
+  ],
+  "next": "Expand David Guetta and Kaskade manuscripts; begin deadmau5.",
+  "user_action_required": null
+}
