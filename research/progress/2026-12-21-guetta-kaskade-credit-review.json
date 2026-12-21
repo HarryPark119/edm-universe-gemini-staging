@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-21",
+  "direction": "Complete pending editorial reviews before exporting",
+  "counts": {
+    "APP_READY": 28,
+    "DEEP_DIVE_DRAFT": 4,
+    "QUEUED": 68
+  },
+  "app_ready_delta": 0,
+  "changes": [
+    {
+      "path": "research/drafts/david-guetta.json",
+      "commit": "66442ed546a3c99a925f4165c04befd10d732e2b"
+    },
+    {
+      "path": "research/artists/david-guetta.md",
+      "commit": "33b3935dac1052a63ae429d3c81a2817081776c5"
+    },
+    {
+      "path": "research/drafts/kaskade.json",
+      "commit": "d32045c6cd7701c2ac3f5dcddf9094fe2d597b10"
+    },
+    {
+      "path": "research/artists/kaskade.md",
+      "commit": "0937d1796d4152b7425d367b7ad285a2827f4e43"
+    },
+    {
+      "path": "research/progress/index.json",
+      "commit": "98b921b083dc7f59bedfdef38157f2564e3db1f8"
+    }
+  ],
+  "limitations": [
+    "Batch core targets not met",
+    "Full editorial verification and exports pending",
+    "Visual rights unresolved; optional mirror not updated"
+  ],
+  "next": "Finalize Guetta and Kaskade, then deadmau5 and Avicii",
+  "user_action_required": false
+}
