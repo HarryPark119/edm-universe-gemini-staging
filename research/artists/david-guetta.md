@@ -30,6 +30,10 @@ Le Monde's June 12, 2026 review documents the opening night of his three-show St
 
 The Recording Academy's January 2024 interview supplies a useful counterpoint to the idea of the solitary superstar producer. Guetta describes the importance of Kelly Rowland in recognizing the potential of his instrumental, and explains how Sia's performance became central to Titanium. These accounts highlight the contribution of vocalists to the finished work. The 2012 nomination for Sunshine with Avicii also demonstrates recognition for his instrumental output. His two Grammy wins were for remixes, in 2010 and 2011, rather than for the original versions of his crossover singles.
 
+## Remixing as a parallel career
+
+The awards record makes a distinction that is easy to miss when approaching Guetta through his radio singles. His 2010 award recognized his extended electro remix of When Love Takes Over; the following year he shared recognition with Afrojack for their remix of Madonna's Revolver. His 2026 nomination for Golden, from the HUNTR/X catalog, and the 2027 nomination alongside Hypaton for a RAYE remix demonstrate the continuing relevance of that craft. Neither nomination should be counted as another win. A remix can reorganize the relationship between a vocal and its rhythmic setting, allowing an existing song to function in a different listening environment. This is an editorial interpretation, not a claim about the artists' private intentions.
+
 ## Recommended listening
 
 - When Love Takes Over (with Kelly Rowland): A piano-led bridge between house and pop vocals.
