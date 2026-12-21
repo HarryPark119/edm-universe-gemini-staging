@@ -1,6 +1,6 @@
 # Martin Garrix — From festival motif to independent ecosystem
 
-Editorial draft, revision 2 — December 21, 2026
+Verified editorial manuscript, revision 3 — December 21, 2026
 
 ## Learning to translate scale
 
@@ -24,11 +24,15 @@ Appearances at Coachella, Ultra and the 2018 Winter Olympics demonstrate the var
 
 ## The 2026 catalog
 
-His official discography lists Repeat It with Ed Sheeran on May 15, Bizarre with Madonna on July 2, Fireflies with U2 on July 24, This Dream Of You on October 2 and Not Giving Up On Us with Aitana on December 4. The range of collaborators reinforces the coexistence of dance production and pop songwriting in his career. The next editorial pass should examine the recordings individually rather than infer their sound from collaborators alone.
+His official discography lists Repeat It with Ed Sheeran on May 15, Bizarre with Madonna on July 2, Fireflies with U2 on July 24, This Dream Of You on October 2 and Not Giving Up On Us with Aitana on December 4. The range of collaborators reinforces the coexistence of dance production and pop songwriting in his career. The release list establishes collaborations, not a detailed assessment of each recording.
 
 ## Recognition and its limits
 
 The 2026 DJ Mag global reader poll placed Garrix second behind David Guetta. This is evidence of international fan engagement, not a measurement of US ticket sales or an objective assessment of musical quality. His sustained visibility is better understood alongside his release catalog, festival appearances and label activity.
+
+## The collaborators behind the sound
+
+The recording credits make clear that the Garrix name does not imply solitary production. Scared to Be Lonely credits Giorgio Tuinfort, Valley Girl and Lorna Blackwood among its producers, alongside Garrix. High on Life features Bonn and credits Matisse & Sadko as producers alongside Garrix. The latter recording offers a useful contrast with Animals: a sustained melodic ascent and sung refrain carry the emotional weight rather than a short instrumental motif. These credits help distinguish the artist's public identity from the collective labor behind individual records.
 
 ## Sources
 
@@ -40,3 +44,5 @@ The 2026 DJ Mag global reader poll placed Garrix second behind David Guetta. Thi
 - Sony Music artist profile: https://www.sonymusic.co.uk/artist/martin-garrix/
 
 - DJ Mag Germany 2026 poll results: https://www.djmag.de/einzelnews/top-100-djs-2026-david-guetta-rekord
+
+- Epic Amsterdam recording credits: https://www.youtube.com/watch?v=K2UAIvQ_lNY and https://www.youtube.com/watch?v=vFFT1iAUNDE
