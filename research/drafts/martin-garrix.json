@@ -1,8 +1,8 @@
 {
   "artist_id": "martin-garrix",
-  "revision": 2,
+  "revision": 3,
   "language": "en-US",
-  "status": "DEEP_DIVE_DRAFT",
+  "status": "APP_READY",
   "name": "Martin Garrix",
   "origin": "Amstelveen, Netherlands",
   "aliases": [
@@ -37,11 +37,15 @@
     },
     {
       "heading": "The 2026 catalog",
-      "body": "His official discography lists Repeat It with Ed Sheeran on May 15, Bizarre with Madonna on July 2, Fireflies with U2 on July 24, This Dream Of You on October 2 and Not Giving Up On Us with Aitana on December 4. The range of collaborators reinforces the coexistence of dance production and pop songwriting in his career. The next editorial pass should examine the recordings individually rather than infer their sound from collaborators alone."
+      "body": "His official discography lists Repeat It with Ed Sheeran on May 15, Bizarre with Madonna on July 2, Fireflies with U2 on July 24, This Dream Of You on October 2 and Not Giving Up On Us with Aitana on December 4. The range of collaborators reinforces the coexistence of dance production and pop songwriting in his career. The release list establishes collaborations, not a detailed assessment of each recording."
     },
     {
       "heading": "Recognition and its limits",
       "body": "The 2026 DJ Mag global reader poll placed Garrix second behind David Guetta. This is evidence of international fan engagement, not a measurement of US ticket sales or an objective assessment of musical quality. His sustained visibility is better understood alongside his release catalog, festival appearances and label activity."
+    },
+    {
+      "heading": "The collaborators behind the sound",
+      "body": "The recording credits make clear that the Garrix name does not imply solitary production. Scared to Be Lonely credits Giorgio Tuinfort, Valley Girl and Lorna Blackwood among its producers, alongside Garrix. High on Life features Bonn and credits Matisse & Sadko as producers alongside Garrix. The latter recording offers a useful contrast with Animals: a sustained melodic ascent and sung refrain carry the emotional weight rather than a short instrumental motif. These credits help distinguish the artist's public identity from the collective labor behind individual records."
     }
   ],
   "timeline": [
@@ -111,6 +115,12 @@
       "track_id": "repeat-it",
       "title": "Repeat It (with Ed Sheeran)",
       "reason": "A recent collaboration connecting his pop and dance catalog."
+    },
+    {
+      "track_id": "high-on-life",
+      "title": "High on Life (feat. Bonn)",
+      "reason": "A melodic festival anthem that illustrates his collaborative progressive-house approach.",
+      "url": "https://www.youtube.com/watch?v=K2UAIvQ_lNY"
     }
   ],
   "related": [
@@ -147,6 +157,14 @@
     {
       "title": "DJ Mag Germany 2026 poll results",
       "url": "https://www.djmag.de/einzelnews/top-100-djs-2026-david-guetta-rekord"
+    },
+    {
+      "title": "Epic Amsterdam supplied recording credits: High on Life",
+      "url": "https://www.youtube.com/watch?v=K2UAIvQ_lNY"
+    },
+    {
+      "title": "Epic Amsterdam supplied recording credits: Scared to Be Lonely",
+      "url": "https://www.youtube.com/watch?v=vFFT1iAUNDE"
     }
   ],
   "verification_records": [
@@ -159,6 +177,11 @@
       "checked_at": "2026-12-21",
       "status": "partial",
       "notes": "2026 poll and official release dates checked; final credit review pending."
+    },
+    {
+      "checked_at": "2026-12-21",
+      "status": "verified",
+      "notes": "Reviewed existing manuscript and label-supplied credits for two recordings; no unsupported individual production attribution. Visual rights remain pending."
     }
   ]
 }
