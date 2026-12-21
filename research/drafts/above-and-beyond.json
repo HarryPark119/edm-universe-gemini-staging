@@ -1,6 +1,6 @@
 {
   "artist_id": "above-and-beyond",
-  "revision": 1,
+  "revision": 2,
   "language": "en-US",
   "status": "DEEP_DIVE_DRAFT",
   "name": "Above & Beyond",
@@ -27,7 +27,7 @@
     },
     {
       "heading": "Recognition and reach",
-      "body": "Common Ground reached number three on the Billboard 200 in 2018 according to the label biography. Northern Soul and We're All We Need earned Grammy nominations. These are useful indicators of reach beyond specialist trance audiences, not evidence of a current numerical US popularity rank."
+      "body": "Common Ground reached number three on the Billboard 200 in 2018 according to the label biography. Northern Soul and We're All We Need earned Grammy nominations. These are useful indicators of reach beyond specialist trance audiences, not evidence of a current numerical US popularity rank. The Recording Academy confirms nominations in 2016 for We're All We Need with Zoë Johnston and in 2019 for Northern Soul with Richard Bedford; neither won. The distinction matters because nominations and wins are not interchangeable."
     },
     {
       "heading": "Rebuilding the collaborative process",
@@ -48,8 +48,16 @@
   ],
   "timeline": [
     {
+      "year": 2016,
+      "event": "We're All We Need receives a Grammy nomination."
+    },
+    {
       "year": 2018,
       "event": "Common Ground reaches number three on Billboard 200."
+    },
+    {
+      "year": 2019,
+      "event": "Northern Soul receives a Grammy nomination."
     },
     {
       "year": 2025,
@@ -122,6 +130,10 @@
     {
       "title": "Bandcamp rights notice",
       "url": "https://aboveandbeyond.bandcamp.com/album/bigger-than-all-of-us-album-extended-mixes"
+    },
+    {
+      "title": "Recording Academy award history",
+      "url": "https://www.grammy.com/artists/above-beyond/19436/"
     }
   ],
   "verification_records": [
@@ -129,6 +141,11 @@
       "checked_at": "2026-12-20",
       "status": "partial",
       "notes": "Early chronology and independent award evidence pending."
+    },
+    {
+      "checked_at": "2026-12-20",
+      "status": "verified",
+      "notes": "Recording Academy confirms two nominations and zero wins; early chronology and acoustic history remain open."
     }
   ]
 }
