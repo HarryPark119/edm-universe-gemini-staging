@@ -341,8 +341,12 @@
     {
       "artist_id": "avicii",
       "name": "Avicii",
-      "status": "QUEUED",
-      "revision": 0
+      "status": "DEEP_DIVE_DRAFT",
+      "revision": 1,
+      "updated_at": "2026-12-21",
+      "manuscript": "research/artists/avicii.md",
+      "draft": "research/drafts/avicii.json",
+      "assets": "research/visual-assets/avicii.json"
     },
     {
       "artist_id": "gryffin",
