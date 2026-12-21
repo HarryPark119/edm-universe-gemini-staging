@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-20",
+  "counts": {
+    "APP_READY": 26,
+    "CORE_PROFILE_VERIFIED": 1,
+    "QUEUED": 73
+  },
+  "completed": [
+    {
+      "path": "research/artists/armin-van-buuren.md",
+      "commit": "88f01c18b2fbf58a097446125c44acffc50ebf74"
+    },
+    {
+      "path": "research/drafts/armin-van-buuren.json",
+      "commit": "c2f13691421ed673f180d8be0f2361385030a0cd"
+    },
+    {
+      "path": "research/exports/armin-van-buuren.json",
+      "commit": "62e720beadf82fbe02a40d2adafe369b2c3925eb"
+    },
+    {
+      "path": "research/drafts/tiesto.json",
+      "commit": "6300d55f38a90dfd4447ed861de1274faccfc46a"
+    },
+    {
+      "path": "research/visual-assets/tiesto.json",
+      "commit": "e0264a84c3255613bd42d4e4ab563c570477cc44"
+    },
+    {
+      "path": "research/progress/index.json",
+      "commit": "7290b5f7c53b23a5a18f80b8a4c425bd8e67bdbc"
+    }
+  ],
+  "app_ready_delta": 1,
+  "core_profiles_added": 1,
+  "validation": "Recursive custom schema checks passed; no external validator.",
+  "limitations": "Batch targets not met; optional Space mirror not updated; visual permissions pending; Tiesto birth day conflicting and 2026 activity not yet verified.",
+  "next": "Expand Tiesto manuscript and verify award record and recent releases.",
+  "user_action_required": false
+}
