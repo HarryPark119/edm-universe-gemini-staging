@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-21",
+  "status": "Editorial expansion and visual copyright clearance",
+  "counts": {
+    "APP_READY": 28,
+    "DEEP_DIVE_DRAFT": 4,
+    "QUEUED": 68,
+    "CORE_PROFILE_VERIFIED": 0,
+    "DEEP_DIVE_VERIFIED": 0
+  },
+  "app_ready_delta": 0,
+  "completed": [
+    {
+      "artist": "David Guetta",
+      "revision": 4,
+      "commit": "27821c94a4f0289296a200b339783f75caa2c974",
+      "path": "research/artists/david-guetta.md"
+    },
+    {
+      "artist": "Seven Lions",
+      "commit": "d1299ec336e5105376190c2218372c08dc8fb524"
+    },
+    {
+      "artist": "Skrillex",
+      "commit": "60563e78ded293613f16f0b07ca1c4f524d08ece"
+    },
+    {
+      "artist": "Porter Robinson",
+      "commit": "33caff595adfb0fe2284cc8139a6706a5dbd496c"
+    }
+  ],
+  "quality": "Three Commons copyright licenses verified at source-page level; original byte acquisition, SHA-256, derivative and publicity review remain for development. Exports unchanged to avoid premature publication. Guetta remains draft; batch profile and final manuscript targets not met. Space mirror not updated. No application branch writes.",
+  "next": "Finalize Guetta and Kaskade, then continue deadmau5 and Avicii; clear additional Commons photos.",
+  "user_action_required": null
+}
