@@ -351,8 +351,10 @@
     {
       "artist_id": "gryffin",
       "name": "Gryffin",
-      "status": "QUEUED",
-      "revision": 0
+      "status": "CORE_PROFILE_VERIFIED",
+      "revision": 1,
+      "draft": "research/drafts/gryffin.json",
+      "updated_at": "2026-12-21"
     },
     {
       "artist_id": "the-chainsmokers",
