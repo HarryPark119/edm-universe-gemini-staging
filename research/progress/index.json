@@ -22,7 +22,8 @@
       "draft": "research/drafts/illenium.json",
       "updated_at": "2026-12-17",
       "manuscript": "research/artists/illenium.md",
-      "export": "research/exports/illenium.json"
+      "export": "research/exports/illenium.json",
+      "assets": "research/visual-assets/illenium.json"
     },
     {
       "artist_id": "jason-ross",
@@ -322,7 +323,7 @@
       "artist_id": "kaskade",
       "name": "Kaskade",
       "status": "DEEP_DIVE_DRAFT",
-      "revision": 3,
+      "revision": 4,
       "draft": "research/drafts/kaskade.json",
       "updated_at": "2026-12-21",
       "assets": "research/visual-assets/kaskade.json",
