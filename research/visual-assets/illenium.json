@@ -1,0 +1,23 @@
+{
+  "artist_id": "illenium",
+  "checked_at": "2026-12-21",
+  "assets": [
+    {
+      "kind": "performance",
+      "copyright_permission": "verified_published_license",
+      "publication_status": "awaiting_developer_byte_and_derivative_review",
+      "source": "https://commons.wikimedia.org/wiki/File:Illenium_ASCEND_Tour.jpg",
+      "media_url": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Illenium_ASCEND_Tour.jpg",
+      "author": "Will Fisher (Fire At Will Photography)",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "evidence": "Flickr license reviewed by FlickreviewR 2 on April 13, 2020; Commons caption and structured depicts identify ILLENIUM, Richmond, October 6, 2019. Original image inspected: wide stage view with flames and crowd.",
+      "credit": "ILLENIUM ASCEND Tour — Will Fisher / Fire At Will Photography, CC BY-SA 2.0, via Wikimedia Commons.",
+      "placements": [
+        "gallery"
+      ],
+      "acquisition": "Download original from Wikimedia, verify bytes and SHA-256, retain source and license links; disclose changes and distribute adaptations under compatible share-alike terms.",
+      "restrictions": "Editorial context only; no endorsement implication. Review stage graphics and identifiable crowd separately. Not a portrait; no publication approval or hash yet."
+    }
+  ]
+}
