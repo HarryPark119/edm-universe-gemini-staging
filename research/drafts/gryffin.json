@@ -1,0 +1,111 @@
+{
+  "artist_id": "gryffin",
+  "revision": 1,
+  "language": "en-US",
+  "status": "CORE_PROFILE_VERIFIED",
+  "name": "Gryffin",
+  "origin": "San Francisco Bay Area, California, United States",
+  "aliases": [
+    "Dan Griffith"
+  ],
+  "genres": [
+    "Melodic house",
+    "Future bass",
+    "Dance-pop"
+  ],
+  "summary": "A musician who brought guitar and piano into melodic electronic songwriting, Gryffin developed from online remix producer into an album-oriented touring act.",
+  "deep_dive": [
+    {
+      "heading": "From instruments to production",
+      "body": "Griffith studied piano and guitar before pursuing electrical engineering at USC. In a 2023 interview with MusicRadar, he described discovering electronic production through deadmau5, Skrillex and Avicii. His early remixes gave him a route from instrumental musicianship into electronic arrangement."
+    },
+    {
+      "heading": "The album era",
+      "body": "Original singles arrived in 2016, followed by Gravity in 2019, Alive in 2022 and Pulse in 2024. The through-line is melodic songwriting, but the rhythmic vocabulary spans house and future bass. His live approach incorporates instrumental performance rather than treating every show as a conventional DJ set."
+    },
+    {
+      "heading": "A decade in perspective",
+      "body": "The official artist biography documents major US festival appearances and a Forest Hills Stadium headline show. A December 18, 2026 documentary marks ten years of the project. These are evidence of US touring relevance, not a numerical popularity ranking."
+    }
+  ],
+  "timeline": [
+    {
+      "year": 2016,
+      "event": "Heading Home and Whole Heart establish original recording career."
+    },
+    {
+      "year": 2019,
+      "event": "Gravity debut album released."
+    },
+    {
+      "year": 2022,
+      "event": "Alive released."
+    },
+    {
+      "year": 2024,
+      "event": "Pulse released."
+    },
+    {
+      "year": 2026,
+      "event": "Save My Love with Kygo and Khalid; ten-year documentary released December 18."
+    }
+  ],
+  "tracks": [
+    {
+      "track_id": "gryffin-heading-home",
+      "title": "Heading Home (feat. Josef Salvat)",
+      "reason": "Early example of his vocal-centered melodic house."
+    },
+    {
+      "track_id": "gryffin-feel-good",
+      "title": "Feel Good (with ILLENIUM, feat. Daya)",
+      "reason": "A bridge to melodic bass listeners."
+    },
+    {
+      "track_id": "gryffin-tie-me-down",
+      "title": "Tie Me Down (feat. Elley Duhé)",
+      "reason": "Accessible example of his pop-oriented songwriting."
+    },
+    {
+      "track_id": "gryffin-you-were-loved",
+      "title": "You Were Loved (with OneRepublic)",
+      "reason": "Illustrates his crossover into band-led pop vocals."
+    }
+  ],
+  "related": [
+    "illenium",
+    "jason-ross",
+    "kaskade",
+    "avicii",
+    "deadmau5"
+  ],
+  "sources": [
+    {
+      "title": "Official artist biography",
+      "url": "https://www.gryffinofficial.com/pages/about"
+    },
+    {
+      "title": "MusicRadar interview, May 31, 2023",
+      "url": "https://www.musicradar.com/news/gryffin-interview"
+    },
+    {
+      "title": "Universal Music Canada, October 24, 2019",
+      "url": "https://www.universalmusic.ca/2019/10/24/gryffin-releases-debut-album-gravity/"
+    },
+    {
+      "title": "AllMusic biography",
+      "url": "https://www.allmusic.com/artist/gryffin-mn0003426244"
+    },
+    {
+      "title": "Official documentary, December 18, 2026",
+      "url": "https://www.youtube.com/watch?v=tiC3KbLOfoI"
+    }
+  ],
+  "verification_records": [
+    {
+      "checked_at": "2026-12-21",
+      "status": "core verified",
+      "note": "Full manuscript, exact release credits and export review remain pending."
+    }
+  ]
+}
