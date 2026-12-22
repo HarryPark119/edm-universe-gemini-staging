@@ -1,6 +1,6 @@
 {
   "artist_id": "tiesto",
-  "checked_at": "2026-12-20",
+  "checked_at": "2026-12-21",
   "assets": [
     {
       "kind": "portrait",
@@ -9,6 +9,25 @@
       "rights": "pending",
       "terms": "No app reuse grant established; no download or redistribution.",
       "placements": []
+    },
+    {
+      "kind": "portrait",
+      "source": "https://commons.wikimedia.org/wiki/File:Tiesto.jpg",
+      "rights": "verified",
+      "credit": "Robert Paul Young",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "identity_evidence": "San Antonio July 20 2000; Flickr license reviewed February 10 2007; existing crop.",
+      "acquisition_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Tiesto.jpg",
+      "acquisition_method": "Resolve original-file redirect, verify identity and bytes, record SHA-256 and derivative changes before import.",
+      "placements": [
+        "card",
+        "gallery"
+      ],
+      "usage": "Commercial copying, storage, distribution and adaptation allowed with attribution, source and license links, change disclosure; editorial identification only, no implied endorsement; separate publicity rights review before publication.",
+      "publication_ready": false,
+      "checked_at": "2026-12-21",
+      "fallback": "abstract"
     }
   ]
 }
