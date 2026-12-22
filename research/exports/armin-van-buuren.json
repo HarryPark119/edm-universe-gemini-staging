@@ -3,7 +3,7 @@
   "artists": [
     {
       "artist_id": "armin-van-buuren",
-      "revision": 3,
+      "revision": 4,
       "language": "en-US",
       "status": "APP_READY",
       "name": "Armin van Buuren",
@@ -202,6 +202,22 @@
           "checked_at": "2026-12-20",
           "status": "verified",
           "notes": "Recording Academy independently confirms award category, year, nomination count and recording credit. Visual rights remain separate; no cleared images claimed."
+        }
+      ],
+      "assets": [
+        {
+          "version": 1,
+          "kind": "portrait",
+          "rights": "verified",
+          "source": "https://commons.wikimedia.org/wiki/File:Armin_van_Buuren,_November_2025.jpg",
+          "credit": "Web Summit/Sam Barnes/Sportsfile",
+          "license": "CC BY 4.0",
+          "alt": "Historical photograph of Armin van Buuren",
+          "placements": [
+            "card",
+            "gallery"
+          ],
+          "fallback": "abstract"
         }
       ]
     }
