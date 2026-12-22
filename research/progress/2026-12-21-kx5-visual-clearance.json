@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-21",
+  "direction": "Existing manuscript credit review and visual clearance",
+  "counts": {
+    "APP_READY": 28,
+    "DEEP_DIVE_DRAFT": 4,
+    "CORE_PROFILE_VERIFIED": 1,
+    "QUEUED": 67
+  },
+  "completed": [
+    {
+      "path": "research/drafts/kaskade.json",
+      "commit": "7e399d9a8d6aaef27ba64afa8d37057abac6e3d2"
+    },
+    {
+      "path": "research/artists/kaskade.md",
+      "commit": "eb3ec6762d71d5fa221f8b5ace7f8190df3e6f51"
+    },
+    {
+      "path": "research/visual-assets/illenium.json",
+      "commit": "ab96e440039022805541731661eeaa6974aa14c9"
+    },
+    {
+      "path": "research/progress/index.json",
+      "commit": "5d0943f56ff62caec05033107fedb1cb32cb1533"
+    }
+  ],
+  "new_app_ready": 0,
+  "new_core_profiles": 0,
+  "limitations": [
+    "Batch targets not met; Kaskade remains draft.",
+    "One performance photo copyright license verified; no byte hash or publication clearance yet. Seven Lions Milwaukee candidate depicts crowd rather than artist; Toronto file lookup failed. Excision logo excluded due to underlying rights uncertainty.",
+    "No export revision for visual asset until developer checks; optional Space mirror not updated."
+  ],
+  "next": "Complete Kaskade and Guetta editorial review; seek additional artist portraits.",
+  "user_action_required": false
+}
