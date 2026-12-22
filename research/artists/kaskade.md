@@ -41,3 +41,9 @@ The September 25, 2026 Arkade release ORIGIN // contains twelve tracks. Its coll
 - Apple Music ORIGIN // release metadata, September 25 2026: https://music.apple.com/us/album/origin/6810048215
 
 Checked 2026-12-21. Visual rights unresolved; no assets reused.
+
+## Kx5: a shared production identity
+
+The March 17, 2023 Kx5 album makes a useful distinction between a recurring collaboration and a separate recording identity. The official Bandcamp credits identify Joel Zimmerman and Ryan Raddon as writers and producers, while individual tracks involve additional collaborators. Escape features Hayla; Alive features The Moth & The Flame; Sacrifice brings in SOFI TUKKER. Listen to the contrast between the spacious vocal arrangement of Escape and the more insistent pulse of Sacrifice. The partnership is not simply a return to the sound of 2008: it offers both producers room to explore darker club textures. The Recording Academy nominated the album in 2024; the nomination belongs to Kx5, not a solo Kaskade win.
+
+Sources checked 2026-12-21: https://kx5music.bandcamp.com/album/kx5 ; https://www.grammy.com/albums/kx5/ ; https://music.apple.com/us/album/kx5/1676361995
