@@ -1,6 +1,6 @@
 {
   "artist_id": "calvin-harris",
-  "checked_at": "2026-12-18",
+  "checked_at": "2026-12-21",
   "assets": [
     {
       "kind": "performance",
@@ -18,6 +18,25 @@
       "permitted_placements": [],
       "terms_url": null,
       "notes": "Catalog artwork is visible; no independent redistribution permission verified."
+    },
+    {
+      "kind": "performance",
+      "source": "https://commons.wikimedia.org/wiki/File:CalvinharrisDJ.jpg",
+      "rights": "verified",
+      "credit": "BitchBuzz",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "identity_evidence": "Xbox Reverb launch September 23 2009; Flickr license reviewed November 20 2009.",
+      "acquisition_url": "https://commons.wikimedia.org/wiki/Special:FilePath/CalvinharrisDJ.jpg",
+      "acquisition_method": "Resolve original-file redirect, verify identity and bytes, record SHA-256 and derivative changes before import.",
+      "placements": [
+        "card",
+        "gallery"
+      ],
+      "usage": "Commercial copying, storage, distribution and adaptation allowed with attribution, source and license links, change disclosure; editorial identification only, no implied endorsement; separate publicity rights review before publication.",
+      "publication_ready": false,
+      "checked_at": "2026-12-21",
+      "fallback": "abstract"
     }
   ],
   "requests_sent": [],
