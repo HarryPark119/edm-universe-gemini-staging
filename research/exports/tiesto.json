@@ -3,7 +3,7 @@
   "artists": [
     {
       "artist_id": "tiesto",
-      "revision": 3,
+      "revision": 4,
       "language": "en-US",
       "status": "APP_READY",
       "name": "Tiësto",
@@ -186,6 +186,22 @@
           "checked_at": "2026-12-20",
           "status": "verified",
           "notes": "2026 activity verified through official channel; album date and childhood details omitted where unresolved."
+        }
+      ],
+      "assets": [
+        {
+          "version": 1,
+          "kind": "portrait",
+          "rights": "verified",
+          "source": "https://commons.wikimedia.org/wiki/File:Tiesto.jpg",
+          "credit": "Robert Paul Young",
+          "license": "CC BY 2.0",
+          "alt": "Historical photograph of Tiësto",
+          "placements": [
+            "card",
+            "gallery"
+          ],
+          "fallback": "abstract"
         }
       ]
     }
