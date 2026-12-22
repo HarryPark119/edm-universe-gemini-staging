@@ -3,7 +3,7 @@
   "artists": [
     {
       "artist_id": "calvin-harris",
-      "revision": 4,
+      "revision": 5,
       "language": "en-US",
       "status": "APP_READY",
       "name": "Calvin Harris",
@@ -234,6 +234,22 @@
         {
           "heading": "The 2025–2026 chapter",
           "body": "The recent singles show how Harris continues to treat genre as a production choice rather than a permanent identity. Smoke the Pain Away arrived on March 14, 2025; Blessings with Clementine Douglas followed on May 9, and Ocean with Jessie Reyez on September 5. Release the Pressure with Kasabian appeared on February 6, 2026, followed by Satisfy on May 8. The contrast between a rock collaboration and a dance single extends the same producer-led approach that shaped his earlier albums. These dates come from Sony's Japanese catalog; they are release milestones, not claims about current US popularity."
+        }
+      ],
+      "assets": [
+        {
+          "version": 1,
+          "kind": "performance",
+          "rights": "verified",
+          "source": "https://commons.wikimedia.org/wiki/File:CalvinharrisDJ.jpg",
+          "credit": "BitchBuzz",
+          "license": "CC BY 2.0",
+          "alt": "Historical photograph of Calvin Harris",
+          "placements": [
+            "card",
+            "gallery"
+          ],
+          "fallback": "abstract"
         }
       ]
     }
