@@ -1,6 +1,6 @@
 {
   "artist_id": "armin-van-buuren",
-  "checked_at": "2026-12-20",
+  "checked_at": "2026-12-21",
   "assets": [
     {
       "kind": "portrait",
@@ -10,6 +10,25 @@
       "fallback": "abstract",
       "credit": "Not established",
       "license": "No app reuse permission established"
+    },
+    {
+      "kind": "portrait",
+      "source": "https://commons.wikimedia.org/wiki/File:Armin_van_Buuren,_November_2025.jpg",
+      "rights": "verified",
+      "credit": "Web Summit/Sam Barnes/Sportsfile",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "identity_evidence": "Web Summit Lisbon, November 13 2025; Flickr review January 12 2026; EXIF identifies subject and Sportsfile copyright.",
+      "acquisition_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Armin_van_Buuren,_November_2025.jpg",
+      "acquisition_method": "Resolve original-file redirect, verify identity and bytes, record SHA-256 and derivative changes before import.",
+      "placements": [
+        "card",
+        "gallery"
+      ],
+      "usage": "Commercial copying, storage, distribution and adaptation allowed with attribution, source and license links, change disclosure; editorial identification only, no implied endorsement; separate publicity rights review before publication.",
+      "publication_ready": false,
+      "checked_at": "2026-12-21",
+      "fallback": "abstract"
     }
   ],
   "outreach": false
