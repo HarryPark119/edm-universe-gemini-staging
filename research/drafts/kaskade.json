@@ -1,6 +1,6 @@
 {
   "artist_id": "kaskade",
-  "revision": 3,
+  "revision": 4,
   "language": "en-US",
   "status": "DEEP_DIVE_DRAFT",
   "name": "Kaskade",
@@ -34,6 +34,10 @@
     {
       "heading": "The album as a meeting place",
       "body": "The September 25, 2026 Arkade release ORIGIN // contains twelve tracks. Its collaborations provide a way to hear the different scales of Kaskade's work within one album. Comes Back Around with BUNT. emphasizes rhythmic vocal fragmentation, while Hear Me Now with Wooli and MAXINE brings a melodic build into a heavier bass setting. The contrast is not a departure from his emphasis on emotional melody so much as a change in the rhythmic and textural vocabulary surrounding it. The Recording Academy's eight nominations include both the solo Atmosphere recording and album, as well as the collaborative Kx5 album."
+    },
+    {
+      "heading": "Kx5: a shared production identity",
+      "body": "The March 17, 2023 Kx5 album makes a useful distinction between a recurring collaboration and a separate recording identity. The official Bandcamp credits identify Joel Zimmerman and Ryan Raddon as writers and producers, while individual tracks involve additional collaborators. Escape features Hayla; Alive features The Moth & The Flame; Sacrifice brings in SOFI TUKKER. Listen to the contrast between the spacious vocal arrangement of Escape and the more insistent pulse of Sacrifice. The partnership is not simply a return to the sound of 2008: it offers both producers room to explore darker club textures. The Recording Academy nominated the album in 2024; the nomination belongs to Kx5, not a solo Kaskade win."
     }
   ],
   "timeline": [
@@ -93,7 +97,7 @@
     },
     {
       "track_id": "escape",
-      "title": "Escape (Kx5)",
+      "title": "Escape (Kx5 feat. Hayla)",
       "reason": "A later collaboration that revisits the emotional language of progressive house."
     },
     {
@@ -131,6 +135,14 @@
     {
       "title": "Apple Music ORIGIN // release metadata, September 25 2026",
       "url": "https://music.apple.com/us/album/origin/6810048215"
+    },
+    {
+      "title": "Kx5 official album credits, March 17 2023",
+      "url": "https://kx5music.bandcamp.com/album/kx5"
+    },
+    {
+      "title": "Recording Academy Kx5 album nomination",
+      "url": "https://www.grammy.com/albums/kx5/"
     }
   ],
   "verification_records": [
@@ -148,6 +160,11 @@
       "checked_at": "2026-12-21",
       "status": "credit_review_partial",
       "notes": "Apple Music corroborates album date and selected collaborations; earlier recording credits still pending."
+    },
+    {
+      "checked_at": "2026-12-21",
+      "status": "credit_review_partial",
+      "notes": "Kx5 album date, featured artists and nomination corroborated; remaining solo recording credits pending."
     }
   ]
 }
