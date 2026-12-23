@@ -231,6 +231,26 @@ main.addEventListener("contextrestored", ({ target }) => {
   if (target.matches("canvas[data-art]")) scheduleArt(target);
 }, true);
 
+function fallbackHue(artist, i) {
+  if (!artist?.genreIds) return [265, 16, 182, 320, 90, 219][i % 6] ?? 262;
+  const g = artist.genreIds;
+  if (g.has("trance") || g.has("progressive-trance") || g.has("uplifting-trance"))
+    return 194 + ((i * 7) % 18);
+  if (g.has("drum-and-bass")) return 158 + ((i * 9) % 18);
+  if (g.has("future-funk") || g.has("electro-soul") || g.has("glitch-hop"))
+    return 16 + ((i * 11) % 18);
+  if (g.has("trap") || g.has("hybrid-trap") || g.has("midtempo-bass"))
+    return 332 + ((i * 7) % 16);
+  if (g.has("house") || g.has("progressive-house") || g.has("electro-house") || g.has("big-room") || g.has("dance-pop"))
+    return 34 + ((i * 9) % 18);
+  if (g.has("indie-electronic") || g.has("downtempo") || g.has("electropop") || g.has("hyperpop"))
+    return 292 + ((i * 7) % 20);
+  if (g.has("dubstep") || g.has("riddim") || g.has("metalstep"))
+    return 6 + ((i * 7) % 14);
+  if (g.has("melodic-dubstep") || g.has("melodic-bass") || g.has("future-bass") || g.has("folk-bass"))
+    return 264 + ((i * 7) % 18);
+  return [265, 16, 182, 320, 90, 219][i % 6] ?? 262;
+}
 // Each ring is a rotated ellipse with a shifting center and radius.
 function paint(c) {
   if (c.dataset.painted) return;
@@ -238,7 +258,21 @@ function paint(c) {
   if (!ctx || ctx.isContextLost?.()) return;
   const i = Number(c.dataset.art),
     hero = i < 0;
-  const hue = [265, 16, 182, 320, 90, 219][i % 6] ?? 262;
+  const artist = hero ? null : artists?.[i];
+  const hue = fallbackHue(artist, i);
+  const bg = ctx.createRadialGradient(
+    c.width * (hero ? 0.65 : 0.5 + ((i % 3) - 1) * 0.12),
+    c.height * 0.45,
+    12,
+    c.width * 0.5,
+    c.height * 0.5,
+    c.width * 0.68,
+  );
+  bg.addColorStop(0, `hsla(${hue}, 62%, 22%, 0.48)`);
+  bg.addColorStop(0.58, `hsla(${(hue + 38) % 360}, 48%, 13%, 0.24)`);
+  bg.addColorStop(1, "rgba(11, 12, 16, 0)");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, c.width, c.height);
   ctx.translate(c.width / 2, c.height / 2);
   ctx.scale(c.width / 720, c.height / 380);
   ctx.globalCompositeOperation = "lighter";
@@ -246,7 +280,7 @@ function paint(c) {
     const t = j / 149,
       p = t * Math.PI * 2;
     ctx.beginPath();
-    ctx.strokeStyle = `hsla(${hue + 50 * t},95%,65%,${0.22 + 0.36 * t})`;
+    ctx.strokeStyle = `hsla(${(hue + 52 * t) % 360},92%,66%,${0.2 + 0.34 * t})`;
     if (hero)
       ctx.ellipse(
         660 * t - 330,
@@ -467,6 +501,17 @@ function results() {
   if (pending) grid.insertAdjacentHTML("beforeend", pending);
   $("#count").textContent =
     list.length + " artist" + (list.length === 1 ? "" : "s");
+  const meta = $(".hero-meta");
+  if (meta && prior === "#favorites") {
+    const savedCount = artists.filter((artist) =>
+      saved.has(artist.artist_id),
+    ).length;
+    meta.textContent =
+      savedCount +
+      " saved " +
+      (savedCount === 1 ? "artist" : "artists") +
+      " in this browser";
+  }
   const jump = $("#genre-results");
   if (jump)
     jump.textContent = list.length
@@ -536,9 +581,16 @@ function syncGenres() {
 }
 function discover() {
   const favorites = prior === "#favorites";
+  const totalTracks = artists.reduce((sum, artist) => sum + artist.tracks.length, 0);
+  const savedCount = artists.filter((artist) =>
+    saved.has(artist.artist_id),
+  ).length;
+  const heroMeta = favorites
+    ? `${savedCount} saved ${savedCount === 1 ? "artist" : "artists"} in this browser`
+    : `${artists.length} verified ${artists.length === 1 ? "artist" : "artists"} · ${totalTracks} recommended tracks · ${taxonomy.available.size} genres`;
 
-  main.innerHTML = `<section class="hero"><canvas aria-hidden="true" width="1440" height="760" data-art="-1"></canvas><div><b>${favorites ? "YOUR LIBRARY" : "ARTIST EXPLORER"}</b><h1>${favorites ? "Favorites" : "Discover"}<em>.</em></h1><p>${favorites ? "Artists saved in this browser." : "Explore the artists behind electronic music."}</p></div></section>
- <section class="tools"><label><svg width="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" aria-label="Search artists, aliases, tracks or genres" placeholder="Artist, track or genre" value="${esc(query)}"></label>
+  main.innerHTML = `<section class="hero"><canvas aria-hidden="true" width="1440" height="760" data-art="-1"></canvas><div><b>${favorites ? "YOUR LIBRARY" : "ARTIST EXPLORER"}</b><h1>${favorites ? "Favorites" : "Discover"}<em>.</em></h1><p>${favorites ? "Artists saved in this browser." : "Explore the artists behind electronic music."}</p><small class="hero-meta">${esc(heroMeta)}</small></div></section>
+ <section class="tools"><label><svg width="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" aria-label="Search artists, aliases, tracks or genres" placeholder="Artist, track or genre" value="${esc(query)}"><kbd class="search-key" aria-hidden="true">/</kbd></label>
  <select aria-label="Genre"><option value="">All genres</option>${[...taxonomy.groups].map(([group, items]) => `<optgroup label="${esc(group)}">${items.map((g) => `<option value="${esc(g.id)}">${esc(g.name)}</option>`).join("")}</optgroup>`).join("")}</select></section>
  ${taxonomy.available.size > 1 ? `<details id="combine"><summary>Combine genres</summary><p>Show artists matching any selected genre. Counts show matches per genre. Artists can appear in more than one.</p><div class="genre-actions"><button type="button" id="genre-results"></button></div>${[...taxonomy.groups].map(([group, items]) => `<div role="group" aria-label="${esc(group)}"><strong>${esc(group)}</strong>${items.map((g) => `<button type="button" data-genre="${esc(g.id)}">${esc(g.name)} <span class="genre-count" aria-hidden="true"></span></button>`).join("")}</div>`).join("")}</details>` : ""}
  <div id="active-genres" role="group" aria-label="Selected genres"></div>
@@ -602,15 +654,24 @@ function applyGenre(value) {
   results();
 }
 function trackPlatform(url) {
-  const host = new URL(url).hostname;
-  if (host === "www.beatport.com") return "Beatport";
+  const host = new URL(url).hostname.toLowerCase();
+  if (host === "open.spotify.com" || host === "spotify.com" || host === "play.spotify.com")
+    return "Spotify";
+  if (host === "www.beatport.com" || host === "beatport.com") return "Beatport";
   if (host === "music.apple.com") return "Apple Music";
+  if (host === "music.youtube.com") return "YouTube Music";
   if (
     host === "www.youtube.com" ||
     host === "youtube.com" ||
     host === "youtu.be"
   )
     return "YouTube";
+  if (
+    host === "soundcloud.com" ||
+    host === "www.soundcloud.com" ||
+    host === "m.soundcloud.com"
+  )
+    return "SoundCloud";
   if (host === "bandcamp.com" || host.endsWith(".bandcamp.com"))
     return "Bandcamp";
   return host;
@@ -697,6 +758,31 @@ function listeningList(artist) {
     <textarea readonly aria-label="Track list for ${esc(artist.name)}" rows="${Math.min(8, titles.length)}">${esc(titles.join("\n"))}</textarea>
     <button type="button">Select all tracks</button></details>`;
 }
+function readingStats(a) {
+  const words = a.deep_dive.reduce(
+    (sum, section) =>
+      sum +
+      (section.heading + " " + section.body)
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean).length,
+    0,
+  );
+  const minutes = Math.max(1, Math.round(words / 220));
+  const parts = [
+    `${minutes} min read`,
+    `${a.deep_dive.length} ${a.deep_dive.length === 1 ? "chapter" : "chapters"}`,
+  ];
+  if (a.timeline.length)
+    parts.push(
+      `${a.timeline.length} ${a.timeline.length === 1 ? "milestone" : "milestones"}`,
+    );
+  if (a.tracks.length)
+    parts.push(
+      `${a.tracks.length} ${a.tracks.length === 1 ? "track" : "tracks"}`,
+    );
+  return parts.join(" · ");
+}
 function profile(a) {
   // Preserve editorial order, then include other profiles pointing back here.
   const byId = new Map(artists.map((artist) => [artist.artist_id, artist]));
@@ -712,8 +798,9 @@ function profile(a) {
  ${contents(a, related.length)}
  <div class="columns" id="reading"><section><div class="reading-tools"><h2>Deep Dive</h2>
  <button type="button" id="large-text" aria-controls="reading profile-navigation" aria-pressed="${main.classList.contains("large-text")}">Larger text</button></div>
+ <p class="reading-meta">${esc(readingStats(a))}</p>
  ${a.deep_dive.map(chapter).join("")}
- ${media(a, "gallery")}<h2 id="timeline" tabindex="-1">Career timeline</h2>${a.timeline.map((e) => `<p><b>${e.year}</b> &nbsp; ${esc(e.event)}</p>`).join("")}</section>
+ ${media(a, "gallery")}<h2 id="timeline" tabindex="-1">Career timeline</h2>${a.timeline.map((e) => `<p class="timeline-item"><b>${e.year}</b> <span class="timeline-text">${esc(e.event)}</span></p>`).join("")}</section>
  <section><h2 id="tracks" tabindex="-1">Recommended tracks</h2>${listeningList(a)}${a.tracks.map((t) => `${media(a, "track", t.track_id)}<h3 id="track-${esc(t.track_id)}" tabindex="-1">${t.url ? link(t.title, t.url, trackPlatform(t.url)) : esc(t.title)}</h3><p>${esc(t.reason)}</p>${companionNote(t, related)}`).join("")}
  ${a.required_notices?.length ? '<h2 id="credits" tabindex="-1">Credits and licensing</h2>' + a.required_notices.map((n) => `<p>${n.url ? link(n.text, n.url) : esc(n.text)}</p>`).join("") : ""}<h2>Live shows</h2><div id="shows" role="status"></div><h2>Festivals</h2><div id="festivals" role="status"></div></section></div>
  ${relatedCards(related)}
@@ -882,12 +969,57 @@ main.addEventListener(
   true,
 );
 main.addEventListener("keydown", (event) => {
-  if (event.key !== "Escape" || event.defaultPrevented || event.isComposing) return;
-  const menu = event.target.closest("details[open]");
-  if (!menu) return;
+  if (event.defaultPrevented || event.isComposing) return;
+  if (event.key === "Escape") {
+    const menu = event.target.closest("details[open]");
+    if (!menu) return;
+    event.preventDefault();
+    menu.open = false;
+    menu.querySelector("summary").focus();
+    return;
+  }
+  const genreBtn = event.target.closest("#combine [data-genre]");
+  if (
+    genreBtn &&
+    ["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp", "Home", "End"].includes(
+      event.key,
+    )
+  ) {
+    const buttons = [...main.querySelectorAll("#combine [data-genre]")];
+    const index = buttons.indexOf(genreBtn);
+    if (index < 0 || !buttons.length) return;
+    event.preventDefault();
+    let next = index;
+    if (event.key === "ArrowRight" || event.key === "ArrowDown")
+      next = (index + 1) % buttons.length;
+    else if (event.key === "ArrowLeft" || event.key === "ArrowUp")
+      next = (index - 1 + buttons.length) % buttons.length;
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = buttons.length - 1;
+    buttons[next].focus();
+  }
+});
+document.addEventListener("keydown", (event) => {
+  if (
+    event.key !== "/" ||
+    event.defaultPrevented ||
+    event.isComposing ||
+    event.ctrlKey ||
+    event.metaKey ||
+    event.altKey
+  )
+    return;
+  const active = document.activeElement;
+  if (
+    active &&
+    (active.matches("input, textarea, select") || active.isContentEditable)
+  )
+    return;
+  const search = $(".tools input");
+  if (!search) return;
   event.preventDefault();
-  menu.open = false;
-  menu.querySelector("summary").focus();
+  search.focus();
+  search.select();
 });
 
 main.onclick = (e) => {

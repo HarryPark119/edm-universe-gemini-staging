@@ -1,6 +1,12 @@
 # Changelog
 
 ## Unreleased
+- Activated Branded Alpha with all nine user-approved brand and genre originals mapped in `content/brand/inventory.json`, processed into 14 verified WebP/PNG derivatives in `content/brand/web/`, and approved in `content/brand/review.json` (horizontal wordmark, transparent and monochrome marks, splash screen, 192/512 install icons, directory hero, and Melodic dubstep, Future bass, and Heavy dubstep artwork).
+- Upgraded the visual design, artist directory cards, and artist profile reading layout: flush-left wordmark blending on obsidian, subtle card elevation and artwork fade, quiet tabular archive statistics on Discover and Favorites, reading-time and chapter/milestone/track metadata on profiles, editorial chapter and track dividers, a vertical hairline career timeline rail (with enlarged-text and forced-colors support), and `prefers-reduced-motion` handling.
+- Added genre-family deterministic hue palettes for abstract fallback canvas artwork when an artist has no cleared photo or matching genre artwork.
+- Added verified platform recognition for Spotify, SoundCloud, and YouTube Music alongside Beatport, Apple Music, YouTube, and Bandcamp in track links.
+- Added keyboard accessibility enhancements: `/` focuses the directory search input when outside editable controls, arrow keys (`ArrowLeft`, `ArrowRight`, `ArrowUp`, `ArrowDown`, `Home`, `End`) move focus across genre buttons inside Combine genres, and bottom scroll margin prevents subpixel clipping when tabbing under enlarged text.
+- Added `dev` and `start` scripts in `package.json` plus Playwright container Chromium fallback resolution for reliable local preview and CI execution.
 - Discover and Favorites now wait for an input method to commit a search before filtering or updating history. Confirming a candidate keeps focus in the search field.
 - Discover and Favorites keep visual counts immediate and announce the settled count, first filtered artist and available recovery action through a single accessible status region.
 - Fast scrolling now skips queued artwork that has moved beyond the prefetch area. Cards remain eligible to draw when they return.

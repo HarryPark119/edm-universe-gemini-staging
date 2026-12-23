@@ -121,6 +121,12 @@ test("desktop and mobile discovery", async (t) => {
       const p = await browser.newPage({ viewport: { width: 320, height: 740 } });
       t.after(() => p.close());
       p.setDefaultTimeout(5000);
+      await p.route(url + "/", (r) =>
+        r.fulfill({
+          contentType: "text/html",
+          body: readFileSync("src/index.html", "utf8"),
+        }),
+      );
       await p.addInitScript(() => {
         window.IntersectionObserver = class {
           constructor(callback) { window.deliverArt = callback; }
@@ -152,6 +158,12 @@ test("desktop and mobile discovery", async (t) => {
       const p = await browser.newPage({ viewport: { width: 320, height: 740 } });
       t.after(() => p.close());
       p.setDefaultTimeout(5000);
+      await p.route(url + "/", (r) =>
+        r.fulfill({
+          contentType: "text/html",
+          body: readFileSync("src/index.html", "utf8"),
+        }),
+      );
       await p.addInitScript(() => {
         window.watched = new Set();
         window.IntersectionObserver = class {
@@ -191,6 +203,12 @@ test("desktop and mobile discovery", async (t) => {
       p.setDefaultTimeout(5000);
       const errors = [];
       p.on("pageerror", error => errors.push(error.message));
+      await p.route(url + "/", (r) =>
+        r.fulfill({
+          contentType: "text/html",
+          body: readFileSync("src/index.html", "utf8"),
+        }),
+      );
       await p.addInitScript(() => {
         const original = HTMLCanvasElement.prototype.getContext;
         HTMLCanvasElement.prototype.getContext = function (...args) {
@@ -338,7 +356,7 @@ test("desktop and mobile discovery", async (t) => {
           .locator('[data-jump="track-ray-volpe-song-request"]')
           .press("Enter");
         await reader.waitForSelector("#track-ray-volpe-song-request:focus");
-        assert.equal(await reader.locator(".hero img").count(), 0);
+        assert.equal(await reader.locator(".hero .media img").count(), 0);
         await reader.goBack();
         await reader.waitForSelector(
           'article a[href="#artist/ray-volpe"]:focus',
@@ -389,7 +407,7 @@ test("desktop and mobile discovery", async (t) => {
         await reader.waitForSelector("#track-sullivan-king-lean-onto-me:focus");
         assert.equal(await reader.locator("#tracks ~ h3").count(), 4);
         assert.equal(
-          await reader.locator(".hero img, .track-media img").count(),
+          await reader.locator(".hero .media img, .track-media img").count(),
           0,
         );
         assert.ok(
@@ -1214,6 +1232,7 @@ test("desktop and mobile discovery", async (t) => {
         await p.waitForSelector(".hero p");
         // Probe the composited background without sampling antialiased glyph edges.
         const foreground = await p.locator(".hero p").evaluate((el) => {
+          document.querySelector(".hero .backdrop")?.remove();
           const image = document.createElement("img");
           image.className = "backdrop";
           image.style.background = "white";
@@ -1243,6 +1262,128 @@ test("desktop and mobile discovery", async (t) => {
             peak = Math.max(peak, luminance(pixels.subarray(i, i + 3)));
           const contrast = (luminance(foreground) + 0.05) / (peak + 0.05);
           assert.ok(contrast >= 4.5, width + "px contrast " + contrast);
+        }
+      },
+    );
+    await t.test(
+      "Branded Alpha serves approved wordmark, hero, and genre backdrops in dist",
+      async (t) => {
+        const p = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+        t.after(() => p.close());
+        p.setDefaultTimeout(5000);
+        await p.goto(url);
+        await p.waitForSelector(".brand img.horizontal");
+        await p.waitForSelector('.hero .backdrop[src="brand/hero-640.webp"]');
+        assert.match(
+          await p.innerText(".hero-meta"),
+          /\d+ verified artists · \d+ recommended tracks · \d+ genres/,
+        );
+        const sevenLionsArt = p.locator(
+          'article a[href="#artist/seven-lions"] .backdrop',
+        );
+        assert.equal(
+          await sevenLionsArt.getAttribute("src"),
+          "brand/melodic-dubstep-640.webp",
+        );
+        const excisionArt = p.locator(
+          'article a[href="#artist/excision"] .backdrop',
+        );
+        assert.equal(
+          await excisionArt.getAttribute("src"),
+          "brand/heavy-dubstep-640.webp",
+        );
+        const saidTheSkyArt = p.locator(
+          'article a[href="#artist/said-the-sky"] .backdrop',
+        );
+        assert.equal(
+          await saidTheSkyArt.getAttribute("src"),
+          "brand/future-bass-640.webp",
+        );
+      },
+    );
+    await t.test(
+      "keyboard shortcuts focus search and navigate combine genres with arrows",
+      async (t) => {
+        const p = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+        t.after(() => p.close());
+        p.setDefaultTimeout(5000);
+        await p.goto(url);
+        await p.waitForSelector("article");
+        await p.keyboard.press("/");
+        await p.waitForSelector("input:focus");
+        await p.keyboard.type("a/b");
+        assert.equal(await p.inputValue("input"), "a/b");
+        await p.fill("input", "");
+        await p.click("#combine summary");
+        const genres = p.locator("#combine [data-genre]");
+        const firstId = await genres.first().getAttribute("data-genre");
+        const secondId = await genres.nth(1).getAttribute("data-genre");
+        const lastId = await genres.last().getAttribute("data-genre");
+        await genres.first().focus();
+        await p.keyboard.press("ArrowRight");
+        assert.equal(
+          await p.evaluate(() => document.activeElement.dataset.genre),
+          secondId,
+        );
+        await p.keyboard.press("End");
+        assert.equal(
+          await p.evaluate(() => document.activeElement.dataset.genre),
+          lastId,
+        );
+        await p.keyboard.press("Home");
+        assert.equal(
+          await p.evaluate(() => document.activeElement.dataset.genre),
+          firstId,
+        );
+        await p.keyboard.press("ArrowLeft");
+        assert.equal(
+          await p.evaluate(() => document.activeElement.dataset.genre),
+          lastId,
+        );
+      },
+    );
+    await t.test(
+      "profiles show reading metadata, timeline layout without overflow, and Spotify/SoundCloud labels",
+      async (t) => {
+        const p = await browser.newPage({ viewport: { width: 320, height: 740 } });
+        t.after(() => p.close());
+        p.setDefaultTimeout(5000);
+        const clone = structuredClone(data);
+        const target = clone.artists.find((a) => a.artist_id === "seven-lions");
+        target.tracks[0].url = "https://open.spotify.com/track/example1";
+        target.tracks[1].url = "https://soundcloud.com/seven-lions/example2";
+        target.tracks[2].url = "https://music.youtube.com/watch?v=example3";
+        await p.route(
+          "**/artists.json",
+          (route) => route.fulfill({ json: clone }),
+          { times: 1 },
+        );
+        await p.goto(url + "/#artist/seven-lions");
+        await p.waitForSelector(".reading-meta");
+        assert.match(
+          await p.innerText(".reading-meta"),
+          /\d+ min read · \d+ chapters · \d+ milestones · \d+ tracks/,
+        );
+        assert.match(
+          await p.innerText("#track-" + target.tracks[0].track_id),
+          /Spotify · Opens in a new tab/,
+        );
+        assert.match(
+          await p.innerText("#track-" + target.tracks[1].track_id),
+          /SoundCloud · Opens in a new tab/,
+        );
+        assert.match(
+          await p.innerText("#track-" + target.tracks[2].track_id),
+          /YouTube Music · Opens in a new tab/,
+        );
+        for (const large of [false, true]) {
+          if (large) await p.click("#large-text");
+          assert.ok(
+            await p.evaluate(
+              () => document.documentElement.scrollWidth <= innerWidth,
+            ),
+            "no overflow with large=" + large,
+          );
         }
       },
     );
@@ -1521,6 +1662,12 @@ test("desktop and mobile discovery", async (t) => {
           const p = await browser.newPage({ viewport: { width, height: 720 } });
           t.after(() => p.close());
           p.setDefaultTimeout(5000);
+          await p.route(url + "/", (r) =>
+            r.fulfill({
+              contentType: "text/html",
+              body: readFileSync("src/index.html", "utf8"),
+            }),
+          );
           const fixture = structuredClone(data);
           // Separate URLs prevent Chromium from reusing the decoded card
           // when the profile should exercise its own failed request.
@@ -1741,6 +1888,12 @@ test("desktop and mobile discovery", async (t) => {
               "<body>",
               '<body data-brand="horizontal">',
             ),
+          }),
+        );
+        await p.route("**/manifest.webmanifest", (r) =>
+          r.fulfill({
+            contentType: "application/manifest+json",
+            body: readFileSync("src/manifest.webmanifest", "utf8"),
           }),
         );
         // Exercise the real decode path without distributing a substitute wordmark.
@@ -2352,7 +2505,7 @@ test("desktop and mobile discovery", async (t) => {
         );
         const dabin = data.artists.find((a) => a.artist_id === "dabin");
         if (!dabin.assets.length) {
-          assert.equal(await reader.locator(".hero img").count(), 0);
+          assert.equal(await reader.locator(".hero .media img").count(), 0);
           await reader.locator(".hero canvas").waitFor({ state: "visible" });
         }
         const cards = reader.locator("article a");

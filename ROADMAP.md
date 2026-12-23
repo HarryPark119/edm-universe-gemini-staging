@@ -5,8 +5,10 @@
 - [x] Compare the first durable archive export with v1. Add a tested adapter if fields differ. Review citations and rights, then import and commit validated changes.
 - [x] Confirm the existing hourly task runs against the saved Cloud environment. Fetch the latest development branch before each run, preserve edits, run npm run check and push only fast-forward updates to codex/discovery-pwa.
 - [x] Test ten imported artists on mobile and desktop, compare outgoing links and prepare a private downloadable feedback build. See preview/README.md.
+- [x] Activate Branded Alpha artwork (wordmark, icons, splash, hero, and Melodic dubstep / Future bass / Heavy dubstep backdrops), upgrade card/profile/timeline visual design, add genre-tuned fallback art, expand track platform labels (Spotify, SoundCloud, YouTube Music), and add keyboard shortcuts and arrow-key genre navigation.
 - [ ] Recheck authenticated hosted access and external listening availability when network policy permits.
-- [ ] Before 100 artists, benchmark search and artwork rendering, audit keyboard navigation and contrast, add offline behavior with cache invalidation, and test independent shows and festival adapters with samples. Keep live data unavailable until a provider is approved.
+- [ ] Expand the verified artist directory from 28 to 100+ artists from reviewed `research/artist-archive` exports, enrich verified Spotify/Apple Music/YouTube listening links, and add cleared artist photography where licensing permits.
+- [ ] Before 100 artists, benchmark search and artwork rendering, continue auditing keyboard navigation and contrast, maintain offline behavior with cache invalidation, and connect independent shows and festival adapters once a live provider is approved. Keep live event data unavailable until a provider is approved.
 - [ ] At 100 verified artists, audit regression results, accessibility, privacy, security, editorial rights and provider terms. Prepare a release candidate for approval. No main merge, public deployment, purchases or store submission without approval.
 
 ## Directory benchmark

@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "assets": {
+    "galaxy": {
+      "libraryId": "libfile_9300b449b7908191b1cf0dbe438e4dac",
+      "original": "Gemini_Generated_Image_dbfd176d1d60f713.webp",
+      "sha256": "b68fe759f89eefc293a024036e5b42c72e050351eec87fb86950e5adf8972fdd",
+      "width": 2048,
+      "height": 2048,
+      "rights": "private-alpha",
+      "files": {
+        "icon-192.png": "89745be1a77c6f1d35add0e1f4c0e50c0fd25e615c07f9e8c525fa2ca4f6a941",
+        "icon-512.png": "ad1cd7fa66dc2e026bc71b900f7b6c6ac28373496dae04797082b7f7514609ff"
+      }
+    },
+    "transparent": {
+      "libraryId": "libfile_4006d71ecd448191a172978f9a6254cf",
+      "original": "Gemini_Generated_Image_1b03ea0510c5b988.webp",
+      "sha256": "80f4a2beaa2a816ff173e2f27d526c67600d5c438fdc621e25cfd7ab0c80d646",
+      "width": 2048,
+      "height": 2048,
+      "rights": "private-alpha",
+      "files": {
+        "transparent.webp": "2932ba1ba38e44884348dcf92bf336397d7d0313c24d536eb3d190438a5a4266"
+      }
+    },
+    "mono": {
+      "libraryId": "libfile_36f6a9b4bba081919cfb32bbd875d713",
+      "original": "Gemini_Generated_Image_71e796e7b2dd1c43.webp",
+      "sha256": "87e0b065dbfa15c74db9ff9fba73d9c59ee36280ebb4cd9d97d1ccb77ccd522f",
+      "width": 2048,
+      "height": 2048,
+      "rights": "private-alpha",
+      "files": {
+        "mono.webp": "c97d78e817c2d3f0f9ca46c4aa51ed413a91cfcdd89961716eb4971d2811d2b9"
+      }
+    },
+    "horizontal": {
+      "libraryId": "libfile_ef30bcd06ac0819193c7fbe4ebe476ef",
+      "original": "Gemini_Generated_Image_44ef9cf4de1da7bc.webp",
+      "sha256": "f74fe47857944b33b80479bff36b0ea3d729bc1b874e74e09929504bc045ad2e",
+      "width": 2048,
+      "height": 877,
+      "rights": "private-alpha",
+      "files": {
+        "horizontal.webp": "0a106773a15b825ef194d3fd4c2ec0e6698275db829d8e29aaacf1de8e79784a"
+      }
+    },
+    "splash": {
+      "libraryId": "libfile_59e8de6923ac819180dec286a27e9756",
+      "original": "Gemini_Generated_Image_fdf119318aef99c9.webp",
+      "sha256": "239901a5a23afaf68f1420153dae83c8831d3975e50d4cfa34b1d35799f5ee22",
+      "width": 945,
+      "height": 2048,
+      "rights": "private-alpha",
+      "files": {
+        "splash.webp": "ae8bcfcbfe89a432ca9621f23210c2dd00771535b09affd96df7d0e573b76c67"
+      }
+    },
+    "hero": {
+      "libraryId": "libfile_568b244d3a7081919e2166cea622e6b8",
+      "original": "Gemini_Generated_Image_a447755e0008dc55.webp",
+      "sha256": "83b37b9684d64bb14b533b45a0c44ac1105e035749e0493e760892a198e55c1f",
+      "width": 2048,
+      "height": 682,
+      "rights": "private-alpha",
+      "files": {
+        "hero-640.webp": "f7fcd63c61950ad292b7b4270a110019aca590ac9bf3d4355051515fbbde7c1a",
+        "hero-1440.webp": "782c108929bb2768b2fd0fe6d2008cf1aeb09f32dc2f58eeb4452700084c3099"
+      }
+    },
+    "melodic-dubstep": {
+      "libraryId": "libfile_374177566f60819183cb2065137f3040",
+      "original": "Gemini_Generated_Image_ee86e051cb7d26c9.webp",
+      "sha256": "181584b696a10a998a722a798a202d3eba76578fd4fe27cacdde4199658bfe7e",
+      "width": 2048,
+      "height": 1152,
+      "rights": "private-alpha",
+      "files": {
+        "melodic-dubstep-640.webp": "26edc0795365c5e916c08054785adc82521afb0b3f84e29204b8dbc29b125448",
+        "melodic-dubstep-1440.webp": "cb890e2c63a29ee35f9a9ccfbe19ab359da0268ebd85b0db19e7d83bfaf516fd"
+      }
+    },
+    "future-bass": {
+      "libraryId": "libfile_39b0ef5e6d088191a6e2e66dfc8a51a1",
+      "original": "Gemini_Generated_Image_fac48bb4abb05e6f.webp",
+      "sha256": "8859969f27a5346cd6c9d4e11f3bf19ce733188ea89ca4be68ffc09b7ac2dab3",
+      "width": 2048,
+      "height": 1152,
+      "rights": "private-alpha",
+      "files": {
+        "future-bass-640.webp": "00830a197159c48b8fbd1cb88f0d5f2d03e653478adf1fd64a908802f6419ca7",
+        "future-bass-1440.webp": "efcc589ab69b031ca86daa1558e2cde9414429de2d2a1faf290d4f87efb5f19c"
+      }
+    },
+    "heavy-dubstep": {
+      "libraryId": "libfile_050ae564817081919c095ad0df9e32f4",
+      "original": "Gemini_Generated_Image_9c7130a995ba1515.webp",
+      "sha256": "7c30125a99c95530e4e93bd47d432a22060ab8ec0c8aa72094e65719ce4ea8eb",
+      "width": 2048,
+      "height": 1152,
+      "rights": "private-alpha",
+      "files": {
+        "heavy-dubstep-640.webp": "d1fd8c520147145db3bffe582ae6a09baa4ad62125065cc80ce0759c290d2e24",
+        "heavy-dubstep-1440.webp": "ae0143e814a0cc3b7c6fe6772bb0deb441f178067e5fa8859f785253b000647d"
+      }
+    }
+  }
+}

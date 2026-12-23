@@ -1,5 +1,17 @@
 # Development progress
 
+## Gemini autonomous development (`HarryPark119/edm-universe-gemini`)
+
+### 2026-12-23 • Branded Alpha activation, visual & profile redesign, and keyboard accessibility
+
+- Repository scope: exclusively `HarryPark119/edm-universe-gemini` (preserving existing `main` app architecture, `content/catalog.json` verified data, and `.github/workflows/gemini-ci.yml`).
+- Catalog totals unchanged and verified: 28 `APP_READY` artists, 151 recommended tracks, 13 verified external listening links, 368 sources, 150 verification records, 0 required notices, 0 incomplete local profiles, and 6 isolated fictional `SAMPLE` fixtures in `test/fixtures.json`.
+- Activated Branded Alpha from the nine approved originals in `content/brand/originals/`: mapped `melodic-dubstep`, `future-bass`, and `heavy-dubstep` in `content/brand/inventory.json`, generated 14 verified derivatives in `content/brand/web/` via `prepareBrand()`, and recorded SHA-256 approvals in `content/brand/review.json`.
+- Upgraded `src/app.js` and `src/style.css`: seamless flush-left horizontal wordmark blending, refined obsidian surface hierarchy and hero scrims, genre-family deterministic canvas fallback art, quiet tabular archive counts on Discover/Favorites, editorial reading-time/chapter/milestone/track metadata on profiles, vertical hairline career timeline rail, Spotify/SoundCloud/YouTube Music platform label support, `/` search focus shortcut, arrow/Home/End navigation inside `#combine`, `scroll-margin-bottom` zoom fix, and `prefers-reduced-motion` support.
+- Updated `test/browser.test.js` for Branded Alpha compatibility and added regression coverage for Branded Alpha delivery, keyboard shortcuts/arrows, reading metadata, timeline reflow under enlarged text, and Spotify/SoundCloud/YouTube Music labels.
+- Verification: `npm run check` passed **145/145** tests on Node 22.24.0 + headless Chromium; `npm run package-preview` rebuilt `preview/edm-universe-alpha.zip` byte-for-byte from `dist/`; live preview at `http://localhost:3000` visually inspected via Playwright at 1440×900 and 390×844 (0 console errors, 0 horizontal overflow, verified wordmark alignment and timeline rail).
+- Next cycle priorities: sync verified research archive batches toward 100 artists via `research/artist-archive`, enrich verified Spotify/Apple Music/YouTube track URLs as archive revisions land, evaluate licensed artist photography, and integrate verified live shows/festival data once an approved provider is configured.
+
 ## Scheduled Cloud development
 
 ### 2026-12-21 18:08 UTC • Search during input composition

@@ -1,18 +1,18 @@
 # EDM Universe
 
-English-first EDM artist discovery and long-form listening guides. The static client uses browser modules, local Space Grotesk fonts, original canvas graphics and browser-local favorites. A web manifest supplies standalone display metadata. An open tab retains loaded stories during network interruptions. The app retries a failed archive request on reconnect. On loopback only, verified builds offer “Save for offline reading” in the footer. The opt-in worker checks the build digests before installing the reader files and catalog. It uses the network first and falls back only on network failure at the same address. HTTP errors pass through. Each activated build replaces older copies in its scope. The cache excludes artist art, brand derivatives, external media and the demo. Remove the copy from the footer before reusing the server address for a different app. Favorites are separate.
+English-first EDM artist discovery and long-form listening guides. The static client uses browser modules, local Space Grotesk fonts, approved Branded Alpha brand/genre artwork with genre-tuned canvas fallbacks, keyboard shortcuts (`/` to search, arrow keys inside Combine genres), and browser-local favorites. A web manifest supplies standalone display metadata and install icons. An open tab retains loaded stories during network interruptions. The app retries a failed archive request on reconnect. On loopback only, verified builds offer “Save for offline reading” in the footer. The opt-in worker checks the build digests before installing the reader files and catalog. It uses the network first and falls back only on network failure at the same address. HTTP errors pass through. Each activated build replaces older copies in its scope. The cache excludes artist art, brand derivatives, external media and the demo. Remove the copy from the footer before reusing the server address for a different app. Favorites are separate.
 
 ## Run
 
-Use Node 24.2+ and Chromium. Tests use CHROMIUM_PATH, /usr/bin/chromium or Playwright's installed Chromium, in that order.
+Use Node 22+ (or 24.2+) and Chromium. Tests resolve `CHROMIUM_PATH`, `/usr/bin/chromium`, Playwright's installed Chromium, or the container headless shell in that order.
 
 ```sh
 npm ci --cache ./work/npm
 npm run check
-npm run preview
+npm run dev
 ```
 
-The last command serves only dist on all interfaces at port 3000. Use it inside the private Cloud environment with an owner-only HTTP preview. For local-only use run `node_modules/.bin/http-server dist -a 127.0.0.1 -p 3000 -c-1` instead. The static server itself does not authenticate visitors.
+`npm run dev` (and `npm start`) builds `dist` and runs `npm run preview`, serving only `dist` on all interfaces at port 3000. Use it inside the private Cloud environment with an owner-only HTTP preview. For local-only use run `node_modules/.bin/http-server dist -a 127.0.0.1 -p 3000 -c-1` instead. The static server itself does not authenticate visitors.
 
 For fictional data run `npm run demo` and `node_modules/.bin/http-server work/demo -a 127.0.0.1 -p 3001 -c-1`. Demo and archive builds have separate output directories, validation modes and favorites keys.
 
