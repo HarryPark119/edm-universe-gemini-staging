@@ -22,7 +22,8 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
-          persist-credentials: false
+          persist-credentials: true
+          fetch-depth: 0
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -47,9 +48,7 @@ jobs:
 
       - name: Package preview
         run: npm run package-preview
-      - name: Fetch Artist Archive
-        run: |
-          git fetch origin refs/heads/research/artist-archive:refs/remotes/origin/research/artist-archive
+
       - name: Verify preview
         run: npm run verify-preview
 
