@@ -81,7 +81,15 @@ PRIORITIES:
 - Avoid repeating completed improvements.
 
 RULES:
-- Only modify the explicitly allowed source files.
+- You may ONLY modify these three files:
+  - src/app.js
+  - src/style.css
+  - src/index.html
+- All other files are strictly read-only.
+- Use the exact relative file paths listed above.
+- Never create, delete or rename files.
+- If a task requires another file, choose a different task.
+- Before returning JSON, verify every change path is allowed.
 - Never modify tests, workflows, dependencies or security settings.
 - Never request or expose credentials.
 - Never introduce external tracking or unauthorized network requests.
@@ -295,7 +303,9 @@ function applyChanges(result) {
 
   for (const change of result.changes) {
     if (!allowedFiles.has(change.path)) {
-      throw new Error("Unauthorized file modification");
+      throw new Error(
+  `Unauthorized file modification: ${JSON.stringify(change.path)}`
+);
     }
 
     if (
