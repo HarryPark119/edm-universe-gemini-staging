@@ -1,0 +1,41 @@
+
+name: Gemini Autonomous Development
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gemini-autonomous
+  cancel-in-progress: false
+
+jobs:
+  api-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Verify Gemini API connection
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          curl --fail --silent --show-error \
+            -H "x-goog-api-key: $GEMINI_API_KEY" \
+            "https://generativelanguage.googleapis.com/v1beta/models?pageSize=100" \
+            -o models.json
+
+          python3 - <<'PY'
+          import json
+
+          with open("models.json") as f:
+              data = json.load(f)
+
+          print("Gemini API connection successful")
+          print("Available generation models:")
+
+          for model in data.get("models", []):
+              if "generateContent" in model.get("supportedGenerationMethods", []):
+                  print(model["name"])
+          PY
