@@ -3,7 +3,14 @@ import fs from "node:fs";
 import { execFileSync } from "node:child_process";
 
 const apiKey = process.env.GEMINI_API_KEY;
-const model = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
+
+const models = [...new Set([
+  process.env.GEMINI_MODEL || "gemini-3.5-flash-lite",
+  "gemini-3.1-flash-lite",
+  "gemini-4-hydrogen",
+  "gemini-helium",
+  "gemini-3.8-flash"
+])];
 
 if (!apiKey) throw new Error("Missing GEMINI_API_KEY");
 
@@ -31,12 +38,27 @@ const contextFiles = [
   ...allowedFiles
 ];
 
+const sleep = ms =>
+  new Promise(resolve => setTimeout(resolve, ms));
+
+const started = Date.now();
+const deadline = started + 240000;
+
 function readContext() {
   return contextFiles
     .filter(file => fs.existsSync(file))
-    .map(file =>
-      `\n--- FILE: ${file} ---\n${fs.readFileSync(file, "utf8")}`
-    )
+    .map(file => {
+      let content = fs.readFileSync(file, "utf8");
+
+      if (
+        file === "PROGRESS.md" ||
+        file === "CHANGELOG.md"
+      ) {
+        content = content.slice(-12000);
+      }
+
+      return `\n--- FILE: ${file} ---\n${content}`;
+    })
     .join("\n");
 }
 
@@ -56,6 +78,7 @@ PRIORITIES:
 - Use existing approved brand assets.
 - Never invent artist facts, music statistics or image licenses.
 - Complete one meaningful, manageable development task per run.
+- Avoid repeating completed improvements.
 
 RULES:
 - Only modify the explicitly allowed source files.
@@ -81,7 +104,26 @@ Return only JSON in this format:
 If no safe improvement is available, return an empty changes array.
 `;
 
-async function generate(prompt) {
+class ApiError extends Error {
+  constructor(status, message, retryMs = 0, daily = false) {
+    super(message);
+    this.status = status;
+    this.retryMs = retryMs;
+    this.daily = daily;
+  }
+}
+
+function redact(value) {
+  return String(value).split(apiKey).join("[REDACTED]");
+}
+
+async function generate(model, prompt) {
+  const remaining = deadline - Date.now();
+
+  if (remaining < 10000) {
+    throw new ApiError(408, "Development time budget exhausted");
+  }
+
   const response = await fetch(
     `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
     {
@@ -102,28 +144,146 @@ async function generate(prompt) {
           responseMimeType: "application/json"
         }
       }),
-      signal: AbortSignal.timeout(120000)
+      signal: AbortSignal.timeout(
+        Math.min(90000, remaining)
+      )
     }
   );
 
-  if (!response.ok) {
-    throw new Error(`Gemini API returned HTTP ${response.status}`);
+  const raw = await response.text();
+
+  let data;
+
+  try {
+    data = JSON.parse(raw);
+  } catch {
+    throw new ApiError(
+      response.status,
+      "Invalid API response"
+    );
   }
 
-  const data = await response.json();
+  if (!response.ok) {
+    const details = data.error?.details || [];
+    const message = redact(
+      data.error?.message || "Unknown API error"
+    );
+
+    const retryInfo = details.find(
+      item => item["@type"]?.endsWith("RetryInfo")
+    );
+
+    const retryAfter = response.headers.get("retry-after");
+    const headerSeconds = Number(retryAfter);
+    const retryDate = Date.parse(retryAfter || "");
+
+    const retryMs = Math.max(
+      0,
+      (parseFloat(retryInfo?.retryDelay) || 0) * 1000,
+      Number.isFinite(headerSeconds)
+        ? headerSeconds * 1000
+        : 0,
+      Number.isFinite(retryDate)
+        ? retryDate - Date.now()
+        : 0
+    );
+
+    const daily = /per.?day|daily|requestsperday/i.test(
+      JSON.stringify(details) + " " + message
+    );
+
+    console.warn(
+      `[API ${response.status}] ${model}: ${message.slice(0, 1500)}`
+    );
+
+    throw new ApiError(
+      response.status,
+      message,
+      retryMs,
+      daily
+    );
+  }
 
   const text = data.candidates?.[0]?.content?.parts
     ?.filter(part => !part.thought)
     .map(part => part.text || "")
     .join("");
 
-  if (!text) throw new Error("Empty Gemini response");
+  console.log(
+    "Token usage:",
+    JSON.stringify(data.usageMetadata || {})
+  );
+
+  if (!text) {
+    throw new Error("Empty Gemini response");
+  }
 
   return JSON.parse(text);
 }
 
+async function generateWithRecovery(prompt) {
+  let lastError;
+
+  for (const model of models) {
+    if (Date.now() >= deadline - 10000) break;
+
+    console.log(`Trying model: ${model}`);
+
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      try {
+        const result = await generate(model, prompt);
+        console.log(`Successful model: ${model}`);
+        return result;
+      } catch (error) {
+        lastError = error;
+
+        console.warn(
+          `${model}, attempt ${attempt}: ${redact(error.message)}`
+        );
+
+        if ([400, 401, 403].includes(error.status)) {
+          throw error;
+        }
+
+        if (error.status === 404) break;
+
+        if (error.status === 429 && error.daily) {
+          console.log("Daily quota reached for this model.");
+          break;
+        }
+
+        if (attempt === 2) break;
+
+        const retryable =
+          error.status === 429 ||
+          error.status === 408 ||
+          error.status >= 500 ||
+          error.name === "TimeoutError" ||
+          error.name === "TypeError";
+
+        if (!retryable) break;
+
+        const delay = Math.max(
+          error.retryMs || 0,
+          15000
+        );
+
+        if (Date.now() + delay >= deadline - 10000) {
+          break;
+        }
+
+        console.log(`Waiting ${delay / 1000} seconds.`);
+        await sleep(delay);
+      }
+    }
+  }
+
+  throw lastError || new Error("No available Gemini model");
+}
+
 function applyChanges(result) {
   if (
+    !result ||
     typeof result.summary !== "string" ||
     !Array.isArray(result.changes) ||
     result.changes.length > 10
@@ -160,7 +320,9 @@ function applyChanges(result) {
       index < 0 ||
       current.indexOf(change.oldText, index + 1) >= 0
     ) {
-      throw new Error(`Replacement mismatch: ${change.path}`);
+      throw new Error(
+        `Replacement mismatch: ${change.path}`
+      );
     }
 
     pending.set(
@@ -183,73 +345,52 @@ function applyChanges(result) {
   return changed;
 }
 
-function check() {
-  const env = { ...process.env };
-  delete env.GEMINI_API_KEY;
-  delete env.GH_TOKEN;
-  delete env.GITHUB_TOKEN;
-
-  execFileSync("npm", ["run", "check"], {
-    env,
-    encoding: "utf8",
-    timeout: 240000,
-    maxBuffer: 4 * 1024 * 1024,
-    stdio: ["ignore", "pipe", "pipe"]
-  });
-}
-
 function restore() {
   execFileSync("git", [
     "restore",
     "--",
-    ...allowedFiles
+    ...allowedFiles,
+    "PROGRESS.md",
+    "CHANGELOG.md"
   ]);
 }
 
 async function main() {
-  console.log(`Starting Gemini development: ${model}`);
+  console.log("Starting Gemini autonomous development.");
+  console.log("Model priority:", models.join(", "));
 
-  let feedback = "";
+  try {
+    const prompt =
+      instructions +
+      "\nProject context:\n" +
+      readContext();
 
-  for (let attempt = 1; attempt <= 2; attempt++) {
-    try {
-      const result = await generate(
-        instructions +
-        "\nPrevious failure:\n" + feedback +
-        "\nProject context:\n" + readContext()
-      );
+    console.log(`Context size: ${prompt.length} characters`);
 
-      if (!applyChanges(result)) {
-        console.log("No safe changes proposed.");
-        return;
-      }
+    const result = await generateWithRecovery(prompt);
 
-      check();
-
-      const summary = result.summary
-        .replace(/[\r\n]+/g, " ")
-        .slice(0, 500);
-
-      const entry =
-        `\n- ${new Date().toISOString()}: ${summary}\n`;
-
-      fs.appendFileSync("PROGRESS.md", entry);
-      fs.appendFileSync("CHANGELOG.md", entry);
-
-      console.log("Development checks passed.");
+    if (!applyChanges(result)) {
+      console.log("No safe changes proposed.");
       return;
-
-    } catch (error) {
-      restore();
-
-      feedback = String(
-        error.stderr || error.message
-      ).slice(-6000);
-
-      console.error(`Attempt ${attempt} failed.`);
-
-      if (attempt === 2) throw error;
     }
+
+    const summary = result.summary
+      .replace(/[\r\n]+/g, " ")
+      .slice(0, 500);
+
+    const entry =
+      `\n- ${new Date().toISOString()}: ${summary}\n`;
+
+    fs.appendFileSync("PROGRESS.md", entry);
+    fs.appendFileSync("CHANGELOG.md", entry);
+
+    console.log("Proposed development changes:", summary);
+    console.log("Awaiting workflow validation and preview checks.");
+
+  } catch (error) {
+    restore();
+    console.error(redact(error.message));
+    process.exitCode = 1;
   }
 }
 
