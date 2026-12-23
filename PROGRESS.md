@@ -2,6 +2,13 @@
 
 ## Gemini autonomous development (`HarryPark119/edm-universe-gemini`)
 
+### 2026-12-23 • Linux CI click-timeout regression fix (`f00960f` follow-up)
+
+- Investigated GitHub Actions Linux CI failure on commit `f00960f` (`143/145` passed; failed subtest `a failed favorite write recovers without losing another tab’s changes` at `test/browser.test.js:2860` timing out during `performing click action` on `[data-id="sample-2"]`).
+- Root cause: commit `f00960f` introduced nested software-composited layers and mid-click hover transitions on `.grid article` (`article:hover { transform: translateY(-2px); }` + `transition`, `article canvas` `mask-image`, `.heart` `backdrop-filter: blur(8px)` + `transition`, `.hero` 44px outer `box-shadow`, and `text-rendering: optimizeLegibility`) while adding ~44px of vertical height above `.grid`. On `1280×720`, showing `#save-status` after the failed `sample-0` write pushed `sample-2` to `y = 734.4px` (below the 720px fold), forcing a scroll and hover-transition/compositor layer promotion mid-click on software-rendered Linux Chromium while `other` tab was active.
+- Fix (`src/style.css`, `src/app.js`): removed mid-click `article` hover `transform`/transitions, `.heart` `backdrop-filter: blur(8px)`/transitions, per-card CSS `mask-image` layers, outer hero shadow blur, and `text-rendering: optimizeLegibility`; baked the card bottom fade once inside `paint(c)` with zero compositor overhead; tightened `.hero` and `h2` vertical rhythm so Row 1 cards remain comfortably above the 720px fold even when `#save-status` displays. Cross-tab favorite recovery logic, all tests, timeouts, Branded Alpha assets, 28 verified artists, `package-lock.json`, and `.github/workflows/gemini-ci.yml` were preserved untouched.
+- Local verification (Node 22.24.0 + Linux headless Chromium): repeated the exact affected subtest **40/40 times** with `--disable-gpu` (20 default unthrottled + 10 default at 6× CPU throttling: 30/30 passed, `avg 71 ms`, `max 169 ms`, 0 forced scrolls; plus 10 forced-scroll runs at `1280×600` under 6× CPU throttling: 10/10 passed, `avg 152 ms`, `max 246 ms`). Full `npm run check` passed **145/145** (`129.2s`) and `npm run package-preview` verified `preview/edm-universe-alpha.zip` byte-for-byte. GitHub Actions CI verification is pending push to `HarryPark119/edm-universe-gemini-staging` (`main`).
+
 ### 2026-12-23 • Branded Alpha activation, visual & profile redesign, and keyboard accessibility
 
 - Repository scope: exclusively `HarryPark119/edm-universe-gemini` (preserving existing `main` app architecture, `content/catalog.json` verified data, and `.github/workflows/gemini-ci.yml`).

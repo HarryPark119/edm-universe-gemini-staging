@@ -30,7 +30,6 @@ body {
     sans-serif;
   overflow-wrap: anywhere;
   -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
 }
 a {
   text-decoration: none;
@@ -111,11 +110,9 @@ aside {
   background: linear-gradient(112deg, #161522, #1d1534 68%, #0e0d18);
   border: 1px solid #322c46;
   border-radius: 24px;
-  padding: 48px;
-  margin: 22px 0 24px;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.06),
-    0 20px 44px rgba(0, 0, 0, 0.34);
+  padding: 34px 44px;
+  margin: 18px 0 20px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 .hero canvas {
   position: absolute;
@@ -133,7 +130,7 @@ h1 {
   font-size: clamp(44px, 7vw, 90px);
   letter-spacing: -0.06em;
   line-height: 1.02;
-  margin: 14px 0;
+  margin: 12px 0;
   text-wrap: balance;
   outline: none !important;
 }
@@ -158,7 +155,7 @@ p {
 }
 .hero-meta {
   display: block;
-  margin-top: 16px;
+  margin-top: 10px;
   font-size: 13px;
   color: #b4b5c6;
   font-variant-numeric: tabular-nums;
@@ -176,9 +173,6 @@ label,
 select {
   height: 54px;
   padding: 0 18px;
-  transition:
-    border-color 150ms ease,
-    background-color 150ms ease;
 }
 label:hover,
 select:hover {
@@ -224,13 +218,13 @@ select {
   text-overflow: ellipsis;
 }
 h2 {
-  margin: 40px 0 20px;
+  margin: 30px 0 18px;
   letter-spacing: -0.04em;
   font-size: 26px;
   text-wrap: balance;
 }
 .row small {
-  margin-top: 20px;
+  margin-top: 14px;
   font-variant-numeric: tabular-nums;
 }
 .grid {
@@ -241,18 +235,11 @@ h2 {
 article {
   position: relative;
   overflow: hidden;
-  transition:
-    transform 180ms ease,
-    border-color 180ms ease,
-    background-color 180ms ease;
 }
 article:hover,
 article:focus-within {
-  border-color: #5b5d73;
+  border-color: #63667d;
   background: var(--surface-raised);
-}
-article:hover {
-  transform: translateY(-2px);
 }
 article a {
   display: block;
@@ -262,10 +249,6 @@ canvas {
   width: 100%;
   display: block;
   background: radial-gradient(ellipse, #242034, transparent 72%), #100f17;
-}
-article canvas,
-article .backdrop {
-  mask-image: linear-gradient(180deg, #000 74%, rgba(0, 0, 0, 0.28) 100%);
 }
 /* Keep the keyboard ring inside the clipped card. */
 article a:focus-visible {
@@ -284,10 +267,6 @@ article h3 {
 article h3 span {
   float: right;
   font-weight: 400;
-  transition: transform 180ms ease;
-}
-article:hover h3 span {
-  transform: translate(2px, -2px);
 }
 small,
 footer {
@@ -311,16 +290,10 @@ article small {
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: rgba(16, 16, 24, 0.82);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(14, 15, 22, 0.88);
   justify-content: center;
   fill: none;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  transition:
-    color 150ms ease,
-    border-color 150ms ease,
-    background-color 150ms ease;
+  border: 1px solid rgba(255, 255, 255, 0.24);
 }
 .heart:hover,
 .heart[aria-pressed="true"] {
@@ -1015,10 +988,6 @@ article .backdrop {
   .backdrop {
     display: none;
   }
-  article canvas,
-  article .backdrop {
-    mask-image: none;
-  }
   .timeline-item::after {
     background: CanvasText;
     box-shadow: none;
@@ -1030,10 +999,6 @@ article .backdrop {
   *::after {
     transition: none !important;
     animation: none !important;
-  }
-  article:hover,
-  article:hover h3 span {
-    transform: none;
   }
 }
 

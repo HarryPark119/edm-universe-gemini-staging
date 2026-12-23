@@ -303,6 +303,15 @@ function paint(c) {
       );
     ctx.stroke();
   }
+  if (!hero) {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalCompositeOperation = "source-over";
+    const fade = ctx.createLinearGradient(0, c.height * 0.72, 0, c.height);
+    fade.addColorStop(0, "rgba(20, 21, 28, 0)");
+    fade.addColorStop(1, "rgba(20, 21, 28, 0.82)");
+    ctx.fillStyle = fade;
+    ctx.fillRect(0, c.height * 0.72, c.width, c.height * 0.28);
+  }
   if (!ctx.isContextLost?.()) c.dataset.painted = "true";
 }
 // Fold accents on Latin letters without stripping marks from other scripts.
