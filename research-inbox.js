@@ -38,7 +38,23 @@ export function selectExports(index, catalog, readExport) {
     const old = existing.get(id);
     if (old && old.revision > revision)
       throw Error("Stale research revision: " + id);
-    const batch = chronologicalExport(readExport("research/exports/" + id + ".json"));
+    let batch;
+
+try {
+  batch = chronologicalExport(
+    readExport("research/exports/" + id + ".json")
+  );
+} catch (error) {
+  if (error.message !== "Incomplete artwork clearance") {
+    throw error;
+  }
+
+  console.warn(
+    `[ARTWORK HOLD] ${id}: ${error.message}`
+  );
+
+  continue;
+}
     const [artist] = batch.artists;
     if (
       batch.artists.length !== 1 ||
