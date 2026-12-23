@@ -3,39 +3,67 @@ name: Gemini Autonomous Development
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: gemini-autonomous
   cancel-in-progress: false
 
 jobs:
-  api-check:
+  develop:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
 
     steps:
-      - name: Verify Gemini API connection
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run Gemini development engine
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: gemini-3.5-flash-lite
+        run: node scripts/gemini-autonomous.mjs
+
+      - name: Validate and test
+        run: npm run check
+
+      - name: Package preview
+        run: npm run package-preview
+
+      - name: Verify preview
+        run: npm run verify-preview
+
+      - name: Save verified changes
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          curl --fail --silent --show-error \
-            -H "x-goog-api-key: $GEMINI_API_KEY" \
-            "https://generativelanguage.googleapis.com/v1beta/models?pageSize=100" \
-            -o models.json
+          git config user.name "Gemini Development Bot"
+          git config user.email "gemini-bot@users.noreply.github.com"
 
-          python3 - <<'PY'
-          import json
+          git add -A
 
-          with open("models.json") as f:
-              data = json.load(f)
+          if git diff --cached --quiet; then
+            echo "No changes to save."
+            exit 0
+          fi
 
-          print("Gemini API connection successful")
-          print("Available generation models:")
-
-          for model in data.get("models", []):
-              if "generateContent" in model.get("supportedGenerationMethods", []):
-                  print(model["name"])
-          PY
+          git commit -m "Gemini: autonomous development update"
+          git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:main
