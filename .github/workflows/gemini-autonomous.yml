@@ -47,7 +47,9 @@ jobs:
 
       - name: Package preview
         run: npm run package-preview
-
+      - name: Fetch Artist Archive
+        run: |
+          git fetch origin refs/heads/research/artist-archive:refs/remotes/origin/research/artist-archive
       - name: Verify preview
         run: npm run verify-preview
 
