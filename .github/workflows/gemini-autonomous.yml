@@ -50,7 +50,23 @@ jobs:
         run: npm run package-preview
 
       - name: Verify preview
-        run: npm run verify-preview
+        run: |
+          npm run preview > /tmp/edm-preview.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+
+          for i in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:3000/ > /dev/null; then
+              echo "Preview server is ready."
+              npm run verify-preview
+              exit $?
+            fi
+            sleep 2
+          done
+
+          cat /tmp/edm-preview.log
+          echo "Preview server failed to start."
+          exit 1
 
       - name: Save verified changes
         env:
