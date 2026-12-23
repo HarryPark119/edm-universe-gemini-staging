@@ -1,0 +1,26 @@
+{
+  "artist_id": "william-black",
+  "checked_at": "2026-12-17",
+  "assets": [
+    {
+      "kind": "performance",
+      "source": "https://www.youtube.com/channel/UClo-g6nbFpWaeYyAKmC6pDw",
+      "credit": "Official artist channel; individual video credits listed there",
+      "rights": "pending",
+      "usage_terms": "No reuse permission established"
+    },
+    {
+      "kind": "portrait",
+      "source": "https://www.insomniac.com/music/artists/william-black/",
+      "credit": "Photographer not established",
+      "rights": "pending",
+      "usage_terms": "No reuse permission established"
+    }
+  ],
+  "revision": 2,
+  "research_commit": "cb9ae85491243c08757327cc8b472efea4a99c53",
+  "verification_notes": [
+    "The remix release sheet gives inconsistent track counts. Omit the total.",
+    "Personal background reflects public disclosures in 2019. No inference about current health."
+  ]
+}

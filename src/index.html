@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0b0c10" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; object-src 'none'; base-uri 'none'"
+    />
+    <title>EDM Universe</title>
+    <link rel="icon" href="icon.svg" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="#discover"
+        ><img width="34" src="icon.svg" alt="" /><span>EDM Universe</span></a
+      >
+      <nav>
+        <a href="#discover">Discover</a><a href="#favorites">Favorites</a>
+      </nav>
+    </header>
+    <aside hidden>Private demo • Six fictional artists</aside>
+    <div id="connection" role="status"></div>
+    <div id="save-status" role="status"></div>
+    <main><p class="loading" role="status">Loading the archive…</p></main>
+    <footer>EDM Universe &nbsp; / &nbsp; Artist archive</footer>
+  </body>
+</html>

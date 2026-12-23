@@ -1,0 +1,27 @@
+{
+  "artist_id": "isoxo",
+  "checked": "2026-12-18",
+  "assets": [
+    {
+      "kind": "portrait",
+      "source": "https://www.insomniac.com/music/artists/isoxo/",
+      "rights": "pending",
+      "credit": "Photographer and owner not established",
+      "license": "No reuse permission established",
+      "fallback": "abstract"
+    }
+  ],
+  "revision": 3,
+  "research_commit": "97eee6f6a044154a48da2107816b60f47cf7b471",
+  "fallback": "abstract",
+  "profile_review": {
+    "artist_id": "isoxo",
+    "revision": 3,
+    "status": "APP_READY",
+    "checked_at": "2026-12-20",
+    "export_commit": "5dc4b78d5f3478abc639db01e7e526f1eed110a7"
+  },
+  "verification_notes": [
+    "Month-level dating retained for HARDCORE DIVA; exact release date and optional ISRCs unresolved. Visual rights pending."
+  ]
+}

@@ -1,0 +1,317 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "artists": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "artist_id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_-]{0,95}$"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "language": {
+            "const": "en-US"
+          },
+          "status": {
+            "const": "APP_READY"
+          },
+          "name": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "origin": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "aliases": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "minItems": 0,
+            "uniqueItems": true
+          },
+          "genres": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "summary": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "deep_dive": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "heading": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "body": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "heading",
+                "body"
+              ]
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "timeline": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "year": {
+                  "type": "integer",
+                  "minimum": 1900,
+                  "maximum": 2100
+                },
+                "event": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "year",
+                "event"
+              ]
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "tracks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "track_id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9_-]{0,95}$"
+                },
+                "title": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "reason": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://[^/@\\s]+(/|$)"
+                }
+              },
+              "required": [
+                "track_id",
+                "title",
+                "reason"
+              ]
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "related": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9_-]{0,95}$"
+            },
+            "minItems": 0,
+            "uniqueItems": true
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://[^/@\\s]+(/|$)"
+                }
+              },
+              "required": [
+                "title",
+                "url"
+              ]
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "verification_records": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "minProperties": 1
+            }
+          },
+          "licensing": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "minProperties": 1
+            }
+          },
+          "citations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "minProperties": 1
+            }
+          },
+          "required_notices": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://[^/@\\s]+(/|$)"
+                }
+              },
+              "required": [
+                "text"
+              ]
+            }
+          },
+          "assets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "version": {
+                  "const": 1
+                },
+                "kind": {
+                  "enum": [
+                    "portrait",
+                    "logo",
+                    "performance",
+                    "mascot",
+                    "character",
+                    "mask",
+                    "album"
+                  ]
+                },
+                "rights": {
+                  "enum": [
+                    "pending",
+                    "denied",
+                    "verified"
+                  ]
+                },
+                "source": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://[^/@\\s]+(/|$)"
+                },
+                "credit": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "alt": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "license": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "placements": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "card",
+                      "hero",
+                      "gallery",
+                      "track"
+                    ]
+                  },
+                  "uniqueItems": true
+                },
+                "track_id": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "fallback": {
+                  "const": "abstract"
+                }
+              },
+              "required": [
+                "version",
+                "kind",
+                "rights",
+                "source",
+                "fallback"
+              ]
+            }
+          }
+        },
+        "required": [
+          "artist_id",
+          "revision",
+          "language",
+          "status",
+          "name",
+          "origin",
+          "aliases",
+          "genres",
+          "summary",
+          "deep_dive",
+          "timeline",
+          "tracks",
+          "related",
+          "sources"
+        ]
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "schema_version",
+    "artists"
+  ]
+}

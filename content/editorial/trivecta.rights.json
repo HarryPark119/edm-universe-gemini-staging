@@ -1,0 +1,16 @@
+{
+  "artist_id": "trivecta",
+  "checked_at": "2026-12-17",
+  "assets": [
+    {
+      "type": "portrait",
+      "source": "https://trivectamusic.com/",
+      "owner": "Not established",
+      "credit": "Not established",
+      "permission": "pending",
+      "usage_terms": "No app reuse permission established; do not download or redistribute."
+    }
+  ],
+  "revision": 2,
+  "research_commit": "ff20677bde1b366b215aaec81c9b3da827856d50"
+}

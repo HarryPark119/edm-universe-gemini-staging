@@ -1,0 +1,31 @@
+{
+  "name": "edm-universe",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "validate": "node pipeline.js validate",
+    "import": "node pipeline.js import",
+    "build": "node pipeline.js build",
+    "demo": "node pipeline.js demo",
+    "dev": "npm run build && npm run preview",
+    "start": "npm run build && npm run preview",
+    "preview": "http-server dist -a 0.0.0.0 -p 3000 -c-1 -d false",
+    "benchmark": "npm run demo && node benchmark-directory.js",
+    "check": "npm run validate && npm run build && npm test",
+    "stage-research": "node research-inbox.js",
+    "package-preview": "node package-preview.js",
+    "verify-preview": "node verify-preview.js",
+    "prepare-brand": "node prepare-brand.js"
+  },
+  "devDependencies": {
+    "@fontsource-variable/space-grotesk": "^5.3.1",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "http-server": "^14.1.1",
+    "playwright": "^1.66.0",
+    "prettier": "^3.10.3",
+    "sharp": "0.35.6"
+  }
+}

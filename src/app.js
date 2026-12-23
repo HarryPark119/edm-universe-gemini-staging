@@ -1,0 +1,1297 @@
+import { genreIndex } from "./genres.js";
+import { renderEvents } from "./events.js";
+const $ = (s) => document.querySelector(s);
+const main = $("main");
+const esc = (v) =>
+  String(v)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+let artists,
+  key,
+  saved = new Set(),
+  query = "",
+  taxonomy,
+  selected = [],
+  prior = "#discover",
+  directoryCard = "";
+const brand = new Set(document.body.dataset.brand?.split(" "));
+let loadingMark = false;
+async function loadBrandMark() {
+  if (loadingMark) return;
+  const current = $(".brand img");
+  loadingMark = true;
+  try {
+    for (const mark of ["horizontal", "transparent", "mono"]) {
+      // Keep the decoded fallback until a higher priority mark is ready.
+      if (current.classList.contains(mark)) return;
+      if (!brand.has(mark)) continue;
+      const image = new Image();
+      image.alt = mark === "horizontal" ? "EDM Universe" : "";
+      image.className = mark;
+      image.src = "brand/" + mark + ".webp";
+      try {
+        await image.decode();
+      } catch {
+        continue;
+      }
+      current.replaceWith(image);
+      return;
+    }
+  } finally {
+    loadingMark = false;
+  }
+}
+void loadBrandMark();
+function backdrop(artist, slot) {
+  const approved = media(artist, slot);
+  return approved || decorativeArt(artist, slot);
+}
+function decorativeArt(artist, slot) {
+  return backdropImage(artistArt(artist), slot);
+}
+function artistArt(artist) {
+  // Other branches in an OR filter should not change this artist's art.
+  const role = sharedArt(selected.filter((id) => artist.genreIds.has(id)));
+  if (role) return role;
+  return (
+    ["melodic-dubstep", "future-bass", "heavy-dubstep"].find(
+      (key) =>
+        brand.has(key) &&
+        artist.genreIds.has(key === "heavy-dubstep" ? "dubstep" : key) &&
+        !(key === "heavy-dubstep" && artist.genreIds.has("melodic-dubstep")),
+    ) ?? ""
+  );
+}
+function sharedArt(ids) {
+  const roles = new Set(
+    ids.map((id) =>
+      ["riddim", "metalstep"].includes(id) ? "heavy-dubstep" : id,
+    ),
+  );
+  if (roles.size !== 1) return "";
+  const [role] = roles;
+  return ["melodic-dubstep", "future-bass", "heavy-dubstep"].includes(role) &&
+    brand.has(role)
+    ? role
+    : "";
+}
+function directoryArt() {
+  return sharedArt(selected) || "hero";
+}
+function backdropImage(role, slot) {
+  if (!brand.has(role)) return "";
+  const card = slot === "card";
+  // Match body padding and the grid gaps in style.css.
+  const heroWidth = "min(90vw, 1220px - 10vw)";
+  const sizes = card
+    ? `(max-width:600px) 90vw, (max-width:850px) calc(45vw - 10px), calc((${heroWidth} - 40px) / 3)`
+    : heroWidth;
+  return `<img class="backdrop" alt="" decoding="async" loading="${card ? "lazy" : "eager"}" src="brand/${role}-640.webp" srcset="brand/${role}-640.webp 640w, brand/${role}-1440.webp 1440w" sizes="${sizes}">`;
+}
+const heart = (a) =>
+  `<button class="heart" data-id="${a.artist_id}" aria-label="Favorite ${esc(a.name)}" aria-pressed="${saved.has(a.artist_id)}"><svg viewBox="0 0 24 24" width="20" aria-hidden="true"><path d="M12 21 3 12C-3 4 7-1 12 6 17-1 27 4 21 12Z" stroke="currentColor" stroke-width="1.8"/></svg></button>`;
+function media(a, slot, track) {
+  const matches = (a.assets ?? []).filter(
+    (x) => x.placements.includes(slot) && (!track || track === x.track_id),
+  );
+  return (slot === "gallery" ? matches : matches.slice(0, 1))
+    .map(
+      (x) =>
+        `<figure class="media ${slot}-media"><img src="${esc(x.src)}" alt="${esc(x.alt)}" loading="${slot === "hero" ? "eager" : "lazy"}" decoding="async"><figcaption>${esc(x.credit)}</figcaption></figure>`,
+    )
+    .join("");
+}
+main.addEventListener(
+  "error",
+  (event) => {
+    const figure = event.target.closest(".media");
+    if (figure) {
+      if (figure.matches(".track-media, .gallery-media")) {
+        // Preserve the original position and credit without leaving a broken
+        // image or a detached caption in the reading order.
+        const anchor = document.createElement("template");
+        anchor.dataset.retryMedia = "inline";
+        figure.replaceWith(anchor);
+        anchor.content.append(figure);
+        return;
+      }
+      // Only the card and hero have a canvas under the credited image.
+      const canvas = figure.previousElementSibling;
+      if (canvas?.matches("canvas[data-art]")) {
+        const artist = artists[Number(canvas.dataset.art)];
+        const slot = figure.classList.contains("card-media") ? "card" : "hero";
+        if (artist) {
+          canvas.dataset.retryMedia = slot;
+          figure.insertAdjacentHTML("afterend", decorativeArt(artist, slot));
+        }
+      }
+      figure.remove();
+      if (canvas?.matches("canvas[data-art]")) scheduleArt(canvas);
+    }
+    // A cached small image can still work when the larger source fails.
+    // Removing srcset switches to src once and prevents a retry loop.
+    const image = event.target;
+    if (
+      image.matches(".backdrop[srcset]") &&
+      image.currentSrc &&
+      image.currentSrc !== image.src
+    ) {
+      image.dataset.retrySources = image.srcset;
+      image.removeAttribute("srcset");
+      return;
+    }
+    if (event.target.matches(".backdrop, .splash")) {
+      const canvas = event.target.previousElementSibling;
+      event.target.remove();
+      if (canvas?.matches("canvas[data-art]")) scheduleArt(canvas);
+    }
+  },
+  true,
+);
+const card = (a, titles = []) =>
+  `<article data-role="${artistArt(a)}"><a href="#artist/${a.artist_id}"><canvas aria-hidden="true" width="720" height="380" data-art="${artists.indexOf(a)}"></canvas>${backdrop(a, "card")}<h3>${esc(a.name)} <span aria-hidden="true"><svg width="18" viewBox="0 0 18 18"><path d="M3 15 15 3M3 3h12v12" stroke="currentColor" stroke-width="2" fill="none"/></svg></span></h3><small>${esc([...a.genres, a.origin].join(" · "))}</small>${titles.length ? `<small class="track-match">Tracks · ${esc(titles.join(" · "))}</small>` : ""}</a>${heart(a)}</article>`;
+
+// Paint nearby cards ahead of scrolling. Drop stale targets after a filter or route change.
+const artMargin = 400;
+const nearby = new Set();
+let artFrame = 0;
+function paintNearest() {
+  artFrame = 0;
+  // Recheck positions after fast scrolling. Prefer the center of the
+  // viewport to the prefetch margin, regardless of observer entry order.
+  const candidates = [];
+  for (const canvas of nearby) {
+    if (!canvas.isConnected) {
+      nearby.delete(canvas);
+      continue;
+    }
+    const { top, bottom } = canvas.getBoundingClientRect();
+    // A scroll can overtake the last observer notification. Drop the
+    // stale job and request a fresh observation even if the reader scrolls
+    // back before the browser reports the exit.
+    if (bottom < -artMargin || top > innerHeight + artMargin) {
+      nearby.delete(canvas);
+      pendingArt.unobserve(canvas);
+      pendingArt.observe(canvas);
+      continue;
+    }
+    candidates.push({ canvas, distance: Math.abs(top + bottom - innerHeight) });
+  }
+  candidates.sort((a, b) => a.distance - b.distance);
+  for (const { canvas } of candidates.slice(0, 2)) {
+    nearby.delete(canvas);
+    pendingArt.unobserve(canvas);
+    paint(canvas);
+  }
+  if (nearby.size) artFrame = requestAnimationFrame(paintNearest);
+}
+function resetArtQueue() {
+  pendingArt?.disconnect();
+  nearby.clear();
+  cancelAnimationFrame(artFrame);
+  artFrame = 0;
+}
+const pendingArt =
+  typeof IntersectionObserver === "undefined"
+    ? null
+    : new IntersectionObserver(
+        (entries) => {
+          for (const { target, isIntersecting } of entries) {
+            if (isIntersecting && target.isConnected) nearby.add(target);
+            else nearby.delete(target);
+          }
+          if (nearby.size && !artFrame) artFrame = requestAnimationFrame(paintNearest);
+        },
+        { rootMargin: `${artMargin}px 0px` },
+      );
+function draw() {
+  resetArtQueue();
+  for (const c of main.querySelectorAll("canvas:not([data-painted])")) {
+    scheduleArt(c);
+  }
+}
+// Card backdrops cover the canvas. Hero backdrops blend with it.
+function scheduleArt(c) {
+  if (c.dataset.painted || !c.isConnected) return;
+  const card = c.closest("article");
+  const overlay = c.nextElementSibling;
+  if (overlay?.matches(".media") || (card && overlay?.matches(".backdrop")))
+    return;
+  if (pendingArt && card) pendingArt.observe(c);
+  else paint(c);
+}
+// Canvas contexts can be reclaimed under memory pressure. Keep the CSS
+// background and article usable until the browser restores the surface.
+main.addEventListener("contextlost", ({ target }) => {
+  if (target.matches("canvas[data-art]")) delete target.dataset.painted;
+}, true);
+main.addEventListener("contextrestored", ({ target }) => {
+  if (target.matches("canvas[data-art]")) scheduleArt(target);
+}, true);
+
+// Each ring is a rotated ellipse with a shifting center and radius.
+function paint(c) {
+  if (c.dataset.painted) return;
+  const ctx = c.getContext("2d");
+  if (!ctx || ctx.isContextLost?.()) return;
+  const i = Number(c.dataset.art),
+    hero = i < 0;
+  const hue = [265, 16, 182, 320, 90, 219][i % 6] ?? 262;
+  ctx.translate(c.width / 2, c.height / 2);
+  ctx.scale(c.width / 720, c.height / 380);
+  ctx.globalCompositeOperation = "lighter";
+  for (let j = 0; j < 150; j++) {
+    const t = j / 149,
+      p = t * Math.PI * 2;
+    ctx.beginPath();
+    ctx.strokeStyle = `hsla(${hue + 50 * t},95%,65%,${0.22 + 0.36 * t})`;
+    if (hero)
+      ctx.ellipse(
+        660 * t - 330,
+        85 * Math.sin(p + 0.3),
+        65 + 50 * t,
+        130 - 55 * Math.sin(p),
+        t * 3,
+        0,
+        2 * Math.PI,
+      );
+    else
+      ctx.ellipse(
+        105 * Math.cos(p),
+        65 * Math.sin(p * (1 + (i % 3))),
+        115 + 50 * Math.sin(p * 2),
+        44 + 26 * Math.cos(p * 3),
+        (p * (1 + (i % 4))) / 2 + i,
+        0,
+        2 * Math.PI,
+      );
+    ctx.stroke();
+  }
+  if (!ctx.isContextLost?.()) c.dataset.painted = "true";
+}
+// Fold accents on Latin letters without stripping marks from other scripts.
+function searchKey(value) {
+  return value
+    .normalize("NFKD")
+    .toLowerCase()
+    .replaceAll("æ", "ae")
+    .replace(/(\p{Script=Latin})\p{M}+/gu, "$1")
+    .replace(/[\p{P}\s|]+/gu, "");
+}
+// Keep the literal for punctuation-only queries. Cache folded strings for
+// the lifetime of each loaded profile instead of folding every title per key.
+const searchIndex = new WeakMap();
+function indexedArtist(artist) {
+  if (!searchIndex.has(artist)) {
+    const field = (text) => ({ text, key: searchKey(text) });
+    searchIndex.set(artist, {
+      names: [artist.name, ...artist.aliases].map(field),
+      tracks: artist.tracks.map((track) => ({
+        ...field(track.title),
+        id: track.track_id,
+      })),
+    });
+  }
+  return searchIndex.get(artist);
+}
+// Match a complete artist name or alias at either end of a track query.
+// Only split at separators, so a short alias cannot consume part of a title.
+function trackTerms(names, term, boundaries) {
+  const terms = new Set();
+  for (const { key } of names) {
+    if (!key || key.length >= term.length) continue;
+    if (boundaries.has(key.length) && term.startsWith(key))
+      terms.add(term.slice(key.length));
+    if (boundaries.has(term.length - key.length) && term.endsWith(key))
+      terms.add(term.slice(0, -key.length));
+  }
+  return [...terms];
+}
+function directoryMatcher(query, genre = taxonomy.searchGenre(query)) {
+  const literal = query.trim().toLowerCase();
+  const term = searchKey(literal);
+  const boundaries = new Set();
+  let offset = 0;
+  for (const word of literal.normalize("NFKD").split(/[\s\p{Pd}:,\/|·]+/u)) {
+    offset += searchKey(word).length;
+    if (offset && offset < term.length) boundaries.add(offset);
+  }
+  const matches = ({ key, text }) =>
+    term ? key.includes(term) : text.toLowerCase().includes(literal);
+  return (artist) => {
+    const { names, tracks } = indexedArtist(artist);
+    if (!literal || names.some(matches)) return { tracks: [] };
+    const parts = boundaries.size ? trackTerms(names, term, boundaries) : [];
+    const hits = tracks.filter(
+      (track) =>
+        matches(track) || parts.some((part) => track.key.includes(part)),
+    );
+    if (hits.length) return { tracks: hits };
+    if (genre && (!genre.id || artist.genreIds.has(genre.id)))
+      return { tracks: [] };
+    return null;
+  };
+}
+function inDirectory(artist) {
+  return prior !== "#favorites" || saved.has(artist.artist_id);
+}
+function emptyDirectory(count, genreCount) {
+  if (!artists.length) return "No verified profiles are available yet.";
+  if (!query && !selected.length)
+    return 'Tap a heart in <a href="#discover">Discover</a> to save artists here.';
+  const reset = '<button type="button" id="reset">Clear filters</button>';
+  if (selected.length && query.trim()) {
+    if (count) {
+      const label = count === 1 ? "1 match" : count + " matches";
+      return `No matches in ${esc(selectionName())}.<button type="button" id="all-genres">Show ${label} across all genres</button>${reset}`;
+    }
+    if (genreCount) {
+      const label = genreCount === 1 ? "1 artist" : genreCount + " artists";
+      return `No matches in ${esc(selectionName())}. ${reset}<button type="button" id="clear-search">Clear search and keep genres · ${label}</button>`;
+    }
+  }
+  return "No matches. " + reset;
+}
+let resultTimer;
+function announceResults() {
+  clearTimeout(resultTimer);
+  const status = $("#result-status");
+  // Keep visual filtering immediate and announce only settled changes.
+  resultTimer = setTimeout(() => {
+    if (!status.isConnected) return;
+    const scope = prior === "#favorites" ? "Favorites" : "Discover";
+    const first = $(".grid article h3");
+    const recovery = $("#all-genres, #clear-search");
+    let message = scope + ". " + $("#count").textContent + ".";
+    if (first && (query.trim() || selected.length))
+      message += " First result is " + first.textContent.trim() + ".";
+    if (recovery) message += " " + recovery.textContent + ".";
+    if (status.textContent !== message) status.textContent = message;
+  }, 300);
+}
+function results() {
+  const genre = taxonomy.searchGenre(query);
+  const match = directoryMatcher(query, genre);
+  const hint = $("#genre-match");
+  hint.hidden = !genre;
+  const filter = $("#use-genre");
+  filter.hidden = !genre?.id || selected.length > 0;
+  if (!filter.hidden) {
+    filter.value = genre.id;
+    filter.textContent = "Filter by " + genre.name;
+  }
+  hint.querySelector("span").textContent = genre
+    ? "Also searching genres · " + genre.name
+    : "";
+  const grid = $(".grid");
+  // Keep surviving cards in catalog order so filtering preserves painted artwork.
+  const existing = new Map(
+    [...grid.querySelectorAll(".heart")].map((button) => [
+      button.dataset.id,
+      button,
+    ]),
+  );
+  const list = [];
+  const counts = new Map();
+  let matches = 0,
+    genreCount = 0;
+  for (const artist of artists) {
+    if (!inDirectory(artist)) continue;
+    const inGenre =
+      !selected.length || selected.some((id) => artist.genreIds.has(id));
+    if (inGenre) genreCount++;
+    const hit = match(artist);
+    if (!hit) continue;
+    // Count the search scope before applying the union of selected genres.
+    matches++;
+    for (const id of artist.genreIds) counts.set(id, (counts.get(id) ?? 0) + 1);
+    if (!inGenre) continue;
+    const titles = hit.tracks.map((track) => track.text);
+    const button = existing.get(artist.artist_id);
+    if (!button) {
+      list.push(card(artist, titles));
+      continue;
+    }
+    existing.delete(artist.artist_id);
+    const pressed = String(saved.has(artist.artist_id));
+    if (button.getAttribute("aria-pressed") !== pressed)
+      button.setAttribute("aria-pressed", pressed);
+    const node = button.closest("article");
+    const role = artistArt(artist);
+    if (node.dataset.role !== role) {
+      node.dataset.role = role;
+      // Keep the card, keyboard focus and any credited photo in place.
+      if (!node.querySelector(".media")) {
+        node.querySelector(".backdrop")?.remove();
+        node
+          .querySelector("canvas")
+          .insertAdjacentHTML("afterend", backdropImage(role, "card"));
+      }
+    }
+    let label = node.querySelector(".track-match");
+    if (!titles.length) label?.remove();
+    else {
+      if (!label) {
+        label = document.createElement("small");
+        label.className = "track-match";
+        node.querySelector("a").append(label);
+      }
+      label.textContent = "Tracks · " + titles.join(" · ");
+    }
+    list.push(node);
+  }
+  for (const button of main.querySelectorAll("[data-genre]")) {
+    const count = counts.get(button.dataset.genre) ?? 0;
+    const badge = button.querySelector(".genre-count");
+    if (badge.textContent === String(count)) continue;
+    badge.textContent = count;
+    button.setAttribute(
+      "aria-description",
+      count + (count === 1 ? " artist" : " artists"),
+    );
+  }
+  for (const button of existing.values()) button.closest("article").remove();
+  grid.querySelector(".empty")?.remove();
+  // Surviving nodes are already ordered. Parse each gap in a single pass
+  // without detaching a focused link or replacing its painted canvas.
+  let pending = "";
+  for (const item of list) {
+    if (typeof item === "string") pending += item;
+    else if (pending) {
+      item.insertAdjacentHTML("beforebegin", pending);
+      pending = "";
+    }
+  }
+  if (pending) grid.insertAdjacentHTML("beforeend", pending);
+  $("#count").textContent =
+    list.length + " artist" + (list.length === 1 ? "" : "s");
+  const jump = $("#genre-results");
+  if (jump)
+    jump.textContent = list.length
+      ? "View " + $("#count").textContent
+      : "View search options";
+  $("#directory-actions").innerHTML = list.length
+    ? `<button type="button" id="back-search">↑ Back to search</button>${query || selected.length ? '<button type="button" id="reset">Clear filters</button>' : ""}`
+    : "";
+  if (!list.length)
+    grid.innerHTML = `<div class="empty">${emptyDirectory(matches, genreCount)}</div>`;
+  announceResults();
+  draw();
+}
+function selectionName() {
+  return selected.map((id) => taxonomy.available.get(id).name).join(" or ");
+}
+function syncGenres() {
+  const hero = $(".hero");
+  const role = directoryArt();
+  if (hero.dataset.role !== role) {
+    hero.dataset.role = role;
+    hero.querySelector(".backdrop")?.remove();
+    hero
+      .querySelector("canvas")
+      .insertAdjacentHTML("afterend", backdropImage(role, "hero"));
+  }
+  const active = $("#active-genres");
+  active.replaceChildren();
+  if (selected.length > 1) {
+    selected.forEach((id, index) => {
+      const name = taxonomy.available.get(id).name;
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.textContent = name + " ×";
+      remove.setAttribute("aria-label", "Remove " + name);
+      remove.onclick = () => {
+        applyGenre(selected.filter((value) => value !== id));
+        // Stay on a neighboring genre, never the bulk action.
+        (
+          active.children[Math.min(index, selected.length - 1)] || $("select")
+        ).focus();
+      };
+      active.append(remove);
+    });
+    const clear = document.createElement("button");
+    clear.type = "button";
+    clear.id = "clear-genres";
+    clear.textContent = "Clear genres";
+    clear.onclick = () => {
+      applyGenre([]);
+      $("select").focus();
+    };
+    active.append(clear);
+  }
+  const select = $("select");
+  select.querySelector("[disabled]")?.remove();
+  if (selected.length > 1) {
+    const option = new Option(selectionName(), "combined", false, true);
+    option.disabled = true;
+    select.add(option, 1);
+  } else select.value = selected[0] ?? "";
+  for (const button of document.querySelectorAll("[data-genre]"))
+    button.setAttribute(
+      "aria-pressed",
+      selected.includes(button.dataset.genre),
+    );
+}
+function discover() {
+  const favorites = prior === "#favorites";
+
+  main.innerHTML = `<section class="hero"><canvas aria-hidden="true" width="1440" height="760" data-art="-1"></canvas><div><b>${favorites ? "YOUR LIBRARY" : "ARTIST EXPLORER"}</b><h1>${favorites ? "Favorites" : "Discover"}<em>.</em></h1><p>${favorites ? "Artists saved in this browser." : "Explore the artists behind electronic music."}</p></div></section>
+ <section class="tools"><label><svg width="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" aria-label="Search artists, aliases, tracks or genres" placeholder="Artist, track or genre" value="${esc(query)}"></label>
+ <select aria-label="Genre"><option value="">All genres</option>${[...taxonomy.groups].map(([group, items]) => `<optgroup label="${esc(group)}">${items.map((g) => `<option value="${esc(g.id)}">${esc(g.name)}</option>`).join("")}</optgroup>`).join("")}</select></section>
+ ${taxonomy.available.size > 1 ? `<details id="combine"><summary>Combine genres</summary><p>Show artists matching any selected genre. Counts show matches per genre. Artists can appear in more than one.</p><div class="genre-actions"><button type="button" id="genre-results"></button></div>${[...taxonomy.groups].map(([group, items]) => `<div role="group" aria-label="${esc(group)}"><strong>${esc(group)}</strong>${items.map((g) => `<button type="button" data-genre="${esc(g.id)}">${esc(g.name)} <span class="genre-count" aria-hidden="true"></span></button>`).join("")}</div>`).join("")}</details>` : ""}
+ <div id="active-genres" role="group" aria-label="Selected genres"></div>
+ <p id="genre-match" hidden><span></span> <button id="use-genre" type="button" hidden></button></p>
+ <div class="row"><h2>${favorites ? "Saved artists" : "Artist directory"}</h2><small id="count"></small></div><div id="result-status" role="status" aria-atomic="true"></div><section class="grid"></section><div id="directory-actions"></div>`;
+  function focusResults(event) {
+    const target = $(".grid article a, .empty button, .empty a");
+    if (!target) return;
+    event.preventDefault();
+    if ($("#combine")) $("#combine").open = false;
+    target.focus();
+  }
+  if ($("#genre-results")) $("#genre-results").onclick = focusResults;
+  const search = $("input");
+  let composing = false;
+  function commitSearch() {
+    // Some keyboards emit a final input after compositionend. Apply the
+    // committed value once, and ignore events from a previous directory.
+    if (!search.isConnected || search.value === query) return;
+    query = search.value;
+    rememberProfilePath();
+    results();
+  }
+  search.addEventListener("compositionstart", () => {
+    composing = true;
+  });
+  search.addEventListener("compositionend", () => {
+    composing = false;
+    commitSearch();
+  });
+  search.onkeydown = (event) => {
+    // Some browsers report the IME confirmation key as Enter with code 229.
+    if (event.key === "Enter" && !composing && !event.isComposing && event.keyCode !== 229)
+      focusResults(event);
+  };
+  search.oninput = (event) => {
+    if (!composing && !event.isComposing) commitSearch();
+  };
+  syncGenres();
+  for (const button of document.querySelectorAll("[data-genre]"))
+    button.onclick = () => {
+      const id = button.dataset.genre;
+      applyGenre(
+        selected.includes(id)
+          ? selected.filter((x) => x !== id)
+          : [...selected, id],
+      );
+    };
+  $("#use-genre").onclick = (event) => {
+    query = $("input").value = "";
+    applyGenre(event.currentTarget.value);
+    $("input").focus();
+  };
+  $("select").onchange = (event) => applyGenre(event.target.value);
+  results();
+}
+function applyGenre(value) {
+  selected = taxonomy.restore(value);
+  syncGenres();
+  rememberProfilePath();
+  results();
+}
+function trackPlatform(url) {
+  const host = new URL(url).hostname;
+  if (host === "www.beatport.com") return "Beatport";
+  if (host === "music.apple.com") return "Apple Music";
+  if (
+    host === "www.youtube.com" ||
+    host === "youtube.com" ||
+    host === "youtu.be"
+  )
+    return "YouTube";
+  if (host === "bandcamp.com" || host.endsWith(".bandcamp.com"))
+    return "Bandcamp";
+  return host;
+}
+const link = (title, url, platform = "") =>
+  `<a class="external" href="${esc(url)}" rel="noopener noreferrer" target="_blank">${esc(title)}<small>${platform ? esc(platform) + " · " : ""}Opens in a new tab ↗</small></a>`;
+function contents(a, hasRelated) {
+  const sections = [
+    ["tracks", "Recommended tracks"],
+    ["timeline", "Career timeline"],
+    ...(hasRelated ? [["related", "Related artists"]] : []),
+    ...(a.required_notices?.length
+      ? [["credits", "Credits and licensing"]]
+      : []),
+  ];
+  const jump = ([id, title]) =>
+    `<button type="button" data-jump="${id}" aria-controls="${id}">${esc(title)}</button>`;
+  return `<details class="contents" id="profile-navigation"><summary id="contents">On this page</summary>
+ <div class="destinations">${sections.map(jump).join("")}</div>
+ <ol aria-label="Deep Dive chapters">${a.deep_dive.map((s, i) => `<li>${jump(["chapter-" + i, s.heading])}</li>`).join("")}</ol></details>`;
+}
+const readingKey = "edm.largeText";
+try {
+  main.classList.toggle(
+    "large-text",
+    localStorage.getItem(readingKey) === "true",
+  );
+} catch {
+  // Storage can be disabled in a private browser.
+}
+function chapter({ heading, body }, index) {
+  const paragraphs = body.trim().split(/\r?\n(?:[ \t]*\r?\n)+/);
+  return `<h3 id="chapter-${index}" tabindex="-1">${esc(heading)}</h3>${paragraphs.map((text) => `<p>${esc(text)}</p>`).join("")}`;
+}
+function relatedCards(related) {
+  if (!related.length) return "";
+  const grid = (items) =>
+    `<section class="grid">${items.map((artist) => card(artist)).join("")}</section>`;
+  const extra = related.slice(3);
+  const preview = extra
+    .slice(0, 3)
+    .map((artist) => artist.name)
+    .join(" · ");
+  const remaining = extra.length > 3 ? " …" : "";
+  return `<h2 id="related" tabindex="-1">Related artists</h2>${grid(related.slice(0, 3))}
+    ${extra.length ? `<details class="more-related"><summary>${extra.length} more ${extra.length === 1 ? "artist" : "artists"}<small>${esc(preview)}${remaining}</small></summary>${grid(extra)}</details>` : ""}`;
+}
+function matchedTracks(artist) {
+  if (!query || directoryCard !== "#artist/" + artist.artist_id) return "";
+  const hits = directoryMatcher(query)(artist)?.tracks;
+  if (!hits?.length) return "";
+  return `<section class="matched-tracks" aria-label="Matching tracks">
+    <b>Jump to ${hits.length === 1 ? "matching track" : "matching tracks"}</b>
+    ${hits.map(({ id, text }) => `<button type="button" data-jump="track-${esc(id)}" aria-controls="track-${esc(id)}">${esc(text)} ↓</button>`).join("")}
+  </section>`;
+}
+// Pair reviewed recording credits explicitly. A shared title alone is ambiguous.
+const sharedRecordings = [
+  ["seven-lions-ocean", "jason-ross-ocean"],
+  ["seven-lions-another-me", "wooli-another-me"],
+  ["illenium-feel-something", "excision-feel-something"],
+];
+function companionNote(track, related) {
+  const pair = sharedRecordings.find((ids) => ids.includes(track.track_id));
+  if (!pair) return "";
+  const otherId = pair.find((id) => id !== track.track_id);
+  for (const artist of related) {
+    const other = artist.tracks.find((t) => t.track_id === otherId);
+    if (other?.title !== track.title) continue;
+    const link = `<a class="companion-link" id="companion-${esc(track.track_id)}" href="#artist/${esc(artist.artist_id)}">Read the ${esc(artist.name)} profile →</a>`;
+    // Keep mandatory notices together with the original text.
+    if (artist.required_notices?.length || other.reason === track.reason)
+      return link;
+    return `<details class="companion-note"><summary>Compare with the ${esc(artist.name)} profile</summary><p>${esc(other.reason)}</p>${link}</details>`;
+  }
+  return "";
+}
+function listeningList(artist) {
+  if (!artist.tracks.length) return "";
+  const titles = artist.tracks.map(
+    (track) => artist.name + " — " + track.title,
+  );
+  return `<details class="listening-list"><summary>Track list for copying</summary>
+    <textarea readonly aria-label="Track list for ${esc(artist.name)}" rows="${Math.min(8, titles.length)}">${esc(titles.join("\n"))}</textarea>
+    <button type="button">Select all tracks</button></details>`;
+}
+function profile(a) {
+  // Preserve editorial order, then include other profiles pointing back here.
+  const byId = new Map(artists.map((artist) => [artist.artist_id, artist]));
+  const ids = new Set(a.related);
+  for (const artist of artists) {
+    if (artist.related.includes(a.artist_id)) ids.add(artist.artist_id);
+  }
+  ids.delete(a.artist_id);
+  const related = [...ids].map((id) => byId.get(id)).filter(Boolean);
+  main.innerHTML = `<a class="back" href="${prior}">← ${prior === "#favorites" ? "Favorites" : "Discover"}</a>
+ <section class="hero"><canvas aria-hidden="true" width="1440" height="760" data-art="${artists.indexOf(a)}"></canvas>${backdrop(a, "hero")}<div><b>${esc([a.genres.join(" / "), a.origin].filter(Boolean).join(" · "))}</b><h1>${esc(a.name)}</h1><p>${esc(a.summary)}</p></div>${heart(a)}</section>
+ ${matchedTracks(a)}
+ ${contents(a, related.length)}
+ <div class="columns" id="reading"><section><div class="reading-tools"><h2>Deep Dive</h2>
+ <button type="button" id="large-text" aria-controls="reading profile-navigation" aria-pressed="${main.classList.contains("large-text")}">Larger text</button></div>
+ ${a.deep_dive.map(chapter).join("")}
+ ${media(a, "gallery")}<h2 id="timeline" tabindex="-1">Career timeline</h2>${a.timeline.map((e) => `<p><b>${e.year}</b> &nbsp; ${esc(e.event)}</p>`).join("")}</section>
+ <section><h2 id="tracks" tabindex="-1">Recommended tracks</h2>${listeningList(a)}${a.tracks.map((t) => `${media(a, "track", t.track_id)}<h3 id="track-${esc(t.track_id)}" tabindex="-1">${t.url ? link(t.title, t.url, trackPlatform(t.url)) : esc(t.title)}</h3><p>${esc(t.reason)}</p>${companionNote(t, related)}`).join("")}
+ ${a.required_notices?.length ? '<h2 id="credits" tabindex="-1">Credits and licensing</h2>' + a.required_notices.map((n) => `<p>${n.url ? link(n.text, n.url) : esc(n.text)}</p>`).join("") : ""}<h2>Live shows</h2><div id="shows" role="status"></div><h2>Festivals</h2><div id="festivals" role="status"></div></section></div>
+ ${relatedCards(related)}
+ <button type="button" class="return-contents" data-jump="contents" aria-controls="contents">↑ Back to contents</button>`;
+  renderEvents(main, a.artist_id);
+  draw();
+}
+// Keep return paths local to each history entry, outside shareable URLs.
+function rememberProfilePath(returnTo = "", chapterTitle = "") {
+  try {
+    history.replaceState(
+      {
+        ...history.state,
+        edmPath: {
+          prior,
+          query,
+          genre: selected,
+          directoryCard,
+          returnTo,
+          chapterTitle,
+        },
+      },
+      "",
+    );
+  } catch {
+    // Browsers may throttle state writes during rapid typing. Keep filtering in memory.
+  }
+}
+function focusSection(target) {
+  $(".contents").open = target.id === "contents";
+  target.focus({ preventScroll: true });
+  target.scrollIntoView({ block: "start" });
+}
+function route() {
+  clearTimeout(resultTimer);
+  resetArtQueue();
+  const hash = location.hash || "#discover";
+  const a = artists.find((x) => hash === "#artist/" + x.artist_id);
+  const missing = !a && (hash === "#artist" || hash.startsWith("#artist/"));
+  const path = history.state?.edmPath;
+  if (path) {
+    prior = path.prior;
+    query = path.query;
+    selected = taxonomy.restore(path.genre);
+    directoryCard = path.directoryCard;
+  }
+  if (a) {
+    if (!path) rememberProfilePath();
+    profile(a);
+  } else if (missing) {
+    main.innerHTML = `<section class="recovery">
+      <h1>Artist unavailable</h1>
+      <p>This profile isn’t in the current archive. Check the link or browse available artists.</p>
+      <a href="#discover">Browse Discover</a>
+      <a href="#favorites">View Favorites</a>
+    </section>`;
+  } else {
+    const next = hash === "#favorites" ? hash : "#discover";
+    if (next !== prior) {
+      query = "";
+      selected = [];
+      directoryCard = "";
+      prior = next;
+    }
+    discover();
+    if (!path) rememberProfilePath(directoryCard);
+  }
+  document.title = (a?.name || $("h1").textContent) + " | EDM Universe";
+  for (const el of document.querySelectorAll("nav a"))
+    el.setAttribute(
+      "aria-current",
+      !missing && el.hash === prior ? "page" : "false",
+    );
+  $("h1").tabIndex = -1;
+  const returnTo = path?.returnTo || (!a && directoryCard);
+  if (a && returnTo) {
+    // Chapter numbers are local to a revision. Only a unique heading
+    // identifies the same chapter after an insertion or reorder.
+    if (returnTo.startsWith("chapter-")) {
+      const matches = [...main.querySelectorAll('h3[id^="chapter-"]')].filter(
+        (heading) => heading.textContent === path.chapterTitle,
+      );
+      if (matches.length === 1) {
+        const [chapter] = matches;
+        if (chapter.id !== returnTo)
+          rememberProfilePath(chapter.id, chapter.textContent);
+        focusSection(chapter);
+        return;
+      }
+      const notice = document.createElement("p");
+      notice.id = "chapter-update";
+      notice.textContent =
+        "We couldn’t identify your previous chapter. Open “On this page” to choose where to resume.";
+      $("h1").after(notice);
+      $("h1").setAttribute("aria-describedby", notice.id);
+      rememberProfilePath();
+    } else {
+      const section = document.getElementById(returnTo);
+      if (section?.matches("main h2, main h3")) {
+        focusSection(section);
+        return;
+      }
+    }
+  }
+  if (returnTo) {
+    const link = [...main.querySelectorAll("article a, .companion-link")].find(
+      (el) => (el.id || el.hash) === returnTo,
+    );
+    if (!a) directoryCard = "";
+    if (link) {
+      const group = link.closest(".more-related, .companion-note");
+      if (group) group.open = true;
+      link.focus({ preventScroll: true });
+      link.scrollIntoView({ block: "nearest" });
+      return;
+    }
+  }
+  // A revision may remove one related card or the entire section.
+  if (a && (returnTo === "related" || /^#artist\//.test(returnTo))) {
+    const related = $("#related");
+    const target = related || $("#tracks");
+    const message = document.createElement("p");
+    message.id = "related-update";
+    message.textContent = related
+      ? "The previous artist is no longer listed here. Explore the remaining related artists below."
+      : "This profile no longer lists related artists. Explore the recommended tracks instead.";
+    target.after(message);
+    target.setAttribute("aria-describedby", message.id);
+    rememberProfilePath(target.id);
+    focusSection(target);
+    return;
+  }
+  // A catalog revision may remove a recommendation or just its comparison.
+  if (a && /^(track|companion)-/.test(returnTo)) {
+    const original = returnTo.startsWith("companion-")
+      ? document.getElementById(returnTo.replace(/^companion-/, "track-"))
+      : null;
+    const target = original || $("#tracks");
+    const message = document.createElement("p");
+    message.id = "recommendation-update";
+    message.textContent = original
+      ? "The comparison is no longer available. You can still read this listening note."
+      : "Your previous selection is no longer available. Here are the current recommendations.";
+    target.after(message);
+    target.setAttribute("aria-describedby", message.id);
+    rememberProfilePath(target.id);
+    focusSection(target);
+    return;
+  }
+  $("h1").focus({ preventScroll: true });
+  scrollTo(0, 0);
+}
+// A closed disclosure must not reopen on reload just because Back restored a link.
+main.addEventListener(
+  "toggle",
+  ({ target }) => {
+    if (target.open || !target.matches(".more-related, .companion-note")) return;
+    const saved = history.state?.edmPath?.returnTo;
+    if (!saved) return;
+    for (const link of target.querySelectorAll("article a, .companion-link")) {
+      if ((link.id || link.hash) !== saved) continue;
+      rememberProfilePath(link.id ? link.id.replace(/^companion-/, "track-") : "related");
+      break;
+    }
+  },
+  true,
+);
+main.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape" || event.defaultPrevented || event.isComposing) return;
+  const menu = event.target.closest("details[open]");
+  if (!menu) return;
+  event.preventDefault();
+  menu.open = false;
+  menu.querySelector("summary").focus();
+});
+
+main.onclick = (e) => {
+  if (e.target.id === "large-text") {
+    const enabled = main.classList.toggle("large-text");
+    e.target.setAttribute("aria-pressed", enabled);
+    try {
+      localStorage.setItem(readingKey, String(enabled));
+    } catch {
+      // The setting still applies throughout this visit.
+    }
+    return;
+  }
+  const jump = e.target.closest("button[data-jump]");
+  if (jump) {
+    // Keep the profile hash intact so browser Back still returns to the directory.
+    const target = document.getElementById(jump.dataset.jump);
+    rememberProfilePath(
+      target.id,
+      target.id.startsWith("chapter-") ? target.textContent : "",
+    );
+    focusSection(target);
+    return;
+  }
+  // Related profiles should return to the original directory selection.
+  const link = e.target.closest("article a, .companion-link");
+  if (link && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) {
+    if ($(".tools")) directoryCard = link.hash;
+    rememberProfilePath(link.id || link.hash);
+  }
+  if (e.target.matches(".listening-list button")) {
+    const list = e.target.previousElementSibling;
+    list.focus();
+    list.select();
+    return;
+  }
+  if (e.target.id === "back-search") {
+    $("input").focus();
+    $("input").select();
+    return;
+  }
+  if (e.target.id === "clear-search") {
+    query = $("input").value = "";
+    rememberProfilePath();
+    results();
+    ($(".grid article a") || $("input")).focus();
+    return;
+  }
+  if (e.target.id === "all-genres") {
+    applyGenre([]);
+    ($(".grid article a") || $("input")).focus();
+    return;
+  }
+  if (e.target.id === "reset") {
+    query = "";
+    selected = [];
+    rememberProfilePath();
+    discover();
+    $("input").focus();
+  }
+  const btn = e.target.closest("button[data-id]");
+  if (!btn) return;
+  const id = btn.dataset.id;
+  const remove = btn.getAttribute("aria-pressed") === "true";
+  // Another tab may have written changes before its storage event arrives.
+  pendingFavorites.set(id, !remove);
+  const loaded = readFavorites();
+  if (!loaded) applyPendingFavorites();
+  try {
+    if (!loaded) throw Error("Cannot safely update unreadable favorites");
+    localStorage.setItem(key, JSON.stringify([...saved]));
+    pendingFavorites.clear();
+    $("#save-status").textContent = "";
+  } catch {
+    $("#save-status").textContent =
+      "Favorites changes are only in this tab. We’ll retry on your next edit.";
+  }
+  btn.setAttribute("aria-pressed", saved.has(id));
+  if (location.hash === "#favorites") refreshFavorites(btn);
+};
+let archiveReady = false;
+// Replay only local edits over the latest stored list after a failed write.
+const pendingFavorites = new Map();
+function applyPendingFavorites() {
+  for (const [id, keep] of pendingFavorites) {
+    if (keep) saved.add(id);
+    else saved.delete(id);
+  }
+}
+function readFavorites() {
+  try {
+    const ids = JSON.parse(localStorage.getItem(key) ?? "[]");
+    if (!Array.isArray(ids) || !ids.every((id) => typeof id === "string"))
+      return false;
+    saved = new Set(ids);
+    applyPendingFavorites();
+    return true;
+  } catch {
+    return false;
+  }
+}
+function refreshFavorites(active) {
+  const card = active.closest("article");
+  const id = card?.querySelector(".heart").dataset.id;
+  const index = [...main.querySelectorAll("article")].indexOf(card);
+  const wasEmpty = active.closest(".empty");
+  const restore = active.closest(".grid, #directory-actions");
+  results();
+  if (!restore) return;
+  // A sync can replace the focused empty-state button with results. Keep
+  // the next Enter on a profile link, away from remove and reset actions.
+  if (wasEmpty && $(".grid article a")) {
+    $(".grid article a").focus();
+    return;
+  }
+  const hearts = [...main.querySelectorAll(".heart")];
+  const heart =
+    hearts.find((button) => button.dataset.id === id) ??
+    hearts[index] ??
+    hearts.at(-1);
+  const target =
+    (active.id && document.getElementById(active.id)) ||
+    (active.matches("article a")
+      ? heart?.closest("article").querySelector("a")
+      : heart) ||
+    $(".empty button, .empty a") ||
+    $("input");
+  target.focus();
+}
+window.addEventListener("storage", (event) => {
+  if (!archiveReady || (event.key !== null && event.key !== key)) return;
+  if (event.storageArea !== localStorage || !readFavorites()) return;
+  if (location.hash === "#favorites") {
+    refreshFavorites(document.activeElement);
+    return;
+  }
+  for (const button of main.querySelectorAll(".heart"))
+    button.setAttribute("aria-pressed", saved.has(button.dataset.id));
+});
+function connectionStatus() {
+  $("#connection").textContent = navigator.onLine
+    ? ""
+    : archiveReady
+      ? "Offline. You can keep reading and saving favorites in this tab. Images and external links may be unavailable."
+      : "Offline. The archive will retry when you reconnect.";
+}
+async function restoreMedia(anchor) {
+  const slot = anchor.dataset.retryMedia;
+  delete anchor.dataset.retryMedia;
+  const inline = slot === "inline";
+  const holder = document.createElement("div");
+  if (inline) holder.append(document.importNode(anchor.content, true));
+  else holder.innerHTML = media(artists[Number(anchor.dataset.art)], slot);
+  const image = holder.querySelector("img");
+  if (!image) return;
+  // Retry only images that already failed. Restore the original loading
+  // policy and insert the decoded image and its credit together.
+  const loading = image.loading;
+  image.loading = "eager";
+  try {
+    await image.decode();
+  } catch {
+    anchor.dataset.retryMedia = slot;
+    return;
+  }
+  if (!anchor.isConnected) return;
+  image.loading = loading;
+  if (inline) {
+    anchor.replaceWith(holder.firstElementChild);
+    return;
+  }
+  const overlay = anchor.nextElementSibling;
+  if (overlay?.matches(".backdrop")) overlay.remove();
+  anchor.after(holder.firstElementChild);
+}
+function restoreDecorativeArt() {
+  // Let the browser reconsider the larger file at the current viewport.
+  // Retain the working small image while the responsive source loads.
+  for (const image of main.querySelectorAll(".backdrop[data-retry-sources]")) {
+    image.srcset = image.dataset.retrySources;
+    delete image.dataset.retrySources;
+  }
+  // Keep painted canvases underneath and never displace credited media.
+  for (const canvas of main.querySelectorAll("canvas[data-art]")) {
+    if (canvas.nextElementSibling?.matches(".media, .backdrop")) continue;
+    const artist = artists[Number(canvas.dataset.art)];
+    const role = artist ? artistArt(artist) : directoryArt();
+    if (!brand.has(role)) continue;
+    const slot = canvas.closest("article") ? "card" : "hero";
+    canvas.insertAdjacentHTML("afterend", backdropImage(role, slot));
+  }
+}
+window.addEventListener("offline", connectionStatus);
+window.addEventListener("online", () => {
+  connectionStatus();
+  // Leave an open story, scroll position and unsaved in-memory favorites intact.
+  void loadBrandMark();
+  if (!archiveReady) loadArchive();
+  else {
+    for (const anchor of main.querySelectorAll("[data-retry-media]"))
+      void restoreMedia(anchor);
+    if (brand.size) restoreDecorativeArt();
+  }
+});
+async function loadArchive() {
+  if (main.hasAttribute("aria-busy")) return;
+  const retry = $(".recovery button");
+  if (retry) {
+    retry.disabled = true;
+    retry.textContent = "Loading…";
+  }
+  main.setAttribute("aria-busy", "true");
+  try {
+    const response = await fetch("artists.json", { cache: "no-store" });
+    if (!response.ok) throw Error("Archive HTTP " + response.status);
+    const data = await response.json();
+    if (
+      data.schema_version !== 1 ||
+      typeof data.demo !== "boolean" ||
+      !Array.isArray(data.artists)
+    )
+      throw Error("Invalid archive format");
+    taxonomy = genreIndex(data.artists);
+    artists = taxonomy.records;
+    $("aside").hidden = !data.demo;
+    key = "edm.favorites." + (data.demo ? "demo" : "archive");
+    readFavorites();
+    history.scrollRestoration = "manual";
+    route();
+    window.onhashchange = route;
+    archiveReady = true;
+    if (!data.demo) void offlineControls();
+  } catch (error) {
+    console.error(error);
+    document.title = "Archive unavailable | EDM Universe";
+    main.innerHTML = `<section class="recovery">
+      <h1 tabindex="-1">Archive unavailable</h1>
+      <p>We couldn’t load the artist archive. Check your connection and try again.</p>
+      <button type="button">Try again</button>
+    </section>`;
+    $("h1").focus();
+    $(".recovery button").onclick = loadArchive;
+  } finally {
+    main.removeAttribute("aria-busy");
+    connectionStatus();
+  }
+}
+connectionStatus();
+await loadArchive();
+
+async function offlineControls() {
+  if (!["localhost", "127.0.0.1", "[::1]"].includes(location.hostname) ||
+      !("serviceWorker" in navigator) || !("caches" in window)) return;
+  const scope = new URL("./", location.href).href;
+  const script = scope + "offline-worker.js";
+  const button = document.createElement("button");
+  const status = document.createElement("p");
+  status.setAttribute("role", "status");
+  const footer = $("footer");
+  const repair = document.createElement("button");
+  repair.textContent = "Repair offline copy";
+  repair.hidden = true;
+  status.id = "offline-status";
+  const controls = document.createElement("div");
+  controls.className = "offline-controls";
+  controls.setAttribute("role", "group");
+  controls.setAttribute("aria-label", "Offline reading");
+  for (const control of [button, repair])
+    control.setAttribute("aria-describedby", status.id);
+  controls.append(button, repair, status);
+  let busy = false;
+  function askWorker(worker, action) {
+    return new Promise((resolve) => {
+      const { port1, port2 } = new MessageChannel();
+      function finish(result) {
+        clearTimeout(timer);
+        port1.close();
+        resolve(result);
+      }
+      const timer = setTimeout(() => finish(false), action === "check-reader" ? 4000 : 30000);
+      port1.onmessage = (event) => finish(event.data === true);
+      worker.postMessage(action, [port2]);
+    });
+  }
+  let saved = false;
+  function display(enabled, incomplete = false) {
+    // A repair in another tab can retire the currently focused control.
+    if (!incomplete && document.activeElement === repair) button.focus();
+    repair.hidden = !incomplete;
+    saved = enabled;
+    button.textContent = saved ? "Remove offline copy" : "Save for offline reading";
+    status.textContent = incomplete
+      ? "Offline files are missing or unavailable. Start the local server to repair your copy."
+      : saved
+      ? "Stories are saved in this browser. Images and music links may need a connection."
+      : "Save stories on this device for use at this address.";
+  }
+  // Re-read browser state rather than trusting a notification from another tab.
+  let generation = 0;
+  async function refresh(event) {
+    if (busy) return;
+    const ticket = ++generation;
+    try {
+      const existing = await navigator.serviceWorker.getRegistration(scope);
+      if (ticket !== generation) return;
+      if (existing && (existing.scope !== scope ||
+          (existing.active && existing.active.scriptURL !== script))) return;
+      if (existing?.active?.state === "activating") {
+        existing.active.addEventListener("statechange", refresh, { once: true });
+        return;
+      }
+      const enabled = existing?.active?.state === "activated";
+      const incomplete = enabled && !(await askWorker(existing.active, "check-reader"));
+      if (ticket !== generation) return;
+      const lostFiles = incomplete && repair.hidden;
+      if (!button.isConnected || saved !== enabled || repair.hidden === incomplete)
+        display(enabled, incomplete);
+      // Other tabs verify their own state. Never echo a received notification.
+      if (lostFiles && event?.type !== "message") channel?.postMessage("check");
+      if (!button.isConnected)
+        footer.append(controls);
+    } catch {
+      // Storage access may be restricted. Reading still works without it.
+    }
+  }
+  let channel;
+  if ("BroadcastChannel" in window) {
+    channel = new BroadcastChannel("edm-offline:" + scope);
+    channel.onmessage = refresh;
+  }
+  navigator.serviceWorker.addEventListener("controllerchange", refresh);
+  window.addEventListener("pageshow", refresh);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) void refresh();
+  });
+  window.addEventListener("focus", refresh);
+  window.addEventListener("offline", refresh);
+  window.addEventListener("online", refresh);
+  await refresh();
+  // Serialize changes across tabs and keep the original intent while waiting.
+  // A queued removal must never become a save when the other tab finishes.
+  async function changeCopy(action) {
+    const registration = await navigator.serviceWorker.getRegistration(scope);
+    const worker = registration?.active;
+    if (registration && (registration.scope !== scope || worker?.scriptURL !== script))
+      throw Error("Unexpected offline worker");
+    if (action === "remove") {
+      if (registration) await registration.unregister();
+      for (const name of await caches.keys())
+        if (name.startsWith("edm-reader:" + scope + "|")) await caches.delete(name);
+      display(false);
+      status.textContent = "Offline copy removed. Your favorites are unchanged.";
+    } else if (action === "repair") {
+      if (!worker) {
+        display(false);
+        status.textContent = "The offline copy was removed in another tab.";
+        return;
+      }
+      if (!(await askWorker(worker, "repair-reader")))
+        throw Error("Offline files unavailable");
+      display(true);
+    } else {
+      const next = await navigator.serviceWorker.register(script, { scope });
+      const candidate = next.installing || next.waiting || next.active;
+      await new Promise((resolve, reject) => {
+        function check() {
+          if (candidate.state === "activated") resolve();
+          if (candidate.state === "redundant") reject();
+        }
+        candidate.addEventListener("statechange", check);
+        check();
+      });
+      display(true);
+    }
+    channel?.postMessage("changed");
+  }
+  async function updateCopy(action) {
+    // Keep keyboard focus while the worker runs. Guard repeated activations
+    // because aria-disabled leaves native click events enabled.
+    if (busy) return;
+    busy = true;
+    generation++;
+    button.ariaDisabled = repair.ariaDisabled = "true";
+    status.textContent = {
+      repair: "Restoring offline files…",
+      remove: "Removing offline copy…",
+      save: "Saving stories…",
+    }[action];
+    try {
+      if (navigator.locks)
+        await navigator.locks.request("edm-offline:" + scope, () => changeCopy(action));
+      else await changeCopy(action);
+    } catch {
+      status.textContent = {
+        repair: "Could not repair the copy. Check the local server and try again.",
+        remove: "Could not remove the copy. Try again.",
+        save: "Could not save stories. Check the local server and browser storage, then try again.",
+      }[action];
+    } finally {
+      busy = false;
+      button.ariaDisabled = repair.ariaDisabled = "false";
+      void refresh();
+    }
+  }
+  repair.onclick = () => updateCopy("repair");
+  button.onclick = () => updateCopy(saved ? "remove" : "save");
+}

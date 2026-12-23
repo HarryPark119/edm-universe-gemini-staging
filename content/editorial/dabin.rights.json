@@ -1,0 +1,29 @@
+{
+  "artist_id": "dabin",
+  "checked_at": "2026-12-17",
+  "assets": [
+    {
+      "kind": "portrait",
+      "source": "https://www.flaunt.com/blog/flaunt-premiere-dabin-shares-acoustic-wild-youth-ep",
+      "credit": "Adrian Villagomez",
+      "owner": "Not established",
+      "permission": "pending",
+      "usage_terms": "No app redistribution license established"
+    },
+    {
+      "kind": "album",
+      "source": "https://open.spotify.com/album/4HqTeQW4BK54pRKvWigmI6",
+      "owner": "Artwork rights holder not established; recording label Kannibalen",
+      "permission": "pending"
+    },
+    {
+      "kind": "performance",
+      "source": "https://www.youtube.com/channel/UCc1dxCpQAFPCvN3HOrYBipQ",
+      "credit": "Red Rocks video directed and edited by Jeffrey Zoss; additional credits on official channel",
+      "permission": "pending"
+    }
+  ],
+  "downloaded": false,
+  "revision": 2,
+  "research_commit": "b58fcaa6db40cbd1a1fb27b1b22e5cb9b6e28bf7"
+}

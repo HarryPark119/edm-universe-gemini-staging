@@ -1,0 +1,26 @@
+{
+  "artist_id": "above-and-beyond",
+  "checked_at": "2026-12-20",
+  "assets": [
+    {
+      "kind": "album",
+      "source": "https://aboveandbeyond.bandcamp.com/album/bigger-than-all-of-us-album-extended-mixes",
+      "rights": "pending",
+      "license": "All rights reserved; no app reuse grant established",
+      "placements": [],
+      "fallback": "abstract"
+    },
+    {
+      "kind": "portrait",
+      "source": "https://anjunabeats.com/artists/57287-above-beyond",
+      "rights": "pending",
+      "credit": "Not established",
+      "placements": [],
+      "fallback": "abstract"
+    }
+  ],
+  "outreach": false,
+  "fallback": "abstract",
+  "revision": 3,
+  "research_commit": "80080942f27edd6f8a7a077a9071ea585f402d94"
+}

@@ -1,0 +1,25 @@
+{
+  "artist_id": "jason-ross",
+  "checked_at": "2026-12-17",
+  "assets": [
+    {
+      "kind": "portrait",
+      "source": "https://jasonrossofficial.com/pages/about",
+      "rights": "pending",
+      "credit": "Photographer not established",
+      "usage": "No reuse permission established"
+    },
+    {
+      "kind": "album",
+      "source": "https://dancingastronaut.com/2022/08/from-livestream-concept-to-sophomore-lp-comes-jason-ross-atlas-interview/",
+      "rights": "pending",
+      "credit": "Artwork owner not established",
+      "usage": "Reference only"
+    }
+  ],
+  "revision": 4,
+  "research_commit": "2db1b23216c13e2ce7ded77b43ca46a1bcc494d4",
+  "verification_notes": [
+    "Elements release year disputed between 2014 and 2015. Omitted pending catalog verification."
+  ]
+}

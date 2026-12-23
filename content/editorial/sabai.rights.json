@@ -1,0 +1,30 @@
+{
+  "artist_id": "sabai",
+  "checked_at": "2026-12-17",
+  "assets": [
+    {
+      "kind": "portrait",
+      "source": "https://www.insomniac.com/music/artists/sabai/",
+      "credit": "Not established",
+      "rights": "pending",
+      "usage_terms": "No app redistribution permission established",
+      "fallback": "abstract"
+    }
+  ],
+  "revision": 2,
+  "research_commit": "561015b66ab3309e482bb3a2f408c620d2fa607a",
+  "verification_notes": [
+    "Immigration year, ISRCs and visual permissions unresolved; no image reuse authorized."
+  ],
+  "identifiers": {
+    "youtube": "UCf5MJEY3GuzLA2nXHVV8XPg",
+    "apple_music": "1462475034"
+  },
+  "profile_review": {
+    "artist_id": "sabai",
+    "revision": 2,
+    "checked_at": "2026-12-17",
+    "status": "APP_READY",
+    "export_eligible": true
+  }
+}

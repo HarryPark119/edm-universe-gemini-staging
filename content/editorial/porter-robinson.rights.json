@@ -1,0 +1,28 @@
+{
+  "artist_id": "porter-robinson",
+  "checked_at": "2026-12-18",
+  "assets": [
+    {
+      "kind": "portrait",
+      "source": "https://momandpopmusic.com/artists/porter-robinson",
+      "rights": "pending",
+      "credit": "Not verified",
+      "license": "No explicit app reuse grant established",
+      "placements": [],
+      "fallback": "abstract"
+    },
+    {
+      "kind": "album",
+      "source": "https://music.apple.com/us/artist/porter-robinson/282330711",
+      "rights": "pending",
+      "credit": "Rights holder not verified",
+      "license": "Catalog listing is not an independent reuse license",
+      "placements": [],
+      "fallback": "abstract"
+    }
+  ],
+  "requests_sent": 0,
+  "revision": 3,
+  "research_commit": "774f2fe8d914295033cddc106c6276d456438445",
+  "fallback": "abstract"
+}

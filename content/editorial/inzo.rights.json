@@ -1,0 +1,38 @@
+{
+  "artist_id": "inzo",
+  "checked_at": "2026-12-18",
+  "assets": [
+    {
+      "kind": "album",
+      "source": "https://inzomusic.bandcamp.com/album/earth-magic",
+      "rights": "pending",
+      "terms": "Page states all rights reserved; no independent app reuse permission established.",
+      "placements": [],
+      "fallback": "abstract"
+    },
+    {
+      "kind": "portrait",
+      "source": "https://www.inzomusic.com/about",
+      "rights": "pending",
+      "terms": "No explicit reuse grant established from biography.",
+      "placements": [],
+      "fallback": "abstract"
+    }
+  ],
+  "platform_candidate": {
+    "terms_url": "https://developer.spotify.com/business/documentation/policy",
+    "branding_url": "https://developer.spotify.com/documentation/design",
+    "status": "conditional_not_cleared",
+    "placement": "Linked track recommendation only if applicable platform terms and app eligibility are satisfied; not standalone gallery or hero.",
+    "requirements": "Spotify attribution and link to applicable content; preserve artwork without overlays, cropping or distortion; no standalone artwork service.",
+    "requests_sent": 0
+  },
+  "revision": 3,
+  "research_commit": "2ac93ac607652eea21fdf374ab2c32f5c2695f79",
+  "fallback": "abstract",
+  "verification_notes": [
+    "UKF documents his Local Void label; exact launch date and later discography need further audit.",
+    "Official YouTube channel ID: UCpCMrRnVkOUJxUGXxsVhwgg. No current popularity ranking claimed.",
+    "Apple Music artist ID 1316205596; MusicBrainz artist ID dc783897-8ee2-46a3-9df9-af2a37494877. Mirrorverse EP completion and exact label launch date not confirmed. No image reuse authorized."
+  ]
+}

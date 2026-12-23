@@ -1,0 +1,20 @@
+{
+  "artist_id": "seven-lions",
+  "checked_at": "2026-12-16",
+  "assets": [
+    {
+      "kind": "portrait",
+      "source": "https://www.insomniac.com/music/artists/seven-lions/",
+      "rights": "pending",
+      "credit": "Unconfirmed",
+      "usage": "No redistribution authorized"
+    },
+    {
+      "kind": "album",
+      "source": "https://opheliarecords.com/music-archive/",
+      "rights": "pending",
+      "credit": "Unconfirmed",
+      "usage": "No redistribution authorized"
+    }
+  ]
+}

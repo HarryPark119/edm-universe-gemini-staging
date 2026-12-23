@@ -1,0 +1,28 @@
+{
+  "artist_id": "ninajirachi",
+  "checked": "2026-12-18",
+  "assets": [
+    {
+      "kind": "album",
+      "source": "https://ninajirachi.bandcamp.com/album/i-love-my-computer?action=embed",
+      "credit": "Aria Zarzycki and John You",
+      "owner": "NLV Records copyright notice; individual artwork ownership not established",
+      "terms": "All rights reserved",
+      "rights": "pending",
+      "placements": [],
+      "fallback": "abstract"
+    },
+    {
+      "kind": "album",
+      "source": "https://nlvrecords.com/ninajirachi-re-codes-debut-album/",
+      "credit": "Aria Z",
+      "rights": "pending",
+      "placements": [],
+      "fallback": "abstract"
+    }
+  ],
+  "requests_sent": 0,
+  "fallback": "abstract",
+  "revision": 2,
+  "research_commit": "2fb999a18cf92651e9759f240500751bfe125ddc"
+}

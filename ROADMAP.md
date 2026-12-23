@@ -1,0 +1,18 @@
+# Development roadmap
+
+- [x] Resume the discovery branch, restore build scripts, define archive v1 and separate sample content.
+- [x] Test discovery, filtering, profiles, reading, track recommendations, source links, related navigation and local favorites.
+- [x] Compare the first durable archive export with v1. Add a tested adapter if fields differ. Review citations and rights, then import and commit validated changes.
+- [x] Confirm the existing hourly task runs against the saved Cloud environment. Fetch the latest development branch before each run, preserve edits, run npm run check and push only fast-forward updates to codex/discovery-pwa.
+- [x] Test ten imported artists on mobile and desktop, compare outgoing links and prepare a private downloadable feedback build. See preview/README.md.
+- [ ] Recheck authenticated hosted access and external listening availability when network policy permits.
+- [ ] Before 100 artists, benchmark search and artwork rendering, audit keyboard navigation and contrast, add offline behavior with cache invalidation, and test independent shows and festival adapters with samples. Keep live data unavailable until a provider is approved.
+- [ ] At 100 verified artists, audit regression results, accessibility, privacy, security, editorial rights and provider terms. Prepare a release candidate for approval. No main merge, public deployment, purchases or store submission without approval.
+
+## Directory benchmark
+
+Run `npm run benchmark` with Chromium. A loopback server serves the private demo. Playwright substitutes 100 fictional cards in memory at 320 and 1280 pixels. The verified catalog and the packaged preview are untouched.
+
+After one warm-up, each of 20 cycles narrows to the final artist and restores all cards. Median and p95 times include the synchronous input handler and layout in milliseconds. They exclude deferred paint, network and device input latency. Initial painted canvas counts and the largest number of grid mutations per restore are reported separately. Compare repeated runs on the same idle machine. Fewer DOM mutations alone do not establish lower latency.
+
+The scroll phase jumps to every tenth card that still needs artwork after the search cycles. It reports how many cards were sampled and the longest delay from requesting a scroll to observing the completed drawing on an animation frame. This includes browser scheduling. It does not measure physical display latency. A pixel check after timing rejects blank canvases.

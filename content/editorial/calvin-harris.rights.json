@@ -1,0 +1,27 @@
+{
+  "artist_id": "calvin-harris",
+  "checked_at": "2026-12-18",
+  "assets": [
+    {
+      "kind": "performance",
+      "source": "https://www.sonymusic.co.uk/calvin-harris-celebrates-record-breaking-summer/",
+      "credit": "Conor McDonnell",
+      "rights": "pending",
+      "permitted_placements": [],
+      "terms_url": null,
+      "notes": "Label article identifies photographer but does not establish app reuse permission."
+    },
+    {
+      "kind": "album",
+      "source": "https://music.apple.com/us/artist/calvin-harris/201955086",
+      "rights": "pending",
+      "permitted_placements": [],
+      "terms_url": null,
+      "notes": "Catalog artwork is visible; no independent redistribution permission verified."
+    }
+  ],
+  "requests_sent": [],
+  "fallback": "abstract",
+  "revision": 4,
+  "research_commit": "5da3b56609f041e99b38479c03e091df1e1806d8"
+}

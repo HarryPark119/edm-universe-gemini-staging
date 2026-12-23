@@ -1,0 +1,123 @@
+# Changelog
+
+## Unreleased
+- Discover and Favorites now wait for an input method to commit a search before filtering or updating history. Confirming a candidate keeps focus in the search field.
+- Discover and Favorites keep visual counts immediate and announce the settled count, first filtered artist and available recovery action through a single accessible status region.
+- Fast scrolling now skips queued artwork that has moved beyond the prefetch area. Cards remain eligible to draw when they return.
+- Discovery draws up to two nearby card illustrations per frame, starting near the center of the screen. Filtering and navigation cancel pending artwork.
+- Search and profiles remain usable when the browser cannot provide a canvas context. Restored artwork redraws on nearby cards without moving keyboard focus.
+- Clearing a search now inserts consecutive results together while retaining existing cards and their artwork. Added npm run benchmark for a local 100-card demo at phone and desktop widths.
+- Added Martin Garrix revision 3 with seven chapters, ten milestones, six listening notes and the archive link for High on Life. Taxonomy v10 groups Big room house under House. Portrait and album rights remain pending.
+- Readers can resume a Deep Dive after chapters change order. The app follows a unique matching heading. If the title disappears or repeats, the profile opens at the top with a one-time explanation.
+- When an archive revision removes a related artist link, returning readers land on the remaining related artists or on recommended tracks if the whole section is gone. A one-time explanation accompanies keyboard focus.
+- Offline reading controls now describe their current status to screen readers and keep keyboard focus during saves, repairs and removals. Spaced buttons wrap on narrow screens and ignore repeat input while busy.
+- Added Tiësto revision 3 with seven chapters, eleven milestones and seven listening notes. Search accepts Tiesto and the archive aliases while preserving the display name. The portrait remains pending.
+- Browsers supporting Web Locks queue offline saves, removals and repairs across tabs at the same address. A queued repair now respects a prior removal and tells the reader why the copy is gone.
+- Added Armin van Buuren revision 3 with seven chapters, ten milestones and seven listening notes. Portrait rights remain pending. Each private ZIP now derives profile, recommendation and listening link counts from its own reader catalog.
+- Open tabs now recheck saved stories when a tab detects missing offline files or connectivity changes. Repairing from another tab moves keyboard focus from the disappearing repair control to the remaining offline button.
+- Added Above & Beyond revision 3 with seven chapters, thirteen milestones and six track notes. Both visual candidates remain pending. Taxonomy v9 places Progressive house and Progressive trance under their respective parents.
+- The offline reader checks for missing files when opened or refocused. Repair offline copy restores the verified files without deleting remaining stories if a download fails. The upgrade test now waits for the old cache to retire before simulating eviction.
+- Saving or removing the offline copy updates other open tabs at the same address. A catalog upgrade keeps the current story and search in place until reload.
+- Added optional offline reading for verified local builds. The footer saves or removes stories on this device. Installation checks file integrity and activation retires outdated copies. Demo data and artist images stay outside the cache.
+- Added Ninajirachi revision 2, six chapters, seven listening notes and five milestones. The remix release retains month-level precision. Both album covers remain pending. Taxonomy v8 distinguishes Electro from Electronic and Electro house.
+- Staging sorts out-of-order milestones by year on a copy, then repeats full validation. Direct imports retain strict chronology checks.
+- Escape closes the current track list, comparison or related artist panel and returns focus to its summary. Closing a restored comparison or related artist panel now keeps it closed on reload and returns readers to the relevant heading.
+- Added INZO revision 3 with seven chapters, nine milestones and seven listening notes. Taxonomy v7 adds Experimental bass under Bass music and an independent Downtempo filter. The portrait and album cover remain uncleared. No listening URLs were supplied.
+- On reconnect, profile galleries and track artwork retry failed images. Each decoded image returns with its credit in the original position, preserving gallery order and keyboard focus. The private build continues to use abstract artwork.
+- Added ISOxo revision 3 with seven chapters, eight timeline entries and seven listening notes. HARDCORE DIVA retains month-level dating. The portrait remains pending and the export supplies no direct track links.
+- Open Track list for copying on a profile to select the artist and titles in recommendation order. Copy with the device’s usual controls. The app never reads or writes the clipboard.
+- After a connection returns, cards and profile headers retry approved images that failed to load. The fallback stays in place until the browser decodes the image, then the image and credit appear together. Test fixtures exercise this path while the private catalog uses abstract art.
+- The archive loading message now has a status role and sits below any approved splash image. The preview check pauses the catalog request in Chromium to verify the loading screen, then checks that it clears when the directory appears. The private build still has no supplied splash file.
+- When a search has no matches anywhere in the current directory, Clear search and keep genres shows how many artists will return. It preserves combined filters across reloads and focuses the first result. Favorites counts only saved artists.
+- Added Blanke revision 3 with six chapters, five listening notes, six milestones and links to One More Day on Beatport and Awake on Apple Music. Typing AEON MODE finds ÆON:MODE. The portrait remains pending.
+- Genre vocabulary v6 adds Midtempo bass under Bass music. Preview verification now also checks dated drafts with editorial notes against the exact draft and export commits in the archive completion report.
+- Private preview verification checks the preferred reviewed header image, accessible home link, favicon and manifest icons at mobile and desktop widths. Chromium decodes each install icon and compares PNG dimensions with the manifest. A fixture exercises the failure case without adding test artwork to the app.
+- Genre vocabulary v5 recognizes additional EDM spellings as All genres and maps common Drum ’n’ Bass spellings to Drum & Bass in search and saved filters. A search containing only separators no longer matches the entire directory.
+- On reconnect, the header can upgrade a fallback mark to a preferred version. It keeps the existing mark and text until the new image decodes. A mobile fixture test checks keyboard focus, the accessible home link and the order of requests. Approved originals remain pending.
+- When a large decorative image fails, the app keeps the smaller fallback and restores responsive image selection on reconnect. The browser can then load the larger file without resetting the search. Tested with fixtures while the approved originals remain unavailable.
+- Combined genre filters now keep decorative artwork consistent across cards and profiles. Riddim and Metalstep can share the same directory image. These rules were tested with fixtures while original artwork remains pending.
+- Added Skrillex revision 3 with six chapters, five listening notes, a verified Thistle link and connections to Porter Robinson and NGHTMRE. Portrait and album artwork remain pending.
+- Clear genres removes all combined genre selections while keeping the search and directory. Removing the last chip in a row keeps keyboard focus on a neighboring genre instead of the bulk action.
+- Decorative canvases stay out of the accessibility tree. Preview verification now checks each card and hero for painted pixels or a decoded image, checks credits and alt text, and records the image files actually displayed.
+- On reconnection, the app retries missing decorative artwork and the header mark in place. Open chapters, filters and credited images stay intact.
+- Added Calvin Harris revision 4 with six chapters, five listening notes and 15 milestones. Genre vocabulary v4 recognizes Disco independently of House. Performance and album artwork remain pending.
+- An exact genre search in Discover or Favorites can become a filter. Search for DnB, choose Filter by Drum & Bass, then type an artist or track within that genre.
+- Discover and Favorites now show each combined genre below the closed selector. Remove individual filters without reopening the list or losing the search. Keyboard focus moves to the next filter or the single genre selector.
+- Artists with overlapping genres now use the selected genre’s decorative artwork on cards and profiles when available. Credited photos still take priority. The private build retains its abstract fallback pending receipt of the original files.
+- When a large decorative image fails to load or decode, the app tries its smaller file once before falling back to canvas. This keeps locally available art usable on high-density screens.
+- Responsive genre artwork now follows the actual grid and hero widths. Small tablets and narrow three-column cards on high-density screens can use the lighter 640-pixel file. The supplied artwork is still pending.
+- Added Porter Robinson revision 3 with six chapters and five listening notes. Electro house now appears under House. Indie electronic is an independent crossover. Portrait and album rights remain pending.
+- The header keeps a text home link when forced colors hide a wordmark. Navigation can wrap at narrow widths, and the home link has a minimum height of 44 pixels.
+- Added GRiZ revision 4 with six chapters and five listening notes. Genre vocabulary v2 recognizes Future funk and Electro-soul, including previously saved provisional filters. Portrait and album art remain pending.
+- Search now recognizes full genre names and aliases such as DnB. EDM and Electronic include all artists within the current filters. Artist and track matches remain available.
+- Combine genres shows how many artists match each genre in the current search or Favorites list. Overlapping selections still count each artist once in the results.
+- Added NGHTMRE revision 4 with five chapters, five listening notes and three archive-supplied music links. Portrait and logo reuse remain pending.
+- Added npm run package-preview to rebuild the verified reader in a clean folder, exclude leftover artwork and private files, and verify the ZIP before replacing the previous download.
+- Added Subtronics revision 3 with a five-chapter feature and five listening notes. Riddim, Dubstep and Bass music all lead to the same profile. Image rights remain unresolved and the export supplies no track URLs.
+- Shade decorative hero artwork behind text across responsive layouts. A Chromium regression test checks paragraph contrast against a white backdrop at six widths.
+- Discover and Favorites can show reviewed artwork for a single genre filter. Mixed selections and broad Dubstep use the general hero. Original files are still pending.
+- Skip painting canvases hidden by credited images or genre card artwork. If an image fails, restore the visible fallback and keep distant cards lazy.
+- If credited artwork fails, artist cards and profiles try available genre art before returning to the abstract canvas. Required notices remain accessible.
+- Added a private artwork preparation command. Builds decode reviewed images and check icon dimensions, responsive widths and transparent mark coverage before copying them.
+- Added Zeds Dead revision 2, five listening notes and four external links. Drum & Bass now appears in the verified catalog. The header tries the next approved mark on decode failure and keeps its text fallback if none load.
+- Added opt-in handling for reviewed private brand assets and offline image failures. The original artwork is pending. The existing alpha still uses abstract graphics.
+- Combine genres leaves room for the results button when text is enlarged. On short screens the button scrolls with the list to keep focused genres visible.
+- Genre buttons keep their position when selected or cleared, so keyboard users can see the focused choice on short screens.
+- Combine genres now shows group names and keeps a result count in reach while scrolling. Select the count to jump to results or press Escape to close the list. Saved provisional tags follow newly recognized aliases.
+- Discover and Favorites now use [genre taxonomy v1](GENRES.md). All genres replaces generic EDM and Electronic filters. Choose a family to include its subgenres or combine several genres to see each matching artist once. Updated the downloadable alpha with 13 profiles.
+- If another tab adds a matching favorite while an empty search action has focus, Enter now opens the first matching profile without removing it or clearing the filters.
+- When a genre hides every search result, show how many matches are available across all genres. Readers can remove just the genre filter while keeping their query and Favorites scope.
+- When an archive update removes a comparison or a selected track, the reader now returns to the original listening note or current recommendations with a one-time explanation.
+- Reloading an artist profile now restores the last chapter, section or listening note selected in that history entry. A changed chapter heading returns the reader to the profile title.
+- Listening note comparisons now link to the full companion profile. Browser Back restores focus and reopens the comparison. Notes with required notices link directly to their original profile.
+- Compare listening notes in place for Ocean, Another Me and Feel Something. Each pairing uses reviewed track IDs. Notes with mandatory notices stay on their original profile.
+- Added Sullivan King revision 1 and four listening notes. Tested mobile navigation from a combined alias and featured artist search to Lean Onto Me and the related Excision profile.
+- Added Wooli revision 2 with a feature on his Rochester DJ roots and five listening notes. Mobile tests cover Another Me, the Adam Puleo alias and navigation to Seven Lions.
+- Added Ray Volpe revision 2, five listening notes and a feature on the timing of Laserbeam and SONG REQUEST. Volpetron searches now have regression coverage for changing track matches and returning from a profile.
+- Underlined the active navigation link and Larger text selection. Forced colors mode hides decorative canvases and distinguishes selected controls with double borders.
+- Discovery keeps matching cards and their painted artwork in place as filters change. The 100-card Chromium test checks canvas reuse and catalog order after clearing search.
+- Added Excision revision 2, including five listening notes and a feature on rhythm and festival performance. Packaged the tested ten-artist private build in preview/ with launch instructions.
+- Imported SABAI revision 2 with five listening notes and a feature tracing the partnership with Hoang. The portrait remains pending. Abstract art stays in use.
+- Preview checks now test keyboard focus inside clipped cards and distinguish dated profile reviews from individual verification records. A profile review must match the eligible archive draft, source list and internal review copy.
+- Larger text now includes profile navigation. Press Escape inside the open chapter list to collapse it and return focus to On this page.
+- Track search results now offer direct jumps to each matching listening note above the Deep Dive. Browser Back still returns to the filtered directory.
+- Added npm run verify-preview to compare the running private app with the verified build and research snapshot, then exercise every profile on mobile and desktop.
+- Added SLANDER revision 3 with six chapters, five listening notes and the verified Love Again link. Track links now identify Bandcamp or Apple Music before opening a new tab.
+- Search pasted artist and track pairs separated by dashes, slashes, colons or vertical bars without requiring spaces. Reuse normalized names and titles while typing.
+- Combine a full artist name or alias with a track title in either order to narrow shared titles like Ocean.
+- Added William Black revision 2 with six chapters and five listening notes. Failed Favorites saves retry on the next edit and preserve unrelated changes from other tabs.
+- Favorites update across tabs in the same browser. Search filters stay local to each tab, and demo and verified favorites remain separate.
+- Preview up to three additional artist names before expanding the related artists list.
+- Added Said The Sky revision 2 with six chapters and five listening notes. Long genre labels now leave room for the search field on tablets.
+- Added Trivecta revision 2 with six chapters and five listening notes. Reader editions can edit timeline wording while preserving archive dates. Mobile profile labels now sit below the Favorite button.
+- Press Enter in search to focus the first result. Return to search or clear active filters from the end of Discover and Favorites.
+- Show the first three related artists immediately. Expand the rest by keyboard or touch and return to the selected card with browser Back.
+- Added Dabin revision 2 with six chapters and five listening notes. Related profiles now link both ways while keeping each artist’s selected recommendations first.
+- Added Jason Ross revision 4 with seven chapters and five listening notes. Search for Ocean to find both Jason Ross and Seven Lions.
+- Find artists by recommended track title in Discover and Favorites. Matching tracks appear together on each artist card.
+- Imported ILLENIUM revision 4 with a six-chapter feature, five listening notes and the verified Fractures link. Artist and alias searches now tolerate Latin accents, punctuation and spacing differences.
+- Reject impossible calendar dates and isolate slow or failed event feeds with independent eight-second deadlines.
+- Separate upcoming shows and festival lineups, with independent unavailable states. No live provider is connected.
+- Imported Seven Lions revision 6, the first verified artist. Added a seven-chapter reader edition and five listening notes. Kept editorial evidence internal and excluded uncleared artwork.
+- Keep open profiles usable during connection loss and automatically retry failed archive loads on reconnect.
+- Defer abstract artwork for distant artist cards until readers approach them. Keep profile headers immediate and release pending observations when results change.
+- Added a recovery screen for missing artist links and keyboard-accessible retry after archive load failures. Retry preserves the requested profile.
+- Preserve search, genre, directory and related-card focus across profile reloads and browser history. Filter text stays out of shared links.
+- Added a persistent larger text option for artist profiles, paragraph breaks for long chapters and a single reading column on narrow tablets with larger text enabled.
+- Added a keyboard-accessible contents menu on artist pages with chapter, track, timeline, related artist and credit shortcuts.
+
+- Added read-only GitHub research staging with per-artist schema, identity and revision checks before import.
+
+- Restored focus after returning from profiles and removing favorites. Improved keyboard focus rings for search and artist cards. Added Chromium keyboard regression coverage.
+
+- Added optional artwork v1 with placement permissions, integrity checks, visible credits, lazy loading and abstract fallbacks for private previews.
+
+- Separated internal editorial evidence from reader data and added explicit public rights notices.
+- Rewrote all six fictional demo stories and track notes. Added reader and licensing checks.
+
+## 0.1.0 development
+
+- Added the versioned JSON contract, batch import, revision checks and verified-only static build to checkpoint 9332d4a.
+- Added the responsive discovery client, original artwork, search, genre filters, profiles, chapters, timeline, recommendations, references, related navigation and local favorites.
+- Added separate demo output and automated Chromium, validation and import checks.
+- Enabled fixed-port private preview serving with directory listing disabled and index routing enabled.

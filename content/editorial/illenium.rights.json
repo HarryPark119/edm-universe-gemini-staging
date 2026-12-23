@@ -1,0 +1,13 @@
+{
+  "artist_id": "illenium",
+  "revision": 4,
+  "research_commit": "9cd1e267461d2901dcf5f8b63bc5404b055bfd5f",
+  "verification_notes": [
+    "Sixth album supported by catalog chronology; official biography inconsistent.",
+    "Sphere opening verified; total completed residency dates not asserted.",
+    "Fractures featured artist verified; exhaustive songwriting credits not asserted.",
+    "Historical market relevance, not current numerical ranking."
+  ],
+  "rights_review": "Schema structural validation against current schema and exact readback; application import not tested here. Existing research evidence retained in structured draft. Visual rights not cleared; no assets exported. Batch target not met. Space mirror not updated.",
+  "assets": []
+}

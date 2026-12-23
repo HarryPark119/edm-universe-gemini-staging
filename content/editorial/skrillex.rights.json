@@ -1,0 +1,86 @@
+{
+  "artist_id": "skrillex",
+  "checked_at": "2026-12-18",
+  "assets": [
+    {
+      "kind": "portrait",
+      "source": "https://www.grammy.com/artists/skrillex/6363/",
+      "rights": "pending",
+      "credit": "Unverified",
+      "placements": [],
+      "note": "Public portrait; no reuse permission established."
+    },
+    {
+      "kind": "album",
+      "source": "https://music.apple.com/us/album/soma/6776024723",
+      "rights": "pending",
+      "credit": "OWSLA/Atlantic release; artwork creator unverified",
+      "placements": [],
+      "note": "Catalog display does not authorize independent app reuse."
+    }
+  ],
+  "requests_sent": 0,
+  "revision": 3,
+  "research_commit": "a93b310dd3ec969344ab8deb99d3e271db0629ff",
+  "fallback": "abstract",
+  "profile_review": {
+    "artist_id": "skrillex",
+    "revision": 3,
+    "status": "APP_READY",
+    "checked_at": "2026-12-20",
+    "export_commit": "7f705c603a4d82a67da5bffaf4b81241a9c8b3d4"
+  },
+  "verification_notes": [
+    "Nine wins and 21 nominations per current Recording Academy record. SOMA is a nomination, not a win. Earlier assertion that the 2025 album permanently ended the Atlantic relationship is not supported by the 2026 SOMA label listing. Recording IDs and full credits pending. Full recording credits and ISRCs are optional and not asserted; Rumble and Thistle credits cross-checked December 20."
+  ],
+  "draft_sources": [
+    {
+      "url": "https://www.grammy.com/artists/skrillex/6363/",
+      "title": "Recording Academy artist record"
+    },
+    {
+      "url": "https://www.grammy.com/news/video-and-the-grammy-went-to-skrillex/",
+      "title": "Recording Academy early career retrospective",
+      "published": "2014-12-03"
+    },
+    {
+      "url": "https://www.grammy.com/news/2027-grammys-nominations-best-dance-electronic-album-nominees/",
+      "title": "2027 album nominees",
+      "published": "2026-11-21"
+    },
+    {
+      "url": "https://music.apple.com/us/album/soma/6776024723",
+      "title": "SOMA catalog"
+    },
+    {
+      "url": "https://www.allmusic.com/artist/skrillex-mn0002365087",
+      "title": "AllMusic biography"
+    },
+    {
+      "title": "Recording Academy 2026 album category",
+      "url": "https://www.grammy.com/awards/categories/best-dance-electronic-album/2026/"
+    },
+    {
+      "title": "Resident Advisor: Skrillex unveils surprise album SOMA",
+      "url": "https://ra.co/news/85345",
+      "published": "2026-06-05"
+    },
+    {
+      "title": "OWSLA/Atlantic recording credits: Thistle",
+      "url": "https://www.youtube.com/watch?v=hCilv5HoAQk",
+      "published": "2026-06-04"
+    },
+    {
+      "title": "Recording Academy: SOMA nomination",
+      "url": "https://www.grammy.com/albums/soma/"
+    },
+    {
+      "title": "Recording Academy: Rumble award",
+      "url": "https://www.grammy.com/songs/rumble/"
+    },
+    {
+      "title": "Qobuz label-supplied recording metadata",
+      "url": "https://www.qobuz.com/us-en/playlists/skrillex/66810984"
+    }
+  ]
+}

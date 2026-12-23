@@ -1,0 +1,24 @@
+{
+  "artist_id": "nghtmre",
+  "checked": "2026-12-18",
+  "assets": [
+    {
+      "kind": "portrait",
+      "source": "https://primarytalent.com/nghtmre/jun2025/",
+      "credit": "Photographer not established",
+      "rights": "pending",
+      "terms": "Agency press package; app reuse not established."
+    },
+    {
+      "kind": "logo",
+      "source": "https://primarytalent.com/nghtmre/jun2025/",
+      "credit": "Owner not established",
+      "rights": "pending",
+      "terms": "Logo package listed; no app license verified."
+    }
+  ],
+  "downloaded": false,
+  "revision": 4,
+  "research_commit": "8b5345cf8baafee31fe38d2fbf3c3373a52dca6c",
+  "fallback": "abstract"
+}

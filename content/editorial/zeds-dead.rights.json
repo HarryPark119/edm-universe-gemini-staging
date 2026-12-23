@@ -1,0 +1,17 @@
+{
+  "artist_id": "zeds-dead",
+  "checked_at": "2026-12-18",
+  "assets": [
+    {
+      "kind": "portrait",
+      "source": "https://www.insomniac.com/music/artists/Zeds-Dead/",
+      "rights": "pending",
+      "credit": "Unconfirmed",
+      "license": "No reuse permission established",
+      "fallback": "abstract"
+    }
+  ],
+  "revision": 2,
+  "research_commit": "90cbd21e5140e117ccd97653b68be7b465466905",
+  "fallback": "abstract"
+}

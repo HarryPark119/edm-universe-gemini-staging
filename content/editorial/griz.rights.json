@@ -1,0 +1,42 @@
+{
+  "artist_id": "griz",
+  "checked_at": "2026-12-18",
+  "assets": [
+    {
+      "kind": "portrait",
+      "source": "https://redlightmanagement.com/artists/griz/",
+      "rights": "pending",
+      "credit": "Photographer not established",
+      "placements": [],
+      "fallback": "abstract"
+    },
+    {
+      "kind": "album",
+      "source": "https://music.apple.com/us/album/ride-waves/1803820474",
+      "rights": "pending",
+      "credit": "Artwork owner not established",
+      "placements": [],
+      "fallback": "abstract"
+    }
+  ],
+  "requests_sent": [],
+  "note": "No explicit reuse grant verified; no downloads or independent display authorized.",
+  "revision": 4,
+  "research_commit": "ee748fb3b4931bc46c045dd7a07a101947cd190d",
+  "fallback": "abstract",
+  "future_funk": {
+    "artist_id": "griz",
+    "checked_at": "2026-12-19",
+    "assets": [
+      {
+        "kind": "album",
+        "source": "https://mynameisgriz.bandcamp.com/album/future-funk-volume-1",
+        "rights": "pending",
+        "published_terms": "All rights reserved",
+        "owner": "Artwork owner not independently established; recording copyright GRiZ LLC",
+        "placements": [],
+        "permission_requests_sent": false
+      }
+    ]
+  }
+}

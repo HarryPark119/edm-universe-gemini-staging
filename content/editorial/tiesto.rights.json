@@ -1,0 +1,17 @@
+{
+  "artist_id": "tiesto",
+  "checked_at": "2026-12-20",
+  "assets": [
+    {
+      "kind": "portrait",
+      "source": "https://www.grammy.com/news/tiesto-drive-new-album-interview-las-vegas-inspirations-career-success-tour-the-motto-ava-max-dont-be-shy-karol-g-collaborators/",
+      "credit": "Courtesy of Atlantic Records per article",
+      "rights": "pending",
+      "terms": "No app reuse grant established; no download or redistribution.",
+      "placements": []
+    }
+  ],
+  "fallback": "abstract",
+  "revision": 3,
+  "research_commit": "f634ea226417ddd54fd7946c792dc4870ea11be7"
+}

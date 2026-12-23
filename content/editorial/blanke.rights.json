@@ -1,0 +1,27 @@
+{
+  "artist_id": "blanke",
+  "checked": "2026-12-18",
+  "assets": [
+    {
+      "kind": "portrait",
+      "source": "https://www.monstercat.com/artist/Blanke",
+      "rights": "pending",
+      "credit": "Photographer and owner not established",
+      "license": "No reuse permission established",
+      "fallback": "abstract"
+    }
+  ],
+  "revision": 3,
+  "research_commit": "add9ed65f184d135e4e73378d5c1df02b7fc2972",
+  "fallback": "abstract",
+  "profile_review": {
+    "artist_id": "blanke",
+    "revision": 3,
+    "status": "APP_READY",
+    "checked_at": "2026-12-20",
+    "export_commit": "a1df462f0d9aa8a0bc57f921ecb30ed699a585b5"
+  },
+  "verification_notes": [
+    "Final recommended recording credits reviewed; optional ISRCs and visual permissions unresolved. No images reused."
+  ]
+}

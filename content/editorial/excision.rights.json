@@ -1,0 +1,22 @@
+{
+  "artist_id": "excision",
+  "checked_at": "2026-12-17",
+  "assets": [
+    {
+      "kind": "portrait",
+      "source": "https://excision.ca/about/",
+      "credit": "Photographer not established",
+      "rights": "pending",
+      "usage": "No reuse permission established; reference only"
+    }
+  ],
+  "downloaded": false,
+  "revision": 2,
+  "research_commit": "96e6ce6af4f171c736d6e3d05bf01ccd7fdb08bf",
+  "verification_notes": [
+    "Early-life and production interviews, individual recording credits, full manuscript and asset rights review pending.",
+    "Revision 2: editorial and catalog checks completed; ISRCs and visual permissions pending."
+  ],
+  "market_evidence": "Historical Lost Lands and Bass Canyon launches in the United States; no numerical rank asserted.",
+  "fallback": "abstract"
+}

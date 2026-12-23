@@ -1,0 +1,317 @@
+{
+  "schema_version": 1,
+  "artists": [
+    {
+      "artist_id": "sample-0",
+      "revision": 1,
+      "status": "SAMPLE",
+      "language": "en-US",
+      "name": "Velvet Orbit",
+      "aliases": [
+        "Signal 0"
+      ],
+      "genres": [
+        "Melodic bass"
+      ],
+      "origin": "Seattle",
+      "summary": "A late train gave Velvet Orbit the one note a kitchen piano couldn’t hold.",
+      "deep_dive": [
+        {
+          "heading": "The last train home",
+          "body": "On the ride across Seattle, Velvet Orbit heard a high, steady whistle buried in the squeal of the brakes. Back at the kitchen table, the recording sounded like a pocketful of change. It took half a night and a drastic change of speed to find that whistle again."
+        },
+        {
+          "heading": "A bar of daylight",
+          "body": "At the first live set, the bass fell away a bar early. For a moment the room heard the train at its original speed, right down to the doors sliding shut. Then the long note came back under the piano. Everyone who had made that trip home knew the tune."
+        }
+      ],
+      "timeline": [
+        {
+          "year": 2017,
+          "event": "First independent single"
+        },
+        {
+          "year": 2023,
+          "event": "Debut live set"
+        }
+      ],
+      "tracks": [
+        {
+          "track_id": "cut-0",
+          "title": "Night Bloom",
+          "reason": "Follow the whistle through the break and into the bass line."
+        }
+      ],
+      "related": [
+        "sample-1",
+        "sample-2"
+      ],
+      "sources": [
+        {
+          "title": "Fictional interview • placeholder",
+          "url": "https://example.com/"
+        }
+      ]
+    },
+    {
+      "artist_id": "sample-1",
+      "revision": 1,
+      "status": "SAMPLE",
+      "language": "en-US",
+      "name": "Kairo Static",
+      "aliases": [
+        "Signal 1"
+      ],
+      "genres": [
+        "Techno"
+      ],
+      "origin": "Berlin",
+      "summary": "One loose cable gave Kairo Static a second drummer.",
+      "deep_dive": [
+        {
+          "heading": "A fault in the booth",
+          "body": "Halfway through a Berlin rehearsal, a faint tick started to chase the kick drum. Kairo Static muted the channels one by one. The tick survived until a friend nudged the cable from an old delay unit. By then the recorder had caught eight good bars."
+        },
+        {
+          "heading": "Keeping the mistake",
+          "body": "On Relay, the tick moves closer to the kick with each pass. Just as the two sounds meet, Kairo pulls the kick out. The little crackle has to carry the whole room for four beats. It does."
+        }
+      ],
+      "timeline": [
+        {
+          "year": 2018,
+          "event": "First independent single"
+        },
+        {
+          "year": 2024,
+          "event": "Debut live set"
+        }
+      ],
+      "tracks": [
+        {
+          "track_id": "cut-1",
+          "title": "Relay",
+          "reason": "Count four clicks where the kick drops out. The last one lands exactly on the beat."
+        }
+      ],
+      "related": [
+        "sample-2",
+        "sample-3"
+      ],
+      "sources": [
+        {
+          "title": "Fictional interview • placeholder",
+          "url": "https://example.com/"
+        }
+      ]
+    },
+    {
+      "artist_id": "sample-2",
+      "revision": 1,
+      "status": "SAMPLE",
+      "language": "en-US",
+      "name": "Echo Meridian",
+      "aliases": [
+        "Signal 2"
+      ],
+      "genres": [
+        "House"
+      ],
+      "origin": "London",
+      "summary": "Echo Meridian built a house record around the space a singer left to breathe.",
+      "deep_dive": [
+        {
+          "heading": "One more take",
+          "body": "The chorus of Glass Sea started in a London flat with a singer trying to get through a line in one breath. On the third take she stopped halfway, laughed and picked up the last two words on the next beat. Echo Meridian kept the interruption."
+        },
+        {
+          "heading": "Room for an answer",
+          "body": "The piano enters right where the singer breaks off. At first it offers a single chord. By the last chorus it has a whole little tune of its own, and the singer waits an extra beat to let it finish."
+        }
+      ],
+      "timeline": [
+        {
+          "year": 2019,
+          "event": "First independent single"
+        },
+        {
+          "year": 2025,
+          "event": "Debut live set"
+        }
+      ],
+      "tracks": [
+        {
+          "track_id": "cut-2",
+          "title": "Glass Sea",
+          "reason": "Compare the piano replies in the first and last choruses."
+        }
+      ],
+      "related": [
+        "sample-3",
+        "sample-4"
+      ],
+      "sources": [
+        {
+          "title": "Fictional interview • placeholder",
+          "url": "https://example.com/"
+        }
+      ]
+    },
+    {
+      "artist_id": "sample-3",
+      "revision": 1,
+      "status": "SAMPLE",
+      "language": "en-US",
+      "name": "Luma Drift",
+      "aliases": [
+        "Signal 3"
+      ],
+      "genres": [
+        "Trance"
+      ],
+      "origin": "Seoul",
+      "summary": "On Blue Hour, Luma Drift lets a melody arrive one note at a time.",
+      "deep_dive": [
+        {
+          "heading": "Before the first bus",
+          "body": "From a studio above a Seoul bus stop, Luma Drift could tell how late a session had run by the sound of the first engine downstairs. One morning it came just as a loop of three rising notes reached its hundredth pass. Luma saved the loop and walked home humming a fourth."
+        },
+        {
+          "heading": "The long wait",
+          "body": "That fourth note took a little longer to arrive on the record. Luma tucked it into the low strings before giving it to the lead synth. By the time the bright, full tune cuts through, you can already sing along."
+        }
+      ],
+      "timeline": [
+        {
+          "year": 2020,
+          "event": "First independent single"
+        },
+        {
+          "year": 2023,
+          "event": "Debut live set"
+        }
+      ],
+      "tracks": [
+        {
+          "track_id": "cut-3",
+          "title": "Blue Hour",
+          "reason": "Listen beneath the arpeggio for the strings to finish the phrase first."
+        }
+      ],
+      "related": [
+        "sample-4",
+        "sample-5"
+      ],
+      "sources": [
+        {
+          "title": "Fictional interview • placeholder",
+          "url": "https://example.com/"
+        }
+      ]
+    },
+    {
+      "artist_id": "sample-4",
+      "revision": 1,
+      "status": "SAMPLE",
+      "language": "en-US",
+      "name": "Phase Garden",
+      "aliases": [
+        "Signal 4"
+      ],
+      "genres": [
+        "House"
+      ],
+      "origin": "Paris",
+      "summary": "Phase Garden found the swing of Cassette on a tape deck that ran slow.",
+      "deep_dive": [
+        {
+          "heading": "A tired motor",
+          "body": "A secondhand deck from a Paris flea market had a habit of slowing down near the end of a side. Phase Garden fed it a crisp guitar part and got back a woozy little figure that leaned away from the drums."
+        },
+        {
+          "heading": "Two clocks",
+          "body": "For the club mix, Phase Garden laid the original guitar on the left and the tape on the right. The parts start together, drift apart and snap back into step at the turn of the loop. On headphones you can hear the room widen."
+        }
+      ],
+      "timeline": [
+        {
+          "year": 2021,
+          "event": "First independent single"
+        },
+        {
+          "year": 2024,
+          "event": "Debut live set"
+        }
+      ],
+      "tracks": [
+        {
+          "track_id": "cut-4",
+          "title": "Cassette",
+          "reason": "Follow the two guitars as they separate across the stereo field."
+        }
+      ],
+      "related": [
+        "sample-5",
+        "sample-0"
+      ],
+      "sources": [
+        {
+          "title": "Fictional interview • placeholder",
+          "url": "https://example.com/"
+        }
+      ]
+    },
+    {
+      "artist_id": "sample-5",
+      "revision": 1,
+      "status": "SAMPLE",
+      "language": "en-US",
+      "name": "Nova Current",
+      "aliases": [
+        "Signal 5"
+      ],
+      "genres": [
+        "Techno"
+      ],
+      "origin": "Chicago",
+      "summary": "Nova Current’s toughest Chicago techno cut began as a duet for two hands and a light switch.",
+      "deep_dive": [
+        {
+          "heading": "After closing",
+          "body": "While packing up after a set, Nova Current tapped a rhythm on a metal case. A friend at the door answered with two sharp clicks of the light switch. They kept the exchange going until someone pulled out a phone to record it."
+        },
+        {
+          "heading": "Trading places",
+          "body": "Switch gives the heavy part to the case for the first minute. Then the clicks drop an octave and take over the downbeat. The hollow knock that once drove the track skips along above it, light enough to pass for a handclap."
+        }
+      ],
+      "timeline": [
+        {
+          "year": 2022,
+          "event": "First independent single"
+        },
+        {
+          "year": 2025,
+          "event": "Debut live set"
+        }
+      ],
+      "tracks": [
+        {
+          "track_id": "cut-5",
+          "title": "Switch",
+          "reason": "Catch the moment the clicks take the downbeat from the metal case."
+        }
+      ],
+      "related": [
+        "sample-0",
+        "sample-1"
+      ],
+      "sources": [
+        {
+          "title": "Fictional interview • placeholder",
+          "url": "https://example.com/"
+        }
+      ]
+    }
+  ]
+}
