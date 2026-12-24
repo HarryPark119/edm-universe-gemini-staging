@@ -929,6 +929,33 @@ async function shareArtistProfile(button, artist) {
     showToast("Unable to copy automatically. Copy the URL from your address bar.");
   }
 }
+const scrollTopBtn = $("#scroll-top");
+function updateScrollTop() {
+  if (!scrollTopBtn) return;
+  const show = window.scrollY > 400;
+  if (scrollTopBtn.hidden === show) {
+    scrollTopBtn.hidden = !show;
+  }
+}
+let scrollTimer = 0;
+window.addEventListener(
+  "scroll",
+  () => {
+    if (scrollTimer) return;
+    scrollTimer = requestAnimationFrame(() => {
+      scrollTimer = 0;
+      updateScrollTop();
+    });
+  },
+  { passive: true },
+);
+if (scrollTopBtn) {
+  scrollTopBtn.onclick = () => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+    scrollTopBtn.blur();
+  };
+}
 function route() {
   clearTimeout(resultTimer);
   clearTimeout(shareResetTimer);
@@ -1049,6 +1076,7 @@ function route() {
   }
   $("h1").focus({ preventScroll: true });
   scrollTo(0, 0);
+  updateScrollTop();
 }
 // A closed disclosure must not reopen on reload just because Back restored a link.
 main.addEventListener(

@@ -134,3 +134,5 @@
 - 2026-12-24T01:03:55.216Z [gemini-3.5-flash-lite] (src/app.js): Implement quick search result filtering count feedback and keyboard shortcut accessibility improvements for artist discovery
 
 - 2026-12-24T01:32:23.278Z [gemini-4-hydrogen] (src/index.html, src/app.js, src/style.css, +137 lines): Add an accessible Share / Copy Link button on artist profiles with Web Share and clipboard fallback plus a visual confirmation toast.
+
+- 2026-12-24T04:03:33.763Z [gemini-3.8-flash] (src/index.html, src/app.js, src/style.css, +64 lines): Add a floating back-to-top button with smooth scroll, touch-friendly 44px target, reduced motion support, and high contrast adaptation for mobile and desktop reading ergonomics
