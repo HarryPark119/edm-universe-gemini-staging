@@ -1616,3 +1616,31 @@ async function offlineControls() {
   repair.onclick = () => updateCopy("repair");
   button.onclick = () => updateCopy(saved ? "remove" : "save");
 }
+
+(() => {
+  const bannerId = "offline-network-banner";
+  let banner = document.getElementById(bannerId);
+  if (!banner) {
+    banner = document.createElement("div");
+    banner.id = bannerId;
+    banner.setAttribute("role", "status");
+    banner.setAttribute("aria-live", "polite");
+    banner.innerHTML = '<span class="network-banner-dot" aria-hidden="true"></span><span>You are currently offline. Browsing cached content and favorites.</span>';
+    document.body.appendChild(banner);
+  }
+  function updateNetworkStatus() {
+    if (!banner) return;
+    if (navigator.onLine) {
+      banner.classList.remove("visible");
+    } else {
+      banner.classList.add("visible");
+    }
+  }
+  window.addEventListener("online", updateNetworkStatus);
+  window.addEventListener("offline", updateNetworkStatus);
+  if (document.readyState === "complete" || document.readyState === "interactive") {
+    updateNetworkStatus();
+  } else {
+    window.addEventListener("DOMContentLoaded", updateNetworkStatus);
+  }
+})();
