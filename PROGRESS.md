@@ -867,3 +867,5 @@ Branch `codex/discovery-pwa` resumed from `9332d4ac08f9519a8bcc13e35afe84bd32d33
 - 2026-12-24T01:32:23.278Z [gemini-4-hydrogen] (src/index.html, src/app.js, src/style.css, +137 lines): Add an accessible Share / Copy Link button on artist profiles with Web Share and clipboard fallback plus a visual confirmation toast.
 
 - 2026-12-24T04:03:33.763Z [gemini-3.8-flash] (src/index.html, src/app.js, src/style.css, +64 lines): Add a floating back-to-top button with smooth scroll, touch-friendly 44px target, reduced motion support, and high contrast adaptation for mobile and desktop reading ergonomics
+
+- 2026-12-24T11:05:20.878Z [gemini-3.5-flash-lite] (src/app.js, +7 lines): Implement offline network status indicator with polite status banner and responsive connectivity handling across connection loss and reconnection

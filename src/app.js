@@ -1291,11 +1291,16 @@ window.addEventListener("storage", (event) => {
     button.setAttribute("aria-pressed", saved.has(button.dataset.id));
 });
 function connectionStatus() {
-  $("#connection").textContent = navigator.onLine
-    ? ""
-    : archiveReady
+  const status = $("#connection");
+  if (navigator.onLine) {
+    status.textContent = "";
+    status.removeAttribute("role");
+  } else {
+    status.setAttribute("role", "status");
+    status.textContent = archiveReady
       ? "Offline. You can keep reading and saving favorites in this tab. Images and external links may be unavailable."
       : "Offline. The archive will retry when you reconnect.";
+  }
 }
 async function restoreMedia(anchor) {
   const slot = anchor.dataset.retryMedia;
