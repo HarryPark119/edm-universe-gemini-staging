@@ -74,20 +74,20 @@ Build a commercial-grade, mobile-first EDM artist discovery PWA.
 Continue existing development rather than rebuilding the project.
 
 CONCRETE FEATURE BACKLOG (Pick ONE uncompleted, high-impact feature per run):
-1. Directory Sort Controls: Add a clean, accessible sort control ("Default", "A-Z", "Z-A", "Favorites First") placed in its own row or below the search/genre bar. CRITICAL: The initial/default mode MUST be "Default" and MUST leave the existing artist ordering 100% untouched until the user explicitly chooses another sort option!
-2. Artist Profile Share & Quick Actions: Add a "Share / Copy Link" button on artist profiles with visual toast/feedback confirmation.
-3. Offline / Network Status Indicator: Add a subtle, non-intrusive offline status banner/indicator for PWA users when navigator.onLine is false.
-4. Search UX & Empty State Upgrade: Add a quick clear-search ("X") button inside the search bar and a helpful empty-state card with quick genre suggestions when no artists match.
-5. Artist Profile Deep Dive & Timeline Polish: Enhance the visual hierarchy of the artist career timeline, representative tracks section, and external listening links (Spotify, Apple Music, YouTube, SoundCloud) for mobile readability.
-6. Favorites Experience: Add a clear Favorites count badge and quick toggle/filter feedback so users can easily manage their saved EDM artists.
-7. Mobile Scroll-to-Top & Ergonomics: Add a smooth floating "Back to top" button that appears after scrolling down the artist directory on mobile/desktop.
+1. Artist Profile Share & Quick Actions: Add a "Share / Copy Link" button inside the artist profile view with a smooth visual toast notification.
+2. Offline / Network Status Indicator: Add a subtle, non-intrusive offline status banner at the top or bottom of the screen when navigator.onLine is false (no focusable buttons inside it).
+3. Mobile Scroll-to-Top Button: Add a smooth floating "Back to top" button (tabindex="-1" or fixed at the end of <body>) that appears after scrolling down the artist directory.
+4. Artist Profile Deep Dive & Timeline Polish: Enhance the visual hierarchy, spacing, and mobile readability of the artist career timeline, representative tracks section, and external listening links.
+5. Directory Sort Control (Single <select>): Add a single accessible <select> dropdown ("Default", "A-Z", "Z-A", "Favorites First") placed ONLY inside the directory results header AFTER #combine (NEVER above #combine, NEVER using multiple <button>s). Default MUST keep existing artist order 100% untouched.
+6. Favorites Experience: Add a clear Favorites count badge or subtle toast feedback when saving/removing an artist from Favorites.
 
-CRITICAL TEST-SAFETY & LAYOUT RULES:
+CRITICAL TEST-SAFETY, TAB-ORDER & LAYOUT RULES:
+- NEVER insert ANY new <button>, <input>, <select>, or focusable element BEFORE #combine or inside the search/genre header! Existing tests strictly assert exact keyboard Tab stops to '#combine summary:focus' and exact button counts in the genre/search area.
 - Carefully review the extracted selectors/tests from test/browser.test.js before making ANY change.
 - DO NOT rename, remove, or break any existing DOM IDs, classes, data attributes, ARIA labels, routes, or interactive behaviors.
-- NEVER change the default artist list ordering (relevance/favorites/history order) on initial load or search! Only re-sort if the user explicitly selects a non-default sort option.
-- NEVER shrink, squeeze, or crowd the search <input> width! Place any new toolbar/sort controls on a separate row or below the search/genre bar.
-- Implement ONLY ONE well-scoped, complete feature per run so all existing tests remain 100% green.
+- NEVER change the default artist list ordering on initial load or search.
+- NEVER shrink, squeeze, or crowd the search <input> width.
+- Implement ONLY ONE well-scoped, complete feature per run so all 145 tests remain 100% green.
 
 STRICT ANTI-TRIVIALITY & HONESTY RULES:
 - DO NOT make 1-line text tweaks, color hex tweaks, whitespace-only, or comment-only edits.
@@ -588,9 +588,9 @@ TEST FAILURE OUTPUT:
 ${check1.failureLog}
 
 RULES:
-- Fix the bug in src/app.js, src/style.css, or src/index.html so ALL tests pass while keeping the new feature working.
+- Fix the bug in src/app.js, src/style.css, or src/index.html so ALL 145 tests pass while keeping the new feature working.
+- NEVER insert focusable elements or buttons before #combine or inside the search/genre header.
 - NEVER change the default artist list ordering unless the user explicitly selects a non-default sort option.
-- NEVER shrink or crowd the search <input> width.
 - Use <FILE path="src/index.html"> for HTML, <APPEND path="src/style.css"> for CSS, and <CHANGE> or <APPEND> for src/app.js.
 
 ${currentFiles}
