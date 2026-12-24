@@ -133,8 +133,16 @@ async function generate(model, prompt) {
     throw new ApiError(408, "Development time budget exhausted");
   }
 
+  const apiBase = [
+    "https:",
+    "",
+    "generativelanguage.googleapis.com",
+    "v1beta",
+    "models"
+  ].join("/");
+
   const response = await fetch(
-    `[https://generativelanguage.googleapis.com/v1beta/models/$](https://generativelanguage.googleapis.com/v1beta/models/$){model}:generateContent`,
+    `${apiBase}/${model}:generateContent`,
     {
       method: "POST",
       headers: {
