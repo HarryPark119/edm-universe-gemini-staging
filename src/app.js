@@ -806,7 +806,8 @@ function profile(a) {
  ${matchedTracks(a)}
  ${contents(a, related.length)}
  <div class="columns" id="reading"><section><div class="reading-tools"><h2>Deep Dive</h2>
- <button type="button" id="large-text" aria-controls="reading profile-navigation" aria-pressed="${main.classList.contains("large-text")}">Larger text</button></div>
+ <div class="reading-actions"><button type="button" id="large-text" aria-controls="reading profile-navigation" aria-pressed="${main.classList.contains("large-text")}">Larger text</button>
+ <button type="button" id="share-artist" data-artist-id="${esc(a.artist_id)}" aria-label="Share or copy link to ${esc(a.name)} profile"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg><span class="share-label">Share</span></button></div></div>
  <p class="reading-meta">${esc(readingStats(a))}</p>
  ${a.deep_dive.map(chapter).join("")}
  ${media(a, "gallery")}<h2 id="timeline" tabindex="-1">Career timeline</h2>${a.timeline.map((e) => `<p class="timeline-item"><b>${e.year}</b> <span class="timeline-text">${esc(e.event)}</span></p>`).join("")}</section>
@@ -843,8 +844,95 @@ function focusSection(target) {
   target.focus({ preventScroll: true });
   target.scrollIntoView({ block: "start" });
 }
+let toastTimer = 0;
+let shareResetTimer = 0;
+function hideToast() {
+  clearTimeout(toastTimer);
+  const toast = $("#share-toast");
+  if (!toast) return;
+  toast.hidden = true;
+  toast.textContent = "";
+}
+function showToast(message) {
+  const toast = $("#share-toast");
+  if (!toast) return;
+  clearTimeout(toastTimer);
+  toast.textContent = message;
+  toast.hidden = false;
+  toastTimer = setTimeout(hideToast, 3200);
+}
+function artistShareUrl(artistId) {
+  const url = new URL(location.href);
+  url.hash = "#artist/" + artistId;
+  return url.href;
+}
+async function copyText(text) {
+  if (navigator.clipboard?.writeText) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // Fall back to selection-based copy when Clipboard API is unavailable.
+    }
+  }
+  const field = document.createElement("textarea");
+  field.value = text;
+  field.setAttribute("readonly", "");
+  field.style.position = "fixed";
+  field.style.opacity = "0";
+  field.style.pointerEvents = "none";
+  document.body.append(field);
+  field.select();
+  field.setSelectionRange(0, text.length);
+  let copied = false;
+  try {
+    copied = document.execCommand("copy");
+  } catch {
+    copied = false;
+  } finally {
+    field.remove();
+  }
+  return copied;
+}
+async function shareArtistProfile(button, artist) {
+  const url = artistShareUrl(artist.artist_id);
+  const label = button.querySelector(".share-label");
+  const markCopied = (toastText, badgeText) => {
+    clearTimeout(shareResetTimer);
+    button.dataset.copied = "true";
+    if (label) label.textContent = badgeText;
+    showToast(toastText);
+    shareResetTimer = setTimeout(() => {
+      if (!button.isConnected) return;
+      delete button.dataset.copied;
+      if (label) label.textContent = "Share";
+    }, 2400);
+  };
+  if (navigator.share) {
+    try {
+      await navigator.share({
+        title: `${artist.name} | EDM Universe`,
+        text: artist.summary,
+        url,
+      });
+      markCopied(`Shared ${artist.name} profile.`, "Shared");
+      return;
+    } catch (error) {
+      if (error?.name === "AbortError") return;
+    }
+  }
+  const copied = await copyText(url);
+  if (button.isConnected) button.focus({ preventScroll: true });
+  if (copied) {
+    markCopied(`Copied link to ${artist.name} profile.`, "Link copied");
+  } else {
+    showToast("Unable to copy automatically. Copy the URL from your address bar.");
+  }
+}
 function route() {
   clearTimeout(resultTimer);
+  clearTimeout(shareResetTimer);
+  hideToast();
   resetArtQueue();
   const hash = location.hash || "#discover";
   const a = artists.find((x) => hash === "#artist/" + x.artist_id);
@@ -1040,6 +1128,12 @@ main.onclick = (e) => {
     } catch {
       // The setting still applies throughout this visit.
     }
+    return;
+  }
+  const shareBtn = e.target.closest("#share-artist");
+  if (shareBtn) {
+    const artist = artists.find((x) => x.artist_id === shareBtn.dataset.artistId);
+    if (artist) void shareArtistProfile(shareBtn, artist);
     return;
   }
   const jump = e.target.closest("button[data-jump]");

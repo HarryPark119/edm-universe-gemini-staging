@@ -658,6 +658,13 @@ main [tabindex="-1"],
 .reading-tools h2 {
   margin: 0;
 }
+.reading-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+}
 .columns .reading-meta {
   font-size: 0.875rem;
   color: var(--ink-subtle);
@@ -666,10 +673,16 @@ main [tabindex="-1"],
   margin-bottom: 22px;
   border-bottom: 1px solid var(--line);
 }
-#large-text {
+#large-text,
+#share-artist {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   border: 1px solid #858595;
   border-radius: 24px;
   min-height: 44px;
+  max-width: 100%;
   padding: 8px 16px;
   font-size: 1rem;
   font-weight: 600;
@@ -678,10 +691,12 @@ main [tabindex="-1"],
     border-color 150ms ease,
     color 150ms ease;
 }
-#large-text:hover {
+#large-text:hover,
+#share-artist:hover {
   border-color: var(--lime);
 }
-#large-text[aria-pressed="true"] {
+#large-text[aria-pressed="true"],
+#share-artist[data-copied="true"] {
   background: var(--lime);
   color: #0b0c10;
   border-color: var(--lime);
@@ -776,7 +791,8 @@ nav [aria-current="page"],
     background: ButtonFace;
   }
   .heart[aria-pressed="true"],
-  #large-text[aria-pressed="true"] {
+  #large-text[aria-pressed="true"],
+  #share-artist[data-copied="true"] {
     border: 3px double ButtonText;
   }
   .external,
@@ -1034,4 +1050,37 @@ article .backdrop {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 30;
+  max-width: calc(100vw - 32px);
+  width: max-content;
+  padding: 12px 18px;
+  border-radius: 14px;
+  background: var(--surface-raised);
+  border: 1px solid var(--lime);
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+  animation: toast-in 160ms ease-out;
+}
+.toast[hidden] {
+  display: none;
+}
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 8px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
 }
