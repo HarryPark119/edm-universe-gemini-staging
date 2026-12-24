@@ -74,7 +74,7 @@ Build a commercial-grade, mobile-first EDM artist discovery PWA.
 Continue existing development rather than rebuilding the project.
 
 CONCRETE FEATURE BACKLOG (Pick ONE uncompleted, high-impact feature per run):
-1. Directory Sort Controls: Add a clean, accessible sort control (e.g., A-Z, Z-A, Favorites First) placed in its own row or below the search/genre bar so it NEVER shrinks the search input.
+1. Directory Sort Controls: Add a clean, accessible sort control ("Default", "A-Z", "Z-A", "Favorites First") placed in its own row or below the search/genre bar. CRITICAL: The initial/default mode MUST be "Default" and MUST leave the existing artist ordering 100% untouched until the user explicitly chooses another sort option!
 2. Artist Profile Share & Quick Actions: Add a "Share / Copy Link" button on artist profiles with visual toast/feedback confirmation.
 3. Offline / Network Status Indicator: Add a subtle, non-intrusive offline status banner/indicator for PWA users when navigator.onLine is false.
 4. Search UX & Empty State Upgrade: Add a quick clear-search ("X") button inside the search bar and a helpful empty-state card with quick genre suggestions when no artists match.
@@ -85,6 +85,7 @@ CONCRETE FEATURE BACKLOG (Pick ONE uncompleted, high-impact feature per run):
 CRITICAL TEST-SAFETY & LAYOUT RULES:
 - Carefully review the extracted selectors/tests from test/browser.test.js before making ANY change.
 - DO NOT rename, remove, or break any existing DOM IDs, classes, data attributes, ARIA labels, routes, or interactive behaviors.
+- NEVER change the default artist list ordering (relevance/favorites/history order) on initial load or search! Only re-sort if the user explicitly selects a non-default sort option.
 - NEVER shrink, squeeze, or crowd the search <input> width! Place any new toolbar/sort controls on a separate row or below the search/genre bar.
 - Implement ONLY ONE well-scoped, complete feature per run so all existing tests remain 100% green.
 
@@ -588,6 +589,7 @@ ${check1.failureLog}
 
 RULES:
 - Fix the bug in src/app.js, src/style.css, or src/index.html so ALL tests pass while keeping the new feature working.
+- NEVER change the default artist list ordering unless the user explicitly selects a non-default sort option.
 - NEVER shrink or crowd the search <input> width.
 - Use <FILE path="src/index.html"> for HTML, <APPEND path="src/style.css"> for CSS, and <CHANGE> or <APPEND> for src/app.js.
 
