@@ -50,7 +50,7 @@ function readContext() {
       let content = fs.readFileSync(file, "utf8");
 
       if (file === "PROGRESS.md" || file === "CHANGELOG.md") {
-        content = content.slice(-2500);
+        content = content.slice(-3000);
       }
 
       return `\n--- FILE: ${file} ---\n${content}`;
@@ -65,22 +65,26 @@ MISSION:
 Build a commercial-grade, mobile-first EDM artist discovery PWA.
 Continue existing development rather than rebuilding the project.
 
-HIGH-IMPACT PRIORITIES (Pick ONLY ONE focused, user-visible feature or UX upgrade per run):
-1. Artist Discovery & Search: Instant search UX, genre/sub-genre filtering, sort options, empty-state handling, or search result highlighting.
-2. Artist Profile & Deep Dive: Richer artist profile layout, interactive career timeline, representative tracks UI, related artist navigation, or external music platform links (Spotify, Apple Music, YouTube, SoundCloud).
-3. Mobile-First PWA & Accessibility: Touch-friendly controls, smooth keyboard navigation, contrast/ARIA improvements, offline indicator, or Favorites management UX.
-4. Performance & Rendering: Optimize DOM updates, lazy artwork rendering, or smooth responsive layouts for 320px mobile to 1280px+ desktop.
+CONCRETE FEATURE BACKLOG (Pick ONE uncompleted, high-impact feature per run and implement it cleanly across JS/CSS/HTML as needed):
+1. Directory Sort Controls: Add a clean, accessible sort control (e.g., A-Z, Z-A, Favorites First) that works seamlessly with search and genre filters.
+2. Artist Profile Share & Quick Actions: Add a "Share / Copy Link" button on artist profiles with visual toast/feedback confirmation.
+3. Offline / Network Status Indicator: Add a subtle, non-intrusive offline status banner/indicator for PWA users when navigator.onLine is false.
+4. Search UX & Empty State Upgrade: Add a quick clear-search ("X") button inside the search bar and a helpful empty-state card with quick genre suggestions when no artists match.
+5. Artist Profile Deep Dive & Timeline Polish: Enhance the visual hierarchy of the artist career timeline, representative tracks section, and external listening links (Spotify, Apple Music, YouTube, SoundCloud) for mobile readability.
+6. Favorites Experience: Add a clear Favorites count badge and quick toggle/filter feedback so users can easily manage their saved EDM artists.
+7. Mobile Scroll-to-Top & Ergonomics: Add a smooth floating "Back to top" button that appears after scrolling down the artist directory on mobile/desktop.
 
 CRITICAL TEST-SAFETY RULES:
 - Carefully read test/browser.test.js before making ANY change.
 - DO NOT rename, remove, or break any existing DOM IDs, classes, data attributes, ARIA labels, routes, or interactive behaviors tested in test/browser.test.js.
-- Implement ONLY ONE well-scoped improvement per run so all existing tests remain 100% green.
+- Implement ONLY ONE well-scoped, complete feature per run so all existing tests remain 100% green.
 
-STRICT ANTI-TRIVIALITY RULES:
-- DO NOT make trivial 1-line color hex tweaks (e.g., changing --lime or existing brand color tokens).
-- DO NOT make whitespace-only, comment-only, or cosmetic-only micro-edits.
+STRICT ANTI-TRIVIALITY & HONESTY RULES:
+- DO NOT make 1-line text tweaks, color hex tweaks, whitespace-only, or comment-only edits.
+- A valid run must implement a real, user-visible feature or structural UI/UX upgrade (multiple lines of functional logic and/or styling).
+- Your "summary" MUST accurately and strictly match the exact code changes you made. Never exaggerate.
 - Preserve existing approved brand colors, dark mode palette, and brand assets.
-- Avoid repeating improvements already listed in PROGRESS.md or CHANGELOG.md.
+- Avoid repeating features already listed in PROGRESS.md or CHANGELOG.md.
 
 TECHNICAL RULES:
 - You may ONLY modify these three files:
@@ -95,7 +99,7 @@ TECHNICAL RULES:
 
 Return ONLY valid JSON in this exact format:
 {
-  "summary": "Concise, accurate description of the actual code changes made",
+  "summary": "Honest, concise description of the exact feature implemented",
   "changes": [
     {
       "path": "src/app.js",
@@ -194,259 +198,3 @@ async function generate(model, prompt) {
     const retryInfo = details.find(
       item => item["@type"]?.endsWith("RetryInfo")
     );
-
-    const retryAfter = response.headers.get("retry-after");
-    const headerSeconds = Number(retryAfter);
-    const retryDate = Date.parse(retryAfter || "");
-
-    const retryMs = Math.max(
-      0,
-      (parseFloat(retryInfo?.retryDelay) || 0) * 1000,
-      Number.isFinite(headerSeconds)
-        ? headerSeconds * 1000
-        : 0,
-      Number.isFinite(retryDate)
-        ? retryDate - Date.now()
-        : 0
-    );
-
-    const daily = /per.?day|daily|requestsperday/i.test(
-      JSON.stringify(details) + " " + message
-    );
-
-    console.warn(
-      `[API ${response.status}] ${model}: ${message.slice(0, 1500)}`
-    );
-
-    throw new ApiError(
-      response.status,
-      message,
-      retryMs,
-      daily
-    );
-  }
-
-  const text = data.candidates?.[0]?.content?.parts
-    ?.filter(part => !part.thought)
-    .map(part => part.text || "")
-    .join("");
-
-  console.log(
-    "Token usage:",
-    JSON.stringify(data.usageMetadata || {})
-  );
-
-  if (!text) {
-    throw new Error("Empty Gemini response");
-  }
-
-  return parseJsonSafely(text);
-}
-
-async function generateWithRecovery(prompt) {
-  let lastError;
-
-  for (const model of models) {
-    if (Date.now() >= deadline - 10000) break;
-
-    console.log(`Trying model: ${model}`);
-
-    for (let attempt = 1; attempt <= 2; attempt++) {
-      try {
-        const result = await generate(model, prompt);
-        console.log(`Successful model: ${model}`);
-        return { result, model };
-      } catch (error) {
-        lastError = error;
-
-        console.warn(
-          `${model}, attempt ${attempt}: ${redact(error.message)}`
-        );
-
-        if ([400, 401, 403].includes(error.status)) {
-          throw error;
-        }
-
-        if (
-          error.status === 404 ||
-          error.status === 503 ||
-          error.name === "TimeoutError" ||
-          (error.status === 429 && error.daily)
-        ) {
-          console.log(`Skipping ${model}, moving to next model.`);
-          break;
-        }
-
-        if (attempt === 2) break;
-
-        const retryable =
-          error.status === 429 ||
-          error.status === 408 ||
-          error.status >= 500 ||
-          error.name === "TypeError";
-
-        if (!retryable) break;
-
-        const delay = Math.min(
-          Math.max(error.retryMs || 0, 5000),
-          15000
-        );
-
-        if (Date.now() + delay >= deadline - 10000) {
-          break;
-        }
-
-        console.log(`Waiting ${delay / 1000} seconds.`);
-        await sleep(delay);
-      }
-    }
-  }
-
-  throw lastError || new Error("No available Gemini model");
-}
-
-function isTrivialChange(changes) {
-  if (changes.length === 0) return true;
-
-  let totalMeaningfulDiff = 0;
-  for (const c of changes) {
-    const oldNorm = c.oldText.replace(/\s+/g, " ").trim();
-    const newNorm = c.newText.replace(/\s+/g, " ").trim();
-    if (oldNorm === newNorm) continue;
-
-    const oldNoHex = oldNorm.replace(/#[0-9a-fA-F]{3,8}/g, "#HEX");
-    const newNoHex = newNorm.replace(/#[0-9a-fA-F]{3,8}/g, "#HEX");
-    if (oldNoHex === newNoHex) continue;
-
-    totalMeaningfulDiff += Math.abs(newNorm.length - oldNorm.length) + 10;
-  }
-
-  return totalMeaningfulDiff < 20;
-}
-
-function applyChanges(result) {
-  if (
-    !result ||
-    typeof result.summary !== "string" ||
-    !Array.isArray(result.changes) ||
-    result.changes.length > 12
-  ) {
-    throw new Error("Invalid development response");
-  }
-
-  if (result.changes.length === 0) {
-    return { changed: false, touchedFiles: [] };
-  }
-
-  if (isTrivialChange(result.changes)) {
-    throw new Error("Rejected trivial or color-only modification");
-  }
-
-  const pending = new Map();
-
-  for (const change of result.changes) {
-    if (!allowedFiles.has(change.path)) {
-      throw new Error(
-        `Unauthorized file modification: ${JSON.stringify(change.path)}`
-      );
-    }
-
-    if (
-      typeof change.oldText !== "string" ||
-      typeof change.newText !== "string" ||
-      !change.oldText
-    ) {
-      throw new Error("Invalid replacement");
-    }
-
-    if (fs.lstatSync(change.path).isSymbolicLink()) {
-      throw new Error("Symbolic links are not allowed");
-    }
-
-    const current =
-      pending.get(change.path) ??
-      fs.readFileSync(change.path, "utf8");
-
-    const index = current.indexOf(change.oldText);
-
-    if (
-      index < 0 ||
-      current.indexOf(change.oldText, index + 1) >= 0
-    ) {
-      throw new Error(
-        `Replacement mismatch: ${change.path}`
-      );
-    }
-
-    pending.set(
-      change.path,
-      current.slice(0, index) +
-        change.newText +
-        current.slice(index + change.oldText.length)
-    );
-  }
-
-  const touchedFiles = [];
-
-  for (const [file, content] of pending) {
-    if (content !== fs.readFileSync(file, "utf8")) {
-      fs.writeFileSync(file, content);
-      touchedFiles.push(file);
-    }
-  }
-
-  return { changed: touchedFiles.length > 0, touchedFiles };
-}
-
-function restore() {
-  execFileSync("git", [
-    "restore",
-    "--",
-    ...allowedFiles,
-    "PROGRESS.md",
-    "CHANGELOG.md"
-  ]);
-}
-
-async function main() {
-  console.log("Starting Gemini autonomous development.");
-  console.log("Model priority:", models.join(", "));
-
-  try {
-    const prompt =
-      instructions +
-      "\nProject context:\n" +
-      readContext();
-
-    console.log(`Context size: ${prompt.length} characters`);
-
-    const { result, model } = await generateWithRecovery(prompt);
-    const { changed, touchedFiles } = applyChanges(result);
-
-    if (!changed) {
-      console.log("No safe changes proposed.");
-      return;
-    }
-
-    const summary = result.summary
-      .replace(/[\r\n]+/g, " ")
-      .slice(0, 500);
-
-    const entry =
-      `\n- ${new Date().toISOString()} [${model}] (${touchedFiles.join(", ")}): ${summary}\n`;
-
-    fs.appendFileSync("PROGRESS.md", entry);
-    fs.appendFileSync("CHANGELOG.md", entry);
-
-    console.log("Proposed development changes:", summary);
-    console.log("Modified files:", touchedFiles.join(", "));
-    console.log("Awaiting workflow validation and preview checks.");
-
-  } catch (error) {
-    restore();
-    console.error(redact(error.message));
-    process.exitCode = 1;
-  }
-}
-
-await main();
