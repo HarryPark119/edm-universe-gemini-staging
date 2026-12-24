@@ -40,7 +40,7 @@ const sleep = ms =>
   new Promise(resolve => setTimeout(resolve, ms));
 
 const started = Date.now();
-const deadline = started + 480000; // 자가 복구 포함 최대 8분
+const deadline = started + 480000;
 
 function extractTestSummary(content) {
   const lines = content.split("\n");
@@ -75,7 +75,7 @@ Build a commercial-grade, mobile-first EDM artist discovery PWA.
 Continue existing development rather than rebuilding the project.
 
 CONCRETE FEATURE BACKLOG (Pick ONE uncompleted, high-impact feature per run and implement it cleanly across JS/CSS/HTML as needed):
-1. Directory Sort Controls: Add a clean, accessible sort control (e.g., A-Z, Z-A, Favorites First) that works seamlessly with search and genre filters.
+1. Directory Sort Controls: Add a clean, accessible sort control (e.g., A-Z, Z-A, Favorites First) placed in its own row or below the search/genre bar so it NEVER shrinks the search input.
 2. Artist Profile Share & Quick Actions: Add a "Share / Copy Link" button on artist profiles with visual toast/feedback confirmation.
 3. Offline / Network Status Indicator: Add a subtle, non-intrusive offline status banner/indicator for PWA users when navigator.onLine is false.
 4. Search UX & Empty State Upgrade: Add a quick clear-search ("X") button inside the search bar and a helpful empty-state card with quick genre suggestions when no artists match.
@@ -83,9 +83,10 @@ CONCRETE FEATURE BACKLOG (Pick ONE uncompleted, high-impact feature per run and 
 6. Favorites Experience: Add a clear Favorites count badge and quick toggle/filter feedback so users can easily manage their saved EDM artists.
 7. Mobile Scroll-to-Top & Ergonomics: Add a smooth floating "Back to top" button that appears after scrolling down the artist directory on mobile/desktop.
 
-CRITICAL TEST-SAFETY RULES:
+CRITICAL TEST-SAFETY & LAYOUT RULES:
 - Carefully review the extracted selectors/tests from test/browser.test.js before making ANY change.
 - DO NOT rename, remove, or break any existing DOM IDs, classes, data attributes, ARIA labels, routes, or interactive behaviors.
+- NEVER shrink, squeeze, or crowd the search <input> width! Place any new toolbar/sort controls on a separate row or below the search/genre bar so layout tests like "long genre labels leave room for the search input" always pass on 320px and 1280px viewports.
 - Implement ONLY ONE well-scoped, complete feature per run so all existing tests remain 100% green.
 
 STRICT ANTI-TRIVIALITY & HONESTY RULES:
@@ -453,14 +454,14 @@ function runCheck() {
 
   for (let i = 0; i < lines.length; i++) {
     if (/not ok|AssertionError|Error:|FAIL/i.test(lines[i])) {
-      const snippet = lines.slice(Math.max(0, i - 1), Math.min(lines.length, i + 12)).join("\n");
+      const snippet = lines.slice(Math.max(0, i - 1), Math.min(lines.length, i + 25)).join("\n");
       failing.push(snippet);
-      i += 10;
+      i += 20;
     }
   }
 
-  const failureLog = (failing.join("\n---\n") || combined.slice(-3000)).slice(0, 5000);
-  console.warn("Internal validation failed. Extracted errors:\n" + failureLog.slice(0, 1500));
+  const failureLog = (failing.join("\n---\n") || combined.slice(-4000)).slice(0, 7000);
+  console.warn("Internal validation failed. Extracted errors:\n" + failureLog.slice(0, 2000));
   return { ok: false, failureLog };
 }
 
@@ -511,6 +512,7 @@ ${check1.failureLog}
 
 RULES:
 - Fix the bug in src/app.js, src/style.css, or src/index.html so ALL tests pass while keeping the new feature working.
+- NEVER shrink or crowd the search <input> width. Place new controls in a separate row or below the search/genre bar.
 - Do NOT break existing DOM IDs, classes, ARIA labels, or behaviors.
 - Return ONLY the same <SUMMARY> and <CHANGE path="..."><OLD>...</OLD><NEW>...</NEW></CHANGE> format.
 
