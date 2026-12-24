@@ -20,10 +20,10 @@ if (
   throw new Error("Unauthorized repository");
 }
 
+// 기존 HTML 구조 보호를 위해 JS/CSS만 수정 허용
 const allowedFiles = new Set([
   "src/app.js",
-  "src/style.css",
-  "src/index.html"
+  "src/style.css"
 ]);
 
 const contextFiles = [
@@ -31,6 +31,7 @@ const contextFiles = [
   "PROGRESS.md",
   "CHANGELOG.md",
   "GENRES.md",
+  "src/index.html",
   "test/browser.test.js",
   ...allowedFiles
 ];
@@ -46,7 +47,7 @@ function extractTestSummary(content) {
   const important = lines.filter(line =>
     /test\(|it\(|locator\(|getBy|querySelector|#[a-zA-Z0-9_-]+|data-|aria-label|assert\./.test(line)
   );
-  return important.join("\n").slice(0, 8000);
+  return important.join("\n").slice(0, 6000);
 }
 
 function readContext() {
@@ -70,64 +71,37 @@ const instructions = `
 You are the lead autonomous frontend engineer for EDM Universe (Gemini Edition).
 
 MISSION:
-Build a commercial-grade, mobile-first EDM artist discovery PWA.
-Continue existing development rather than rebuilding the project.
+Build a commercial-grade, mobile-first EDM artist discovery PWA by adding safe, self-contained enhancement modules.
 
-CONCRETE FEATURE BACKLOG (Pick ONE uncompleted, high-impact feature per run):
-1. Artist Profile Share & Quick Actions: Add a "Share / Copy Link" button inside the artist profile view with a smooth visual toast notification.
-2. Offline / Network Status Indicator: Add a subtle, non-intrusive offline status banner at the top or bottom of the screen when navigator.onLine is false (no focusable buttons inside it).
-3. Mobile Scroll-to-Top Button: Add a smooth floating "Back to top" button (tabindex="-1" or fixed at the end of <body>) that appears after scrolling down the artist directory.
-4. Artist Profile Deep Dive & Timeline Polish: Enhance the visual hierarchy, spacing, and mobile readability of the artist career timeline, representative tracks section, and external listening links.
-5. Directory Sort Control (Single <select>): Add a single accessible <select> dropdown ("Default", "A-Z", "Z-A", "Favorites First") placed ONLY inside the directory results header AFTER #combine (NEVER above #combine, NEVER using multiple <button>s). Default MUST keep existing artist order 100% untouched.
-6. Favorites Experience: Add a clear Favorites count badge or subtle toast feedback when saving/removing an artist from Favorites.
+CONCRETE FEATURE BACKLOG (Pick ONE uncompleted feature per run):
+1. Offline / Network Status Banner: Append a self-contained JS module + CSS that shows a sleek, non-intrusive fixed bottom banner when navigator.onLine is false (use role="status", NO focusable buttons inside it).
+2. Floating Scroll-to-Top Button: Append a self-contained JS module + CSS that appends a fixed bottom-right "Back to top" button to document.body (with tabindex="-1" so it NEVER affects keyboard Tab order) that fades in when window.scrollY > 300 and smoothly scrolls to top on click.
+3. Favorites Toast Feedback: Append a self-contained JS module + CSS that listens for clicks on favorite buttons (event delegation on document, passive/non-blocking) and shows a brief floating toast ("Saved to Favorites" / "Removed from Favorites") at the bottom of the screen.
+4. Artist Profile Share / Copy Link Button: Append a self-contained JS module + CSS using a MutationObserver to inject a "Copy Profile Link" button at the very bottom of the artist profile detail view (only when viewing a profile, never in the directory/search header), with a brief toast confirmation.
+5. Artist Profile Reading & Mobile Visual Polish: Append pure CSS enhancements to src/style.css improving card hover/active transitions, timeline spacing, and typography readability on mobile (320px) and desktop (1280px) WITHOUT changing layout dimensions of the search input or genre chips.
 
-CRITICAL TEST-SAFETY, TAB-ORDER & LAYOUT RULES:
-- NEVER insert ANY new <button>, <input>, <select>, or focusable element BEFORE #combine or inside the search/genre header! Existing tests strictly assert exact keyboard Tab stops to '#combine summary:focus' and exact button counts in the genre/search area.
-- Carefully review the extracted selectors/tests from test/browser.test.js before making ANY change.
-- DO NOT rename, remove, or break any existing DOM IDs, classes, data attributes, ARIA labels, routes, or interactive behaviors.
-- NEVER change the default artist list ordering on initial load or search.
-- NEVER shrink, squeeze, or crowd the search <input> width.
-- Implement ONLY ONE well-scoped, complete feature per run so all 145 tests remain 100% green.
-
-STRICT ANTI-TRIVIALITY & HONESTY RULES:
-- DO NOT make 1-line text tweaks, color hex tweaks, whitespace-only, or comment-only edits.
-- Your SUMMARY must accurately and strictly match the exact code changes you made.
-- Preserve existing approved brand colors, dark mode palette, and brand assets.
+CRITICAL SAFETY RULES (100% TEST PASS REQUIRED):
+- You may ONLY APPEND self-contained code to the end of src/app.js and/or src/style.css using <APPEND>.
+- NEVER modify src/index.html.
+- NEVER modify existing functions, existing DOM IDs, existing button counts in the search/genre header, or default artist sorting order.
+- Wrap all appended JS inside an IIFE: (() => { ... })(); so variable names never collide with existing code.
+- Any floating UI appended to document.body MUST NOT interfere with keyboard Tab order (use tabindex="-1" on floating buttons, or non-focusable elements for banners/toasts).
 - Avoid repeating features already listed in PROGRESS.md or CHANGELOG.md.
 
-TECHNICAL RULES:
-- You may ONLY modify: src/app.js, src/style.css, src/index.html.
-- All other files are strictly read-only. Never create, delete, or rename files.
-- Never invent artist facts, music statistics, or image licenses.
-- Never modify tests, workflows, dependencies, or security settings.
-
-OUTPUT FORMAT (DO NOT USE JSON. Use these exact XML-like tags):
+OUTPUT FORMAT (DO NOT USE JSON. Use ONLY <SUMMARY> and <APPEND>):
 <SUMMARY>
 Honest, concise description of the exact feature implemented
 </SUMMARY>
 
-1. To modify src/index.html, ALWAYS output the complete updated file using <FILE> (NEVER use <CHANGE> for src/index.html):
-<FILE path="src/index.html">
-<!doctype html>
-...complete updated html...
-</html>
-</FILE>
-
-2. To add new CSS to src/style.css, ALWAYS use <APPEND>:
-<APPEND path="src/style.css">
-/* New feature styles */
-.my-new-class { display: flex; }
+<APPEND path="src/app.js">
+(() => {
+  // Self-contained feature module
+})();
 </APPEND>
 
-3. To add self-contained JS to the bottom of src/app.js, prefer <APPEND path="src/app.js">. If you must edit inside src/app.js, use <CHANGE> with a short 2-5 line exact <OLD> snippet:
-<CHANGE path="src/app.js">
-<OLD>
-exact existing code snippet
-</OLD>
-<NEW>
-replacement code snippet
-</NEW>
-</CHANGE>
+<APPEND path="src/style.css">
+/* Self-contained feature styles */
+</APPEND>
 `;
 
 class ApiError extends Error {
@@ -149,11 +123,11 @@ function parseTaggedResponse(text) {
 
   const changes = [];
 
-  const fileRegex = /<FILE\s+path=["']([^"']+)["']\s*>\r?\n?([\s\S]*?)\r?\n?<\/FILE>/gi;
+  const appendRegex = /<APPEND\s+path=["']([^"']+)["']\s*>\r?\n?([\s\S]*?)\r?\n?<\/APPEND>/gi;
   let match;
-  while ((match = fileRegex.exec(text)) !== null) {
+  while ((match = appendRegex.exec(text)) !== null) {
     changes.push({
-      mode: "overwrite",
+      mode: "append",
       path: match[1].trim(),
       oldText: "",
       newText: match[2]
@@ -167,16 +141,6 @@ function parseTaggedResponse(text) {
       path: match[1].trim(),
       oldText: match[2],
       newText: match[3]
-    });
-  }
-
-  const appendRegex = /<APPEND\s+path=["']([^"']+)["']\s*>\r?\n?([\s\S]*?)\r?\n?<\/APPEND>/gi;
-  while ((match = appendRegex.exec(text)) !== null) {
-    changes.push({
-      mode: "append",
-      path: match[1].trim(),
-      oldText: "",
-      newText: match[2]
     });
   }
 
@@ -217,8 +181,8 @@ async function generate(model, prompt) {
           }
         ],
         generationConfig: {
-          temperature: 0.25,
-          maxOutputTokens: 32768
+          temperature: 0.2,
+          maxOutputTokens: 16384
         }
       }),
       signal: AbortSignal.timeout(
@@ -408,7 +372,7 @@ function applyChanges(result, { allowSmallFix = false } = {}) {
     !result ||
     typeof result.summary !== "string" ||
     !Array.isArray(result.changes) ||
-    result.changes.length > 15
+    result.changes.length > 10
   ) {
     throw new Error("Invalid development response");
   }
@@ -433,15 +397,6 @@ function applyChanges(result, { allowSmallFix = false } = {}) {
     const current =
       pending.get(change.path) ??
       fs.readFileSync(change.path, "utf8");
-
-    if (change.mode === "overwrite") {
-      const next = change.newText.trim() + "\n";
-      if (change.path === "src/index.html" && (!next.includes("</html>") || next.length < current.length * 0.7)) {
-        throw new Error("Unsafe overwrite of src/index.html");
-      }
-      pending.set(change.path, next);
-      continue;
-    }
 
     if (change.mode === "append") {
       if (typeof change.newText !== "string" || !change.newText.trim()) {
@@ -485,7 +440,7 @@ function applyChanges(result, { allowSmallFix = false } = {}) {
     }
   }
 
-  if (!allowSmallFix && totalAddedLines < 3) {
+  if (!allowSmallFix && totalAddedLines < 5) {
     restore();
     throw new Error(`Rejected trivial modification (+${totalAddedLines} lines)`);
   }
@@ -511,14 +466,14 @@ function runCheck() {
 
   for (let i = 0; i < lines.length; i++) {
     if (/not ok|AssertionError|Error:|FAIL/i.test(lines[i])) {
-      const snippet = lines.slice(Math.max(0, i - 1), Math.min(lines.length, i + 25)).join("\n");
+      const snippet = lines.slice(Math.max(0, i - 1), Math.min(lines.length, i + 20)).join("\n");
       failing.push(snippet);
-      i += 20;
+      i += 15;
     }
   }
 
-  const failureLog = (failing.join("\n---\n") || combined.slice(-4000)).slice(0, 7000);
-  console.warn("Internal validation failed. Extracted errors:\n" + failureLog.slice(0, 2000));
+  const failureLog = (failing.join("\n---\n") || combined.slice(-3000)).slice(0, 6000);
+  console.warn("Internal validation failed. Extracted errors:\n" + failureLog.slice(0, 1500));
   return { ok: false, failureLog };
 }
 
@@ -537,36 +492,15 @@ async function main() {
   console.log("Model priority:", models.join(", "));
 
   try {
-    const basePrompt =
+    const prompt =
       instructions +
       "\nProject context:\n" +
       readContext();
 
-    console.log(`Context size: ${basePrompt.length} characters`);
+    console.log(`Context size: ${prompt.length} characters`);
 
-    let result, model, changed, touchedFiles, changedLines;
-
-    for (let tryNum = 1; tryNum <= 2; tryNum++) {
-      const prompt = tryNum === 1
-        ? basePrompt
-        : basePrompt + "\n\nPREVIOUS ATTEMPT FAILED WITH REPLACEMENT MISMATCH. Use <FILE path=\"src/index.html\"> for HTML, <APPEND path=\"src/style.css\"> for CSS, and <APPEND path=\"src/app.js\"> for JS.";
-
-      const gen = await generateWithRecovery(prompt);
-      result = gen.result;
-      model = gen.model;
-
-      try {
-        const applied = applyChanges(result);
-        changed = applied.changed;
-        touchedFiles = applied.touchedFiles;
-        changedLines = applied.changedLines;
-        break;
-      } catch (applyErr) {
-        console.warn(`Apply attempt ${tryNum} failed: ${applyErr.message}`);
-        restore();
-        if (tryNum === 2) throw applyErr;
-      }
-    }
+    let { result, model } = await generateWithRecovery(prompt);
+    let { changed, touchedFiles, changedLines } = applyChanges(result);
 
     if (!changed) {
       console.log("No safe changes proposed.");
@@ -578,20 +512,19 @@ async function main() {
       console.log("Attempting self-healing repair (1 retry)...");
       const currentFiles = [...allowedFiles]
         .filter(f => fs.existsSync(f))
-        .map(f => `\n--- CURRENT FILE: ${f} ---\n${fs.readFileSync(f, "utf8")}`)
+        .map(f => `\n--- CURRENT FILE (TAIL): ${f} ---\n${fs.readFileSync(f, "utf8").slice(-6000)}`)
         .join("\n");
 
       const repairPrompt = `
-You are fixing test failures caused by your recent change: "${result.summary}".
+You are fixing test failures caused by your recently appended module: "${result.summary}".
 
 TEST FAILURE OUTPUT:
 ${check1.failureLog}
 
 RULES:
-- Fix the bug in src/app.js, src/style.css, or src/index.html so ALL 145 tests pass while keeping the new feature working.
-- NEVER insert focusable elements or buttons before #combine or inside the search/genre header.
-- NEVER change the default artist list ordering unless the user explicitly selects a non-default sort option.
-- Use <FILE path="src/index.html"> for HTML, <APPEND path="src/style.css"> for CSS, and <CHANGE> or <APPEND> for src/app.js.
+- Fix the bug in your appended code in src/app.js or src/style.css using <CHANGE> so ALL 145 tests pass.
+- Do NOT break existing DOM IDs, Tab order, or button counts.
+- Return ONLY <SUMMARY> and <CHANGE path="..."><OLD>...</OLD><NEW>...</NEW></CHANGE>.
 
 ${currentFiles}
 `;
