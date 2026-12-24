@@ -524,7 +524,7 @@ function results() {
   const jump = $("#genre-results");
   if (jump)
     jump.textContent = list.length
-      ? "View " + $("#count").textContent
+      ? "View " + $("#count").textContent + (query ? " matching query" : "")
       : "View search options";
   $("#directory-actions").innerHTML = list.length
     ? `<button type="button" id="back-search">↑ Back to search</button>${query || selected.length ? '<button type="button" id="reset">Clear filters</button>' : ""}`
