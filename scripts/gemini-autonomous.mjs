@@ -3,11 +3,11 @@ import { execFileSync } from "node:child_process";
 
 const apiKey = process.env.GEMINI_API_KEY;
 
-// 고성능 무료 모델(일 각 20회)을 우선 사용하고, 한도 도달 시 Flash Lite(일 각 500회)로 자동 폴백
+// 안정적이고 빠른 고성능 모델을 우선 배치하고, 혼잡 시 즉시 다음 모델로 전환
 const models = [...new Set([
+  "gemini-3.8-flash",
   "gemini-4-hydrogen",
   "gemini-helium",
-  "gemini-3.8-flash",
   process.env.GEMINI_MODEL || "gemini-3.5-flash-lite",
   "gemini-3.1-flash-lite"
 ])];
@@ -27,7 +27,6 @@ const allowedFiles = new Set([
   "src/index.html"
 ]);
 
-// 불필요한 컨텍스트 제거하여 입력 토큰 절감
 const contextFiles = [
   "ROADMAP.md",
   "PROGRESS.md",
@@ -40,7 +39,7 @@ const sleep = ms =>
   new Promise(resolve => setTimeout(resolve, ms));
 
 const started = Date.now();
-const deadline = started + 240000;
+const deadline = started + 360000; // 전체 제한 시간 6분
 
 function readContext() {
   return contextFiles
@@ -162,7 +161,7 @@ async function generate(model, prompt) {
         }
       }),
       signal: AbortSignal.timeout(
-        Math.min(120000, remaining)
+        Math.min(65000, remaining) // 모델당 최대 65초 대기
       )
     }
   );
@@ -262,10 +261,14 @@ async function generateWithRecovery(prompt) {
           throw error;
         }
 
-        if (error.status === 404) break;
-
-        if (error.status === 429 && error.daily) {
-          console.log("Daily quota reached for this model.");
+        // 404, 503(혼잡), 타임아웃, 일일 한도 초과 시 기다리지 않고 즉시 다음 모델로 전환
+        if (
+          error.status === 404 ||
+          error.status === 503 ||
+          error.name === "TimeoutError" ||
+          (error.status === 429 && error.daily)
+        ) {
+          console.log(`Skipping ${model}, moving to next model.`);
           break;
         }
 
@@ -275,13 +278,12 @@ async function generateWithRecovery(prompt) {
           error.status === 429 ||
           error.status === 408 ||
           error.status >= 500 ||
-          error.name === "TimeoutError" ||
           error.name === "TypeError";
 
         if (!retryable) break;
 
-        const delay = Math.max(
-          error.retryMs || 0,
+        const delay = Math.min(
+          Math.max(error.retryMs || 0, 5000),
           15000
         );
 
