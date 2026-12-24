@@ -1784,3 +1784,81 @@ async function offlineControls() {
     }
   }, true);
 })();
+
+(() => {
+  function getPlatformBrand(url) {
+    try {
+      const host = new URL(url).hostname.toLowerCase();
+      if (host.includes("spotify.com")) return { name: "Spotify", icon: "spotify" };
+      if (host.includes("apple.com")) return { name: "Apple Music", icon: "apple" };
+      if (host.includes("youtube.com") || host.includes("youtu.be")) return { name: "YouTube Music", icon: "youtube" };
+      if (host.includes("soundcloud.com")) return { name: "SoundCloud", icon: "soundcloud" };
+      if (host.includes("beatport.com")) return { name: "Beatport", icon: "beatport" };
+      if (host.includes("bandcamp.com")) return { name: "Bandcamp", icon: "bandcamp" };
+    } catch {}
+    return { name: "External", icon: "external" };
+  }
+
+  function injectListenOnBar() {
+    const hero = document.querySelector(".hero");
+    if (!hero || document.getElementById("listen-on-bar")) return;
+
+    // Collect external track / platform links from the profile page
+    const links = [...document.querySelectorAll(".columns a.external, .columns #tracks a")];
+    const platformMap = new Map();
+
+    for (const link of links) {
+      const href = link.href;
+      const brandInfo = getPlatformBrand(href);
+      if (brandInfo.name !== "External" && !platformMap.has(brandInfo.name)) {
+        platformMap.set(brandInfo.name, { url: href, ...brandInfo });
+      }
+    }
+
+    if (platformMap.size === 0) return;
+
+    const bar = document.createElement("div");
+    bar.id = "listen-on-bar";
+    bar.className = "listen-on-bar";
+    bar.setAttribute("role", "region");
+    bar.setAttribute("aria-label", "Listen on music apps");
+
+    const heading = document.createElement("span");
+    heading.className = "listen-on-label";
+    heading.textContent = "Listen On:";
+    bar.appendChild(heading);
+
+    const buttonsContainer = document.createElement("div");
+    buttonsContainer.className = "listen-on-buttons";
+
+    for (const [name, data] of platformMap.entries()) {
+      const btn = document.createElement("a");
+      btn.className = `listen-on-btn platform-${data.icon}`;
+      btn.href = data.url;
+      btn.target = "_blank";
+      btn.rel = "noopener noreferrer";
+      btn.tabIndex = -1;
+      btn.innerHTML = `<span>${esc(name)}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`;
+      buttonsContainer.appendChild(btn);
+    }
+
+    bar.appendChild(buttonsContainer);
+    hero.appendChild(bar);
+  }
+
+  const observer = new MutationObserver((mutations) => {
+    for (const mutation of mutations) {
+      if (mutation.addedNodes.length > 0) {
+        if (document.querySelector(".columns") && !document.getElementById("listen-on-bar")) {
+          injectListenOnBar();
+        }
+      }
+    }
+  });
+
+  observer.observe(document.body, { childList: true, subtree: true });
+
+  if (document.querySelector(".columns")) {
+    injectListenOnBar();
+  }
+})();

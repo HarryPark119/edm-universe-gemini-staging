@@ -1459,3 +1459,60 @@ article:active {
     background: CanvasText;
   }
 }
+
+/* Music App Deep Links ("Listen On" Action Bar) Styles */
+.listen-on-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.listen-on-label {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-subtle, #a7a8b8);
+}
+.listen-on-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.listen-on-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 6px 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--line-strong, #414356);
+  border-radius: 20px;
+  color: var(--ink, #fafaff);
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 150ms ease;
+}
+.listen-on-btn:hover {
+  background: var(--lime, #bcff72);
+  color: #0b0c10;
+  border-color: var(--lime, #bcff72);
+  transform: translateY(-1px);
+}
+.listen-on-btn:active {
+  transform: translateY(0);
+}
+@media (forced-colors: active) {
+  .listen-on-btn {
+    background: ButtonFace;
+    color: ButtonText;
+    border: 1px solid ButtonText;
+  }
+  .listen-on-btn:hover {
+    background: Highlight;
+    color: HighlightText;
+  }
+}
