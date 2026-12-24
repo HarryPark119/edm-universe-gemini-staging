@@ -27,11 +27,13 @@ const allowedFiles = new Set([
   "src/index.html"
 ]);
 
+// test/browser.test.js를 포함하여 기존 테스트 셀렉터와 동작을 깨뜨리지 않도록 함
 const contextFiles = [
   "ROADMAP.md",
   "PROGRESS.md",
   "CHANGELOG.md",
   "GENRES.md",
+  "test/browser.test.js",
   ...allowedFiles
 ];
 
@@ -39,7 +41,7 @@ const sleep = ms =>
   new Promise(resolve => setTimeout(resolve, ms));
 
 const started = Date.now();
-const deadline = started + 360000; // 전체 제한 시간 6분
+const deadline = started + 360000;
 
 function readContext() {
   return contextFiles
@@ -63,17 +65,21 @@ MISSION:
 Build a commercial-grade, mobile-first EDM artist discovery PWA.
 Continue existing development rather than rebuilding the project.
 
-HIGH-IMPACT PRIORITIES (Pick ONE concrete, user-visible feature or UX upgrade per run):
+HIGH-IMPACT PRIORITIES (Pick ONLY ONE focused, user-visible feature or UX upgrade per run):
 1. Artist Discovery & Search: Instant search UX, genre/sub-genre filtering, sort options, empty-state handling, or search result highlighting.
 2. Artist Profile & Deep Dive: Richer artist profile layout, interactive career timeline, representative tracks UI, related artist navigation, or external music platform links (Spotify, Apple Music, YouTube, SoundCloud).
-3. Mobile-First PWA & Accessibility: Touch-friendly bottom navigation/controls, smooth keyboard navigation, contrast/ARIA improvements, offline indicator, or Favorites management UX.
+3. Mobile-First PWA & Accessibility: Touch-friendly controls, smooth keyboard navigation, contrast/ARIA improvements, offline indicator, or Favorites management UX.
 4. Performance & Rendering: Optimize DOM updates, lazy artwork rendering, or smooth responsive layouts for 320px mobile to 1280px+ desktop.
+
+CRITICAL TEST-SAFETY RULES:
+- Carefully read test/browser.test.js before making ANY change.
+- DO NOT rename, remove, or break any existing DOM IDs, classes, data attributes, ARIA labels, routes, or interactive behaviors tested in test/browser.test.js.
+- Implement ONLY ONE well-scoped improvement per run so all existing tests remain 100% green.
 
 STRICT ANTI-TRIVIALITY RULES:
 - DO NOT make trivial 1-line color hex tweaks (e.g., changing --lime or existing brand color tokens).
 - DO NOT make whitespace-only, comment-only, or cosmetic-only micro-edits.
 - Preserve existing approved brand colors, dark mode palette, and brand assets.
-- Every run must deliver a meaningful, testable functional or structural UI/UX improvement in src/app.js, src/style.css, or src/index.html.
 - Avoid repeating improvements already listed in PROGRESS.md or CHANGELOG.md.
 
 TECHNICAL RULES:
@@ -161,7 +167,7 @@ async function generate(model, prompt) {
         }
       }),
       signal: AbortSignal.timeout(
-        Math.min(65000, remaining) // 모델당 최대 65초 대기
+        Math.min(65000, remaining)
       )
     }
   );
@@ -261,7 +267,6 @@ async function generateWithRecovery(prompt) {
           throw error;
         }
 
-        // 404, 503(혼잡), 타임아웃, 일일 한도 초과 시 기다리지 않고 즉시 다음 모델로 전환
         if (
           error.status === 404 ||
           error.status === 503 ||
