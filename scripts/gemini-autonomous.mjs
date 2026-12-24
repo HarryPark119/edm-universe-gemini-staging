@@ -1,5 +1,5 @@
 import fs from "node:fs";
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 
 const apiKey = process.env.GEMINI_API_KEY;
 
@@ -40,10 +40,9 @@ const sleep = ms =>
   new Promise(resolve => setTimeout(resolve, ms));
 
 const started = Date.now();
-const deadline = started + 360000;
+const deadline = started + 480000; // 자가 복구 포함 최대 8분
 
 function extractTestSummary(content) {
-  // 테스트 파일 전체 대신 테스트 이름과 DOM 셀렉터/ID 관련 줄만 추출해 토큰 절감
   const lines = content.split("\n");
   const important = lines.filter(line =>
     /test\(|it\(|locator\(|getBy|querySelector|#[a-zA-Z0-9_-]+|data-|aria-label|assert\./.test(line)
@@ -358,7 +357,7 @@ function analyzeChanges(changes) {
   return { meaningfulChars, changedLines };
 }
 
-function applyChanges(result) {
+function applyChanges(result, { allowSmallFix = false } = {}) {
   if (
     !result ||
     typeof result.summary !== "string" ||
@@ -374,7 +373,7 @@ function applyChanges(result) {
 
   const { meaningfulChars, changedLines } = analyzeChanges(result.changes);
 
-  if (changedLines < 3 && meaningfulChars < 80) {
+  if (!allowSmallFix && changedLines < 3 && meaningfulChars < 80) {
     throw new Error(
       `Rejected trivial modification (${changedLines} lines, ${meaningfulChars} chars)`
     );
@@ -436,6 +435,35 @@ function applyChanges(result) {
   return { changed: touchedFiles.length > 0, touchedFiles, changedLines };
 }
 
+function runCheck() {
+  console.log("Running internal validation (npm run check)...");
+  const res = spawnSync("npm", ["run", "check"], {
+    encoding: "utf8",
+    maxBuffer: 10 * 1024 * 1024
+  });
+
+  if (res.status === 0) {
+    console.log("Internal validation passed!");
+    return { ok: true, failureLog: "" };
+  }
+
+  const combined = `${res.stdout || ""}\n${res.stderr || ""}`;
+  const lines = combined.split("\n");
+  const failing = [];
+
+  for (let i = 0; i < lines.length; i++) {
+    if (/not ok|AssertionError|Error:|FAIL/i.test(lines[i])) {
+      const snippet = lines.slice(Math.max(0, i - 1), Math.min(lines.length, i + 12)).join("\n");
+      failing.push(snippet);
+      i += 10;
+    }
+  }
+
+  const failureLog = (failing.join("\n---\n") || combined.slice(-3000)).slice(0, 5000);
+  console.warn("Internal validation failed. Extracted errors:\n" + failureLog.slice(0, 1500));
+  return { ok: false, failureLog };
+}
+
 function restore() {
   execFileSync("git", [
     "restore",
@@ -458,12 +486,41 @@ async function main() {
 
     console.log(`Context size: ${prompt.length} characters`);
 
-    const { result, model } = await generateWithRecovery(prompt);
-    const { changed, touchedFiles, changedLines } = applyChanges(result);
+    let { result, model } = await generateWithRecovery(prompt);
+    let { changed, touchedFiles, changedLines } = applyChanges(result);
 
     if (!changed) {
       console.log("No safe changes proposed.");
       return;
+    }
+
+    // 자가 복구(Self-Healing): 내부 테스트 실행 후 실패 시 1회 자동 수정 시도
+    const check1 = runCheck();
+    if (!check1.ok) {
+      console.log("Attempting self-healing repair (1 retry)...");
+      const currentFiles = [...allowedFiles]
+        .filter(f => fs.existsSync(f))
+        .map(f => `\n--- CURRENT FILE: ${f} ---\n${fs.readFileSync(f, "utf8")}`)
+        .join("\n");
+
+      const repairPrompt = `
+You are fixing test failures caused by your recent change: "${result.summary}".
+
+TEST FAILURE OUTPUT:
+${check1.failureLog}
+
+RULES:
+- Fix the bug in src/app.js, src/style.css, or src/index.html so ALL tests pass while keeping the new feature working.
+- Do NOT break existing DOM IDs, classes, ARIA labels, or behaviors.
+- Return ONLY the same <SUMMARY> and <CHANGE path="..."><OLD>...</OLD><NEW>...</NEW></CHANGE> format.
+
+${currentFiles}
+`;
+      const repair = await generateWithRecovery(repairPrompt);
+      const fixRes = applyChanges(repair.result, { allowSmallFix: true });
+      touchedFiles = [...new Set([...touchedFiles, ...fixRes.touchedFiles])];
+      model = `${model} (self-healed)`;
+      console.log("Applied self-healing fix.");
     }
 
     const summary = result.summary
