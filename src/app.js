@@ -90,8 +90,43 @@ function backdropImage(role, slot) {
     : heroWidth;
   return `<img class="backdrop" alt="" decoding="async" loading="${card ? "lazy" : "eager"}" src="brand/${role}-640.webp" srcset="brand/${role}-640.webp 640w, brand/${role}-1440.webp 1440w" sizes="${sizes}">`;
 }
-const heart = (a) =>
-  `<button class="heart" data-id="${a.artist_id}" aria-label="Favorite ${esc(a.name)}" aria-pressed="${saved.has(a.artist_id)}"><svg viewBox="0 0 24 24" width="20" aria-hidden="true"><path d="M12 21 3 12C-3 4 7-1 12 6 17-1 27 4 21 12Z" stroke="currentColor" stroke-width="1.8"/></svg></button>`;
+function favoriteTitle(artist, pressed) {
+  return pressed
+    ? `Remove ${artist.name} from Favorites`
+    : `Save ${artist.name} to Favorites`;
+}
+function syncHeartButton(button, artist, pressed) {
+  button.setAttribute("aria-pressed", pressed);
+  if (artist) button.title = favoriteTitle(artist, pressed);
+}
+let lastBadgeCount = null;
+function updateFavoritesBadge(animate = false) {
+  const badge = $("#favorites-count");
+  const navLink = $('nav a[href="#favorites"]');
+  if (!badge || !navLink || !artists) return;
+  let count = 0;
+  for (const artist of artists) {
+    if (saved.has(artist.artist_id)) count++;
+  }
+  badge.hidden = count === 0;
+  badge.textContent = count > 99 ? "99+" : String(count);
+  navLink.setAttribute(
+    "aria-label",
+    count > 0
+      ? `Favorites, ${count} saved ${count === 1 ? "artist" : "artists"}`
+      : "Favorites",
+  );
+  if (animate && lastBadgeCount !== null && count !== lastBadgeCount) {
+    badge.classList.remove("nav-badge-pop");
+    void badge.offsetWidth;
+    badge.classList.add("nav-badge-pop");
+  }
+  lastBadgeCount = count;
+}
+const heart = (a) => {
+  const pressed = saved.has(a.artist_id);
+  return `<button class="heart" data-id="${a.artist_id}" aria-label="Favorite ${esc(a.name)}" title="${esc(favoriteTitle(a, pressed))}" aria-pressed="${pressed}"><svg viewBox="0 0 24 24" width="20" aria-hidden="true"><path d="M12 21 3 12C-3 4 7-1 12 6 17-1 27 4 21 12Z" stroke="currentColor" stroke-width="1.8"/></svg></button>`;
+};
 function media(a, slot, track) {
   const matches = (a.assets ?? []).filter(
     (x) => x.placements.includes(slot) && (!track || track === x.track_id),
@@ -383,7 +418,7 @@ function inDirectory(artist) {
 function emptyDirectory(count, genreCount) {
   if (!artists.length) return "No verified profiles are available yet.";
   if (!query && !selected.length)
-    return 'Tap a heart in <a href="#discover">Discover</a> to save artists here.';
+    return '<strong>No saved artists yet</strong><span class="empty-copy">Tap the heart icon on any artist card or profile to build your personal list in this browser.</span><a class="empty-cta" href="#discover">Browse Discover</a>';
   const reset = '<button type="button" id="reset">Clear filters</button>';
   if (selected.length && query.trim()) {
     if (count) {
@@ -458,9 +493,9 @@ function results() {
       continue;
     }
     existing.delete(artist.artist_id);
-    const pressed = String(saved.has(artist.artist_id));
-    if (button.getAttribute("aria-pressed") !== pressed)
-      button.setAttribute("aria-pressed", pressed);
+    const pressed = saved.has(artist.artist_id);
+    if (button.getAttribute("aria-pressed") !== String(pressed))
+      syncHeartButton(button, artist, pressed);
     const node = button.closest("article");
     const role = artistArt(artist);
     if (node.dataset.role !== role) {
@@ -853,13 +888,13 @@ function hideToast() {
   toast.hidden = true;
   toast.textContent = "";
 }
-function showToast(message) {
+function showToast(message, duration = 3200) {
   const toast = $("#share-toast");
   if (!toast) return;
   clearTimeout(toastTimer);
   toast.textContent = message;
   toast.hidden = false;
-  toastTimer = setTimeout(hideToast, 3200);
+  toastTimer = setTimeout(hideToast, duration);
 }
 function artistShareUrl(artistId) {
   const url = new URL(location.href);
@@ -1228,7 +1263,21 @@ main.onclick = (e) => {
     $("#save-status").textContent =
       "Favorites changes are only in this tab. We’ll retry on your next edit.";
   }
-  btn.setAttribute("aria-pressed", saved.has(id));
+  const pressed = saved.has(id);
+  const artist = artists.find((x) => x.artist_id === id);
+  syncHeartButton(btn, artist, pressed);
+  btn.classList.remove("heart-pop");
+  void btn.offsetWidth;
+  btn.classList.add("heart-pop");
+  updateFavoritesBadge(true);
+  if (artist) {
+    showToast(
+      pressed
+        ? `Saved ${artist.name} to Favorites.`
+        : `Removed ${artist.name} from Favorites.`,
+      2400,
+    );
+  }
   if (location.hash === "#favorites") refreshFavorites(btn);
 };
 let archiveReady = false;
@@ -1283,12 +1332,15 @@ function refreshFavorites(active) {
 window.addEventListener("storage", (event) => {
   if (!archiveReady || (event.key !== null && event.key !== key)) return;
   if (event.storageArea !== localStorage || !readFavorites()) return;
+  updateFavoritesBadge(true);
   if (location.hash === "#favorites") {
     refreshFavorites(document.activeElement);
     return;
   }
-  for (const button of main.querySelectorAll(".heart"))
-    button.setAttribute("aria-pressed", saved.has(button.dataset.id));
+  for (const button of main.querySelectorAll(".heart")) {
+    const artist = artists.find((x) => x.artist_id === button.dataset.id);
+    syncHeartButton(button, artist, saved.has(button.dataset.id));
+  }
 });
 function connectionStatus() {
   const status = $("#connection");
@@ -1383,6 +1435,7 @@ async function loadArchive() {
     $("aside").hidden = !data.demo;
     key = "edm.favorites." + (data.demo ? "demo" : "archive");
     readFavorites();
+    updateFavoritesBadge(false);
     history.scrollRestoration = "manual";
     route();
     window.onhashchange = route;

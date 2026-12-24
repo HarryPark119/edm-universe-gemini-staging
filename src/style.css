@@ -95,6 +95,44 @@ nav {
 nav a {
   padding: 14px 0;
 }
+nav a[href="#favorites"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.nav-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--lime);
+  color: #0b0c10;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.nav-badge[hidden] {
+  display: none;
+}
+@keyframes badge-pop {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.25);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.nav-badge.nav-badge-pop {
+  animation: badge-pop 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
 [aria-current="page"] {
   color: var(--lime);
 }
@@ -303,11 +341,55 @@ article small {
 .heart[aria-pressed="true"] {
   fill: currentColor;
 }
+@keyframes heart-pop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.heart.heart-pop {
+  animation: heart-pop 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
 .empty {
   grid-column: 1/-1;
   padding: 40px;
   text-align: center;
   color: #bcbcc8;
+}
+.empty strong {
+  display: block;
+  font-size: 1.15rem;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+.empty-copy {
+  display: block;
+  max-width: 42ch;
+  margin: 0 auto 18px;
+  line-height: 1.6;
+}
+.empty .empty-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 22px;
+  border-radius: 24px;
+  border: 1px solid var(--lime);
+  color: var(--lime);
+  font-weight: 600;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+.empty .empty-cta:hover {
+  background: var(--lime);
+  color: #0b0c10;
 }
 #directory-actions {
   display: flex;
@@ -459,6 +541,15 @@ footer {
   nav {
     font-size: 13px;
     gap: 12px;
+  }
+  nav a[href="#favorites"] {
+    gap: 4px;
+  }
+  .nav-badge {
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    font-size: 10px;
   }
   .hero {
     padding: 36px 20px 24px;
@@ -796,8 +887,14 @@ nav [aria-current="page"],
     border: 3px double ButtonText;
   }
   .external,
-  .back {
+  .back,
+  .empty .empty-cta {
     text-decoration: underline;
+  }
+  .nav-badge {
+    background: ButtonFace;
+    color: ButtonText;
+    border: 1px solid ButtonText;
   }
 }
 
