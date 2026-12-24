@@ -1516,3 +1516,48 @@ article:active {
     color: HighlightText;
   }
 }
+
+/* Skeleton Loading & Smooth Image Polish Styles */
+.edm-skeleton {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.04) 0%,
+    rgba(255, 255, 255, 0.12) 50%,
+    rgba(255, 255, 255, 0.04) 100%
+  );
+  background-size: 200% 100%;
+  animation: edm-shimmer 1.5s infinite linear;
+  pointer-events: none;
+  border-radius: inherit;
+  transition: opacity 200ms ease;
+}
+
+@keyframes edm-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.media {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.edm-mini-player-art {
+  position: relative;
+  overflow: hidden;
+}
+
+@media (forced-colors: active) {
+  .edm-skeleton {
+    background: ButtonFace;
+    animation: none;
+  }
+}

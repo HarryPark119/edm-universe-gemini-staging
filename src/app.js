@@ -1862,3 +1862,58 @@ async function offlineControls() {
     injectListenOnBar();
   }
 })();
+
+(() => {
+  const observerConfig = { childList: true, subtree: true };
+
+  function enhanceImages(root = document) {
+    const images = root.querySelectorAll("img:not([data-polished])");
+    for (const img of images) {
+      img.dataset.polished = "true";
+      img.style.opacity = "0";
+      img.style.transition = "opacity 240ms cubic-bezier(0.16, 1, 0.3, 1)";
+      
+      const figure = img.closest(".media, .edm-mini-player-art");
+      if (figure && !figure.querySelector(".edm-skeleton")) {
+        const skeleton = document.createElement("div");
+        skeleton.className = "edm-skeleton";
+        figure.appendChild(skeleton);
+      }
+
+      const showImage = () => {
+        img.style.opacity = "1";
+        const sk = figure?.querySelector(".edm-skeleton");
+        if (sk) {
+          sk.style.opacity = "0";
+          setTimeout(() => sk.remove(), 250);
+        }
+      };
+
+      if (img.complete) {
+        showImage();
+      } else {
+        img.addEventListener("load", showImage, { once: true });
+        img.addEventListener("error", () => {
+          const sk = figure?.querySelector(".edm-skeleton");
+          if (sk) sk.remove();
+        }, { once: true });
+      }
+    }
+  }
+
+  const observer = new MutationObserver((mutations) => {
+    for (const mut of mutations) {
+      if (mut.addedNodes.length > 0) {
+        enhanceImages();
+      }
+    }
+  });
+
+  observer.observe(document.body, observerConfig);
+
+  if (document.readyState === "complete" || document.readyState === "interactive") {
+    enhanceImages();
+  } else {
+    window.addEventListener("DOMContentLoaded", () => enhanceImages());
+  }
+})();
