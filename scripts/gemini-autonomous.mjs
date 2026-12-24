@@ -3,13 +3,13 @@ import { execFileSync, spawnSync } from "node:child_process";
 
 const apiKey = process.env.GEMINI_API_KEY;
 
-// 안정적이고 빠른 고성능 모델을 우선 배치하고, 혼잡 시 즉시 다음 모델로 전환
+// 빠르고 안정적인 3.5-flash-lite를 1순위로 두어 타임아웃 낭비 제거
 const models = [...new Set([
+  process.env.GEMINI_MODEL || "gemini-3.5-flash-lite",
+  "gemini-3.1-flash-lite",
   "gemini-3.8-flash",
   "gemini-4-hydrogen",
-  "gemini-helium",
-  process.env.GEMINI_MODEL || "gemini-3.5-flash-lite",
-  "gemini-3.1-flash-lite"
+  "gemini-helium"
 ])];
 
 if (!apiKey) throw new Error("Missing GEMINI_API_KEY");
@@ -195,7 +195,7 @@ async function generate(model, prompt) {
         }
       }),
       signal: AbortSignal.timeout(
-        Math.min(75000, remaining)
+        Math.min(60000, remaining)
       )
     }
   );
@@ -358,6 +358,51 @@ function analyzeChanges(changes) {
   return { meaningfulChars, changedLines };
 }
 
+function replaceFlexible(current, oldText, newText, filePath) {
+  // 1차: 정확히 일치하는 경우
+  const normCurrent = current.replace(/\r\n/g, "\n");
+  const normOld = oldText.replace(/\r\n/g, "\n");
+  const normNew = newText.replace(/\r\n/g, "\n");
+
+  const exactIdx = normCurrent.indexOf(normOld);
+  if (exactIdx >= 0 && normCurrent.indexOf(normOld, exactIdx + 1) < 0) {
+    return (
+      normCurrent.slice(0, exactIdx) +
+      normNew +
+      normCurrent.slice(exactIdx + normOld.length)
+    );
+  }
+
+  // 2차: 줄 단위 앞뒤 공백(들여쓰기) 차이를 허용하여 매칭
+  const curLines = normCurrent.split("\n");
+  const oldLines = normOld.split("\n");
+  const trimmedOld = oldLines.map(l => l.trim());
+
+  const matches = [];
+  for (let i = 0; i <= curLines.length - oldLines.length; i++) {
+    let ok = true;
+    for (let j = 0; j < oldLines.length; j++) {
+      if (curLines[i + j].trim() !== trimmedOld[j]) {
+        ok = false;
+        break;
+      }
+    }
+    if (ok) matches.push(i);
+  }
+
+  if (matches.length === 1) {
+    const start = matches[0];
+    const updated = [
+      ...curLines.slice(0, start),
+      ...normNew.split("\n"),
+      ...curLines.slice(start + oldLines.length)
+    ];
+    return updated.join("\n");
+  }
+
+  throw new Error(`Replacement mismatch: ${filePath}`);
+}
+
 function applyChanges(result, { allowSmallFix = false } = {}) {
   if (
     !result ||
@@ -405,23 +450,14 @@ function applyChanges(result, { allowSmallFix = false } = {}) {
       pending.get(change.path) ??
       fs.readFileSync(change.path, "utf8");
 
-    const index = current.indexOf(change.oldText);
-
-    if (
-      index < 0 ||
-      current.indexOf(change.oldText, index + 1) >= 0
-    ) {
-      throw new Error(
-        `Replacement mismatch: ${change.path}`
-      );
-    }
-
-    pending.set(
-      change.path,
-      current.slice(0, index) +
-        change.newText +
-        current.slice(index + change.oldText.length)
+    const nextContent = replaceFlexible(
+      current,
+      change.oldText,
+      change.newText,
+      change.path
     );
+
+    pending.set(change.path, nextContent);
   }
 
   const touchedFiles = [];
