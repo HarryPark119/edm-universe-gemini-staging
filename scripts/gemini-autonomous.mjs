@@ -116,6 +116,16 @@ function redact(value) {
   return String(value).split(apiKey).join("[REDACTED]");
 }
 
+function parseJsonSafely(text) {
+  const cleaned = text
+    .trim()
+    .replace(/^```json\s*/i, "")
+    .replace(/^```\s*/i, "")
+    .replace(/\s*```$/i, "")
+    .trim();
+  return JSON.parse(cleaned);
+}
+
 async function generate(model, prompt) {
   const remaining = deadline - Date.now();
 
@@ -124,7 +134,7 @@ async function generate(model, prompt) {
   }
 
   const response = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+    `[https://generativelanguage.googleapis.com/v1beta/models/$](https://generativelanguage.googleapis.com/v1beta/models/$){model}:generateContent`,
     {
       method: "POST",
       headers: {
@@ -139,12 +149,12 @@ async function generate(model, prompt) {
         ],
         generationConfig: {
           temperature: 0.25,
-          maxOutputTokens: 8192,
+          maxOutputTokens: 32768,
           responseMimeType: "application/json"
         }
       }),
       signal: AbortSignal.timeout(
-        Math.min(90000, remaining)
+        Math.min(120000, remaining)
       )
     }
   );
@@ -217,7 +227,7 @@ async function generate(model, prompt) {
     throw new Error("Empty Gemini response");
   }
 
-  return JSON.parse(text);
+  return parseJsonSafely(text);
 }
 
 async function generateWithRecovery(prompt) {
@@ -283,14 +293,12 @@ async function generateWithRecovery(prompt) {
 function isTrivialChange(changes) {
   if (changes.length === 0) return true;
 
-  // 단일 CSS 색상 코드 미세 변경 등 무의미한 수정 차단
   let totalMeaningfulDiff = 0;
   for (const c of changes) {
     const oldNorm = c.oldText.replace(/\s+/g, " ").trim();
     const newNorm = c.newText.replace(/\s+/g, " ").trim();
     if (oldNorm === newNorm) continue;
 
-    // 단순히 hex 색상값만 바꾼 경우 무시
     const oldNoHex = oldNorm.replace(/#[0-9a-fA-F]{3,8}/g, "#HEX");
     const newNoHex = newNorm.replace(/#[0-9a-fA-F]{3,8}/g, "#HEX");
     if (oldNoHex === newNoHex) continue;
