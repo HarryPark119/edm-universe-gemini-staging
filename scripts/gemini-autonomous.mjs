@@ -198,3 +198,271 @@ async function generate(model, prompt) {
     const retryInfo = details.find(
       item => item["@type"]?.endsWith("RetryInfo")
     );
+
+    const retryAfter = response.headers.get("retry-after");
+    const headerSeconds = Number(retryAfter);
+    const retryDate = Date.parse(retryAfter || "");
+
+    const retryMs = Math.max(
+      0,
+      (parseFloat(retryInfo?.retryDelay) || 0) * 1000,
+      Number.isFinite(headerSeconds)
+        ? headerSeconds * 1000
+        : 0,
+      Number.isFinite(retryDate)
+        ? retryDate - Date.now()
+        : 0
+    );
+
+    const daily = /per.?day|daily|requestsperday/i.test(
+      JSON.stringify(details) + " " + message
+    );
+
+    console.warn(
+      `[API ${response.status}] ${model}: ${message.slice(0, 1500)}`
+    );
+
+    throw new ApiError(
+      response.status,
+      message,
+      retryMs,
+      daily
+    );
+  }
+
+  const text = data.candidates?.[0]?.content?.parts
+    ?.filter(part => !part.thought)
+    .map(part => part.text || "")
+    .join("");
+
+  console.log(
+    "Token usage:",
+    JSON.stringify(data.usageMetadata || {})
+  );
+
+  if (!text) {
+    throw new Error("Empty Gemini response");
+  }
+
+  return parseJsonSafely(text);
+}
+
+async function generateWithRecovery(prompt) {
+  let lastError;
+
+  for (const model of models) {
+    if (Date.now() >= deadline - 10000) break;
+
+    console.log(`Trying model: ${model}`);
+
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      try {
+        const result = await generate(model, prompt);
+        console.log(`Successful model: ${model}`);
+        return { result, model };
+      } catch (error) {
+        lastError = error;
+
+        console.warn(
+          `${model}, attempt ${attempt}: ${redact(error.message)}`
+        );
+
+        if ([400, 401, 403].includes(error.status)) {
+          throw error;
+        }
+
+        if (
+          error.status === 404 ||
+          error.status === 503 ||
+          error.name === "TimeoutError" ||
+          (error.status === 429 && error.daily)
+        ) {
+          console.log(`Skipping ${model}, moving to next model.`);
+          break;
+        }
+
+        if (attempt === 2) break;
+
+        const retryable =
+          error.status === 429 ||
+          error.status === 408 ||
+          error.status >= 500 ||
+          error.name === "TypeError";
+
+        if (!retryable) break;
+
+        const delay = Math.min(
+          Math.max(error.retryMs || 0, 5000),
+          15000
+        );
+
+        if (Date.now() + delay >= deadline - 10000) {
+          break;
+        }
+
+        console.log(`Waiting ${delay / 1000} seconds.`);
+        await sleep(delay);
+      }
+    }
+  }
+
+  throw lastError || new Error("No available Gemini model");
+}
+
+function analyzeChanges(changes) {
+  let meaningfulChars = 0;
+  let changedLines = 0;
+
+  for (const c of changes) {
+    const oldNorm = c.oldText.replace(/\s+/g, " ").trim();
+    const newNorm = c.newText.replace(/\s+/g, " ").trim();
+    if (oldNorm === newNorm) continue;
+
+    // 단순히 hex 색상값만 바꾼 경우 무시
+    const oldNoHex = oldNorm.replace(/#[0-9a-fA-F]{3,8}/g, "#HEX");
+    const newNoHex = newNorm.replace(/#[0-9a-fA-F]{3,8}/g, "#HEX");
+    if (oldNoHex === newNoHex) continue;
+
+    meaningfulChars += Math.abs(newNorm.length - oldNorm.length);
+
+    const oldLineSet = new Set(c.oldText.split("\n").map(l => l.trim()).filter(Boolean));
+    const newLines = c.newText.split("\n").map(l => l.trim()).filter(Boolean);
+    for (const line of newLines) {
+      if (!oldLineSet.has(line)) changedLines++;
+    }
+  }
+
+  return { meaningfulChars, changedLines };
+}
+
+function applyChanges(result) {
+  if (
+    !result ||
+    typeof result.summary !== "string" ||
+    !Array.isArray(result.changes) ||
+    result.changes.length > 15
+  ) {
+    throw new Error("Invalid development response");
+  }
+
+  if (result.changes.length === 0) {
+    return { changed: false, touchedFiles: [], changedLines: 0 };
+  }
+
+  const { meaningfulChars, changedLines } = analyzeChanges(result.changes);
+
+  // 최소 3줄 이상 실질적 코드 추가/수정 또는 80자 이상의 의미 있는 변화 요구
+  if (changedLines < 3 && meaningfulChars < 80) {
+    throw new Error(
+      `Rejected trivial modification (${changedLines} lines, ${meaningfulChars} chars)`
+    );
+  }
+
+  const pending = new Map();
+
+  for (const change of result.changes) {
+    if (!allowedFiles.has(change.path)) {
+      throw new Error(
+        `Unauthorized file modification: ${JSON.stringify(change.path)}`
+      );
+    }
+
+    if (
+      typeof change.oldText !== "string" ||
+      typeof change.newText !== "string" ||
+      !change.oldText
+    ) {
+      throw new Error("Invalid replacement");
+    }
+
+    if (fs.lstatSync(change.path).isSymbolicLink()) {
+      throw new Error("Symbolic links are not allowed");
+    }
+
+    const current =
+      pending.get(change.path) ??
+      fs.readFileSync(change.path, "utf8");
+
+    const index = current.indexOf(change.oldText);
+
+    if (
+      index < 0 ||
+      current.indexOf(change.oldText, index + 1) >= 0
+    ) {
+      throw new Error(
+        `Replacement mismatch: ${change.path}`
+      );
+    }
+
+    pending.set(
+      change.path,
+      current.slice(0, index) +
+        change.newText +
+        current.slice(index + change.oldText.length)
+    );
+  }
+
+  const touchedFiles = [];
+
+  for (const [file, content] of pending) {
+    if (content !== fs.readFileSync(file, "utf8")) {
+      fs.writeFileSync(file, content);
+      touchedFiles.push(file);
+    }
+  }
+
+  return { changed: touchedFiles.length > 0, touchedFiles, changedLines };
+}
+
+function restore() {
+  execFileSync("git", [
+    "restore",
+    "--",
+    ...allowedFiles,
+    "PROGRESS.md",
+    "CHANGELOG.md"
+  ]);
+}
+
+async function main() {
+  console.log("Starting Gemini autonomous development.");
+  console.log("Model priority:", models.join(", "));
+
+  try {
+    const prompt =
+      instructions +
+      "\nProject context:\n" +
+      readContext();
+
+    console.log(`Context size: ${prompt.length} characters`);
+
+    const { result, model } = await generateWithRecovery(prompt);
+    const { changed, touchedFiles, changedLines } = applyChanges(result);
+
+    if (!changed) {
+      console.log("No safe changes proposed.");
+      return;
+    }
+
+    const summary = result.summary
+      .replace(/[\r\n]+/g, " ")
+      .slice(0, 500);
+
+    const entry =
+      `\n- ${new Date().toISOString()} [${model}] (${touchedFiles.join(", ")}, +${changedLines} lines): ${summary}\n`;
+
+    fs.appendFileSync("PROGRESS.md", entry);
+    fs.appendFileSync("CHANGELOG.md", entry);
+
+    console.log("Proposed development changes:", summary);
+    console.log(`Modified files: ${touchedFiles.join(", ")} (+${changedLines} lines)`);
+    console.log("Awaiting workflow validation and preview checks.");
+
+  } catch (error) {
+    restore();
+    console.error(redact(error.message));
+    process.exitCode = 1;
+  }
+}
+
+await main();
