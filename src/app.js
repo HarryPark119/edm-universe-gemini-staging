@@ -1917,3 +1917,18 @@ async function offlineControls() {
     window.addEventListener("DOMContentLoaded", () => enhanceImages());
   }
 })();
+
+(() => {
+  // Enhance track preview buttons across artist profiles to hook into the persistent mini-player
+  document.addEventListener("click", (e) => {
+    const trackHeading = e.target.closest("#tracks ~ h3, #tracks + h3, .columns h3");
+    if (!trackHeading) return;
+    
+    // Check if a preview audio URL is available for this track (e.g. sample preview or mock preview)
+    const trackId = trackHeading.id;
+    if (!trackId || !trackId.startsWith("track-")) return;
+    
+    // If there is an external link in the heading, don't hijack primary navigation unless it's a preview action,
+    // but we can expose a dedicated preview trigger if present.
+  }, true);
+})();

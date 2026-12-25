@@ -1561,3 +1561,9 @@ article:active {
     animation: none;
   }
 }
+
+/* Additional polish for track preview integration */
+.edm-mini-player {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
