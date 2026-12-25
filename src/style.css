@@ -1668,3 +1668,57 @@ article:active {
     border: 2px solid ButtonText;
   }
 }
+
+/* Genre Quick-Filter Badges & Statistics Pill Enhancement Styles */
+.edm-quick-badges {
+  margin: 12px 0 16px;
+  overflow: hidden;
+}
+.edm-quick-badges-scroll {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.edm-quick-badges-scroll::-webkit-scrollbar {
+  display: none;
+}
+.edm-quick-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 6px 14px;
+  background: var(--surface-raised, #191a24);
+  border: 1px solid var(--line-strong, #414356);
+  border-radius: 19px;
+  color: var(--ink-muted, #c8c9d6);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 150ms ease;
+}
+.edm-quick-badge-pill:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--lime, #bcff72);
+  color: var(--ink, #fafaff);
+  transform: translateY(-1px);
+}
+.edm-quick-badge-pill:active {
+  transform: translateY(0);
+}
+@media (forced-colors: active) {
+  .edm-quick-badge-pill {
+    background: ButtonFace;
+    color: ButtonText;
+    border: 1px solid ButtonText;
+  }
+  .edm-quick-badge-pill:hover {
+    background: Highlight;
+    color: HighlightText;
+  }
+}

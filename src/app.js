@@ -2057,3 +2057,74 @@ async function offlineControls() {
     checkScrollTop();
   }
 })();
+
+(() => {
+  function injectGenreQuickBadges() {
+    const tools = document.querySelector(".tools");
+    if (!tools || document.getElementById("edm-quick-badges")) return;
+
+    // Check if taxonomy is available
+    if (typeof taxonomy === "undefined" || !taxonomy || !taxonomy.available) return;
+
+    const container = document.createElement("div");
+    container.id = "edm-quick-badges";
+    container.className = "edm-quick-badges";
+    container.setAttribute("role", "region");
+    container.setAttribute("aria-label", "Popular genre quick filters");
+
+    const scrollArea = document.createElement("div");
+    scrollArea.className = "edm-quick-badges-scroll";
+
+    // Select top 6 popular genres for quick pills
+    const popularIds = ["melodic-dubstep", "dubstep", "future-bass", "trance", "drum-and-bass", "house"];
+    for (const id of popularIds) {
+      const g = taxonomy.available.get(id);
+      if (!g) continue;
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "edm-quick-badge-pill";
+      btn.setAttribute("data-genre-pill", id);
+      btn.setAttribute("tabindex", "-1");
+      
+      const nameSpan = document.createElement("span");
+      nameSpan.textContent = g.name;
+      btn.appendChild(nameSpan);
+
+      scrollArea.appendChild(btn);
+    }
+
+    container.appendChild(scrollArea);
+    tools.after(container);
+
+    container.addEventListener("click", (e) => {
+      const pill = e.target.closest("[data-genre-pill]");
+      if (!pill) return;
+      const genreId = pill.dataset.genrePill;
+      if (typeof applyGenre === "function") {
+        // Toggle or set
+        if (typeof selected !== "undefined" && selected.includes(genreId)) {
+          applyGenre(selected.filter(x => x !== genreId));
+        } else {
+          applyGenre([genreId]);
+        }
+      }
+    });
+  }
+
+  const observer = new MutationObserver((mutations) => {
+    for (const mut of mutations) {
+      if (mut.addedNodes.length > 0) {
+        if (document.querySelector(".tools") && !document.getElementById("edm-quick-badges")) {
+          injectGenreQuickBadges();
+        }
+      }
+    }
+  });
+
+  observer.observe(document.body, { childList: true, subtree: true });
+
+  if (document.querySelector(".tools")) {
+    injectGenreQuickBadges();
+  }
+})();
