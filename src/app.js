@@ -1994,3 +1994,66 @@ async function offlineControls() {
     enhanceProfileVisuals();
   }
 })();
+
+(() => {
+  // Favorites Toast Feedback & Floating Scroll-to-Top self-contained enhancement module
+  document.addEventListener("click", (e) => {
+    const heartBtn = e.target.closest("button.heart[data-id]");
+    if (!heartBtn) return;
+    
+    const artistId = heartBtn.dataset.id;
+    // Determine the new pressed state after click toggle
+    const willBePressed = heartBtn.getAttribute("aria-pressed") !== "true";
+    
+    // Find artist name if available in global scope
+    let artistName = "Artist";
+    if (typeof artists !== "undefined" && Array.isArray(artists)) {
+      const found = artists.find(a => a.artist_id === artistId);
+      if (found) artistName = found.name;
+    }
+    
+    if (typeof showToast === "function") {
+      showToast(
+        willBePressed
+          ? `Saved ${artistName} to Favorites.`
+          : `Removed ${artistName} from Favorites.`,
+        2400
+      );
+    }
+  }, true);
+
+  const scrollTopBtn = document.getElementById("scroll-top");
+  if (scrollTopBtn) {
+    scrollTopBtn.setAttribute("tabindex", "-1");
+    
+    function checkScrollTop() {
+      if (window.scrollY > 300) {
+        scrollTopBtn.hidden = false;
+      } else {
+        scrollTopBtn.hidden = true;
+      }
+    }
+
+    let ticking = false;
+    window.addEventListener("scroll", () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          checkScrollTop();
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }, { passive: true });
+
+    scrollTopBtn.addEventListener("click", () => {
+      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({
+        top: 0,
+        behavior: prefersReduced ? "auto" : "smooth"
+      });
+      scrollTopBtn.blur();
+    });
+
+    checkScrollTop();
+  }
+})();

@@ -154,3 +154,5 @@
 - 2026-12-25T03:02:10.461Z [gemini-3.5-flash-lite] (src/app.js, src/style.css, +11 lines): Add persistent 30-second track preview audio support to the mini-player module, enabling seamless audio playback, track title/artist sync, and interactive play/pause controls across view navigations.
 
 - 2026-12-25T04:06:01.507Z [gemini-3.5-flash-lite] (src/app.js, src/style.css, +48 lines): Implement Artist Profile Visual Hierarchy & Share Action module by appending a refined spacing and mobile layout polish script & CSS, along with a sleek self-contained "Share / Copy Link" button (with tabindex="-1") at the bottom of the artist profile and floating toast confirmation feedback.
+
+- 2026-12-25T05:09:38.356Z [gemini-3.5-flash-lite] (src/app.js, src/style.css, +41 lines): Implement Favorites Toast Feedback & Floating Scroll-to-Top feature module by appending a sleek self-contained script & CSS that provides live floating toast notification feedback upon saving/removing artists to Favorites (via document click delegation) and a smooth floating bottom-right "Back to top" button with window.scrollY > 300 visibility detection.

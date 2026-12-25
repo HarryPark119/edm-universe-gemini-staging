@@ -1623,3 +1623,48 @@ article:active {
     border: 2px solid ButtonText;
   }
 }
+
+/* Favorites Toast Feedback & Floating Scroll-to-Top Enhancement Styles */
+.scroll-top {
+  position: fixed;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 45;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--surface-raised, #191a24);
+  border: 1px solid var(--line-strong, #414356);
+  color: var(--ink, #fafaff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.scroll-top:hover {
+  background: var(--lime, #bcff72);
+  color: #0b0c10;
+  border-color: var(--lime, #bcff72);
+  transform: translateY(-2px);
+}
+
+.scroll-top:active {
+  transform: translateY(0);
+}
+
+.scroll-top[hidden] {
+  display: none;
+}
+
+@media (forced-colors: active) {
+  .scroll-top {
+    background: ButtonFace;
+    color: ButtonText;
+    border: 2px solid ButtonText;
+  }
+}
