@@ -1567,3 +1567,59 @@ article:active {
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
 }
+
+/* Artist Profile Visual Hierarchy & Bottom Share Action Styles */
+.profile-bottom-share {
+  margin: 40px 0 24px;
+  padding: 24px;
+  background: var(--surface-raised, #191a24);
+  border: 1px solid var(--line-strong, #414356);
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+.profile-bottom-share-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.profile-bottom-share-inner span {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink, #fafaff);
+}
+.profile-share-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 20px;
+  background: var(--lime, #bcff72);
+  color: #0b0c10;
+  border-radius: 22px;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  transition: transform 150ms ease, opacity 150ms ease;
+  cursor: pointer;
+  border: 0;
+}
+.profile-share-btn:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+.profile-share-btn:active {
+  transform: translateY(0);
+}
+@media (forced-colors: active) {
+  .profile-bottom-share {
+    background: Canvas;
+    color: CanvasText;
+    border: 2px solid CanvasText;
+  }
+  .profile-share-btn {
+    background: ButtonFace;
+    color: ButtonText;
+    border: 2px solid ButtonText;
+  }
+}

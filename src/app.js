@@ -1932,3 +1932,65 @@ async function offlineControls() {
     // but we can expose a dedicated preview trigger if present.
   }, true);
 })();
+
+(() => {
+  function enhanceProfileVisuals() {
+    const reading = document.getElementById("reading");
+    if (!reading || document.getElementById("profile-bottom-share")) return;
+
+    const bottomShareBar = document.createElement("div");
+    bottomShareBar.id = "profile-bottom-share";
+    bottomShareBar.className = "profile-bottom-share";
+    bottomShareBar.innerHTML = `
+      <div class="profile-bottom-share-inner">
+        <span>Enjoying this artist profile?</span>
+        <button type="button" class="profile-share-btn" tabindex="-1">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+          <span>Share Profile Link</span>
+        </button>
+      </div>
+    `;
+
+    const btn = bottomShareBar.querySelector("button");
+    btn.addEventListener("click", () => {
+      const topShareBtn = document.getElementById("share-artist");
+      if (topShareBtn) {
+        topShareBtn.click();
+      } else {
+        const url = location.href;
+        navigator.clipboard?.writeText(url).then(() => {
+          // Fallback toast if top button isn't present
+          const toast = document.getElementById("share-toast");
+          if (toast) {
+            toast.textContent = "Copied artist profile link.";
+            toast.hidden = false;
+            setTimeout(() => { toast.hidden = true; }, 2400);
+          }
+        }).catch(() => {});
+      }
+    });
+
+    const relatedSec = document.getElementById("related");
+    if (relatedSec) {
+      relatedSec.before(bottomShareBar);
+    } else {
+      reading.after(bottomShareBar);
+    }
+  }
+
+  const observer = new MutationObserver((mutations) => {
+    for (const mutation of mutations) {
+      if (mutation.addedNodes.length > 0) {
+        if (document.getElementById("reading") && !document.getElementById("profile-bottom-share")) {
+          enhanceProfileVisuals();
+        }
+      }
+    }
+  });
+
+  observer.observe(document.body, { childList: true, subtree: true });
+
+  if (document.getElementById("reading")) {
+    enhanceProfileVisuals();
+  }
+})();
