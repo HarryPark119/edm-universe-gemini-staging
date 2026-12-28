@@ -1722,3 +1722,103 @@ article:active {
     color: HighlightText;
   }
 }
+
+/* Recently Viewed Artists Strip Enhancement Styles */
+.edm-recently-viewed {
+  margin: 32px 0 12px;
+  padding: 16px 18px;
+  background: var(--surface, #14151c);
+  border: 1px solid var(--line, #272834);
+  border-radius: 16px;
+}
+.edm-recent-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.edm-recent-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-subtle, #a7a8b8);
+}
+.edm-recent-clear {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink-subtle, #a7a8b8);
+  padding: 6px 10px;
+  min-height: 36px;
+  border-radius: 12px;
+  transition: color 150ms ease, background-color 150ms ease;
+}
+.edm-recent-clear:hover {
+  color: var(--lime, #bcff72);
+  background: rgba(255, 255, 255, 0.05);
+}
+.edm-recent-rail {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.edm-recent-rail::-webkit-scrollbar {
+  display: none;
+}
+.edm-recent-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 16px;
+  background: var(--surface-raised, #191a24);
+  border: 1px solid var(--line-strong, #414356);
+  border-radius: 999px;
+  color: var(--ink, #fafaff);
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    transform 150ms ease;
+}
+.edm-recent-pill:hover {
+  background: rgba(188, 255, 114, 0.12);
+  border-color: var(--lime, #bcff72);
+  color: var(--lime, #bcff72);
+  transform: translateY(-1px);
+}
+.edm-recent-pill:active {
+  transform: translateY(0);
+}
+.edm-recent-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--lime, #bcff72);
+  flex-shrink: 0;
+}
+@media (forced-colors: active) {
+  .edm-recently-viewed {
+    background: Canvas;
+    color: CanvasText;
+    border: 1px solid CanvasText;
+  }
+  .edm-recent-pill,
+  .edm-recent-clear {
+    background: ButtonFace;
+    color: ButtonText;
+    border: 1px solid ButtonText;
+  }
+  .edm-recent-dot {
+    background: CanvasText;
+  }
+}

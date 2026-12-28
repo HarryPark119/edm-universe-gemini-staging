@@ -2128,3 +2128,172 @@ async function offlineControls() {
     injectGenreQuickBadges();
   }
 })();
+
+(() => {
+  const STORAGE_KEY = "edm-recently-viewed";
+  const MAX_RECENT = 5;
+  const SECTION_ID = "edm-recently-viewed";
+
+  function loadRecent() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return [];
+      const parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed)) return [];
+      return parsed
+        .filter(
+          (item) =>
+            item &&
+            typeof item.id === "string" &&
+            item.id.length > 0 &&
+            typeof item.name === "string" &&
+            item.name.length > 0,
+        )
+        .slice(0, MAX_RECENT);
+    } catch {
+      return [];
+    }
+  }
+
+  function saveRecent(list) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, MAX_RECENT)));
+    } catch {
+      // Ignore storage quota or private mode errors
+    }
+  }
+
+  function recordCurrentArtist() {
+    const match = location.hash.match(/^#artist\/([^/?#]+)/);
+    if (!match) return;
+    if (!document.querySelector(".columns")) return;
+
+    let artistId = match[1];
+    try {
+      artistId = decodeURIComponent(artistId);
+    } catch {
+      // Keep raw id if malformed
+    }
+
+    let artistName = "";
+    if (typeof artists !== "undefined" && Array.isArray(artists)) {
+      const found = artists.find((a) => a.artist_id === artistId);
+      if (found) artistName = found.name;
+    }
+    if (!artistName) {
+      const heading = document.querySelector(".hero h1");
+      if (heading) artistName = heading.textContent.trim();
+    }
+    if (!artistId || !artistName) return;
+
+    const current = loadRecent();
+    if (current[0]?.id === artistId && current[0]?.name === artistName) return;
+
+    const updated = [
+      { id: artistId, name: artistName },
+      ...current.filter((item) => item.id !== artistId),
+    ].slice(0, MAX_RECENT);
+    saveRecent(updated);
+  }
+
+  function renderRecentlyViewed() {
+    const mainEl = document.querySelector("main");
+    if (!mainEl) return;
+
+    // Only show at the bottom of directory views (Discover / Favorites), never on profiles
+    const isDirectory =
+      Boolean(mainEl.querySelector(".tools") || mainEl.querySelector("#combine")) &&
+      !mainEl.querySelector(".columns");
+
+    const existing = document.getElementById(SECTION_ID);
+    if (!isDirectory) {
+      if (existing) existing.remove();
+      return;
+    }
+
+    if (existing) return;
+
+    let items = loadRecent();
+    if (typeof artists !== "undefined" && Array.isArray(artists)) {
+      const validIds = new Set(artists.map((a) => a.artist_id));
+      items = items.filter((item) => validIds.has(item.id));
+    }
+    if (items.length === 0) return;
+
+    const section = document.createElement("section");
+    section.id = SECTION_ID;
+    section.className = "edm-recently-viewed";
+    section.setAttribute("aria-label", "Recently viewed artists");
+
+    const header = document.createElement("div");
+    header.className = "edm-recent-header";
+
+    const title = document.createElement("span");
+    title.className = "edm-recent-title";
+    title.textContent = "Recently Viewed";
+
+    const clearBtn = document.createElement("button");
+    clearBtn.type = "button";
+    clearBtn.className = "edm-recent-clear";
+    clearBtn.setAttribute("tabindex", "-1");
+    clearBtn.setAttribute("aria-label", "Clear recently viewed artists");
+    clearBtn.textContent = "Clear";
+    clearBtn.addEventListener("click", () => {
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch {
+        // Ignore storage errors
+      }
+      section.remove();
+    });
+
+    header.append(title, clearBtn);
+
+    const rail = document.createElement("div");
+    rail.className = "edm-recent-rail";
+
+    for (const item of items) {
+      const pill = document.createElement("button");
+      pill.type = "button";
+      pill.className = "edm-recent-pill";
+      pill.setAttribute("tabindex", "-1");
+      pill.dataset.recentId = item.id;
+
+      const dot = document.createElement("span");
+      dot.className = "edm-recent-dot";
+      dot.setAttribute("aria-hidden", "true");
+
+      const label = document.createElement("span");
+      label.textContent = item.name;
+
+      pill.append(dot, label);
+      pill.addEventListener("click", () => {
+        location.hash = `#artist/${encodeURIComponent(item.id)}`;
+      });
+
+      rail.appendChild(pill);
+    }
+
+    section.append(header, rail);
+    mainEl.appendChild(section);
+  }
+
+  function sync() {
+    recordCurrentArtist();
+    renderRecentlyViewed();
+  }
+
+  const mainTarget = document.querySelector("main") || document.body;
+  const observer = new MutationObserver(() => {
+    sync();
+  });
+  observer.observe(mainTarget, { childList: true, subtree: true });
+
+  window.addEventListener("hashchange", sync);
+
+  if (document.readyState === "complete" || document.readyState === "interactive") {
+    sync();
+  } else {
+    window.addEventListener("DOMContentLoaded", sync);
+  }
+})();
