@@ -2223,3 +2223,138 @@ article:active {
     color: inherit;
   }
 }
+
+/* Similar Vibes Quick Jump Enhancement Module Styles */
+.edm-similar-vibes {
+  margin: 32px 0 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line, #272834);
+}
+
+.edm-similar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.edm-similar-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-subtle, #a7a8b8);
+}
+
+.edm-similar-count {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--surface, #14151c);
+  border: 1px solid var(--line, #272834);
+  color: var(--ink-muted, #c8c9d6);
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.edm-similar-rail {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.edm-similar-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.edm-similar-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 180px;
+  max-width: 220px;
+  flex: 1 0 auto;
+  padding: 14px 16px;
+  background: var(--surface, #14151c);
+  border: 1px solid var(--line, #272834);
+  border-radius: 16px;
+  color: var(--ink, #fafaff);
+  transition:
+    transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 150ms ease,
+    border-color 150ms ease,
+    box-shadow 180ms ease;
+}
+
+.edm-similar-card:hover {
+  background: var(--surface-raised, #191a24);
+  border-color: var(--lime, #bcff72);
+  color: var(--ink, #fafaff);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.38);
+}
+
+.edm-similar-card:active {
+  transform: translateY(0) scale(0.99);
+}
+
+.edm-similar-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.edm-similar-name {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink, #fafaff);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.edm-similar-genre {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--ink-muted, #c8c9d6);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edm-similar-card {
+    transition: none;
+  }
+  .edm-similar-card:hover,
+  .edm-similar-card:active {
+    transform: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .edm-similar-vibes {
+    border-top-color: CanvasText;
+  }
+  .edm-similar-count,
+  .edm-similar-card {
+    background: ButtonFace;
+    color: ButtonText;
+    border: 1px solid ButtonText;
+  }
+  .edm-similar-card:hover {
+    background: Highlight;
+    color: HighlightText;
+    border-color: HighlightText;
+  }
+  .edm-similar-name,
+  .edm-similar-genre {
+    color: inherit;
+  }
+}

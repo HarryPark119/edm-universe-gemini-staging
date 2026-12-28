@@ -2864,3 +2864,170 @@ async function offlineControls() {
     window.addEventListener("DOMContentLoaded", syncPager);
   }
 })();
+
+(() => {
+  const MODULE_ID = "edm-similar-vibes-view";
+  const HASH_RE = /^#artist\/([^/?#]+)/;
+  let rafId = false;
+
+  function parseId() {
+    const m = location.hash.match(HASH_RE);
+    if (!m) return "";
+    try {
+      return decodeURIComponent(m[1]);
+    } catch {
+      return m[1];
+    }
+  }
+
+  function getGenreLabel(artist) {
+    if (!artist) return "";
+    if (
+      typeof taxonomy !== "undefined" &&
+      taxonomy?.available &&
+      artist.genreIds &&
+      typeof artist.genreIds[Symbol.iterator] === "function"
+    ) {
+      for (const id of artist.genreIds) {
+        const entry = taxonomy.available.get(id);
+        if (entry?.name) return entry.name;
+      }
+    }
+    if (Array.isArray(artist.genres)) {
+      const g = artist.genres.find((x) => typeof x === "string" && x.trim());
+      if (g) return g.trim();
+    }
+    return "";
+  }
+
+  function removeSection() {
+    const el = document.getElementById(MODULE_ID);
+    if (el) el.remove();
+  }
+
+  function syncSimilarVibes() {
+    rafId = false;
+    const mainEl = document.querySelector("main");
+    if (!mainEl) return;
+
+    const artistId = parseId();
+    const readingEl = document.getElementById("reading");
+    if (!artistId || !readingEl) {
+      removeSection();
+      return;
+    }
+
+    const existing = document.getElementById(MODULE_ID);
+    if (existing && existing.dataset.currentArtist === artistId) return;
+
+    if (typeof artists === "undefined" || !Array.isArray(artists)) {
+      removeSection();
+      return;
+    }
+
+    const current = artists.find((a) => a.artist_id === artistId);
+    if (!current || !current.genreIds || current.genreIds.size === 0) {
+      removeSection();
+      return;
+    }
+
+    const currentGenres = current.genreIds;
+    const candidates = artists.filter((a) => {
+      if (a.artist_id === current.artist_id) return false;
+      if (!a.genreIds) return false;
+      for (const g of currentGenres) {
+        if (a.genreIds.has(g)) return true;
+      }
+      return false;
+    });
+
+    if (candidates.length === 0) {
+      removeSection();
+      return;
+    }
+
+    const selectedCandidates = candidates.slice(0, 6);
+    if (existing) existing.remove();
+
+    const container = document.createElement("section");
+    container.id = MODULE_ID;
+    container.className = "edm-similar-vibes";
+    container.dataset.currentArtist = artistId;
+    container.setAttribute("role", "region");
+    container.setAttribute("aria-label", "Similar artist recommendations");
+
+    const header = document.createElement("div");
+    header.className = "edm-similar-header";
+
+    const eyebrow = document.createElement("span");
+    eyebrow.className = "edm-similar-eyebrow";
+    eyebrow.textContent = "Explore Similar Vibes";
+
+    const count = document.createElement("span");
+    count.className = "edm-similar-count";
+    count.textContent = `${selectedCandidates.length} ${selectedCandidates.length === 1 ? "artist" : "artists"}`;
+
+    header.append(eyebrow, count);
+
+    const rail = document.createElement("div");
+    rail.className = "edm-similar-rail";
+
+    for (const item of selectedCandidates) {
+      const card = document.createElement("a");
+      card.className = "edm-similar-card";
+      card.href = `#artist/${encodeURIComponent(item.artist_id)}`;
+      card.setAttribute("tabindex", "-1");
+      card.setAttribute("aria-label", `Artist: ${item.name}`);
+
+      const info = document.createElement("span");
+      info.className = "edm-similar-info";
+
+      const name = document.createElement("span");
+      name.className = "edm-similar-name";
+      name.textContent = item.name;
+
+      const genre = document.createElement("span");
+      genre.className = "edm-similar-genre";
+      genre.textContent = getGenreLabel(item);
+
+      info.append(name, genre);
+      card.appendChild(info);
+
+      rail.appendChild(card);
+    }
+
+    container.append(header, rail);
+
+    const pagerEl = document.getElementById("edm-artist-pager");
+    if (pagerEl && pagerEl.parentElement === mainEl) {
+      pagerEl.before(container);
+    } else {
+      const columnsEl = mainEl.querySelector(".columns");
+      if (columnsEl && columnsEl.parentElement === mainEl) {
+        columnsEl.after(container);
+      } else {
+        mainEl.appendChild(container);
+      }
+    }
+  }
+
+  function scheduleSync() {
+    if (rafId) return;
+    rafId = true;
+    window.requestAnimationFrame(syncSimilarVibes);
+  }
+
+  const observer = new MutationObserver(scheduleSync);
+  observer.observe(document.querySelector("main") || document.body, {
+    childList: true,
+    subtree: true,
+  });
+
+  window.addEventListener("hashchange", scheduleSync);
+
+  if (document.readyState === "complete" || document.readyState === "interactive") {
+    syncSimilarVibes();
+  } else {
+    window.addEventListener("DOMContentLoaded", syncSimilarVibes);
+  }
+})();
