@@ -1822,3 +1822,91 @@ article:active {
     background: CanvasText;
   }
 }
+
+/* Artist Profile "Similar Vibes / Explore More" Enhancement Styles */
+.edm-explore-more {
+  margin: 36px 0 24px;
+  padding: 20px 22px;
+  background: var(--surface, #14151c);
+  border: 1px solid var(--line, #272834);
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+.edm-explore-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.edm-explore-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-subtle, #a7a8b8);
+}
+.edm-explore-rail {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.edm-explore-rail::-webkit-scrollbar {
+  display: none;
+}
+.edm-explore-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 16px;
+  background: var(--surface-raised, #191a24);
+  border: 1px solid var(--line-strong, #414356);
+  border-radius: 999px;
+  color: var(--ink, #fafaff);
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    transform 150ms ease;
+}
+.edm-explore-pill:hover {
+  background: rgba(188, 255, 114, 0.12);
+  border-color: var(--lime, #bcff72);
+  color: var(--lime, #bcff72);
+  transform: translateY(-1px);
+}
+.edm-explore-pill:active {
+  transform: translateY(0);
+}
+.edm-explore-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--lime, #bcff72);
+  flex-shrink: 0;
+}
+@media (forced-colors: active) {
+  .edm-explore-more {
+    background: Canvas;
+    color: CanvasText;
+    border: 1px solid CanvasText;
+  }
+  .edm-explore-pill {
+    background: ButtonFace;
+    color: ButtonText;
+    border: 1px solid ButtonText;
+  }
+  .edm-explore-dot {
+    background: CanvasText;
+  }
+}

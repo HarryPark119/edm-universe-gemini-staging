@@ -2297,3 +2297,112 @@ async function offlineControls() {
     window.addEventListener("DOMContentLoaded", sync);
   }
 })();
+
+(() => {
+  const SECTION_ID = "edm-explore-more";
+
+  function injectExploreMore() {
+    const readingEl = document.getElementById("reading");
+    if (!readingEl || document.getElementById(SECTION_ID)) return;
+
+    // Identify current artist ID from URL hash (#artist/id)
+    const match = location.hash.match(/^#artist\/([^/?#]+)/);
+    if (!match) return;
+
+    let artistId = match[1];
+    try {
+      artistId = decodeURIComponent(artistId);
+    } catch {}
+
+    if (typeof artists === "undefined" || !Array.isArray(artists)) return;
+
+    const currentArtist = artists.find((a) => a.artist_id === artistId);
+    if (!currentArtist || !currentArtist.genreIds || currentArtist.genreIds.size === 0) return;
+
+    // Find other artists sharing at least one genre ID, excluding current artist
+    const currentGenres = currentArtist.genreIds;
+    const related = artists.filter((a) => {
+      if (a.artist_id === currentArtist.artist_id) return false;
+      if (!a.genreIds) return false;
+      for (const g of currentGenres) {
+        if (a.genreIds.has(g)) return true;
+      }
+      return false;
+    });
+
+    if (related.length === 0) return;
+
+    // Pick up to 5 related artists deterministically
+    const selectedRelated = related.slice(0, 5);
+
+    const section = document.createElement("section");
+    section.id = SECTION_ID;
+    section.className = "edm-explore-more";
+    section.setAttribute("aria-label", "Explore more similar artists");
+
+    const header = document.createElement("div");
+    header.className = "edm-explore-header";
+
+    const title = document.createElement("span");
+    title.className = "edm-explore-title";
+    title.textContent = "Similar Vibes";
+
+    header.appendChild(title);
+
+    const rail = document.createElement("div");
+    rail.className = "edm-explore-rail";
+
+    for (const item of selectedRelated) {
+      const pill = document.createElement("button");
+      pill.type = "button";
+      pill.className = "edm-explore-pill";
+      pill.setAttribute("tabindex", "-1");
+      pill.dataset.artistId = item.artist_id;
+
+      const dot = document.createElement("span");
+      dot.className = "edm-explore-dot";
+      dot.setAttribute("aria-hidden", "true");
+
+      const label = document.createElement("span");
+      label.textContent = item.name;
+
+      pill.append(dot, label);
+      pill.addEventListener("click", () => {
+        location.hash = `#artist/${encodeURIComponent(item.artist_id)}`;
+      });
+
+      rail.appendChild(pill);
+    }
+
+    section.append(header, rail);
+
+    const relatedSec = document.getElementById("related");
+    if (relatedSec) {
+      relatedSec.before(section);
+    } else {
+      readingEl.after(section);
+    }
+  }
+
+  const observer = new MutationObserver((mutations) => {
+    for (const mutation of mutations) {
+      if (mutation.addedNodes.length > 0) {
+        if (document.getElementById("reading") && !document.getElementById(SECTION_ID)) {
+          injectExploreMore();
+        }
+      }
+    }
+  });
+
+  observer.observe(document.body, { childList: true, subtree: true });
+
+  window.addEventListener("hashchange", () => {
+    const existing = document.getElementById(SECTION_ID);
+    if (existing) existing.remove();
+    setTimeout(injectExploreMore, 50);
+  });
+
+  if (document.getElementById("reading")) {
+    injectExploreMore();
+  }
+})();
