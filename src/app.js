@@ -2406,3 +2406,55 @@ async function offlineControls() {
     injectExploreMore();
   }
 })();
+
+(() => {
+  const BANNER_ID = "offline-network-banner";
+
+  function createBanner() {
+    if (document.getElementById(BANNER_ID)) return;
+
+    const banner = document.createElement("div");
+    banner.id = BANNER_ID;
+    banner.setAttribute("role", "status");
+    banner.setAttribute("aria-live", "polite");
+    
+    const dot = document.createElement("span");
+    dot.className = "network-banner-dot";
+    dot.setAttribute("aria-hidden", "true");
+
+    const text = document.createElement("span");
+    text.className = "network-banner-text";
+    text.textContent = "You are currently offline. Showing cached archive.";
+
+    banner.append(dot, text);
+    document.body.appendChild(banner);
+  }
+
+  function updateStatus() {
+    let banner = document.getElementById(BANNER_ID);
+    if (!banner) {
+      createBanner();
+      banner = document.getElementById(BANNER_ID);
+    }
+    if (!banner) return;
+
+    if (!navigator.onLine) {
+      banner.classList.add("visible");
+    } else {
+      banner.classList.remove("visible");
+    }
+  }
+
+  window.addEventListener("online", updateStatus);
+  window.addEventListener("offline", updateStatus);
+
+  if (document.readyState === "complete" || document.readyState === "interactive") {
+    createBanner();
+    updateStatus();
+  } else {
+    window.addEventListener("DOMContentLoaded", () => {
+      createBanner();
+      updateStatus();
+    });
+  }
+})();
