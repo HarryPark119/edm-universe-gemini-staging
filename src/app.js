@@ -2458,3 +2458,214 @@ async function offlineControls() {
     });
   }
 })();
+
+(() => {
+  const BAR_ID = "edm-read-progress";
+  const META_ID = "edm-read-meta";
+  const ARTIST_HASH_RE = /^#artist\/[^/?#]+/;
+  const WORDS_PER_MINUTE = 220;
+  const MIN_WORDS_FOR_BADGE = 40;
+
+  let progressRaf = false;
+  let syncRaf = false;
+  let barEl = null;
+  let fillEl = null;
+
+  function isArtistHash() {
+    return ARTIST_HASH_RE.test(location.hash);
+  }
+
+  function isArtistView() {
+    return isArtistHash() && Boolean(document.getElementById("reading"));
+  }
+
+  function ensureProgressBar() {
+    if (barEl && document.body.contains(barEl)) return barEl;
+    const existing = document.getElementById(BAR_ID);
+    if (existing) {
+      barEl = existing;
+      fillEl = existing.querySelector(".edm-read-progress-fill");
+      return barEl;
+    }
+
+    const bar = document.createElement("div");
+    bar.id = BAR_ID;
+    bar.className = "edm-read-progress";
+    bar.setAttribute("aria-hidden", "true");
+
+    const fill = document.createElement("div");
+    fill.className = "edm-read-progress-fill";
+
+    bar.appendChild(fill);
+    document.body.appendChild(bar);
+
+    barEl = bar;
+    fillEl = fill;
+    return bar;
+  }
+
+  function hideProgress() {
+    if (!barEl || !fillEl) return;
+    if (barEl.classList.contains("is-visible")) {
+      barEl.classList.remove("is-visible");
+    }
+    fillEl.style.transform = "scaleX(0)";
+  }
+
+  function updateProgress() {
+    progressRaf = false;
+    if (!isArtistView()) {
+      hideProgress();
+      return;
+    }
+
+    ensureProgressBar();
+    if (!barEl || !fillEl) return;
+
+    const maxScroll = Math.max(
+      document.documentElement.scrollHeight - window.innerHeight,
+      0,
+    );
+
+    if (maxScroll <= 40) {
+      hideProgress();
+      return;
+    }
+
+    const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+    fillEl.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    barEl.classList.add("is-visible");
+  }
+
+  function scheduleProgress() {
+    if (progressRaf) return;
+    progressRaf = true;
+    window.requestAnimationFrame(updateProgress);
+  }
+
+  function createClockIcon() {
+    const svgNS = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(svgNS, "svg");
+    svg.setAttribute("width", "14");
+    svg.setAttribute("height", "14");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", "2.2");
+    svg.setAttribute("stroke-linecap", "round");
+    svg.setAttribute("stroke-linejoin", "round");
+    svg.setAttribute("aria-hidden", "true");
+
+    const circle = document.createElementNS(svgNS, "circle");
+    circle.setAttribute("cx", "12");
+    circle.setAttribute("cy", "12");
+    circle.setAttribute("r", "9");
+
+    const hand = document.createElementNS(svgNS, "path");
+    hand.setAttribute("d", "M12 7v5l3 2");
+
+    svg.append(circle, hand);
+    return svg;
+  }
+
+  function injectReadMeta() {
+    if (!isArtistHash()) return;
+    const reading = document.getElementById("reading");
+    if (!reading) return;
+
+    const currentHash = location.hash;
+    const existing = document.getElementById(META_ID);
+    if (existing) {
+      if (existing.dataset.artistHash === currentHash) return;
+      existing.remove();
+    }
+
+    const clone = reading.cloneNode(true);
+    const ignored = clone.querySelectorAll(
+      `#${META_ID}, #profile-bottom-share, #edm-explore-more, #listen-on-bar`,
+    );
+    for (const el of ignored) el.remove();
+
+    const text = (clone.textContent || "").trim();
+    const words = text ? text.split(/\s+/).filter(Boolean).length : 0;
+    if (words < MIN_WORDS_FOR_BADGE) return;
+
+    const minutes = Math.max(1, Math.round(words / WORDS_PER_MINUTE));
+    const formattedWords = words.toLocaleString("en-US");
+
+    const meta = document.createElement("div");
+    meta.id = META_ID;
+    meta.className = "edm-read-meta";
+    meta.dataset.artistHash = currentHash;
+    meta.setAttribute("role", "note");
+    meta.setAttribute(
+      "aria-label",
+      `Estimated reading time: ${minutes} ${minutes === 1 ? "minute" : "minutes"}, ${formattedWords} words`,
+    );
+
+    const timeText = document.createElement("span");
+    timeText.className = "edm-read-meta-time";
+    timeText.textContent = `${minutes} min read`;
+
+    const sep = document.createElement("span");
+    sep.className = "edm-read-meta-sep";
+    sep.setAttribute("aria-hidden", "true");
+    sep.textContent = "·";
+
+    const wordText = document.createElement("span");
+    wordText.className = "edm-read-meta-words";
+    wordText.textContent = `${formattedWords} words`;
+
+    meta.append(createClockIcon(), timeText, sep, wordText);
+
+    const firstHeading = reading.querySelector("h2");
+    if (firstHeading && firstHeading.parentElement === reading) {
+      firstHeading.after(meta);
+    } else {
+      reading.prepend(meta);
+    }
+  }
+
+  function sync() {
+    syncRaf = false;
+    if (!isArtistHash()) {
+      hideProgress();
+      return;
+    }
+    ensureProgressBar();
+    injectReadMeta();
+    updateProgress();
+  }
+
+  function scheduleSync() {
+    if (!isArtistHash()) {
+      hideProgress();
+      return;
+    }
+    if (syncRaf) return;
+    syncRaf = true;
+    window.requestAnimationFrame(sync);
+  }
+
+  const mainTarget = document.querySelector("main") || document.body;
+  const observer = new MutationObserver(() => {
+    scheduleSync();
+  });
+  observer.observe(mainTarget, { childList: true, subtree: true });
+
+  window.addEventListener("scroll", scheduleProgress, { passive: true });
+  window.addEventListener("resize", scheduleProgress, { passive: true });
+  window.addEventListener("hashchange", () => {
+    scheduleSync();
+    scheduleProgress();
+  });
+
+  if (
+    document.readyState === "complete" ||
+    document.readyState === "interactive"
+  ) {
+    sync();
+  } else {
+    window.addEventListener("DOMContentLoaded", sync);
+  }
+})();
