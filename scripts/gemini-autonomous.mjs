@@ -3,12 +3,13 @@ import { execFileSync, spawnSync } from "node:child_process";
 
 const apiKey = process.env.GEMINI_API_KEY;
 
+// 중복 코드 생성을 줄이기 위해 상위 모델을 우선 배치
 const models = [...new Set([
-  process.env.GEMINI_MODEL || "gemini-3.5-flash-lite",
-  "gemini-3.1-flash-lite",
   "gemini-3.8-flash",
   "gemini-4-hydrogen",
-  "gemini-helium"
+  "gemini-helium",
+  process.env.GEMINI_MODEL || "gemini-3.5-flash-lite",
+  "gemini-3.1-flash-lite"
 ])];
 
 if (!apiKey) throw new Error("Missing GEMINI_API_KEY");
@@ -57,9 +58,14 @@ function readContext() {
       let content = fs.readFileSync(file, "utf8");
 
       if (file === "PROGRESS.md" || file === "CHANGELOG.md") {
-        content = content.slice(-3000);
+        content = content.slice(-4000);
       } else if (file === "test/browser.test.js") {
         content = extractTestSummary(content);
+      } else if (file === "src/app.js" || file === "src/style.css") {
+        // 이미 추가된 IIFE 모듈을 명확히 파악할 수 있도록 파일 끝부분(최근 추가 모듈) 위주로 제공
+        if (content.length > 25000) {
+          content = content.slice(0, 6000) + "\n\n/* ... middle omitted ... */\n\n" + content.slice(-18000);
+        }
       }
 
       return `\n--- FILE: ${file} ---\n${content}`;
@@ -71,43 +77,43 @@ const instructions = `
 You are the lead autonomous frontend engineer for EDM Universe (Gemini Edition).
 
 MISSION:
-Prioritize commercial-grade polish, visual craft, and native-app UX over raw speed.
-Build a production-ready, mobile-first EDM artist discovery PWA by adding deeply crafted, self-contained enhancement modules.
+Prioritize commercial-grade polish, visual craft, and native-app UX.
+Build a production-ready, mobile-first EDM artist discovery PWA by adding ONE NEW, unimplemented, self-contained enhancement module per run.
 
-QUALITY-FIRST ENGINEERING STANDARDS:
-- Native-App Feel: Smooth micro-interactions, GPU-accelerated transitions, zero layout shift (use fixed aspect ratios / skeleton shimmer placeholders while external images load), and comfortable mobile touch targets (min 40-44px).
-- Visual Craft: Match the existing dark-mode palette (--surface-raised, --ink, --accent, subtle borders, glassmorphic backdrop-filter where appropriate). Never ship raw unstyled browser elements.
-- Graceful Degradation: Every external API call (Wikipedia, iTunes) MUST handle offline states, missing images, and timeouts silently with clean visual fallbacks.
+CRITICAL ANTI-DUPLICATION RULE:
+- Carefully read CHANGELOG.md and the bottom of src/app.js BEFORE choosing a feature.
+- NEVER re-implement a feature that already exists in src/app.js or CHANGELOG.md!
+- If all listed backlog items below are already implemented, invent and implement a NEW high-impact commercial-grade UX feature (e.g., Recently Viewed Artists strip using localStorage, Mini-Player volume/mute toggle & keyboard Spacebar pause, Artist Profile "Similar Vibes / Explore More" quick jump, Smooth Page Transition fade animations, or Mobile Haptic/Visual Press Feedback).
 
-CONCRETE PRODUCTION BACKLOG (Pick ONE uncompleted feature per run, in priority order):
-1. Persistent Bottom Mini-Player: Append a self-contained JS module + CSS that provides a sleek, Spotify-style fixed bottom mini-player bar whenever a 30s track preview plays. Show album artwork thumbnail, track title, artist name, interactive play/pause toggle, real-time progress bar, and close button (all buttons with tabindex="-1"). Ensure audio continues seamlessly even if the user navigates back to the directory or views another artist.
-2. Music App Deep Links ("Listen On" Action Bar): Append a self-contained JS module + CSS using a MutationObserver on the artist profile view to inject a polished "Listen On" bar with branded, mobile-friendly external buttons (Spotify, Apple Music, YouTube Music, SoundCloud; target="_blank" rel="noopener noreferrer", tabindex="-1") that open the artist directly on each platform.
-3. Skeleton Loading & Smooth Image Polish: Append a self-contained JS module + CSS that enhances artist portraits and album covers with sleek animated shimmer skeletons during load, smooth opacity fade-in once loaded, and a refined typographic/gradient fallback badge if an artist portrait is unavailable.
-4. Artist Profile Visual Hierarchy & Share Action: Append a self-contained JS module + CSS that refines artist profile card spacing, career timeline readability, and mobile layout polish, plus injects a sleek "Share / Copy Link" button (tabindex="-1") at the bottom of the artist profile with a floating toast confirmation.
-5. Favorites Toast Feedback & Floating Scroll-to-Top: Append a self-contained JS module + CSS that shows a sleek floating toast on Favorite save/remove (passive document click delegation) AND adds a smooth floating bottom-right "Back to top" button (tabindex="-1") that fades in when window.scrollY > 300.
+CONCRETE PRODUCTION BACKLOG (Pick ONE UNCOMPLETED feature):
+1. Persistent Bottom Mini-Player: Spotify-style fixed bottom mini-player bar whenever a 30s track preview plays (artwork, title, artist, play/pause, progress bar, close button; all buttons tabindex="-1"). Continues seamlessly across views.
+2. Music App Deep Links ("Listen On" Action Bar): MutationObserver on the artist profile view to inject a polished "Listen On" bar with branded external links (Spotify, Apple Music, YouTube Music, SoundCloud; target="_blank" rel="noopener noreferrer", tabindex="-1").
+3. Skeleton Loading & Smooth Image Polish: Animated shimmer skeletons while external artist portraits/album covers load, smooth opacity fade-in, and refined typographic/gradient fallback badge if unavailable.
+4. Recently Viewed Artists Strip: Save the last 5 viewed artists in localStorage and render a sleek, horizontally scrollable "Recently Viewed" quick-jump pill bar at the bottom of the directory (AFTER #combine, all buttons tabindex="-1").
+5. Artist Profile Share & Visual Polish: Refine profile card spacing/typography and inject a "Share / Copy Link" button (tabindex="-1") at the bottom of the artist profile with a floating toast confirmation.
+6. Favorites Toast Feedback & Floating Scroll-to-Top: Floating toast on Favorite save/remove (passive document click delegation) AND floating bottom-right "Back to top" button (tabindex="-1") when window.scrollY > 300.
 
 CRITICAL SAFETY RULES (100% TEST PASS REQUIRED):
 - You may ONLY APPEND self-contained code to the end of src/app.js and/or src/style.css using <APPEND>.
 - NEVER modify src/index.html.
 - NEVER modify existing functions, existing DOM IDs, existing button counts in the search/genre header, or default artist sorting order.
 - Wrap all appended JS inside an IIFE: (() => { ... })(); so variable names never collide with existing code.
-- Any external fetch() MUST be wrapped in try/catch and fail silently without console errors or unhandled rejections (Playwright tests may run offline or block external hosts).
+- Any external fetch() MUST be wrapped in try/catch and fail silently without console errors or unhandled rejections.
 - Any injected buttons or links MUST use tabindex="-1" and NEVER be placed inside the search/genre header or before #combine.
-- Avoid repeating features already listed in PROGRESS.md or CHANGELOG.md.
 
 OUTPUT FORMAT (DO NOT USE JSON. Use ONLY <SUMMARY> and <APPEND>):
 <SUMMARY>
-Honest, concise description of the exact feature implemented
+Honest, concise description of the exact NEW feature implemented
 </SUMMARY>
 
 <APPEND path="src/app.js">
 (() => {
-  // Self-contained feature module
+  // Self-contained NEW feature module
 })();
 </APPEND>
 
 <APPEND path="src/style.css">
-/* Self-contained feature styles */
+/* Self-contained NEW feature styles */
 </APPEND>
 `;
 
@@ -188,7 +194,7 @@ async function generate(model, prompt) {
           }
         ],
         generationConfig: {
-          temperature: 0.2,
+          temperature: 0.3,
           maxOutputTokens: 16384
         }
       }),
@@ -269,10 +275,11 @@ async function generate(model, prompt) {
   return parseTaggedResponse(text);
 }
 
-async function generateWithRecovery(prompt) {
+async function generateWithRecovery(prompt, startIndex = 0) {
   let lastError;
 
-  for (const model of models) {
+  for (let m = startIndex; m < models.length; m++) {
+    const model = models[m];
     if (Date.now() >= deadline - 10000) break;
 
     console.log(`Trying model: ${model}`);
@@ -281,7 +288,7 @@ async function generateWithRecovery(prompt) {
       try {
         const result = await generate(model, prompt);
         console.log(`Successful model: ${model}`);
-        return { result, model };
+        return { result, model, modelIndex: m };
       } catch (error) {
         lastError = error;
 
@@ -449,7 +456,7 @@ function applyChanges(result, { allowSmallFix = false } = {}) {
 
   if (!allowSmallFix && totalAddedLines < 5) {
     restore();
-    throw new Error(`Rejected trivial modification (+${totalAddedLines} lines)`);
+    throw new Error(`Rejected trivial or duplicate modification (+${totalAddedLines} unique lines)`);
   }
 
   return { changed: touchedFiles.length > 0, touchedFiles, changedLines: totalAddedLines };
@@ -499,15 +506,38 @@ async function main() {
   console.log("Model priority:", models.join(", "));
 
   try {
-    const prompt =
+    const basePrompt =
       instructions +
       "\nProject context:\n" +
       readContext();
 
-    console.log(`Context size: ${prompt.length} characters`);
+    console.log(`Context size: ${basePrompt.length} characters`);
 
-    let { result, model } = await generateWithRecovery(prompt);
-    let { changed, touchedFiles, changedLines } = applyChanges(result);
+    let result, model, changed, touchedFiles, changedLines;
+    let nextModelIdx = 0;
+
+    for (let tryNum = 1; tryNum <= 2; tryNum++) {
+      const prompt = tryNum === 1
+        ? basePrompt
+        : basePrompt + "\n\nPREVIOUS ATTEMPT WAS REJECTED AS DUPLICATE OR TRIVIAL. Pick a COMPLETELY DIFFERENT, UNIMPLEMENTED feature and write fresh JS/CSS inside <APPEND> tags.";
+
+      const gen = await generateWithRecovery(prompt, nextModelIdx);
+      result = gen.result;
+      model = gen.model;
+      nextModelIdx = gen.modelIndex + 1;
+
+      try {
+        const applied = applyChanges(result);
+        changed = applied.changed;
+        touchedFiles = applied.touchedFiles;
+        changedLines = applied.changedLines;
+        break;
+      } catch (applyErr) {
+        console.warn(`Apply attempt ${tryNum} failed: ${applyErr.message}`);
+        restore();
+        if (tryNum === 2 || nextModelIdx >= models.length) throw applyErr;
+      }
+    }
 
     if (!changed) {
       console.log("No safe changes proposed.");
