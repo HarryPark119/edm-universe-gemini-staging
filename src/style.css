@@ -2047,3 +2047,179 @@ article:active {
     color: CanvasText;
   }
 }
+
+/* Artist Profile Previous / Next Navigation Bar Styles */
+.edm-pager {
+  margin: 32px 0 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line, #272834);
+}
+
+.edm-pager-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.edm-pager-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-subtle, #a7a8b8);
+}
+
+.edm-pager-count {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--surface, #14151c);
+  border: 1px solid var(--line, #272834);
+  color: var(--ink-muted, #c8c9d6);
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.edm-pager-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.edm-pager-grid.edm-pager-single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.edm-pager-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  min-height: 76px;
+  padding: 16px 18px;
+  background: var(--surface, #14151c);
+  border: 1px solid var(--line, #272834);
+  border-radius: 16px;
+  color: var(--ink, #fafaff);
+  transition:
+    transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 150ms ease,
+    border-color 150ms ease,
+    box-shadow 180ms ease;
+}
+
+.edm-pager-card-next {
+  justify-content: space-between;
+  text-align: right;
+}
+
+.edm-pager-card:hover {
+  background: var(--surface-raised, #191a24);
+  border-color: var(--lime, #bcff72);
+  color: var(--ink, #fafaff);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.38);
+}
+
+.edm-pager-card:active {
+  transform: translateY(0) scale(0.99);
+}
+
+.edm-pager-body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  flex: 1;
+}
+
+.edm-pager-dir {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-subtle, #a7a8b8);
+}
+
+.edm-pager-name {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink, #fafaff);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.edm-pager-genre {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--ink-muted, #c8c9d6);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.edm-pager-arrow {
+  flex-shrink: 0;
+  color: var(--lime, #bcff72);
+  transition: transform 160ms ease;
+}
+
+.edm-pager-card-prev:hover .edm-pager-arrow {
+  transform: translateX(-3px);
+}
+
+.edm-pager-card-next:hover .edm-pager-arrow {
+  transform: translateX(3px);
+}
+
+@media (max-width: 560px) {
+  .edm-pager-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .edm-pager-card {
+    padding: 14px 16px;
+    min-height: 68px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edm-pager-card,
+  .edm-pager-arrow {
+    transition: none;
+  }
+  .edm-pager-card:hover,
+  .edm-pager-card:active,
+  .edm-pager-card-prev:hover .edm-pager-arrow,
+  .edm-pager-card-next:hover .edm-pager-arrow {
+    transform: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .edm-pager {
+    border-top-color: CanvasText;
+  }
+  .edm-pager-count,
+  .edm-pager-card {
+    background: ButtonFace;
+    color: ButtonText;
+    border: 1px solid ButtonText;
+  }
+  .edm-pager-card:hover {
+    background: Highlight;
+    color: HighlightText;
+    border-color: HighlightText;
+  }
+  .edm-pager-name,
+  .edm-pager-genre,
+  .edm-pager-dir,
+  .edm-pager-arrow {
+    color: inherit;
+  }
+}

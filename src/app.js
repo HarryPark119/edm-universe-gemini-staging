@@ -2669,3 +2669,198 @@ async function offlineControls() {
     window.addEventListener("DOMContentLoaded", sync);
   }
 })();
+
+(() => {
+  const PAGER_ID = "edm-artist-pager";
+  const ARTIST_HASH_RE = /^#artist\/([^/?#]+)/;
+  let rafPending = false;
+
+  function parseArtistId() {
+    const match = location.hash.match(ARTIST_HASH_RE);
+    if (!match) return "";
+    try {
+      return decodeURIComponent(match[1]);
+    } catch {
+      return match[1];
+    }
+  }
+
+  function getPrimaryGenreLabel(artist) {
+    if (!artist) return "";
+    if (
+      typeof taxonomy !== "undefined" &&
+      taxonomy?.available &&
+      artist.genreIds &&
+      typeof artist.genreIds[Symbol.iterator] === "function"
+    ) {
+      for (const id of artist.genreIds) {
+        const entry = taxonomy.available.get(id);
+        if (entry?.name) return entry.name;
+      }
+    }
+    if (Array.isArray(artist.genres)) {
+      const first = artist.genres.find(
+        (g) => typeof g === "string" && g.trim().length > 0,
+      );
+      if (first) return first.trim();
+    }
+    return "Artist profile";
+  }
+
+  function createChevronIcon(direction) {
+    const svgNS = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(svgNS, "svg");
+    svg.setAttribute("class", "edm-pager-arrow");
+    svg.setAttribute("width", "20");
+    svg.setAttribute("height", "20");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", "2.2");
+    svg.setAttribute("stroke-linecap", "round");
+    svg.setAttribute("stroke-linejoin", "round");
+    svg.setAttribute("aria-hidden", "true");
+
+    const path = document.createElementNS(svgNS, "path");
+    path.setAttribute(
+      "d",
+      direction === "prev" ? "m15 18-6-6 6-6" : "m9 18 6-6-6-6",
+    );
+    svg.appendChild(path);
+    return svg;
+  }
+
+  function createPagerCard(artist, direction) {
+    const link = document.createElement("a");
+    link.className = `edm-pager-card edm-pager-card-${direction}`;
+    link.href = `#artist/${encodeURIComponent(artist.artist_id)}`;
+    link.setAttribute("tabindex", "-1");
+    link.setAttribute(
+      "aria-label",
+      `${direction === "prev" ? "Previous" : "Next"} artist: ${artist.name}`,
+    );
+
+    const body = document.createElement("span");
+    body.className = "edm-pager-body";
+
+    const dirLabel = document.createElement("span");
+    dirLabel.className = "edm-pager-dir";
+    dirLabel.textContent = direction === "prev" ? "Previous artist" : "Next artist";
+
+    const name = document.createElement("span");
+    name.className = "edm-pager-name";
+    name.textContent = artist.name;
+
+    const genre = document.createElement("span");
+    genre.className = "edm-pager-genre";
+    genre.textContent = getPrimaryGenreLabel(artist);
+
+    body.append(dirLabel, name, genre);
+
+    if (direction === "prev") {
+      link.append(createChevronIcon("prev"), body);
+    } else {
+      link.append(body, createChevronIcon("next"));
+    }
+
+    return link;
+  }
+
+  function removePager() {
+    const existing = document.getElementById(PAGER_ID);
+    if (existing) existing.remove();
+  }
+
+  function syncPager() {
+    rafPending = false;
+
+    const mainEl = document.querySelector("main");
+    if (!mainEl) return;
+
+    const artistId = parseArtistId();
+    const readingEl = document.getElementById("reading");
+    if (!artistId || !readingEl) {
+      removePager();
+      return;
+    }
+
+    const existing = document.getElementById(PAGER_ID);
+    if (existing && existing.dataset.artistId === artistId) return;
+
+    if (typeof artists === "undefined" || !Array.isArray(artists) || artists.length < 2) {
+      removePager();
+      return;
+    }
+
+    const index = artists.findIndex((a) => a.artist_id === artistId);
+    if (index === -1) {
+      removePager();
+      return;
+    }
+
+    if (existing) existing.remove();
+
+    const total = artists.length;
+    const prevArtist = artists[(index - 1 + total) % total];
+    const nextArtist = artists[(index + 1) % total];
+
+    const container = document.createElement("div");
+    container.id = PAGER_ID;
+    container.className = "edm-pager";
+    container.dataset.artistId = artistId;
+    container.setAttribute("role", "region");
+    container.setAttribute("aria-label", "Adjacent artist profiles");
+
+    const header = document.createElement("div");
+    header.className = "edm-pager-header";
+
+    const eyebrow = document.createElement("span");
+    eyebrow.className = "edm-pager-eyebrow";
+    eyebrow.textContent = "Continue exploring";
+
+    const count = document.createElement("span");
+    count.className = "edm-pager-count";
+    count.textContent = `${index + 1} / ${total}`;
+
+    header.append(eyebrow, count);
+
+    const grid = document.createElement("div");
+    grid.className = total === 2 ? "edm-pager-grid edm-pager-single" : "edm-pager-grid";
+
+    if (total === 2) {
+      grid.appendChild(createPagerCard(nextArtist, "next"));
+    } else {
+      grid.append(
+        createPagerCard(prevArtist, "prev"),
+        createPagerCard(nextArtist, "next"),
+      );
+    }
+
+    container.append(header, grid);
+
+    const columnsEl = mainEl.querySelector(".columns");
+    if (columnsEl && columnsEl.parentElement === mainEl) {
+      columnsEl.after(container);
+    } else {
+      mainEl.appendChild(container);
+    }
+  }
+
+  function scheduleSync() {
+    if (rafPending) return;
+    rafPending = true;
+    window.requestAnimationFrame(syncPager);
+  }
+
+  const target = document.querySelector("main") || document.body;
+  const observer = new MutationObserver(scheduleSync);
+  observer.observe(target, { childList: true, subtree: true });
+
+  window.addEventListener("hashchange", scheduleSync);
+
+  if (document.readyState === "complete" || document.readyState === "interactive") {
+    syncPager();
+  } else {
+    window.addEventListener("DOMContentLoaded", syncPager);
+  }
+})();
