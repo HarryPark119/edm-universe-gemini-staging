@@ -2803,3 +2803,12 @@ img.edm-img-loaded {
     border: 1px solid CanvasText;
   }
 }
+/* 본문 겹침 근본 원인 해결 (세로 gap % 버그 수정) */
+.columns {
+  row-gap: 24px !important;
+}
+
+/* 중복으로 표시되는 구버전 Recommended Music 박스 숨김 */
+.edm-recommended {
+  display: none !important;
+}
