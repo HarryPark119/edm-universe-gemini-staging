@@ -2358,3 +2358,17 @@ article:active {
     color: inherit;
   }
 }
+/* UI 겹침 및 중복 섹션 정리 */
+.edm-similar-vibes {
+  display: none !important;
+}
+
+.edm-pager {
+  position: relative !important;
+  grid-column: 1 / -1 !important;
+  width: 100% !important;
+  clear: both !important;
+  margin-top: 48px !important;
+  margin-bottom: 32px !important;
+  z-index: 2;
+}
