@@ -3425,3 +3425,85 @@ async function offlineControls() {
     window.addEventListener("DOMContentLoaded", createPlayerElement);
   }
 })();
+
+(() => {
+  function initImageSkeleton(img) {
+    if (!img || img.dataset.edmSkeletonInit) return;
+    img.dataset.edmSkeletonInit = "true";
+
+    const parent =
+      img.closest(".media") ||
+      img.closest(".edm-rec-card") ||
+      img.closest(".edm-mp-art-wrap");
+    if (!parent) return;
+
+    if (img.complete) {
+      if (img.naturalWidth > 0) {
+        img.classList.add("edm-img-loaded");
+        parent.classList.add("edm-img-ready");
+      }
+      return;
+    }
+
+    parent.classList.add("edm-img-skeleton");
+    img.classList.add("edm-img-loading");
+
+    img.addEventListener(
+      "load",
+      () => {
+        img.classList.remove("edm-img-loading");
+        img.classList.add("edm-img-loaded");
+        parent.classList.remove("edm-img-skeleton");
+        parent.classList.add("edm-img-ready");
+      },
+      { once: true },
+    );
+
+    img.addEventListener(
+      "error",
+      () => {
+        parent.classList.remove("edm-img-skeleton");
+        parent.classList.add("edm-img-fallback");
+        if (
+          !parent.querySelector(".edm-fallback-badge") &&
+          !parent.previousElementSibling?.matches?.("canvas")
+        ) {
+          const badge = document.createElement("div");
+          badge.className = "edm-fallback-badge";
+          badge.setAttribute("aria-hidden", "true");
+          badge.innerHTML = `<span class="edm-fallback-glyph">♪</span>`;
+          img.style.display = "none";
+          parent.prepend(badge);
+        }
+      },
+      { once: true },
+    );
+  }
+
+  function scanImages() {
+    const images = document.querySelectorAll(
+      ".media img, .edm-rec-card img, .edm-mp-art-wrap img",
+    );
+    for (const img of images) {
+      initImageSkeleton(img);
+    }
+  }
+
+  const observer = new MutationObserver(() => {
+    scanImages();
+  });
+
+  observer.observe(document.querySelector("main") || document.body, {
+    childList: true,
+    subtree: true,
+  });
+
+  if (
+    document.readyState === "complete" ||
+    document.readyState === "interactive"
+  ) {
+    scanImages();
+  } else {
+    window.addEventListener("DOMContentLoaded", scanImages);
+  }
+})();
