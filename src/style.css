@@ -2381,3 +2381,13 @@ article:active {
   overflow: visible !important;
   margin-bottom: 40px !important;
 }
+
+.edm-recommended { margin: 32px 0; padding: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
+.edm-rec-header { margin-bottom: 16px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: var(--ink-subtle); }
+.edm-rec-card { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; padding: 8px; border-radius: 8px; background: var(--surface-raised); }
+.edm-rec-card img { width: 48px; height: 48px; border-radius: 4px; }
+.edm-rec-track { font-weight: 600; margin-bottom: 4px; }
+.edm-rec-links { display: flex; gap: 10px; font-size: 0.8rem; }
+.edm-rec-links a { color: var(--lime); }
+.edm-rec-fallback { display: flex; flex-direction: column; gap: 8px; }
+.edm-rec-fallback a { color: var(--lime); font-weight: 600; }

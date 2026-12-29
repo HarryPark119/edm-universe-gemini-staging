@@ -3031,3 +3031,97 @@ async function offlineControls() {
     window.addEventListener("DOMContentLoaded", syncSimilarVibes);
   }
 })();
+
+(() => {
+  const SECTION_ID = "edm-recommended-music";
+  const HASH_RE = /^#artist\/([^/?#]+)/;
+  let rafId = false;
+
+  function parseId() {
+    const m = location.hash.match(HASH_RE);
+    return m ? decodeURIComponent(m[1]) : "";
+  }
+
+  function removeSection() {
+    const el = document.getElementById(SECTION_ID);
+    if (el) el.remove();
+  }
+
+  async function fetchTracks(artistName) {
+    try {
+      const resp = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(artistName)}&entity=song&limit=5`);
+      if (!resp.ok) return [];
+      const data = await resp.json();
+      return data.results || [];
+    } catch {
+      return [];
+    }
+  }
+
+  async function syncRecommended() {
+    rafId = false;
+    const artistId = parseId();
+    const readingEl = document.getElementById("reading");
+    if (!artistId || !readingEl) {
+      removeSection();
+      return;
+    }
+
+    const existing = document.getElementById(SECTION_ID);
+    if (existing && existing.dataset.artistId === artistId) return;
+
+    const artist = artists?.find((a) => a.artist_id === artistId);
+    if (!artist) return;
+
+    if (existing) existing.remove();
+
+    const container = document.createElement("section");
+    container.id = SECTION_ID;
+    container.className = "edm-recommended";
+    container.dataset.artistId = artistId;
+
+    container.innerHTML = `
+      <div class="edm-rec-header">
+        <span class="edm-rec-title">Recommended Music</span>
+      </div>
+      <div class="edm-rec-list"><p>Loading tracks...</p></div>
+    `;
+
+    const pagerEl = document.getElementById("edm-artist-pager") || document.querySelector(".columns");
+    if (pagerEl) pagerEl.before(container);
+
+    const tracks = await fetchTracks(artist.name);
+    const listEl = container.querySelector(".edm-rec-list");
+
+    if (tracks.length > 0) {
+      listEl.innerHTML = tracks.map(t => `
+        <div class="edm-rec-card">
+          <img src="${t.artworkUrl60}" alt="Album Art" loading="lazy">
+          <div class="edm-rec-info">
+            <div class="edm-rec-track">${t.trackName}</div>
+            <div class="edm-rec-links">
+              <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(artist.name + ' ' + t.trackName)}" target="_blank" rel="noopener noreferrer" tabindex="-1">YouTube</a>
+              <a href="https://open.spotify.com/search/${encodeURIComponent(artist.name + ' ' + t.trackName)}" target="_blank" rel="noopener noreferrer" tabindex="-1">Spotify</a>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    } else {
+      listEl.innerHTML = `
+        <div class="edm-rec-fallback">
+          <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(artist.name)}" target="_blank" rel="noopener noreferrer" tabindex="-1">Listen to ${artist.name} on YouTube</a>
+          <a href="https://open.spotify.com/search/${encodeURIComponent(artist.name)}" target="_blank" rel="noopener noreferrer" tabindex="-1">Listen to ${artist.name} on Spotify</a>
+        </div>
+      `;
+    }
+  }
+
+  const observer = new MutationObserver(() => {
+    if (!rafId) {
+      rafId = true;
+      window.requestAnimationFrame(syncRecommended);
+    }
+  });
+  observer.observe(document.querySelector("main") || document.body, { childList: true, subtree: true });
+  window.addEventListener("hashchange", syncRecommended);
+})();
