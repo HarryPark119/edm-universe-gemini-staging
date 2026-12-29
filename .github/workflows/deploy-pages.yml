@@ -45,7 +45,7 @@ jobs:
               mv "$SUBDIR"/* _site/
             fi
           fi
-          cp -rf src/* _site/
+          cp -f src/style.css _site/style.css
           ls -la _site
       - name: Setup Pages
         uses: actions/configure-pages@v5
