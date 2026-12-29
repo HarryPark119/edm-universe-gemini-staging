@@ -3125,3 +3125,139 @@ async function offlineControls() {
   observer.observe(document.querySelector("main") || document.body, { childList: true, subtree: true });
   window.addEventListener("hashchange", syncRecommended);
 })();
+
+(() => {
+  const SEC_ID = "edm-recommended-music-module";
+  const HASH_REGEX = /^#artist\/([^/?#]+)/;
+  let activeRaf = false;
+
+  function getArtistId() {
+    const match = location.hash.match(HASH_REGEX);
+    return match ? decodeURIComponent(match[1]) : "";
+  }
+
+  function removeSection() {
+    const existing = document.getElementById(SEC_ID);
+    if (existing) existing.remove();
+  }
+
+  async function fetchTracks(artistName) {
+    try {
+      const response = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(artistName)}&entity=song&limit=5`);
+      if (!response.ok) return [];
+      const json = await response.json();
+      return Array.isArray(json.results) ? json.results : [];
+    } catch {
+      return [];
+    }
+  }
+
+  async function renderRecommendedMusic() {
+    activeRaf = false;
+    const artistId = getArtistId();
+    const readingNode = document.getElementById("reading");
+
+    if (!artistId || !readingNode) {
+      removeSection();
+      return;
+    }
+
+    const existing = document.getElementById(SEC_ID);
+    if (existing && existing.dataset.artistId === artistId) return;
+
+    const artistData = (typeof artists !== "undefined" && Array.isArray(artists))
+      ? artists.find((a) => a.artist_id === artistId)
+      : null;
+
+    if (!artistData) {
+      removeSection();
+      return;
+    }
+
+    if (existing) existing.remove();
+
+    const wrapper = document.createElement("section");
+    wrapper.id = SEC_ID;
+    wrapper.className = "edm-rec-music-section";
+    wrapper.dataset.artistId = artistId;
+    wrapper.setAttribute("role", "region");
+    wrapper.setAttribute("aria-label", "Recommended Music");
+
+    wrapper.innerHTML = `
+      <div class="edm-rec-header">
+        <span class="edm-rec-eyebrow">Recommended Music</span>
+        <span class="edm-rec-sub">Top Tracks &amp; Listening Links</span>
+      </div>
+      <div class="edm-rec-body">
+        <div class="edm-rec-loading" role="status">Fetching recommended tracks…</div>
+      </div>
+    `;
+
+    const pagerEl = document.getElementById("edm-artist-pager") || document.querySelector(".columns");
+    if (pagerEl && pagerEl.parentNode) {
+      pagerEl.parentNode.insertBefore(wrapper, pagerEl);
+    } else {
+      const mainEl = document.querySelector("main");
+      if (mainEl) mainEl.appendChild(wrapper);
+    }
+
+    const tracks = await fetchTracks(artistData.name);
+    const bodyEl = wrapper.querySelector(".edm-rec-body");
+    if (!bodyEl) return;
+
+    if (tracks.length > 0) {
+      bodyEl.innerHTML = `
+        <div class="edm-rec-grid">
+          ${tracks.map((t) => {
+            const trackName = t.trackName || "Unknown Track";
+            const artUrl = t.artworkUrl60 || "";
+            const ytUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(artistData.name + " " + trackName)}`;
+            const spUrl = `https://open.spotify.com/search/${encodeURIComponent(artistData.name + " " + trackName)}`;
+            return `
+              <div class="edm-rec-card">
+                ${artUrl ? `<img class="edm-rec-art" src="${esc(artUrl)}" alt="" loading="lazy" decoding="async">` : `<div class="edm-rec-art-fallback" aria-hidden="true">♪</div>`}
+                <div class="edm-rec-info">
+                  <span class="edm-rec-title-text" title="${esc(trackName)}">${esc(trackName)}</span>
+                  <div class="edm-rec-links">
+                    <a class="edm-rec-btn edm-rec-yt" href="${esc(ytUrl)}" target="_blank" rel="noopener noreferrer" tabindex="-1">YouTube</a>
+                    <a class="edm-rec-btn edm-rec-sp" href="${esc(spUrl)}" target="_blank" rel="noopener noreferrer" tabindex="-1">Spotify</a>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+    } else {
+      const ytFallback = `https://www.youtube.com/results?search_query=${encodeURIComponent(artistData.name)}`;
+      const spFallback = `https://open.spotify.com/search/${encodeURIComponent(artistData.name)}`;
+      bodyEl.innerHTML = `
+        <div class="edm-rec-fallback-box">
+          <span class="edm-rec-fallback-txt">Listen to ${esc(artistData.name)} across platforms</span>
+          <div class="edm-rec-links">
+            <a class="edm-rec-btn edm-rec-yt" href="${esc(ytFallback)}" target="_blank" rel="noopener noreferrer" tabindex="-1">Listen on YouTube</a>
+            <a class="edm-rec-btn edm-rec-sp" href="${esc(spFallback)}" target="_blank" rel="noopener noreferrer" tabindex="-1">Listen on Spotify</a>
+          </div>
+        </div>
+      `;
+    }
+  }
+
+  function scheduleRender() {
+    if (activeRaf) return;
+    activeRaf = true;
+    window.requestAnimationFrame(renderRecommendedMusic);
+  }
+
+  const hostEl = document.querySelector("main") || document.body;
+  const observer = new MutationObserver(scheduleRender);
+  observer.observe(hostEl, { childList: true, subtree: true });
+
+  window.addEventListener("hashchange", scheduleRender);
+
+  if (document.readyState === "complete" || document.readyState === "interactive") {
+    renderRecommendedMusic();
+  } else {
+    window.addEventListener("DOMContentLoaded", renderRecommendedMusic);
+  }
+})();
