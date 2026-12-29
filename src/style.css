@@ -2372,3 +2372,12 @@ article:active {
   margin-bottom: 32px !important;
   z-index: 2;
 }
+/* 본문(#reading) 영역이 하단 섹션과 겹치지 않도록 높이 제한 해제 */
+#reading,
+.columns {
+  height: auto !important;
+  max-height: none !important;
+  grid-template-rows: auto !important;
+  overflow: visible !important;
+  margin-bottom: 40px !important;
+}
