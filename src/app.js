@@ -3205,42 +3205,140 @@ async function offlineControls() {
     const bodyEl = wrapper.querySelector(".edm-rec-body");
     if (!bodyEl) return;
 
-    if (tracks.length > 0) {
-      bodyEl.innerHTML = `
-        <div class="edm-rec-grid">
-          ${tracks.map((t) => {
-            const trackName = t.trackName || "Unknown Track";
-            const artUrl = t.artworkUrl60 || "";
-            const ytUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(artistData.name + " " + trackName)}`;
-            const spUrl = `https://open.spotify.com/search/${encodeURIComponent(artistData.name + " " + trackName)}`;
-            return `
-              <div class="edm-rec-card">
-                ${artUrl ? `<img class="edm-rec-art" src="${esc(artUrl)}" alt="" loading="lazy" decoding="async">` : `<div class="edm-rec-art-fallback" aria-hidden="true">♪</div>`}
-                <div class="edm-rec-info">
-                  <span class="edm-rec-title-text" title="${esc(trackName)}">${esc(trackName)}</span>
-                  <div class="edm-rec-links">
-                    <a class="edm-rec-btn edm-rec-yt" href="${esc(ytUrl)}" target="_blank" rel="noopener noreferrer" tabindex="-1">YouTube</a>
-                    <a class="edm-rec-btn edm-rec-sp" href="${esc(spUrl)}" target="_blank" rel="noopener noreferrer" tabindex="-1">Spotify</a>
-                  </div>
-                </div>
-              </div>
-            `;
-          }).join("")}
+const spSearch = (q) => `https://open.spotify.com/search/${encodeURIComponent(q)}`;
+    const ytmSearch = (q) => `https://music.youtube.com/search?q=${encodeURIComponent(q)}`;
+    const ytSearch = (q) => `https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`;
+
+    const catalogTracks = Array.isArray(artistData.tracks)
+      ? artistData.tracks.map((t) => ({
+          title: t.title || "Unknown Track",
+          note: t.reason || "",
+          art: "",
+        }))
+      : [];
+
+    const seen = new Set(catalogTracks.map((t) => t.title.toLowerCase()));
+    const fetchedTracks = (Array.isArray(tracks) ? tracks : [])
+      .map((t) => ({
+        title: t.trackName || "Unknown Track",
+        note: "",
+        art: t.artworkUrl60 || "",
+      }))
+      .filter((t) => {
+        const key = t.title.toLowerCase();
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      });
+
+    const allTracks = [...catalogTracks, ...fetchedTracks];
+    const collabRegex = /\b(feat\.?|ft\.?|with|remix|vip|edit|collab|collaboration)\b|[&×]/i;
+
+    const coreTracks = allTracks.filter((t) => !collabRegex.test(`${t.title} ${t.note}`));
+    const startHere = (coreTracks.length >= 2 ? coreTracks : allTracks).slice(0, 2);
+    const startSet = new Set(startHere.map((t) => t.title.toLowerCase()));
+
+    const remaining = allTracks.filter((t) => !startSet.has(t.title.toLowerCase()));
+    const collabTracks = remaining.filter((t) => collabRegex.test(`${t.title} ${t.note}`));
+    const otherTracks = remaining.filter((t) => !collabRegex.test(`${t.title} ${t.note}`));
+
+    const relatedArtists =
+      Array.isArray(artistData.related) && typeof artists !== "undefined" && Array.isArray(artists)
+        ? artistData.related
+            .map((id) => artists.find((a) => a.artist_id === id))
+            .filter(Boolean)
+        : [];
+
+    const renderTrackRow = (t) => `
+      <div class="edm-rec-item">
+        ${t.art ? `<img class="edm-rec-art" src="${esc(t.art)}" alt="" loading="lazy" decoding="async">` : ""}
+        <div class="edm-rec-item-main">
+          <div class="edm-rec-item-title">${esc(t.title)}</div>
+          ${t.note ? `<p class="edm-rec-item-note">${esc(t.note)}</p>` : ""}
         </div>
-      `;
-    } else {
-      const ytFallback = `https://www.youtube.com/results?search_query=${encodeURIComponent(artistData.name)}`;
-      const spFallback = `https://open.spotify.com/search/${encodeURIComponent(artistData.name)}`;
-      bodyEl.innerHTML = `
-        <div class="edm-rec-fallback-box">
-          <span class="edm-rec-fallback-txt">Listen to ${esc(artistData.name)} across platforms</span>
-          <div class="edm-rec-links">
-            <a class="edm-rec-btn edm-rec-yt" href="${esc(ytFallback)}" target="_blank" rel="noopener noreferrer" tabindex="-1">Listen on YouTube</a>
-            <a class="edm-rec-btn edm-rec-sp" href="${esc(spFallback)}" target="_blank" rel="noopener noreferrer" tabindex="-1">Listen on Spotify</a>
+        <div class="edm-rec-links">
+          <a class="edm-rec-btn edm-rec-sp" href="${esc(spSearch(artistData.name + " " + t.title))}" target="_blank" rel="noopener noreferrer" tabindex="-1">Spotify</a>
+          <a class="edm-rec-btn edm-rec-yt" href="${esc(ytmSearch(artistData.name + " " + t.title))}" target="_blank" rel="noopener noreferrer" tabindex="-1">YT Music</a>
+        </div>
+      </div>
+    `;
+
+    bodyEl.innerHTML = `
+      <div class="edm-rec-fallback-box">
+        <span class="edm-rec-fallback-txt">Listen to ${esc(artistData.name)} across platforms</span>
+        <div class="edm-rec-links">
+          <a class="edm-rec-btn edm-rec-sp" href="${esc(spSearch(artistData.name))}" target="_blank" rel="noopener noreferrer" tabindex="-1">Open on Spotify</a>
+          <a class="edm-rec-btn edm-rec-yt" href="${esc(ytmSearch(artistData.name))}" target="_blank" rel="noopener noreferrer" tabindex="-1">Open on YouTube Music</a>
+        </div>
+      </div>
+
+      ${startHere.length > 0 ? `
+        <div class="edm-rec-start">
+          <div class="edm-rec-start-label">Start Here</div>
+          <div class="edm-rec-list">
+            ${startHere.map(renderTrackRow).join("")}
           </div>
         </div>
-      `;
-    }
+      ` : ""}
+
+      <div class="edm-rec-accordions">
+        ${collabTracks.length > 0 ? `
+          <details class="edm-rec-acc">
+            <summary tabindex="-1">Collabs &amp; Remixes · ${collabTracks.length}</summary>
+            <div class="edm-rec-list">
+              ${collabTracks.map(renderTrackRow).join("")}
+            </div>
+          </details>
+        ` : ""}
+
+        ${otherTracks.length > 0 ? `
+          <details class="edm-rec-acc">
+            <summary tabindex="-1">More Essential Tracks · ${otherTracks.length}</summary>
+            <div class="edm-rec-list">
+              ${otherTracks.map(renderTrackRow).join("")}
+            </div>
+          </details>
+        ` : ""}
+
+        <details class="edm-rec-acc">
+          <summary tabindex="-1">Live Sets &amp; Mixes · 2</summary>
+          <div class="edm-rec-list">
+            <div class="edm-rec-item">
+              <div class="edm-rec-item-main">
+                <div class="edm-rec-item-title">${esc(artistData.name)} — Festival &amp; Live Sets</div>
+                <p class="edm-rec-item-note">Full live performances, festival streams, and DJ sets.</p>
+              </div>
+              <div class="edm-rec-links">
+                <a class="edm-rec-btn edm-rec-yt" href="${esc(ytSearch(artistData.name + " live set full"))}" target="_blank" rel="noopener noreferrer" tabindex="-1">Watch on YouTube</a>
+              </div>
+            </div>
+            <div class="edm-rec-item">
+              <div class="edm-rec-item-main">
+                <div class="edm-rec-item-title">${esc(artistData.name)} — Live Mixes &amp; Sessions</div>
+                <p class="edm-rec-item-note">Audio-focused mixes and continuous sets on YouTube Music.</p>
+              </div>
+              <div class="edm-rec-links">
+                <a class="edm-rec-btn edm-rec-yt" href="${esc(ytmSearch(artistData.name + " live mix"))}" target="_blank" rel="noopener noreferrer" tabindex="-1">Open on YT Music</a>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        ${relatedArtists.length > 0 ? `
+          <details class="edm-rec-acc">
+            <summary tabindex="-1">More from collaborators · ${relatedArtists.length}</summary>
+            <div class="edm-rec-collab-grid">
+              ${relatedArtists.map((rel) => `
+                <a class="edm-rec-collab-pill" href="#artist/${esc(rel.artist_id)}" tabindex="-1">
+                  <span>${esc(rel.name)}</span>
+                  ${Array.isArray(rel.genres) && rel.genres.length ? `<small>${esc(rel.genres.slice(0, 2).join(" · "))}</small>` : ""}
+                </a>
+              `).join("")}
+            </div>
+          </details>
+        ` : ""}
+      </div>
+    `;
   }
 
   function scheduleRender() {
