@@ -2,7 +2,7 @@ name: Auto Add Top 100 DJs
 
 on:
   schedule:
-    - cron: "30 * * * *"
+    - cron: "0,20,40 * * * *"
   workflow_dispatch:
     inputs:
       max_new_artists:
