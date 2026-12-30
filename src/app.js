@@ -3747,3 +3747,170 @@ const spSearch = (q) => `https://open.spotify.com/search/${encodeURIComponent(q)
     window.addEventListener("DOMContentLoaded", handleRoute);
   }
 })();
+
+(() => {
+  const MINI_PLAYER_ID = "edm-persistent-mini-player-bar";
+  let activeAudio = null;
+  let currentTrackInfo = null;
+  let isAudioPlaying = false;
+  let tickerInterval = null;
+
+  function ensurePlayerDOM() {
+    if (document.getElementById(MINI_PLAYER_ID)) return;
+    const bar = document.createElement("div");
+    bar.id = MINI_PLAYER_ID;
+    bar.className = "edm-mini-player-bar";
+    bar.setAttribute("role", "region");
+    bar.setAttribute("aria-label", "Audio Preview Mini-Player");
+    bar.innerHTML = `
+      <div class="edm-mp-art-wrap">
+        <div class="edm-mp-fallback-art" aria-hidden="true">♪</div>
+      </div>
+      <div class="edm-mp-meta">
+        <span class="edm-mp-title">No preview playing</span>
+        <span class="edm-mp-artist">EDM Universe</span>
+      </div>
+      <div class="edm-mp-controls">
+        <button type="button" class="edm-mp-toggle-btn" aria-label="Play or Pause" tabindex="-1">
+          <svg class="edm-mp-icon-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M5 3l14 9-14 9V3z"/></svg>
+          <svg class="edm-mp-icon-pause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="display:none;"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+        </button>
+      </div>
+      <div class="edm-mp-track-progress">
+        <div class="edm-mp-progress-inner"></div>
+      </div>
+      <button type="button" class="edm-mp-close-btn" aria-label="Close player" tabindex="-1">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    `;
+    document.body.appendChild(bar);
+
+    const toggleBtn = bar.querySelector(".edm-mp-toggle-btn");
+    const closeBtn = bar.querySelector(".edm-mp-close-btn");
+
+    toggleBtn.addEventListener("click", () => {
+      try {
+        if (!activeAudio) return;
+        if (isAudioPlaying) {
+          activeAudio.pause();
+        } else {
+          activeAudio.play().catch(() => {});
+        }
+      } catch {}
+    });
+
+    closeBtn.addEventListener("click", () => {
+      stopAndRemovePlayer();
+    });
+  }
+
+  function stopAndRemovePlayer() {
+    try {
+      if (activeAudio) {
+        activeAudio.pause();
+        activeAudio.src = "";
+      }
+    } catch {}
+    activeAudio = null;
+    currentTrackInfo = null;
+    isAudioPlaying = false;
+    if (tickerInterval) {
+      clearInterval(tickerInterval);
+      tickerInterval = null;
+    }
+    const bar = document.getElementById(MINI_PLAYER_ID);
+    if (bar) bar.classList.remove("visible");
+  }
+
+  function updateMiniPlayerUI() {
+    const bar = document.getElementById(MINI_PLAYER_ID);
+    if (!bar || !currentTrackInfo) return;
+
+    const titleEl = bar.querySelector(".edm-mp-title");
+    const artistEl = bar.querySelector(".edm-mp-artist");
+    const artWrap = bar.querySelector(".edm-mp-art-wrap");
+    const playIcon = bar.querySelector(".edm-mp-icon-play");
+    const pauseIcon = bar.querySelector(".edm-mp-icon-pause");
+
+    if (titleEl) titleEl.textContent = currentTrackInfo.title || "Track Preview";
+    if (artistEl) artistEl.textContent = currentTrackInfo.artist || "Artist";
+
+    if (artWrap) {
+      if (currentTrackInfo.artwork) {
+        artWrap.innerHTML = `<img src="${esc(currentTrackInfo.artwork)}" alt="" loading="lazy">`;
+      } else {
+        artWrap.innerHTML = `<div class="edm-mp-fallback-art" aria-hidden="true">♪</div>`;
+      }
+    }
+
+    if (playIcon && pauseIcon) {
+      playIcon.style.display = isAudioPlaying ? "none" : "block";
+      pauseIcon.style.display = isAudioPlaying ? "block" : "none";
+    }
+
+    bar.classList.add("visible");
+  }
+
+  function startProgressLoop() {
+    if (tickerInterval) clearInterval(tickerInterval);
+    tickerInterval = setInterval(() => {
+      try {
+        if (!activeAudio || !activeAudio.duration) return;
+        const bar = document.getElementById(MINI_PLAYER_ID);
+        if (!bar) return;
+        const inner = bar.querySelector(".edm-mp-progress-inner");
+        if (inner) {
+          const ratio = (activeAudio.currentTime / activeAudio.duration) * 100;
+          inner.style.transform = `scaleX(${Math.min(100, Math.max(0, ratio)) / 100})`;
+        }
+      } catch {}
+    }, 200);
+  }
+
+  // Expose global preview play hook safely
+  window.edmPlayPreview = function (previewUrl, title, artist, artwork) {
+    try {
+      if (!previewUrl) return;
+      if (activeAudio) {
+        activeAudio.pause();
+        activeAudio.src = "";
+      }
+
+      currentTrackInfo = { previewUrl, title, artist, artwork };
+      activeAudio = new Audio(previewUrl);
+
+      activeAudio.addEventListener("play", () => {
+        isAudioPlaying = true;
+        updateMiniPlayerUI();
+        startProgressLoop();
+      });
+
+      activeAudio.addEventListener("pause", () => {
+        isAudioPlaying = false;
+        updateMiniPlayerUI();
+      });
+
+      activeAudio.addEventListener("ended", () => {
+        isAudioPlaying = false;
+        updateMiniPlayerUI();
+        if (tickerInterval) {
+          clearInterval(tickerInterval);
+          tickerInterval = null;
+        }
+      });
+
+      activeAudio.addEventListener("error", () => {
+        stopAndRemovePlayer();
+      });
+
+      ensurePlayerDOM();
+      activeAudio.play().catch(() => {});
+    } catch {}
+  };
+
+  if (document.readyState === "complete" || document.readyState === "interactive") {
+    ensurePlayerDOM();
+  } else {
+    window.addEventListener("DOMContentLoaded", ensurePlayerDOM);
+  }
+})();
