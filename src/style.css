@@ -1083,9 +1083,9 @@ article .backdrop {
   }
 }
 .brand img.horizontal {
-  height: 44px;
-  width: auto;
-  max-width: 260px;
+  height: 44px !important;
+  width: auto !important;
+  max-width: 260px !important;
 }
 
 @media (max-width: 600px) {
@@ -1094,9 +1094,9 @@ article .backdrop {
     height: 26px;
   }
   .brand img.horizontal {
-    height: 32px;
-    width: auto;
-    max-width: 170px;
+    height: 32px !important;
+    width: auto !important;
+    max-width: 170px !important;
   }
   .hero:has(.backdrop)::after {
     background: #0d0c19e3;
