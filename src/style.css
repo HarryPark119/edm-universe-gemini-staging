@@ -2812,3 +2812,126 @@ img.edm-img-loaded {
 .edm-recommended {
   display: none !important;
 }
+/* Hybrid Recommended Music (Start Here + Accordions) */
+.edm-rec-start {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.edm-rec-start-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #b8ff3b;
+  margin-bottom: 10px;
+}
+
+.edm-rec-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.edm-rec-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.edm-rec-item-main {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+.edm-rec-item-title {
+  font-weight: 600;
+  color: #f4f6f8;
+  font-size: 0.96rem;
+}
+
+.edm-rec-item-note {
+  margin: 4px 0 0;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: rgba(244, 246, 248, 0.72);
+}
+
+.edm-rec-accordions {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+}
+
+.edm-rec-acc {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 10px 0;
+}
+
+.edm-rec-acc summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #f4f6f8;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.edm-rec-acc summary::-webkit-details-marker {
+  display: none;
+}
+
+.edm-rec-acc summary::before {
+  content: "▶";
+  font-size: 0.7rem;
+  color: rgba(244, 246, 248, 0.7);
+  transition: transform 0.15s ease;
+}
+
+.edm-rec-acc[open] summary::before {
+  transform: rotate(90deg);
+}
+
+.edm-rec-acc[open] summary {
+  margin-bottom: 10px;
+}
+
+.edm-rec-collab-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.edm-rec-collab-pill {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #f4f6f8;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.edm-rec-collab-pill small {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: rgba(244, 246, 248, 0.65);
+}
+
+.edm-rec-collab-pill:hover {
+  border-color: rgba(184, 255, 59, 0.5);
+  background: rgba(184, 255, 59, 0.08);
+}
