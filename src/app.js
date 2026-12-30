@@ -3605,3 +3605,145 @@ const spSearch = (q) => `https://open.spotify.com/search/${encodeURIComponent(q)
     window.addEventListener("DOMContentLoaded", scanImages);
   }
 })();
+
+(() => {
+  const STORAGE_KEY = "edm_recently_viewed_artists";
+  const STRIP_ID = "edm-recently-viewed-strip";
+  let rafPending = false;
+
+  function getStoredIds() {
+    try {
+      const data = localStorage.getItem(STORAGE_KEY);
+      if (!data) return [];
+      const parsed = JSON.parse(data);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function saveArtistView(artistId) {
+    if (!artistId) return;
+    try {
+      const current = getStoredIds().filter((id) => id !== artistId);
+      current.unshift(artistId);
+      const trimmed = current.slice(0, 5);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(trimmed));
+    } catch {}
+  }
+
+  function syncStrip() {
+    rafPending = false;
+    const hash = window.location.hash || "#discover";
+    const isProfile = /^#artist\//.test(hash);
+
+    const existing = document.getElementById(STRIP_ID);
+
+    if (isProfile) {
+      if (existing) existing.remove();
+      return;
+    }
+
+    const combineEl = document.getElementById("combine");
+    if (!combineEl || !combineEl.parentNode) {
+      if (existing) existing.remove();
+      return;
+    }
+
+    const recentIds = getStoredIds();
+    if (!recentIds.length || typeof artists === "undefined" || !Array.isArray(artists)) {
+      if (existing) existing.remove();
+      return;
+    }
+
+    const recentArtists = recentIds
+      .map((id) => artists.find((a) => a.artist_id === id))
+      .filter(Boolean);
+
+    if (!recentArtists.length) {
+      if (existing) existing.remove();
+      return;
+    }
+
+    const currentKey = recentArtists.map((a) => a.artist_id).join(",");
+    if (existing && existing.dataset.artistKeys === currentKey) {
+      if (combineEl.nextElementSibling !== existing) {
+        combineEl.insertAdjacentElement("afterend", existing);
+      }
+      return;
+    }
+
+    if (existing) existing.remove();
+
+    const strip = document.createElement("section");
+    strip.id = STRIP_ID;
+    strip.className = "edm-rv-container";
+    strip.dataset.artistKeys = currentKey;
+    strip.setAttribute("role", "region");
+    strip.setAttribute("aria-label", "Recently Viewed Artists");
+
+    strip.innerHTML = `
+      <div class="edm-rv-header">
+        <span class="edm-rv-label">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Recently Viewed
+        </span>
+        <button type="button" class="edm-rv-clear" title="Clear history" aria-label="Clear recently viewed history">Clear</button>
+      </div>
+      <div class="edm-rv-rail" role="list">
+        ${recentArtists
+          .map((a) => {
+            const genre = Array.isArray(a.genres) && a.genres.length ? a.genres[0] : "Electronic";
+            return `
+              <a href="#artist/${esc(a.artist_id)}" class="edm-rv-pill" role="listitem" title="Jump to ${esc(a.name)}">
+                <span class="edm-rv-pill-name">${esc(a.name)}</span>
+                <span class="edm-rv-pill-genre">${esc(genre)}</span>
+              </a>
+            `;
+          })
+          .join("")}
+      </div>
+    `;
+
+    const clearBtn = strip.querySelector(".edm-rv-clear");
+    if (clearBtn) {
+      clearBtn.addEventListener("click", () => {
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch {}
+        strip.remove();
+      });
+    }
+
+    combineEl.insertAdjacentElement("afterend", strip);
+  }
+
+  function scheduleSync() {
+    if (rafPending) return;
+    rafPending = true;
+    window.requestAnimationFrame(syncStrip);
+  }
+
+  function handleRoute() {
+    const hash = window.location.hash || "#discover";
+    const artistMatch = hash.match(/^#artist\/([^/?#]+)/);
+    if (artistMatch) {
+      saveArtistView(decodeURIComponent(artistMatch[1]));
+    }
+    scheduleSync();
+  }
+
+  window.addEventListener("hashchange", handleRoute);
+
+  const observer = new MutationObserver(scheduleSync);
+  observer.observe(document.querySelector("main") || document.body, {
+    childList: true,
+    subtree: true,
+  });
+
+  if (document.readyState === "complete" || document.readyState === "interactive") {
+    handleRoute();
+  } else {
+    window.addEventListener("DOMContentLoaded", handleRoute);
+  }
+})();
