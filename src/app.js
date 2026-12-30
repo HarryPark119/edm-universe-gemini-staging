@@ -4392,3 +4392,283 @@ const spSearch = (q) => `https://open.spotify.com/search/${encodeURIComponent(q)
     window.addEventListener("DOMContentLoaded", renderVibePicker);
   }
 })();
+
+(() => {
+  const RAIL_ID = "edm-progress-rail";
+  const FILL_CLASS = "edm-progress-fill";
+  const TRANSITION_CLASSES = [
+    "edm-view-enter-forward",
+    "edm-view-enter-back",
+    "edm-view-enter-left",
+    "edm-view-enter-right",
+  ];
+  const HERO_PARALLAX_MAX = 44;
+  const HERO_PARALLAX_RANGE = 420;
+  const HERO_PARALLAX_FACTOR = 0.14;
+  const CLEANUP_DELAY_MS = 420;
+
+  let lastRoute = parseRoute(window.location.hash || "#discover");
+  let isSweeping = false;
+  let sweepTimerA = null;
+  let sweepTimerB = null;
+  let transitionCleanupTimer = null;
+  let rafId = null;
+  let activeParallaxEl = null;
+
+  function prefersReducedMotion() {
+    try {
+      return Boolean(
+        window.matchMedia &&
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+      );
+    } catch {
+      return false;
+    }
+  }
+
+  function parseRoute(hash) {
+    const raw = typeof hash === "string" ? hash : "";
+    if (raw.startsWith("#artist/")) {
+      return { kind: "artist", key: raw.split("?")[0] };
+    }
+    if (raw.startsWith("#favorites")) {
+      return { kind: "favorites", key: "#favorites" };
+    }
+    return { kind: "discover", key: "#discover" };
+  }
+
+  function ensureRail() {
+    try {
+      let rail = document.getElementById(RAIL_ID);
+      if (!rail && document.body) {
+        rail = document.createElement("div");
+        rail.id = RAIL_ID;
+        rail.className = "edm-progress-rail";
+        rail.setAttribute("aria-hidden", "true");
+
+        const fill = document.createElement("div");
+        fill.className = FILL_CLASS;
+        rail.appendChild(fill);
+        document.body.appendChild(rail);
+      }
+      return rail;
+    } catch {
+      return null;
+    }
+  }
+
+  function setProgress(ratio, visible, mode) {
+    try {
+      const rail = ensureRail();
+      if (!rail) return;
+      const fill = rail.querySelector("." + FILL_CLASS);
+      if (!fill) return;
+      const clamped = Math.min(1, Math.max(0, Number.isFinite(ratio) ? ratio : 0));
+      rail.dataset.mode = mode || "idle";
+      rail.classList.toggle("is-visible", Boolean(visible));
+      fill.style.transform = `scaleX(${clamped.toFixed(4)})`;
+    } catch {}
+  }
+
+  function clearSweepTimers() {
+    if (sweepTimerA) {
+      clearTimeout(sweepTimerA);
+      sweepTimerA = null;
+    }
+    if (sweepTimerB) {
+      clearTimeout(sweepTimerB);
+      sweepTimerB = null;
+    }
+  }
+
+  function triggerRouteSweep(targetRoute) {
+    try {
+      if (prefersReducedMotion()) {
+        isSweeping = false;
+        scheduleScrollUpdate();
+        return;
+      }
+
+      clearSweepTimers();
+      isSweeping = true;
+
+      setProgress(0.08, true, "route");
+      requestAnimationFrame(() => {
+        if (!isSweeping) return;
+        setProgress(0.72, true, "route");
+      });
+
+      sweepTimerA = setTimeout(() => {
+        setProgress(1, true, "route");
+        sweepTimerB = setTimeout(() => {
+          isSweeping = false;
+          if (targetRoute.kind === "artist") {
+            updateScrollEffects();
+          } else {
+            setProgress(0, false, "idle");
+          }
+        }, 180);
+      }, 150);
+    } catch {
+      isSweeping = false;
+    }
+  }
+
+  function resetParallax() {
+    try {
+      if (activeParallaxEl) {
+        activeParallaxEl.style.transform = "";
+        activeParallaxEl.classList.remove("edm-hero-parallax-layer");
+        activeParallaxEl = null;
+      }
+      const leftover = document.querySelector(".edm-hero-parallax-layer");
+      if (leftover) {
+        leftover.style.transform = "";
+        leftover.classList.remove("edm-hero-parallax-layer");
+      }
+    } catch {}
+  }
+
+  function updateScrollEffects() {
+    try {
+      const route = parseRoute(window.location.hash || "#discover");
+      const scrollY = Math.max(0, window.scrollY || window.pageYOffset || 0);
+
+      if (route.kind === "artist") {
+        if (!isSweeping) {
+          const doc = document.documentElement;
+          const maxScroll = Math.max(0, (doc.scrollHeight || 0) - window.innerHeight);
+          if (maxScroll > 24) {
+            const ratio = scrollY / maxScroll;
+            setProgress(ratio, ratio > 0.005, "reading");
+          } else {
+            setProgress(0, false, "idle");
+          }
+        }
+
+        if (!prefersReducedMotion()) {
+          const backdrop = document.querySelector("main .hero > img.backdrop");
+          if (backdrop) {
+            if (activeParallaxEl && activeParallaxEl !== backdrop) {
+              resetParallax();
+            }
+            activeParallaxEl = backdrop;
+            if (scrollY <= HERO_PARALLAX_RANGE) {
+              const offset = Math.min(HERO_PARALLAX_MAX, scrollY * HERO_PARALLAX_FACTOR);
+              backdrop.classList.add("edm-hero-parallax-layer");
+              backdrop.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0) scale(1.06)`;
+            } else {
+              backdrop.classList.add("edm-hero-parallax-layer");
+              backdrop.style.transform = `translate3d(0, ${HERO_PARALLAX_MAX}px, 0) scale(1.06)`;
+            }
+          } else {
+            resetParallax();
+          }
+        } else {
+          resetParallax();
+        }
+      } else {
+        resetParallax();
+        if (!isSweeping) {
+          setProgress(0, false, "idle");
+        }
+      }
+    } catch {}
+  }
+
+  function scheduleScrollUpdate() {
+    if (rafId !== null) return;
+    rafId = requestAnimationFrame(() => {
+      rafId = null;
+      updateScrollEffects();
+    });
+  }
+
+  function resolveTransitionClass(prevRoute, nextRoute) {
+    if (prevRoute.kind === "discover" && nextRoute.kind === "favorites") {
+      return "edm-view-enter-right";
+    }
+    if (prevRoute.kind === "favorites" && nextRoute.kind === "discover") {
+      return "edm-view-enter-left";
+    }
+    if (prevRoute.kind === "artist" && nextRoute.kind !== "artist") {
+      return "edm-view-enter-back";
+    }
+    return "edm-view-enter-forward";
+  }
+
+  function clearTransitionClasses(mainEl) {
+    if (!mainEl) return;
+    for (const cls of TRANSITION_CLASSES) {
+      mainEl.classList.remove(cls);
+    }
+  }
+
+  function triggerViewTransition(prevRoute, nextRoute) {
+    try {
+      if (prefersReducedMotion()) return;
+      const mainEl = document.querySelector("main");
+      if (!mainEl) return;
+
+      if (transitionCleanupTimer) {
+        clearTimeout(transitionCleanupTimer);
+        transitionCleanupTimer = null;
+      }
+
+      const cls = resolveTransitionClass(prevRoute, nextRoute);
+      clearTransitionClasses(mainEl);
+
+      requestAnimationFrame(() => {
+        try {
+          void mainEl.offsetWidth;
+          mainEl.classList.add(cls);
+
+          const onEnd = (event) => {
+            if (event && event.target !== mainEl) return;
+            mainEl.removeEventListener("animationend", onEnd);
+            clearTransitionClasses(mainEl);
+            if (transitionCleanupTimer) {
+              clearTimeout(transitionCleanupTimer);
+              transitionCleanupTimer = null;
+            }
+          };
+
+          mainEl.addEventListener("animationend", onEnd);
+          transitionCleanupTimer = setTimeout(() => {
+            mainEl.removeEventListener("animationend", onEnd);
+            clearTransitionClasses(mainEl);
+            transitionCleanupTimer = null;
+          }, CLEANUP_DELAY_MS);
+        } catch {}
+      });
+    } catch {}
+  }
+
+  function handleHashChange() {
+    try {
+      const nextRoute = parseRoute(window.location.hash || "#discover");
+      if (nextRoute.key === lastRoute.key) return;
+      const prevRoute = lastRoute;
+      lastRoute = nextRoute;
+
+      resetParallax();
+      triggerRouteSweep(nextRoute);
+      triggerViewTransition(prevRoute, nextRoute);
+      scheduleScrollUpdate();
+    } catch {}
+  }
+
+  function init() {
+    ensureRail();
+    scheduleScrollUpdate();
+    window.addEventListener("hashchange", handleHashChange);
+    window.addEventListener("scroll", scheduleScrollUpdate, { passive: true });
+    window.addEventListener("resize", scheduleScrollUpdate, { passive: true });
+  }
+
+  if (document.readyState === "complete" || document.readyState === "interactive") {
+    init();
+  } else {
+    window.addEventListener("DOMContentLoaded", init, { once: true });
+  }
+})();

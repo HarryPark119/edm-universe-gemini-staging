@@ -3548,3 +3548,182 @@ img.edm-img-loaded {
     border: 2px solid HighlightText;
   }
 }
+
+/* Smooth Page Transition Choreography & Route/Reading Progress Bar */
+.edm-progress-rail {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 10px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+.edm-progress-rail.is-visible {
+  opacity: 1;
+}
+
+.edm-progress-fill {
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, #96ff4b 0%, var(--lime, #bcff72) 55%, #e6ffc5 100%);
+  box-shadow: 0 1px 8px rgba(188, 255, 114, 0.5);
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+.edm-progress-rail[data-mode="route"] .edm-progress-fill {
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.edm-progress-rail[data-mode="reading"] .edm-progress-fill {
+  transition: transform 90ms linear;
+}
+
+.edm-hero-parallax-layer {
+  transform-origin: center top;
+  will-change: transform;
+}
+
+@keyframes edm-enter-forward {
+  from {
+    opacity: 0.8;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes edm-enter-back {
+  from {
+    opacity: 0.84;
+    transform: translate3d(0, -6px, 0) scale(0.994);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes edm-enter-right {
+  from {
+    opacity: 0.82;
+    transform: translate3d(10px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes edm-enter-left {
+  from {
+    opacity: 0.82;
+    transform: translate3d(-10px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes edm-card-stagger-in {
+  from {
+    opacity: 0.78;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+main.edm-view-enter-forward {
+  animation: edm-enter-forward 260ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+main.edm-view-enter-back {
+  animation: edm-enter-back 240ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+main.edm-view-enter-right {
+  animation: edm-enter-right 230ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+main.edm-view-enter-left {
+  animation: edm-enter-left 230ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+main.edm-view-enter-back .grid > article:nth-child(-n + 6),
+main.edm-view-enter-left .grid > article:nth-child(-n + 6),
+main.edm-view-enter-right .grid > article:nth-child(-n + 6) {
+  animation: edm-card-stagger-in 240ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+main.edm-view-enter-back .grid > article:nth-child(2),
+main.edm-view-enter-left .grid > article:nth-child(2),
+main.edm-view-enter-right .grid > article:nth-child(2) {
+  animation-delay: 24ms;
+}
+
+main.edm-view-enter-back .grid > article:nth-child(3),
+main.edm-view-enter-left .grid > article:nth-child(3),
+main.edm-view-enter-right .grid > article:nth-child(3) {
+  animation-delay: 48ms;
+}
+
+main.edm-view-enter-back .grid > article:nth-child(4),
+main.edm-view-enter-left .grid > article:nth-child(4),
+main.edm-view-enter-right .grid > article:nth-child(4) {
+  animation-delay: 72ms;
+}
+
+main.edm-view-enter-back .grid > article:nth-child(5),
+main.edm-view-enter-left .grid > article:nth-child(5),
+main.edm-view-enter-right .grid > article:nth-child(5) {
+  animation-delay: 96ms;
+}
+
+main.edm-view-enter-back .grid > article:nth-child(6),
+main.edm-view-enter-left .grid > article:nth-child(6),
+main.edm-view-enter-right .grid > article:nth-child(6) {
+  animation-delay: 120ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edm-progress-rail,
+  .edm-progress-rail[data-mode="route"] .edm-progress-fill,
+  .edm-progress-rail[data-mode="reading"] .edm-progress-fill {
+    transition: none;
+  }
+  .edm-progress-fill {
+    box-shadow: none;
+  }
+  main.edm-view-enter-forward,
+  main.edm-view-enter-back,
+  main.edm-view-enter-right,
+  main.edm-view-enter-left,
+  main.edm-view-enter-back .grid > article:nth-child(-n + 6),
+  main.edm-view-enter-left .grid > article:nth-child(-n + 6),
+  main.edm-view-enter-right .grid > article:nth-child(-n + 6) {
+    animation: none;
+  }
+  .edm-hero-parallax-layer {
+    transform: none !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .edm-progress-fill {
+    background: Highlight;
+    box-shadow: none;
+    height: 3px;
+  }
+}
