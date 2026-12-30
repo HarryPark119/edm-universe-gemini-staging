@@ -6,6 +6,7 @@
 - [x] Confirm the existing hourly task runs against the saved Cloud environment. Fetch the latest development branch before each run, preserve edits, run npm run check and push only fast-forward updates to codex/discovery-pwa.
 - [x] Test ten imported artists on mobile and desktop, compare outgoing links and prepare a private downloadable feedback build. See preview/README.md.
 - [x] Activate Branded Alpha artwork (wordmark, icons, splash, hero, and Melodic dubstep / Future bass / Heavy dubstep backdrops), upgrade card/profile/timeline visual design, add genre-tuned fallback art, expand track platform labels (Spotify, SoundCloud, YouTube Music), and add keyboard shortcuts and arrow-key genre navigation.
+- [ ] Replace text-based music streaming links (Spotify, YouTube Music, SoundCloud, Apple Music, etc.) on artist profiles with crisp inline SVG brand icon buttons (minimum 44x44px mobile touch targets, subtle brand hover colors, and preserved `aria-label` / accessible text so all existing browser tests pass).
 - [ ] Recheck authenticated hosted access and external listening availability when network policy permits.
 - [ ] Expand the verified artist directory from 28 to 100+ artists from reviewed `research/artist-archive` exports, enrich verified Spotify/Apple Music/YouTube listening links, and add cleared artist photography where licensing permits.
 - [ ] Before 100 artists, benchmark search and artwork rendering, continue auditing keyboard navigation and contrast, maintain offline behavior with cache invalidation, and connect independent shows and festival adapters once a live provider is approved. Keep live event data unavailable until a provider is approved.
@@ -19,4 +20,4 @@ After one warm-up, each of 20 cycles narrows to the final artist and restores al
 
 The scroll phase jumps to every tenth card that still needs artwork after the search cycles. It reports how many cards were sampled and the longest delay from requesting a scroll to observing the completed drawing on an animation frame. This includes browser scheduling. It does not measure physical display latency. A pixel check after timing rejects blank canvases.
 
-- [ ] Replace text-based music streaming links (Spotify, YouTube Music, SoundCloud, Apple Music, etc.) on artist profiles with crisp inline SVG brand icon buttons (minimum 44x44px mobile touch targets, subtle brand hover colors, and preserved `aria-label` / accessible text so all existing browser tests pass).
+
