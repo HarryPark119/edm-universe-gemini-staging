@@ -5606,3 +5606,253 @@ const spSearch = (q) => `https://open.spotify.com/search/${encodeURIComponent(q)
     window.addEventListener("DOMContentLoaded", initKeyboardHelpExtension, { once: true });
   }
 })();
+
+(() => {
+  const ENHANCED_ATTR = "data-edm-stream-enhanced";
+  const STREAM_BTN_CLASS = "edm-stream-btn";
+  const STREAM_ROW_CLASS = "edm-stream-row";
+  const STREAM_SEP_CLASS = "edm-stream-sep";
+  const STREAM_SR_CLASS = "edm-stream-sr";
+  const PROFILE_HASH_RE = /^#artist\//;
+  const ARROW_GLYPH_RE = /[\u2190-\u21FF\u2794-\u27BF]+/g;
+  const LEAD_VERB_RE = /^(?:listen|play|stream|open|view|hear)\s+(?:on|in|at)\s+/i;
+  const TRAIL_NOUN_RE = /\s+(?:music\s+)?(?:link|page|profile)$/i;
+  const SEP_ONLY_RE = /^[\s\u00B7\u2022|,;/\u2013\u2014-]+$/;
+
+  const PLATFORMS = [
+    {
+      id: "spotify",
+      name: "Spotify",
+      labelRe: /^spotify$/i,
+      hostRe: /(?:^|\.)spotify\.com$/i,
+      svg: '<svg class="edm-stream-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5"/><path d="M7.6 9.8c2.9-.85 6.4-.65 9.1.75"/><path d="M8.3 12.9c2.4-.7 5.2-.52 7.4.62"/><path d="M9.1 15.85c1.85-.5 4-.36 5.65.48"/></svg>',
+    },
+    {
+      id: "youtube-music",
+      name: "YouTube Music",
+      labelRe: /^(?:youtube\s*music|yt\s*music)$/i,
+      hostRe: /^music\.youtube\.com$/i,
+      svg: '<svg class="edm-stream-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="5.2"/><polygon points="10.6 9.6 14.8 12 10.6 14.4" fill="currentColor" stroke="none"/></svg>',
+    },
+    {
+      id: "youtube",
+      name: "YouTube",
+      labelRe: /^youtube$/i,
+      hostRe: /(?:^|\.)youtube\.com$|^youtu\.be$/i,
+      svg: '<svg class="edm-stream-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><polygon points="10.2 9.1 15.2 12 10.2 14.9" fill="currentColor" stroke="none"/></svg>',
+    },
+    {
+      id: "soundcloud",
+      name: "SoundCloud",
+      labelRe: /^soundcloud$/i,
+      hostRe: /(?:^|\.)soundcloud\.com$/i,
+      svg: '<svg class="edm-stream-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 14.5v2"/><path d="M6 12v4.5"/><path d="M9 10.5v6"/><path d="M12 16.5h6.6a2.9 2.9 0 0 0 .35-5.78A4.8 4.8 0 0 0 12 8.7V16.5Z"/></svg>',
+    },
+    {
+      id: "apple-music",
+      name: "Apple Music",
+      labelRe: /^apple\s*music$/i,
+      hostRe: /^(?:music|itunes)\.apple\.com$/i,
+      svg: '<svg class="edm-stream-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.5 17.5V6.6l9-2v10.9"/><circle cx="7" cy="17.5" r="2.5"/><circle cx="16" cy="15.5" r="2.5"/></svg>',
+    },
+    {
+      id: "bandcamp",
+      name: "Bandcamp",
+      labelRe: /^bandcamp$/i,
+      hostRe: /(?:^|\.)bandcamp\.com$/i,
+      svg: '<svg class="edm-stream-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M2.5 17 7.6 7h13.9l-5.1 10H2.5Z"/></svg>',
+    },
+    {
+      id: "tidal",
+      name: "Tidal",
+      labelRe: /^tidal$/i,
+      hostRe: /(?:^|\.)tidal\.com$/i,
+      svg: '<svg class="edm-stream-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M5.5 7 8 9.5 5.5 12 3 9.5Zm6.5 0 2.5 2.5L12 12 9.5 9.5Zm6.5 0L21 9.5 18.5 12 16 9.5ZM12 13.5l2.5 2.5L12 18.5 9.5 16Z"/></svg>',
+    },
+    {
+      id: "deezer",
+      name: "Deezer",
+      labelRe: /^deezer$/i,
+      hostRe: /(?:^|\.)deezer\.com$/i,
+      svg: '<svg class="edm-stream-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><rect x="3" y="15.5" width="3.5" height="3" rx="0.6"/><rect x="7.8" y="12.5" width="3.5" height="6" rx="0.6"/><rect x="12.6" y="9.5" width="3.5" height="9" rx="0.6"/><rect x="17.4" y="6" width="3.5" height="12.5" rx="0.6"/></svg>',
+    },
+    {
+      id: "beatport",
+      name: "Beatport",
+      labelRe: /^beatport$/i,
+      hostRe: /(?:^|\.)beatport\.com$/i,
+      svg: '<svg class="edm-stream-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8.5 4.5v10.2"/><circle cx="12.2" cy="14.7" r="4.5"/><path d="M16.7 10.6c-.4-1.6-1.4-2.8-2.9-3.5"/></svg>',
+    },
+    {
+      id: "audiomack",
+      name: "Audiomack",
+      labelRe: /^audiomack$/i,
+      hostRe: /(?:^|\.)audiomack\.com$/i,
+      svg: '<svg class="edm-stream-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 14h2.2l1.8-5.5L8.7 18l2.6-12 2.5 10.5 2-4.5h2.1l1.5 2h2.1"/></svg>',
+    },
+    {
+      id: "mixcloud",
+      name: "Mixcloud",
+      labelRe: /^mixcloud$/i,
+      hostRe: /(?:^|\.)mixcloud\.com$/i,
+      svg: '<svg class="edm-stream-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 16.5V8l4.5 5L12 8v8.5"/><path d="M15.5 16.5a2.8 2.8 0 1 1 1-5.4 3.4 3.4 0 0 1 4.5 2.9 2.5 2.5 0 0 1-2.5 2.5Z"/></svg>',
+    },
+  ];
+
+  function parsePlatform(anchor) {
+    if (!anchor || anchor.getAttribute(ENHANCED_ATTR) === "1") return null;
+    if (anchor.closest("#reading, #sources, .edm-stream-skip")) return null;
+
+    const href = anchor.getAttribute("href") || "";
+    if (!/^https?:\/\//i.test(href)) return null;
+
+    let hostname = "";
+    try {
+      hostname = new URL(href).hostname.toLowerCase();
+    } catch {
+      return null;
+    }
+
+    const rawText = (anchor.textContent || "").trim();
+    if (!rawText || rawText.length > 42) return null;
+
+    const cleaned = rawText
+      .replace(ARROW_GLYPH_RE, "")
+      .replace(LEAD_VERB_RE, "")
+      .replace(TRAIL_NOUN_RE, "")
+      .trim();
+    if (!cleaned || cleaned.length > 24) return null;
+
+    for (const platform of PLATFORMS) {
+      if (platform.labelRe.test(cleaned) && platform.hostRe.test(hostname)) {
+        return { platform, rawText };
+      }
+    }
+    return null;
+  }
+
+  function enhanceLink(anchor, platform, rawText) {
+    const existingAria = anchor.getAttribute("aria-label");
+    if (!existingAria) {
+      anchor.setAttribute("aria-label", rawText);
+    }
+    if (!anchor.getAttribute("title")) {
+      anchor.setAttribute("title", rawText);
+    }
+
+    const srSpan = document.createElement("span");
+    srSpan.className = STREAM_SR_CLASS;
+    srSpan.textContent = rawText;
+
+    anchor.innerHTML = platform.svg;
+    anchor.appendChild(srSpan);
+    anchor.classList.add(STREAM_BTN_CLASS);
+    anchor.setAttribute("data-platform", platform.id);
+    anchor.setAttribute(ENHANCED_ATTR, "1");
+  }
+
+  function layoutPureLinkRow(parent) {
+    if (!parent || parent.classList.contains(STREAM_ROW_CLASS)) return;
+
+    let enhancedCount = 0;
+    const nodes = Array.from(parent.childNodes);
+    for (const node of nodes) {
+      if (node.nodeType === Node.TEXT_NODE) {
+        if (!SEP_ONLY_RE.test(node.textContent || "")) return;
+      } else if (node.nodeType === Node.ELEMENT_NODE) {
+        if (node.matches(`a.${STREAM_BTN_CLASS}`)) {
+          enhancedCount++;
+        } else if (node.classList.contains(STREAM_SEP_CLASS)) {
+          continue;
+        } else {
+          return;
+        }
+      }
+    }
+
+    if (enhancedCount < 1) return;
+
+    parent.classList.add(STREAM_ROW_CLASS);
+    for (const node of nodes) {
+      if (
+        node.nodeType === Node.TEXT_NODE &&
+        (node.textContent || "").trim().length > 0 &&
+        SEP_ONLY_RE.test(node.textContent || "")
+      ) {
+        const sep = document.createElement("span");
+        sep.className = STREAM_SEP_CLASS;
+        sep.setAttribute("aria-hidden", "true");
+        sep.textContent = node.textContent;
+        parent.replaceChild(sep, node);
+      }
+    }
+  }
+
+  let scheduled = false;
+  let running = false;
+
+  function scanAndEnhance() {
+    scheduled = false;
+    if (running) return;
+    if (!PROFILE_HASH_RE.test(window.location.hash || "")) return;
+
+    const mainEl = document.querySelector("main");
+    if (!mainEl) return;
+
+    running = true;
+    try {
+      const candidates = mainEl.querySelectorAll(
+        `a[href^="http"]:not([${ENHANCED_ATTR}="1"])`,
+      );
+      if (!candidates.length) return;
+
+      const touchedParents = new Set();
+      for (const anchor of candidates) {
+        const match = parsePlatform(anchor);
+        if (!match) continue;
+        enhanceLink(anchor, match.platform, match.rawText);
+        if (anchor.parentElement) touchedParents.add(anchor.parentElement);
+      }
+
+      for (const parent of touchedParents) {
+        layoutPureLinkRow(parent);
+      }
+    } catch {
+      // Fail silently to keep profile views resilient
+    } finally {
+      running = false;
+    }
+  }
+
+  function scheduleScan() {
+    if (scheduled) return;
+    if (!PROFILE_HASH_RE.test(window.location.hash || "")) return;
+    scheduled = true;
+    requestAnimationFrame(scanAndEnhance);
+  }
+
+  function init() {
+    try {
+      const mainEl = document.querySelector("main");
+      if (mainEl) {
+        const observer = new MutationObserver(() => {
+          if (!running) scheduleScan();
+        });
+        observer.observe(mainEl, { childList: true, subtree: true });
+      }
+      window.addEventListener("hashchange", scheduleScan);
+      scheduleScan();
+    } catch {
+      // Ignore initialization errors
+    }
+  }
+
+  if (
+    document.readyState === "complete" ||
+    document.readyState === "interactive"
+  ) {
+    init();
+  } else {
+    window.addEventListener("DOMContentLoaded", init, { once: true });
+  }
+})();

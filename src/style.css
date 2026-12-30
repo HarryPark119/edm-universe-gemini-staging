@@ -3779,3 +3779,195 @@ main.edm-view-enter-right .grid > article:nth-child(6) {
   }
 }
 </style>
+
+/* Streaming Platform Inline SVG Brand Icon Buttons */
+.edm-stream-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  margin-top: 8px;
+}
+
+.edm-stream-sep {
+  display: none;
+}
+
+a.edm-stream-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #e6e7f2;
+  text-decoration: none;
+  vertical-align: middle;
+  overflow: hidden;
+  flex-shrink: 0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transition:
+    transform 150ms cubic-bezier(0.2, 0, 0, 1),
+    border-color 160ms ease,
+    background-color 160ms ease,
+    color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+:not(.edm-stream-row) > a.edm-stream-btn {
+  margin: 2px 6px 2px 0;
+}
+
+a.edm-stream-btn .edm-stream-icon {
+  display: block;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+a.edm-stream-btn .edm-stream-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+a.edm-stream-btn:hover {
+  transform: translateY(-2px);
+}
+
+a.edm-stream-btn:active {
+  transform: translateY(0) scale(0.95);
+}
+
+a.edm-stream-btn:focus-visible {
+  outline: 2px solid var(--lime, #bcff72);
+  outline-offset: 2px;
+}
+
+a.edm-stream-btn[data-platform="spotify"]:hover,
+a.edm-stream-btn[data-platform="spotify"]:focus-visible {
+  color: #1ed760;
+  border-color: rgba(30, 215, 96, 0.55);
+  background: rgba(30, 215, 96, 0.11);
+  box-shadow: 0 4px 16px rgba(30, 215, 96, 0.22);
+}
+
+a.edm-stream-btn[data-platform="youtube-music"]:hover,
+a.edm-stream-btn[data-platform="youtube-music"]:focus-visible {
+  color: #ff4458;
+  border-color: rgba(255, 51, 75, 0.55);
+  background: rgba(255, 51, 75, 0.11);
+  box-shadow: 0 4px 16px rgba(255, 51, 75, 0.22);
+}
+
+a.edm-stream-btn[data-platform="youtube"]:hover,
+a.edm-stream-btn[data-platform="youtube"]:focus-visible {
+  color: #ff3b3b;
+  border-color: rgba(255, 59, 59, 0.55);
+  background: rgba(255, 59, 59, 0.11);
+  box-shadow: 0 4px 16px rgba(255, 59, 59, 0.22);
+}
+
+a.edm-stream-btn[data-platform="soundcloud"]:hover,
+a.edm-stream-btn[data-platform="soundcloud"]:focus-visible {
+  color: #ff6e26;
+  border-color: rgba(255, 85, 0, 0.55);
+  background: rgba(255, 85, 0, 0.12);
+  box-shadow: 0 4px 16px rgba(255, 85, 0, 0.22);
+}
+
+a.edm-stream-btn[data-platform="apple-music"]:hover,
+a.edm-stream-btn[data-platform="apple-music"]:focus-visible {
+  color: #ff4f67;
+  border-color: rgba(250, 45, 72, 0.55);
+  background: rgba(250, 45, 72, 0.12);
+  box-shadow: 0 4px 16px rgba(250, 45, 72, 0.22);
+}
+
+a.edm-stream-btn[data-platform="bandcamp"]:hover,
+a.edm-stream-btn[data-platform="bandcamp"]:focus-visible {
+  color: #3cc0e0;
+  border-color: rgba(29, 160, 195, 0.55);
+  background: rgba(29, 160, 195, 0.12);
+  box-shadow: 0 4px 16px rgba(29, 160, 195, 0.22);
+}
+
+a.edm-stream-btn[data-platform="tidal"]:hover,
+a.edm-stream-btn[data-platform="tidal"]:focus-visible {
+  color: #5cf2ff;
+  border-color: rgba(92, 242, 255, 0.5);
+  background: rgba(92, 242, 255, 0.09);
+  box-shadow: 0 4px 16px rgba(92, 242, 255, 0.18);
+}
+
+a.edm-stream-btn[data-platform="deezer"]:hover,
+a.edm-stream-btn[data-platform="deezer"]:focus-visible {
+  color: #c280ff;
+  border-color: rgba(162, 56, 255, 0.55);
+  background: rgba(162, 56, 255, 0.12);
+  box-shadow: 0 4px 16px rgba(162, 56, 255, 0.22);
+}
+
+a.edm-stream-btn[data-platform="beatport"]:hover,
+a.edm-stream-btn[data-platform="beatport"]:focus-visible {
+  color: #01ff95;
+  border-color: rgba(1, 255, 149, 0.5);
+  background: rgba(1, 255, 149, 0.1);
+  box-shadow: 0 4px 16px rgba(1, 255, 149, 0.2);
+}
+
+a.edm-stream-btn[data-platform="audiomack"]:hover,
+a.edm-stream-btn[data-platform="audiomack"]:focus-visible {
+  color: #ffb833;
+  border-color: rgba(255, 162, 0, 0.55);
+  background: rgba(255, 162, 0, 0.12);
+  box-shadow: 0 4px 16px rgba(255, 162, 0, 0.2);
+}
+
+a.edm-stream-btn[data-platform="mixcloud"]:hover,
+a.edm-stream-btn[data-platform="mixcloud"]:focus-visible {
+  color: #9e84ff;
+  border-color: rgba(124, 92, 255, 0.55);
+  background: rgba(124, 92, 255, 0.12);
+  box-shadow: 0 4px 16px rgba(124, 92, 255, 0.2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a.edm-stream-btn {
+    transition: none;
+  }
+  a.edm-stream-btn:hover,
+  a.edm-stream-btn:active {
+    transform: none;
+  }
+}
+
+@media (forced-colors: active) {
+  a.edm-stream-btn {
+    background: ButtonFace;
+    color: ButtonText;
+    border: 1px solid ButtonText;
+    box-shadow: none;
+  }
+  a.edm-stream-btn:hover,
+  a.edm-stream-btn:focus-visible {
+    background: Highlight;
+    color: HighlightText;
+    border-color: Highlight;
+    box-shadow: none;
+  }
+}
