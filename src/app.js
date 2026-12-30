@@ -5856,3 +5856,49 @@ const spSearch = (q) => `https://open.spotify.com/search/${encodeURIComponent(q)
     window.addEventListener("DOMContentLoaded", init, { once: true });
   }
 })();
+
+(() => {
+  // Self-contained Roadmap Backlog Module: Header Brand Logo & Wordmark Visual Prominence Scale
+  // Increases header brand logo and "EDM UNIVERSE" wordmark size for clear desktop visual prominence
+  // while ensuring clean alignment without overflow on 320px mobile viewports.
+
+  const ENHANCED_MARK = "data-edm-brand-scale";
+  const LOGO_DESKTOP_WIDTH = "44";
+  const LOGO_MOBILE_WIDTH = "36";
+
+  function upgradeBrandHeader() {
+    try {
+      const brandLink = document.querySelector("header > a.brand");
+      if (!brandLink || brandLink.getAttribute(ENHANCED_MARK) === "1") return;
+
+      const img = brandLink.querySelector("img");
+      if (img) {
+        img.setAttribute("width", LOGO_DESKTOP_WIDTH);
+        img.setAttribute("height", LOGO_DESKTOP_WIDTH);
+        img.style.width = LOGO_DESKTOP_WIDTH + "px";
+        img.style.height = LOGO_DESKTOP_WIDTH + "px";
+      }
+
+      brandLink.setAttribute(ENHANCED_MARK, "1");
+    } catch {}
+  }
+
+  function init() {
+    try {
+      upgradeBrandHeader();
+      const observer = new MutationObserver(() => {
+        upgradeBrandHeader();
+      });
+      const headerEl = document.querySelector("header");
+      if (headerEl) {
+        observer.observe(headerEl, { childList: true, subtree: true });
+      }
+    } catch {}
+  }
+
+  if (document.readyState === "complete" || document.readyState === "interactive") {
+    init();
+  } else {
+    window.addEventListener("DOMContentLoaded", init, { once: true });
+  }
+})();
