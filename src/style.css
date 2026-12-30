@@ -3243,3 +3243,129 @@ img.edm-img-loaded {
     background: Highlight;
   }
 }
+
+/* Similar Vibes Quick Jump Module Styles */
+.edm-similar-vibes-module {
+  margin: 40px 0 24px;
+  padding: 24px;
+  background: var(--surface, #14151c);
+  border: 1px solid var(--line, #272834);
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  animation: edm-sv-fadein 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes edm-sv-fadein {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.edm-sv-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.edm-sv-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--lime, #bcff72);
+}
+
+.edm-sv-sub {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--ink-subtle, #a7a8b8);
+}
+
+.edm-sv-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.edm-sv-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 16px;
+  background: var(--surface-raised, #191a24);
+  border: 1px solid var(--line-strong, #414356);
+  border-radius: 12px;
+  text-decoration: none;
+  transition: transform 160ms cubic-bezier(0.2, 0, 0, 1), border-color 150ms ease, background-color 150ms ease;
+}
+
+.edm-sv-card:hover {
+  border-color: var(--lime, #bcff72);
+  background: rgba(188, 255, 114, 0.06);
+  transform: translateY(-2px);
+}
+
+.edm-sv-card:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.edm-sv-name {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--ink, #fafaff);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.edm-sv-arrow {
+  color: var(--lime, #bcff72);
+  font-weight: 700;
+  font-size: 1rem;
+  flex-shrink: 0;
+  transition: transform 150ms ease;
+}
+
+.edm-sv-card:hover .edm-sv-arrow {
+  transform: translateX(3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edm-similar-vibes-module {
+    animation: none;
+  }
+  .edm-sv-card {
+    transition: none;
+  }
+  .edm-sv-card:hover {
+    transform: none;
+  }
+  .edm-sv-card:hover .edm-sv-arrow {
+    transform: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .edm-similar-vibes-module {
+    background: Canvas;
+    color: CanvasText;
+    border: 2px solid CanvasText;
+  }
+  .edm-sv-card {
+    background: ButtonFace;
+    color: ButtonText;
+    border: 1px solid ButtonText;
+  }
+  .edm-sv-arrow {
+    color: Highlight;
+  }
+}

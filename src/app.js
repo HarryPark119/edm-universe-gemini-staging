@@ -3914,3 +3914,97 @@ const spSearch = (q) => `https://open.spotify.com/search/${encodeURIComponent(q)
     window.addEventListener("DOMContentLoaded", ensurePlayerDOM);
   }
 })();
+
+(() => {
+  const SECTION_CLASS = "edm-similar-vibes-module";
+  let lastInjectedId = null;
+
+  function renderSimilarVibes() {
+    const hash = window.location.hash || "";
+    const match = hash.match(/^#artist\/([^/?#]+)/);
+    if (!match) {
+      lastInjectedId = null;
+      const existing = document.querySelector("." + SECTION_CLASS);
+      if (existing) existing.remove();
+      return;
+    }
+
+    const artistId = decodeURIComponent(match[1]);
+    if (artistId === lastInjectedId) return;
+
+    if (typeof artists === "undefined" || !Array.isArray(artists)) return;
+
+    const currentArtist = artists.find((a) => a.artist_id === artistId);
+    if (!currentArtist) return;
+
+    const primaryGenre =
+      Array.isArray(currentArtist.genres) && currentArtist.genres.length
+        ? currentArtist.genres[0]
+        : null;
+    if (!primaryGenre) return;
+
+    const related = artists
+      .filter(
+        (a) =>
+          a.artist_id !== artistId &&
+          Array.isArray(a.genres) &&
+          a.genres.includes(primaryGenre),
+      )
+      .slice(0, 4);
+
+    if (!related.length) return;
+
+    const readingContainer = document.querySelector("#reading") || document.querySelector("main");
+    if (!readingContainer) return;
+
+    const existing = document.querySelector("." + SECTION_CLASS);
+    if (existing) existing.remove();
+
+    const section = document.createElement("section");
+    section.className = SECTION_CLASS;
+    section.setAttribute("role", "region");
+    section.setAttribute("aria-label", "Explore More Similar Vibes");
+
+    section.innerHTML = `
+      <div class="edm-sv-header">
+        <span class="edm-sv-eyebrow">Explore More Vibes</span>
+        <span class="edm-sv-sub">${esc(primaryGenre)}</span>
+      </div>
+      <div class="edm-sv-grid">
+        ${related
+          .map(
+            (rel) => `
+              <a href="#artist/${esc(rel.artist_id)}" class="edm-sv-card" tabindex="-1">
+                <span class="edm-sv-name">${esc(rel.name)}</span>
+                <span class="edm-sv-arrow" aria-hidden="true">→</span>
+              </a>
+            `,
+          )
+          .join("")}
+      </div>
+    `;
+
+    readingContainer.appendChild(section);
+    lastInjectedId = artistId;
+  }
+
+  const observer = new MutationObserver(() => {
+    renderSimilarVibes();
+  });
+
+  observer.observe(document.querySelector("main") || document.body, {
+    childList: true,
+    subtree: true,
+  });
+
+  window.addEventListener("hashchange", () => {
+    lastInjectedId = null;
+    renderSimilarVibes();
+  });
+
+  if (document.readyState === "complete" || document.readyState === "interactive") {
+    renderSimilarVibes();
+  } else {
+    window.addEventListener("DOMContentLoaded", renderSimilarVibes);
+  }
+})();
