@@ -3369,3 +3369,6 @@ img.edm-img-loaded {
     color: Highlight;
   }
 }
+#active-genres[hidden] {
+  display: none !important;
+}
