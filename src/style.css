@@ -3438,3 +3438,113 @@ img.edm-img-loaded {
     border: 2px solid Highlight;
   }
 }
+
+/* Artist Profile Audio & Vibe Mood Picker Styles */
+.edm-vibe-picker-module {
+  margin: 32px 0 20px;
+  padding: 20px;
+  background: var(--surface, #14151c);
+  border: 1px solid var(--line, #272834);
+  border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  animation: edm-vp-fadein 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes edm-vp-fadein {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.edm-vp-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.edm-vp-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--lime, #bcff72);
+}
+
+.edm-vp-subtitle {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--ink-subtle, #a7a8b8);
+}
+
+.edm-vp-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.edm-vp-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--surface-raised, #191a24);
+  border: 1px solid var(--line-strong, #414356);
+  color: var(--ink-muted, #c8c9d6);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 140ms cubic-bezier(0.2, 0, 0, 1), border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+
+.edm-vp-pill:hover {
+  border-color: var(--lime, #bcff72);
+  color: var(--ink, #fafaff);
+  background: rgba(188, 255, 114, 0.06);
+  transform: translateY(-1px);
+}
+
+.edm-vp-pill:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.edm-vp-pill.active {
+  background: var(--lime, #bcff72);
+  color: #0b0c10;
+  border-color: var(--lime, #bcff72);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edm-vibe-picker-module {
+    animation: none;
+  }
+  .edm-vp-pill {
+    transition: none;
+  }
+  .edm-vp-pill:hover {
+    transform: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .edm-vibe-picker-module {
+    background: Canvas;
+    color: CanvasText;
+    border: 2px solid CanvasText;
+  }
+  .edm-vp-pill {
+    background: ButtonFace;
+    color: ButtonText;
+    border: 1px solid ButtonText;
+  }
+  .edm-vp-pill.active {
+    background: Highlight;
+    color: HighlightText;
+    border: 2px solid HighlightText;
+  }
+}

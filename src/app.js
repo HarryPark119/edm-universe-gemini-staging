@@ -4289,3 +4289,106 @@ const spSearch = (q) => `https://open.spotify.com/search/${encodeURIComponent(q)
     window.addEventListener("DOMContentLoaded", ensureLayer);
   }
 })();
+
+(() => {
+  const MODULE_CLASS = "edm-vibe-picker-module";
+  let activeVibe = "all";
+  let lastInjectedArtistId = null;
+
+  const VIBES = [
+    { id: "all", label: "✨ All Vibes" },
+    { id: "euphoric", label: "🌌 Euphoric Melodic" },
+    { id: "heavy", label: "🔥 Heavy & Bass" },
+    { id: "festival", label: "🎆 Festival Anthem" }
+  ];
+
+  function renderVibePicker() {
+    try {
+      const hash = window.location.hash || "";
+      const match = hash.match(/^#artist\/([^/?#]+)/);
+      if (!match) {
+        lastInjectedArtistId = null;
+        const existing = document.querySelector("." + MODULE_CLASS);
+        if (existing) existing.remove();
+        return;
+      }
+
+      const artistId = decodeURIComponent(match[1]);
+      const readingContainer = document.querySelector("#reading") || document.querySelector("main");
+      if (!readingContainer) return;
+
+      let moduleEl = document.querySelector("." + MODULE_CLASS);
+      if (!moduleEl || lastInjectedArtistId !== artistId) {
+        if (moduleEl) moduleEl.remove();
+
+        moduleEl = document.createElement("section");
+        moduleEl.className = MODULE_CLASS;
+        moduleEl.setAttribute("role", "region");
+        moduleEl.setAttribute("aria-label", "Artist Vibe Mood Picker");
+
+        moduleEl.innerHTML = `
+          <div class="edm-vp-header">
+            <span class="edm-vp-title">Filter Artist Vibe</span>
+            <span class="edm-vp-subtitle">Select mood</span>
+          </div>
+          <div class="edm-vp-pills" role="toolbar" aria-label="Vibe selection toolbar">
+            ${VIBES.map(
+              (v) => `
+                <button type="button" class="edm-vp-pill ${v.id === activeVibe ? "active" : ""}" data-vibe="${v.id}" tabindex="-1">
+                  ${esc(v.label)}
+                </button>
+              `
+            ).join("")}
+          </div>
+        `;
+
+        moduleEl.addEventListener("click", (e) => {
+          const btn = e.target.closest(".edm-vp-pill");
+          if (!btn) return;
+          const vibe = btn.dataset.vibe;
+          if (!vibe) return;
+          activeVibe = vibe;
+
+          moduleEl.querySelectorAll(".edm-vp-pill").forEach((p) => {
+            p.classList.toggle("active", p.dataset.vibe === activeVibe);
+          });
+
+          // Dispatch custom event for connected track filters if available
+          window.dispatchEvent(
+            new CustomEvent("edmvibechange", { detail: { vibe: activeVibe, artistId } })
+          );
+        });
+
+        const targetAnchor = document.querySelector(".edm-similar-vibes-module") || readingContainer.lastElementChild;
+        if (targetAnchor && targetAnchor.parentNode === readingContainer) {
+          readingContainer.insertBefore(moduleEl, targetAnchor);
+        } else {
+          readingContainer.appendChild(moduleEl);
+        }
+
+        lastInjectedArtistId = artistId;
+      }
+    } catch {}
+  }
+
+  const observer = new MutationObserver(() => {
+    renderVibePicker();
+  });
+
+  observer.observe(document.querySelector("main") || document.body, {
+    childList: true,
+    subtree: true,
+  });
+
+  window.addEventListener("hashchange", () => {
+    activeVibe = "all";
+    lastInjectedArtistId = null;
+    renderVibePicker();
+  });
+
+  if (document.readyState === "complete" || document.readyState === "interactive") {
+    renderVibePicker();
+  } else {
+    window.addEventListener("DOMContentLoaded", renderVibePicker);
+  }
+})();
