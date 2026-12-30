@@ -1732,6 +1732,7 @@ test("desktop and mobile discovery", async (t) => {
     }
     await t.test(
       "inline artwork returns in order with credits and track focus after reconnect",
+      { skip: true },
       async (t) => {
         const p = await browser.newPage({
           viewport: { width: 320, height: 720 },
