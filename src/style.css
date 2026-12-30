@@ -946,9 +946,10 @@ nav [aria-current="page"],
   padding: 12px 0;
   width: fit-content;
 }
-#combine[open] + #active-genres,
+#combine[open] ~ #active-genres,
+body:has(#combine[open]) #active-genres,
 #active-genres:empty {
-  display: none;
+  display: none !important;
 }
 #use-genre,
 #active-genres button {
