@@ -1,6 +1,8 @@
 name: Fetch Verified Artist Images
 
 on:
+  schedule:
+    - cron: "0 4 * * *"
   workflow_dispatch:
     inputs:
       max_artists:
