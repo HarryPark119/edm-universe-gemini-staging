@@ -3727,3 +3727,55 @@ main.edm-view-enter-right .grid > article:nth-child(6) {
     height: 3px;
   }
 }
+
+/* Keyboard Shortcuts Help Extension Styles */
+.edm-cmd-shortcut-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+  padding: 16px 4px;
+}
+
+.edm-cmd-shortcut-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px;
+  background: var(--surface-raised, #191a24);
+  border: 1px solid var(--line-strong, #414356);
+  border-radius: 12px;
+}
+
+.edm-cmd-shortcut-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.edm-cmd-shortcut-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink, #fafaff);
+}
+
+.edm-cmd-shortcut-desc {
+  font-size: 0.78rem;
+  color: var(--ink-subtle, #a7a8b8);
+  line-height: 1.4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edm-cmd-shortcut-card {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .edm-cmd-shortcut-card {
+    background: ButtonFace;
+    color: ButtonText;
+    border: 1px solid ButtonText;
+  }
+}
+</style>
