@@ -3,7 +3,7 @@ name: Gemini Autonomous Development
 on:
   workflow_dispatch:
   schedule:
-    - cron: "15,45 * * * *"
+    - cron: "0 */2 * * *"
 
 permissions:
   contents: write
