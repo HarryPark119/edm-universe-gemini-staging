@@ -1,0 +1,57 @@
+name: Fetch Verified Artist Images
+
+on:
+  workflow_dispatch:
+    inputs:
+      max_artists:
+        description: "Max artists to process per run"
+        required: false
+        default: "30"
+
+permissions:
+  contents: write
+
+jobs:
+  fetch-images:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Fetch Wikimedia artist portraits
+        env:
+          MAX_ARTISTS: ${{ github.event.inputs.max_artists || '30' }}
+        run: node scripts/fetch-artist-images.mjs
+
+      - name: Validate schema and tests
+        run: npm run check
+
+      - name: Commit verified images
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "EDM Universe Image Bot"
+          git config user.email "gemini-bot@users.noreply.github.com"
+
+          git add content/catalog.json
+
+          if git diff --cached --quiet; then
+            echo "No new images to commit."
+            exit 0
+          fi
+
+          git commit -m "Content: add verified Wikimedia artist portraits"
+          git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:main
