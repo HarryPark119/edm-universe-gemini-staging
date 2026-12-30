@@ -1082,10 +1082,21 @@ article .backdrop {
     background: linear-gradient(90deg, #0d0c19f2, #0d0c19e3 82%, #0d0c1959);
   }
 }
+.brand img.horizontal {
+  height: 44px;
+  width: auto;
+  max-width: 260px;
+}
+
 @media (max-width: 600px) {
   .brand img:not(.horizontal) {
     width: 26px;
     height: 26px;
+  }
+  .brand img.horizontal {
+    height: 32px;
+    width: auto;
+    max-width: 170px;
   }
   .hero:has(.backdrop)::after {
     background: #0d0c19e3;
