@@ -4008,3 +4008,129 @@ const spSearch = (q) => `https://open.spotify.com/search/${encodeURIComponent(q)
     window.addEventListener("DOMContentLoaded", renderSimilarVibes);
   }
 })();
+
+(() => {
+  const BTN_CLASS = "edm-share-profile-btn";
+  let lastInjectedArtistId = null;
+
+  function showToast(message) {
+    try {
+      let toast = document.getElementById("edm-share-toast");
+      if (!toast) {
+        toast = document.createElement("div");
+        toast.id = "edm-share-toast";
+        toast.className = "edm-share-toast";
+        toast.setAttribute("role", "status");
+        toast.setAttribute("aria-live", "polite");
+        document.body.appendChild(toast);
+      }
+      toast.textContent = message;
+      toast.classList.add("visible");
+      setTimeout(() => {
+        try {
+          toast.classList.remove("visible");
+        } catch {}
+      }, 2500);
+    } catch {}
+  }
+
+  function handleShareClick(artistName) {
+    try {
+      const url = window.location.href;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => {
+          showToast(`Copied profile link for ${artistName}!`);
+        }).catch(() => {
+          fallbackCopyText(url, artistName);
+        });
+      } else {
+        fallbackCopyText(url, artistName);
+      }
+    } catch {
+      showToast(`Share link ready for ${artistName}`);
+    }
+  }
+
+  function fallbackCopyText(text, artistName) {
+    try {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      document.execCommand("copy");
+      textarea.remove();
+      showToast(`Copied profile link for ${artistName}!`);
+    } catch {
+      showToast(`Link ready: ${window.location.hash}`);
+    }
+  }
+
+  function injectShareButton() {
+    const hash = window.location.hash || "";
+    const match = hash.match(/^#artist\/([^/?#]+)/);
+    if (!match) {
+      lastInjectedArtistId = null;
+      const existing = document.querySelector("." + BTN_CLASS);
+      if (existing) existing.remove();
+      return;
+    }
+
+    const artistId = decodeURIComponent(match[1]);
+    if (artistId === lastInjectedArtistId) return;
+
+    if (typeof artists === "undefined" || !Array.isArray(artists)) return;
+    const currentArtist = artists.find((a) => a.artist_id === artistId);
+    if (!currentArtist) return;
+
+    const heroEl = document.querySelector(".hero") || document.querySelector("main h1");
+    if (!heroEl) return;
+
+    const existing = document.querySelector("." + BTN_CLASS);
+    if (existing) existing.remove();
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = BTN_CLASS;
+    btn.setAttribute("tabindex", "-1");
+    btn.setAttribute("aria-label", `Share profile link for ${currentArtist.name}`);
+    btn.innerHTML = `
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+      <span>Share Profile</span>
+    `;
+
+    btn.addEventListener("click", () => {
+      handleShareClick(currentArtist.name);
+    });
+
+    if (heroEl.classList.contains("hero")) {
+      heroEl.appendChild(btn);
+    } else {
+      heroEl.insertAdjacentElement("afterend", btn);
+    }
+
+    lastInjectedArtistId = artistId;
+  }
+
+  const observer = new MutationObserver(() => {
+    injectShareButton();
+  });
+
+  observer.observe(document.querySelector("main") || document.body, {
+    childList: true,
+    subtree: true,
+  });
+
+  window.addEventListener("hashchange", () => {
+    lastInjectedArtistId = null;
+    injectShareButton();
+  });
+
+  if (document.readyState === "complete" || document.readyState === "interactive") {
+    injectShareButton();
+  } else {
+    window.addEventListener("DOMContentLoaded", injectShareButton);
+  }
+})();
