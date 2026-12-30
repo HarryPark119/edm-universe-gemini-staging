@@ -40,7 +40,12 @@ jobs:
         run: node scripts/add-top-djs.mjs
 
       - name: Validate schema and tests
-        run: npm run check
+        run: |
+          if git diff --quiet content/catalog.json; then
+            echo "No new artists added. Skipping tests."
+            exit 0
+          fi
+          npm run check
 
       - name: Commit new artists
         env:
