@@ -584,6 +584,7 @@ function syncGenres() {
   }
   const active = $("#active-genres");
   active.replaceChildren();
+  active.hidden = selected.length <= 1;
   if (selected.length > 1) {
     selected.forEach((id, index) => {
       const name = taxonomy.available.get(id).name;
