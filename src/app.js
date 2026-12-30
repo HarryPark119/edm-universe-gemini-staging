@@ -4136,3 +4136,156 @@ const spSearch = (q) => `https://open.spotify.com/search/${encodeURIComponent(q)
     window.addEventListener("DOMContentLoaded", injectShareButton);
   }
 })();
+
+(() => {
+  const LAYER_ID = "edm-tactile-layer";
+  const PRESSED_CLASS = "edm-tactile-pressed";
+  const MAX_RIPPLES = 6;
+  const TARGET_SELECTOR = [
+    "article a",
+    ".heart",
+    "nav a",
+    "button",
+    ".edm-rv-pill",
+    ".edm-sv-card",
+    ".edm-rec-btn",
+    ".edm-rec-collab-pill",
+    ".edm-share-profile-btn",
+    ".external",
+  ].join(", ");
+
+  function prefersReducedMotion() {
+    try {
+      return Boolean(
+        window.matchMedia &&
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+      );
+    } catch {
+      return false;
+    }
+  }
+
+  function ensureLayer() {
+    let layer = document.getElementById(LAYER_ID);
+    if (!layer && document.body) {
+      layer = document.createElement("div");
+      layer.id = LAYER_ID;
+      layer.className = "edm-tactile-layer";
+      layer.setAttribute("aria-hidden", "true");
+      document.body.appendChild(layer);
+    }
+    return layer;
+  }
+
+  function spawnRipple(x, y, isCard) {
+    try {
+      if (prefersReducedMotion()) return;
+      const layer = ensureLayer();
+      if (!layer) return;
+
+      while (layer.childElementCount >= MAX_RIPPLES) {
+        layer.firstElementChild?.remove();
+      }
+
+      const ripple = document.createElement("span");
+      ripple.className = isCard
+        ? "edm-tactile-ripple edm-tactile-ripple-lg"
+        : "edm-tactile-ripple";
+      ripple.style.left = `${Math.round(x)}px`;
+      ripple.style.top = `${Math.round(y)}px`;
+
+      const cleanup = () => {
+        try {
+          ripple.remove();
+        } catch {}
+      };
+
+      ripple.addEventListener("animationend", cleanup, { once: true });
+      setTimeout(cleanup, 480);
+      layer.appendChild(ripple);
+    } catch {}
+  }
+
+  function triggerHaptic(event, target) {
+    try {
+      if (
+        event.pointerType === "touch" &&
+        typeof navigator !== "undefined" &&
+        typeof navigator.vibrate === "function"
+      ) {
+        navigator.vibrate(target.classList.contains("heart") ? 12 : 8);
+      }
+    } catch {}
+  }
+
+  function applyPressSpring(target) {
+    try {
+      if (
+        prefersReducedMotion() ||
+        target.matches("input, select, textarea") ||
+        target.classList.contains("heart-pop")
+      ) {
+        return;
+      }
+
+      target.classList.add(PRESSED_CLASS);
+      let cleared = false;
+      const release = () => {
+        if (cleared) return;
+        cleared = true;
+        try {
+          target.classList.remove(PRESSED_CLASS);
+        } catch {}
+        window.removeEventListener("pointerup", release, true);
+        window.removeEventListener("pointercancel", release, true);
+        target.removeEventListener("pointerleave", release);
+      };
+
+      window.addEventListener("pointerup", release, { once: true, capture: true });
+      window.addEventListener("pointercancel", release, { once: true, capture: true });
+      target.addEventListener("pointerleave", release, { once: true });
+      setTimeout(release, 180);
+    } catch {}
+  }
+
+  function handlePointerDown(event) {
+    try {
+      if (event.button && event.button !== 0) return;
+      const rawTarget = event.target;
+      if (!rawTarget || typeof rawTarget.closest !== "function") return;
+
+      const target = rawTarget.closest(TARGET_SELECTOR);
+      if (!target) return;
+      if (
+        target.disabled ||
+        target.getAttribute("aria-disabled") === "true"
+      ) {
+        return;
+      }
+
+      const rect = target.getBoundingClientRect();
+      if (!rect || rect.width === 0 || rect.height === 0) return;
+
+      const hasCoords =
+        Number.isFinite(event.clientX) &&
+        Number.isFinite(event.clientY) &&
+        (event.clientX !== 0 || event.clientY !== 0);
+
+      const x = hasCoords ? event.clientX : rect.left + rect.width / 2;
+      const y = hasCoords ? event.clientY : rect.top + rect.height / 2;
+      const isCard = target.matches("article a, .edm-sv-card");
+
+      triggerHaptic(event, target);
+      applyPressSpring(target);
+      spawnRipple(x, y, isCard);
+    } catch {}
+  }
+
+  document.addEventListener("pointerdown", handlePointerDown, { passive: true });
+
+  if (document.readyState === "complete" || document.readyState === "interactive") {
+    ensureLayer();
+  } else {
+    window.addEventListener("DOMContentLoaded", ensureLayer);
+  }
+})();
