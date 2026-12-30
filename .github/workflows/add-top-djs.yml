@@ -2,13 +2,13 @@ name: Auto Add Top 100 DJs
 
 on:
   schedule:
-    - cron: "0,20,40 * * * *"
+    - cron: "0 3 * * *"
   workflow_dispatch:
     inputs:
       max_new_artists:
         description: "Max new DJs to add per run"
         required: false
-        default: "20"
+        default: "15"
 
 permissions:
   contents: write
@@ -36,7 +36,7 @@ jobs:
       - name: Research and add missing Top 100 DJs
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          MAX_NEW_ARTISTS: ${{ github.event.inputs.max_new_artists || '20' }}
+          MAX_NEW_ARTISTS: ${{ github.event.inputs.max_new_artists || '15' }}
         run: node scripts/add-top-djs.mjs
 
       - name: Validate schema and tests
