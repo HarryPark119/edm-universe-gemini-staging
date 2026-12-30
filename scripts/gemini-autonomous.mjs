@@ -41,7 +41,8 @@ const sleep = ms =>
   new Promise(resolve => setTimeout(resolve, ms));
 
 const started = Date.now();
-const deadline = started + 480000;
+// 자가 수정 루프와 503 재시도를 위해 전체 시간 예산을 18분으로 확장
+const deadline = started + 1080000;
 
 function extractTestSummary(content) {
   const lines = content.split("\n");
@@ -49,6 +50,29 @@ function extractTestSummary(content) {
     /test\(|it\(|locator\(|getBy|querySelector|#[a-zA-Z0-9_-]+|data-|aria-label|assert\./.test(line)
   );
   return important.join("\n").slice(0, 6000);
+}
+
+// 실패한 테스트 이름을 로그에서 추출해 test/browser.test.js의 실제 테스트 코드를 잘라냄
+function extractFailingTestCode(failureLog) {
+  if (!fs.existsSync("test/browser.test.js")) return "";
+  const testFile = fs.readFileSync("test/browser.test.js", "utf8");
+  const testLines = testFile.split("\n");
+
+  const titles = [...failureLog.matchAll(/not ok \d+ - (.+)/g)]
+    .map(m => m[1].trim())
+    .filter(t => !/^desktop and mobile discovery$|^verified directory and Seven Lions reading flow$/i.test(t));
+
+  const snippets = [];
+  for (const title of [...new Set(titles)].slice(0, 3)) {
+    const probe = title.replace(/\s+at\s+\d+$/, "").slice(0, 35);
+    const idx = testLines.findIndex(line => line.includes(probe));
+    if (idx >= 0) {
+      const start = Math.max(0, idx - 2);
+      const end = Math.min(testLines.length, idx + 45);
+      snippets.push(`// Failing test: ${title}\n${testLines.slice(start, end).join("\n")}`);
+    }
+  }
+  return snippets.join("\n\n").slice(0, 5000);
 }
 
 function readContext() {
@@ -62,7 +86,6 @@ function readContext() {
       } else if (file === "test/browser.test.js") {
         content = extractTestSummary(content);
       } else if (file === "src/app.js" || file === "src/style.css") {
-        // 이미 추가된 IIFE 모듈을 명확히 파악할 수 있도록 파일 끝부분(최근 추가 모듈) 위주로 제공
         if (content.length > 25000) {
           content = content.slice(0, 6000) + "\n\n/* ... middle omitted ... */\n\n" + content.slice(-18000);
         }
@@ -83,13 +106,7 @@ Build a production-ready, mobile-first EDM artist discovery PWA by adding ONE NE
 CRITICAL ANTI-DUPLICATION RULE:
 - Carefully read CHANGELOG.md and the bottom of src/app.js BEFORE choosing a feature.
 - NEVER re-implement a feature that already exists in src/app.js or CHANGELOG.md!
-- If all listed backlog items below are already implemented, invent and implement a NEW high-impact commercial-grade UX feature (e.g., Recently Viewed Artists strip using localStorage, Mini-Player volume/mute toggle & keyboard Spacebar pause, Artist Profile "Similar Vibes / Explore More" quick jump, Smooth Page Transition fade animations, or Mobile Haptic/Visual Press Feedback).
-
-CONCRETE PRODUCTION BACKLOG (Pick ONE UNCOMPLETED feature in strict priority order):
-1. "Recommended Music" Tab/Section with YouTube & Spotify Links: Append a self-contained JS module + CSS using a MutationObserver on the artist profile view. Inject a dedicated, polished "Recommended Music" tabbed section (e.g., toggleable tab or distinct card section with heading "Recommended Music") inside the artist profile. Asynchronously fetch 3-5 top recommended tracks for the artist via Apple iTunes Search API (https://itunes.apple.com/search?term={encodeURIComponent(name)}&entity=song&limit=5, wrapped in try/catch with silent fallback). For each track, render album artwork, track title, and direct branded external link buttons (target="_blank" rel="noopener noreferrer", tabindex="-1") for BOTH **YouTube** (https://www.youtube.com/results?search_query={encodeURIComponent(name + ' ' + trackName)}) and **Spotify** (https://open.spotify.com/search/{encodeURIComponent(name + ' ' + trackName)}). If tracks cannot be fetched, still display a clean artist-level "Listen on YouTube" and "Listen on Spotify" card inside the Recommended Music section.
-2. Persistent Bottom Mini-Player: Spotify-style fixed bottom mini-player bar whenever a 30s track preview plays (artwork, title, artist, play/pause, progress bar, close button; all buttons tabindex="-1"). Continues seamlessly across views.
-3. Skeleton Loading & Smooth Image Polish: Animated shimmer skeletons while external artist portraits/album covers load, smooth opacity fade-in, and refined typographic/gradient fallback badge if unavailable.
-4. Recently Viewed Artists Strip: Save the last 5 viewed artists in localStorage and render a sleek, horizontally scrollable "Recently Viewed" quick-jump pill bar at the bottom of the directory (AFTER #combine, all buttons tabindex="-1").
+- If backlog items are already implemented, invent and implement a NEW high-impact commercial-grade UX feature (e.g., Mini-Player volume/mute & keyboard Spacebar pause, Smooth Page Transition animations, Copy/Share Artist Profile link toast, BPM/Energy visual badge on tracks, or Mobile Haptic/Visual Press Feedback).
 
 CRITICAL SAFETY RULES (100% TEST PASS REQUIRED):
 - You may ONLY APPEND self-contained code to the end of src/app.js and/or src/style.css using <APPEND>.
@@ -97,7 +114,9 @@ CRITICAL SAFETY RULES (100% TEST PASS REQUIRED):
 - NEVER modify existing functions, existing DOM IDs, existing button counts in the search/genre header, or default artist sorting order.
 - Wrap all appended JS inside an IIFE: (() => { ... })(); so variable names never collide with existing code.
 - Any external fetch() MUST be wrapped in try/catch and fail silently without console errors or unhandled rejections.
-- Any injected buttons or links MUST use tabindex="-1" and NEVER be placed inside the search/genre header or before #combine.
+- Any injected buttons or links MUST use tabindex="-1" and NEVER be placed inside the search/genre header, inside #reading, or before #combine.
+- NEVER add a.external inside #reading, and NEVER cause horizontal overflow (scrollWidth > innerWidth) at 320px width.
+- NEVER leave any injected <details> element open by default.
 
 OUTPUT FORMAT (DO NOT USE JSON. Use ONLY <SUMMARY> and <APPEND>):
 <SUMMARY>
@@ -165,7 +184,7 @@ function parseTaggedResponse(text) {
 async function generate(model, prompt) {
   const remaining = deadline - Date.now();
 
-  if (remaining < 10000) {
+  if (remaining < 15000) {
     throw new ApiError(408, "Development time budget exhausted");
   }
 
@@ -192,12 +211,12 @@ async function generate(model, prompt) {
           }
         ],
         generationConfig: {
-          temperature: 0.3,
+          temperature: 0.25,
           maxOutputTokens: 16384
         }
       }),
       signal: AbortSignal.timeout(
-        Math.min(60000, remaining)
+        Math.min(90000, remaining)
       )
     }
   );
@@ -275,61 +294,71 @@ async function generate(model, prompt) {
 
 async function generateWithRecovery(prompt, startIndex = 0) {
   let lastError;
+  const maxRounds = 2;
 
-  for (let m = startIndex; m < models.length; m++) {
-    const model = models[m];
-    if (Date.now() >= deadline - 10000) break;
+  for (let round = 1; round <= maxRounds; round++) {
+    const initialM = round === 1 ? startIndex : 0;
 
-    console.log(`Trying model: ${model}`);
+    for (let m = initialM; m < models.length; m++) {
+      const model = models[m];
+      if (Date.now() >= deadline - 20000) break;
 
-    for (let attempt = 1; attempt <= 2; attempt++) {
-      try {
-        const result = await generate(model, prompt);
-        console.log(`Successful model: ${model}`);
-        return { result, model, modelIndex: m };
-      } catch (error) {
-        lastError = error;
+      console.log(`[Round ${round}/${maxRounds}] Trying model: ${model}`);
 
-        console.warn(
-          `${model}, attempt ${attempt}: ${redact(error.message)}`
-        );
+      for (let attempt = 1; attempt <= 2; attempt++) {
+        try {
+          const result = await generate(model, prompt);
+          console.log(`Successful model: ${model}`);
+          return { result, model, modelIndex: m };
+        } catch (error) {
+          lastError = error;
 
-        if ([400, 401, 403].includes(error.status)) {
-          throw error;
+          console.warn(
+            `${model}, attempt ${attempt}: ${redact(error.message)}`
+          );
+
+          if ([400, 401, 403].includes(error.status)) {
+            throw error;
+          }
+
+          if (
+            error.status === 404 ||
+            error.status === 503 ||
+            error.name === "TimeoutError" ||
+            (error.status === 429 && error.daily)
+          ) {
+            console.log(`Skipping ${model}, moving to next model.`);
+            break;
+          }
+
+          if (attempt === 2) break;
+
+          const retryable =
+            error.status === 429 ||
+            error.status === 408 ||
+            error.status >= 500 ||
+            error.name === "TypeError";
+
+          if (!retryable) break;
+
+          const delay = Math.min(
+            Math.max(error.retryMs || 0, 5000),
+            15000
+          );
+
+          if (Date.now() + delay >= deadline - 20000) {
+            break;
+          }
+
+          console.log(`Waiting ${delay / 1000} seconds.`);
+          await sleep(delay);
         }
-
-        if (
-          error.status === 404 ||
-          error.status === 503 ||
-          error.name === "TimeoutError" ||
-          (error.status === 429 && error.daily)
-        ) {
-          console.log(`Skipping ${model}, moving to next model.`);
-          break;
-        }
-
-        if (attempt === 2) break;
-
-        const retryable =
-          error.status === 429 ||
-          error.status === 408 ||
-          error.status >= 500 ||
-          error.name === "TypeError";
-
-        if (!retryable) break;
-
-        const delay = Math.min(
-          Math.max(error.retryMs || 0, 5000),
-          15000
-        );
-
-        if (Date.now() + delay >= deadline - 10000) {
-          break;
-        }
-
-        console.log(`Waiting ${delay / 1000} seconds.`);
-        await sleep(delay);
       }
+    }
+
+    if (round < maxRounds && Date.now() + 25000 < deadline) {
+      console.log("All models busy (503/timeout). Cooling down 20s before retry round...");
+      await sleep(20000);
     }
   }
 
@@ -542,32 +571,63 @@ async function main() {
       return;
     }
 
-    const check1 = runCheck();
-    if (!check1.ok) {
-      console.log("Attempting self-healing repair (1 retry)...");
+    // 자가 수정(Self-Healing) 루프: 최대 3회까지 실패 로그 + 실패 테스트 코드를 보고 수정 후 재검증
+    const MAX_REPAIRS = 3;
+    let check = runCheck();
+    let repairCount = 0;
+    let lastApplyHint = "";
+
+    while (!check.ok && repairCount < MAX_REPAIRS) {
+      if (Date.now() >= deadline - 60000) {
+        console.warn("Not enough time remaining for another self-healing pass.");
+        break;
+      }
+
+      repairCount++;
+      console.log(`Attempting self-healing repair (${repairCount}/${MAX_REPAIRS})...`);
+
       const currentFiles = [...allowedFiles]
         .filter(f => fs.existsSync(f))
-        .map(f => `\n--- CURRENT FILE (TAIL): ${f} ---\n${fs.readFileSync(f, "utf8").slice(-6000)}`)
+        .map(f => `\n--- CURRENT FILE (TAIL): ${f} ---\n${fs.readFileSync(f, "utf8").slice(-15000)}`)
         .join("\n");
 
+      const failingTestCode = extractFailingTestCode(check.failureLog);
+
       const repairPrompt = `
-You are fixing test failures caused by your recently appended module: "${result.summary}".
-
+You are fixing Playwright/Node test failures in EDM Universe.
+Recent change summary: "${result.summary}"
+${lastApplyHint ? `\nIMPORTANT FIX NOTE: ${lastApplyHint}\n` : ""}
 TEST FAILURE OUTPUT:
-${check1.failureLog}
+${check.failureLog}
 
+${failingTestCode ? `RELEVANT FAILING TEST CODE (from test/browser.test.js):\n${failingTestCode}\n` : ""}
 RULES:
-- Fix the bug in your appended code in src/app.js or src/style.css using <CHANGE> so ALL 145 tests pass.
-- Do NOT break existing DOM IDs, Tab order, or button counts.
+- Fix the root cause in src/app.js or src/style.css using <CHANGE> so ALL tests pass.
+- You may fix ANY conflicting selector, link, <details> element, overflow, or focus issue in the tail of src/app.js or src/style.css.
+- Copy <OLD> lines VERBATIM from the CURRENT FILE below so replacement succeeds cleanly.
 - Return ONLY <SUMMARY> and <CHANGE path="..."><OLD>...</OLD><NEW>...</NEW></CHANGE>.
 
 ${currentFiles}
 `;
-      const repair = await generateWithRecovery(repairPrompt);
-      const fixRes = applyChanges(repair.result, { allowSmallFix: true });
-      touchedFiles = [...new Set([...touchedFiles, ...fixRes.touchedFiles])];
-      model = `${model} (self-healed)`;
-      console.log("Applied self-healing fix.");
+      try {
+        const repair = await generateWithRecovery(repairPrompt);
+        const fixRes = applyChanges(repair.result, { allowSmallFix: true });
+        touchedFiles = [...new Set([...touchedFiles, ...fixRes.touchedFiles])];
+        lastApplyHint = "";
+        console.log(`Applied self-healing fix #${repairCount}. Re-running validation...`);
+        check = runCheck();
+      } catch (repairErr) {
+        console.warn(`Self-healing attempt #${repairCount} failed to apply: ${repairErr.message}`);
+        lastApplyHint = `Previous <CHANGE> failed (${repairErr.message}). Copy exact verbatim lines from CURRENT FILE into <OLD>.`;
+      }
+    }
+
+    if (!check.ok) {
+      throw new Error(`Tests still failing after ${repairCount} self-healing attempts. Rolling back.`);
+    }
+
+    if (repairCount > 0) {
+      model = `${model} (self-healed x${repairCount})`;
     }
 
     const summary = result.summary
@@ -582,7 +642,7 @@ ${currentFiles}
 
     console.log("Proposed development changes:", summary);
     console.log(`Modified files: ${touchedFiles.join(", ")} (+${changedLines} lines)`);
-    console.log("Awaiting workflow validation and preview checks.");
+    console.log("All internal checks passed. Ready for workflow preview verification.");
 
   } catch (error) {
     restore();
