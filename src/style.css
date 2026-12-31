@@ -3982,3 +3982,273 @@ a.edm-stream-btn[data-platform="mixcloud"]:focus-visible {
     box-shadow: none;
   }
 }
+
+/* Recently Viewed Artists Trail */
+.edm-rv-strip {
+  width: 100%;
+  max-width: 100%;
+  margin: 28px 0 12px;
+  padding: 16px;
+  background: var(--surface, #14151c);
+  border: 1px solid var(--line, #272834);
+  border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  overflow: hidden;
+  animation: edm-rv-in 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.edm-rv-strip[hidden] {
+  display: none !important;
+}
+
+@keyframes edm-rv-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.edm-rv-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  min-width: 0;
+}
+
+.edm-rv-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.edm-rv-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--lime, #bcff72);
+  white-space: nowrap;
+}
+
+.edm-rv-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: rgba(188, 255, 114, 0.12);
+  border: 1px solid rgba(188, 255, 114, 0.28);
+  color: var(--lime, #bcff72);
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.edm-rv-clear {
+  flex-shrink: 0;
+  min-height: 30px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--line-strong, #414356);
+  color: var(--ink-subtle, #a7a8b8);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 140ms ease, border-color 140ms ease, background-color 140ms ease;
+}
+
+.edm-rv-clear:hover {
+  color: var(--ink, #fafaff);
+  border-color: var(--lime, #bcff72);
+  background: rgba(188, 255, 114, 0.08);
+}
+
+.edm-rv-track {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2px 2px 6px;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+}
+
+.edm-rv-track::-webkit-scrollbar {
+  height: 5px;
+}
+
+.edm-rv-track::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.edm-rv-track::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+}
+
+a.edm-rv-chip {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 224px;
+  min-height: 50px;
+  padding: 7px 14px 7px 8px;
+  border-radius: 13px;
+  background: var(--surface-raised, #191a24);
+  border: 1px solid var(--line-strong, #414356);
+  color: var(--ink, #fafaff);
+  text-decoration: none;
+  scroll-snap-align: start;
+  transition:
+    transform 150ms cubic-bezier(0.2, 0, 0, 1),
+    border-color 150ms ease,
+    background-color 150ms ease;
+}
+
+a.edm-rv-chip:hover {
+  border-color: var(--lime, #bcff72);
+  background: rgba(188, 255, 114, 0.06);
+  transform: translateY(-1px);
+}
+
+a.edm-rv-chip:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.edm-rv-avatar {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #0b0c10;
+  background: linear-gradient(135deg, #bcff72, #76e3ff);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.edm-rv-avatar[data-theme="melodic"] {
+  background: linear-gradient(135deg, #c084fc, #38bdf8);
+  color: #0b0c10;
+}
+
+.edm-rv-avatar[data-theme="heavy"] {
+  background: linear-gradient(135deg, #bcff72, #22c55e);
+  color: #0b0c10;
+}
+
+.edm-rv-avatar[data-theme="future"] {
+  background: linear-gradient(135deg, #f472b6, #fbbf24);
+  color: #0b0c10;
+}
+
+.edm-rv-avatar[data-theme="trance"] {
+  background: linear-gradient(135deg, #60a5fa, #818cf8);
+  color: #0b0c10;
+}
+
+.edm-rv-avatar[data-theme="dnb"] {
+  background: linear-gradient(135deg, #fb7185, #fb923c);
+  color: #0b0c10;
+}
+
+.edm-rv-avatar[data-theme="house"] {
+  background: linear-gradient(135deg, #a5b4fc, #bcff72);
+  color: #0b0c10;
+}
+
+.edm-rv-body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 2px;
+}
+
+.edm-rv-name {
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ink, #fafaff);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.edm-rv-meta {
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--ink-subtle, #a7a8b8);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 480px) {
+  .edm-rv-strip {
+    padding: 13px 12px;
+    border-radius: 15px;
+  }
+  a.edm-rv-chip {
+    max-width: 200px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edm-rv-strip {
+    animation: none;
+  }
+  .edm-rv-clear,
+  a.edm-rv-chip {
+    transition: none;
+  }
+  a.edm-rv-chip:hover,
+  a.edm-rv-chip:active {
+    transform: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .edm-rv-strip {
+    background: Canvas;
+    color: CanvasText;
+    border: 2px solid CanvasText;
+    box-shadow: none;
+  }
+  a.edm-rv-chip,
+  .edm-rv-clear {
+    background: ButtonFace;
+    color: ButtonText;
+    border: 1px solid ButtonText;
+  }
+  a.edm-rv-chip:hover,
+  .edm-rv-clear:hover {
+    border-color: Highlight;
+  }
+  .edm-rv-avatar {
+    background: Highlight;
+    color: HighlightText;
+    box-shadow: none;
+  }
+}

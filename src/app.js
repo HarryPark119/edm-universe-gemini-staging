@@ -5902,3 +5902,341 @@ const spSearch = (q) => `https://open.spotify.com/search/${encodeURIComponent(q)
     window.addEventListener("DOMContentLoaded", init, { once: true });
   }
 })();
+
+(() => {
+  const STORAGE_KEY = "edm-universe:recently-viewed:v1";
+  const STRIP_ID = "edm-recently-viewed";
+  const MAX_ITEMS = 8;
+  const ARTIST_HASH_RE = /^#artist\/([a-z0-9-]+)$/i;
+  const SLUG_SAFE_RE = /^[a-z0-9-]+$/;
+
+  let lastRecordedSlug = "";
+  let recordTimer = 0;
+  let stripEl = null;
+  let trackEl = null;
+  let countEl = null;
+
+  function readHistory() {
+    try {
+      const raw = window.localStorage.getItem(STORAGE_KEY);
+      if (!raw) return [];
+      const parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed)) return [];
+      return parsed
+        .filter(
+          (item) =>
+            item &&
+            typeof item.id === "string" &&
+            SLUG_SAFE_RE.test(item.id) &&
+            typeof item.name === "string" &&
+            item.name.trim().length > 0 &&
+            typeof item.ts === "number" &&
+            Number.isFinite(item.ts),
+        )
+        .slice(0, MAX_ITEMS);
+    } catch {
+      return [];
+    }
+  }
+
+  function writeHistory(items) {
+    try {
+      window.localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(items.slice(0, MAX_ITEMS)),
+      );
+    } catch {
+      // Ignore quota or private-browsing storage errors
+    }
+  }
+
+  function clearHistory() {
+    try {
+      window.localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      // Ignore storage errors
+    }
+    lastRecordedSlug = "";
+    renderStrip();
+  }
+
+  function formatMonogram(name) {
+    const words = String(name || "")
+      .trim()
+      .split(/\s+/)
+      .filter((w) => /[A-Za-z0-9]/.test(w.charAt(0)));
+    if (words.length >= 2) {
+      return (words[0].charAt(0) + words[1].charAt(0)).toUpperCase();
+    }
+    if (words.length === 1) {
+      return words[0].slice(0, 2).toUpperCase();
+    }
+    return "ED";
+  }
+
+  function pickGenreTheme(genre) {
+    const g = String(genre || "").toLowerCase();
+    if (/melodic/.test(g)) return "melodic";
+    if (/riddim|metalstep|heavy|dubstep/.test(g)) return "heavy";
+    if (/future bass|future funk|funk|soul/.test(g)) return "future";
+    if (/trance|progressive/.test(g)) return "trance";
+    if (/drum|dnb|bass/.test(g)) return "dnb";
+    if (/house|techno|disco|electro/.test(g)) return "house";
+    return "default";
+  }
+
+  function formatRelativeTime(ts) {
+    const diffSec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+    if (diffSec < 60) return "Now";
+    const diffMin = Math.floor(diffSec / 60);
+    if (diffMin < 60) return diffMin + "m";
+    const diffHr = Math.floor(diffMin / 60);
+    if (diffHr < 24) return diffHr + "h";
+    const diffDay = Math.floor(diffHr / 24);
+    if (diffDay < 30) return diffDay + "d";
+    return "";
+  }
+
+  function getCurrentArtistSlug() {
+    const match = (window.location.hash || "").match(ARTIST_HASH_RE);
+    return match ? match[1].toLowerCase() : "";
+  }
+
+  function extractHeroGenre(heroEl) {
+    if (!heroEl) return "";
+    const eyebrow = heroEl.querySelector("b");
+    const raw = (eyebrow?.textContent || "").trim();
+    if (!raw || raw.length > 44) return "";
+    // Keep only the concise primary genre label when separated by middots/slashes
+    const primary = raw.split(/\s*[\u00B7|]\s*/)[0].trim();
+    return primary.length <= 28 ? primary : primary.slice(0, 28);
+  }
+
+  function recordCurrentArtist() {
+    try {
+      const slug = getCurrentArtistSlug();
+      if (!slug || slug === lastRecordedSlug) return;
+
+      const mainEl = document.querySelector("main");
+      const heroEl = mainEl?.querySelector(".hero");
+      const heartBtn = heroEl?.querySelector(".heart[data-id]");
+      if (!heroEl || !heartBtn) return;
+
+      // Guarantee the rendered hero matches the route hash (avoids stale transition reads)
+      if ((heartBtn.getAttribute("data-id") || "").toLowerCase() !== slug) {
+        return;
+      }
+
+      const heading = heroEl.querySelector("h1");
+      const name = (heading?.textContent || "").trim();
+      if (!name || name.length > 80) return;
+
+      const genre = extractHeroGenre(heroEl);
+      const next = [
+        {
+          id: slug,
+          name,
+          genre,
+          theme: pickGenreTheme(genre),
+          ts: Date.now(),
+        },
+        ...readHistory().filter((item) => item.id !== slug),
+      ].slice(0, MAX_ITEMS);
+
+      lastRecordedSlug = slug;
+      writeHistory(next);
+      renderStrip();
+    } catch {
+      // Fail silently
+    }
+  }
+
+  function scheduleRecord() {
+    const slug = getCurrentArtistSlug();
+    if (!slug) {
+      lastRecordedSlug = "";
+      renderStrip();
+      return;
+    }
+    if (slug === lastRecordedSlug) return;
+    if (recordTimer) window.clearTimeout(recordTimer);
+    recordTimer = window.setTimeout(() => {
+      recordTimer = 0;
+      recordCurrentArtist();
+    }, 80);
+  }
+
+  function ensureStripMounted() {
+    if (stripEl && stripEl.isConnected) return true;
+    const existing = document.getElementById(STRIP_ID);
+    if (existing) {
+      stripEl = existing;
+      trackEl = existing.querySelector(".edm-rv-track");
+      countEl = existing.querySelector(".edm-rv-count");
+      return Boolean(trackEl);
+    }
+
+    const anchor =
+      document.getElementById("edm-cmd-dock") ||
+      document.querySelector("footer");
+    if (!anchor || !anchor.parentNode) return false;
+
+    const section = document.createElement("section");
+    section.id = STRIP_ID;
+    section.className = "edm-rv-strip";
+    section.setAttribute("aria-label", "Recently viewed artists");
+    section.hidden = true;
+
+    const header = document.createElement("div");
+    header.className = "edm-rv-header";
+
+    const titleWrap = document.createElement("div");
+    titleWrap.className = "edm-rv-title-wrap";
+
+    const eyebrow = document.createElement("span");
+    eyebrow.className = "edm-rv-eyebrow";
+    eyebrow.textContent = "Recently Viewed";
+
+    const count = document.createElement("span");
+    count.className = "edm-rv-count";
+
+    titleWrap.appendChild(eyebrow);
+    titleWrap.appendChild(count);
+
+    const clearBtn = document.createElement("button");
+    clearBtn.type = "button";
+    clearBtn.className = "edm-rv-clear";
+    clearBtn.setAttribute("tabindex", "-1");
+    clearBtn.setAttribute("aria-label", "Clear recently viewed artists");
+    clearBtn.textContent = "Clear";
+    clearBtn.addEventListener("click", clearHistory);
+
+    header.appendChild(titleWrap);
+    header.appendChild(clearBtn);
+
+    const track = document.createElement("div");
+    track.className = "edm-rv-track";
+
+    section.appendChild(header);
+    section.appendChild(track);
+
+    anchor.parentNode.insertBefore(section, anchor);
+    stripEl = section;
+    trackEl = track;
+    countEl = count;
+    return true;
+  }
+
+  function buildChip(item) {
+    const link = document.createElement("a");
+    link.className = "edm-rv-chip";
+    link.href = "#artist/" + encodeURIComponent(item.id);
+    link.setAttribute("tabindex", "-1");
+    link.setAttribute(
+      "aria-label",
+      item.genre
+        ? `Jump back to ${item.name}, ${item.genre}`
+        : `Jump back to ${item.name}`,
+    );
+
+    const avatar = document.createElement("span");
+    avatar.className = "edm-rv-avatar";
+    avatar.setAttribute("data-theme", item.theme || pickGenreTheme(item.genre));
+    avatar.setAttribute("aria-hidden", "true");
+    avatar.textContent = formatMonogram(item.name);
+
+    const body = document.createElement("span");
+    body.className = "edm-rv-body";
+
+    const name = document.createElement("span");
+    name.className = "edm-rv-name";
+    name.textContent = item.name;
+
+    const meta = document.createElement("span");
+    meta.className = "edm-rv-meta";
+    const rel = formatRelativeTime(item.ts);
+    const labelParts = [];
+    if (item.genre) labelParts.push(item.genre);
+    if (rel) labelParts.push(rel);
+    meta.textContent = labelParts.length ? labelParts.join(" · ") : "Profile";
+
+    body.appendChild(name);
+    body.appendChild(meta);
+
+    link.appendChild(avatar);
+    link.appendChild(body);
+    return link;
+  }
+
+  function renderStrip() {
+    try {
+      if (!ensureStripMounted()) return;
+      const currentSlug = getCurrentArtistSlug();
+      const all = readHistory();
+      const visible = currentSlug
+        ? all.filter((item) => item.id !== currentSlug)
+        : all;
+
+      if (!visible.length) {
+        stripEl.hidden = true;
+        trackEl.textContent = "";
+        return;
+      }
+
+      const frag = document.createDocumentFragment();
+      for (const item of visible) {
+        frag.appendChild(buildChip(item));
+      }
+      trackEl.textContent = "";
+      trackEl.appendChild(frag);
+      if (countEl) {
+        countEl.textContent = String(visible.length);
+      }
+      stripEl.hidden = false;
+    } catch {
+      // Fail silently
+    }
+  }
+
+  function init() {
+    try {
+      renderStrip();
+      scheduleRecord();
+
+      const mainEl = document.querySelector("main");
+      if (mainEl) {
+        const observer = new MutationObserver(() => {
+          if (!getCurrentArtistSlug()) return;
+          if (getCurrentArtistSlug() === lastRecordedSlug) return;
+          scheduleRecord();
+        });
+        observer.observe(mainEl, { childList: true });
+      }
+
+      window.addEventListener("hashchange", () => {
+        if (getCurrentArtistSlug() !== lastRecordedSlug) {
+          lastRecordedSlug = "";
+        }
+        renderStrip();
+        scheduleRecord();
+      });
+
+      window.addEventListener("storage", (event) => {
+        if (event.key === STORAGE_KEY || event.key === null) {
+          renderStrip();
+        }
+      });
+    } catch {
+      // Ignore initialization errors
+    }
+  }
+
+  if (
+    document.readyState === "complete" ||
+    document.readyState === "interactive"
+  ) {
+    init();
+  } else {
+    window.addEventListener("DOMContentLoaded", init, { once: true });
+  }
+})();
