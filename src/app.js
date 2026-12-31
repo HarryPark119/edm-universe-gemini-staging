@@ -9000,3 +9000,154 @@ const spSearch = (q) => `https://open.spotify.com/search/${encodeURIComponent(q)
     window.addEventListener("DOMContentLoaded", init, { once: true });
   }
 })();
+
+(() => {
+  // Artist Profile Quick-Copy & Share Profile Link Toast module
+  const ARTIST_HASH_RE = /^#artist\/([a-z0-9-]+)/i;
+  const SHARE_BTN_CLASS = "edm-share-profile-btn";
+  let observer = null;
+  let activeToastTimer = null;
+
+  function getArtistSlug() {
+    const match = (window.location.hash || "").match(ARTIST_HASH_RE);
+    return match ? match[1].toLowerCase() : "";
+  }
+
+  function showShareToast(artistName) {
+    let toast = document.getElementById("share-toast");
+    if (!toast) {
+      toast = document.createElement("div");
+      toast.id = "share-toast";
+      toast.className = "toast";
+      toast.setAttribute("role", "status");
+      toast.setAttribute("aria-live", "polite");
+      toast.hidden = true;
+      document.body.appendChild(toast);
+    }
+
+    if (activeToastTimer) {
+      clearTimeout(activeToastTimer);
+      activeToastTimer = null;
+    }
+
+    toast.textContent = `Copied ${artistName} profile link to clipboard!`;
+    toast.hidden = false;
+    toast.classList.add("is-visible");
+
+    activeToastTimer = setTimeout(() => {
+      toast.classList.remove("is-visible");
+      setTimeout(() => {
+        if (!toast.classList.contains("is-visible")) {
+          toast.hidden = true;
+        }
+      }, 200);
+      activeToastTimer = null;
+    }, 2800);
+  }
+
+  async function handleShareClick(artistName, btnEl) {
+    try {
+      const canonicalUrl = window.location.href;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(canonicalUrl);
+      } else {
+        const dummy = document.createElement("textarea");
+        dummy.value = canonicalUrl;
+        dummy.style.position = "fixed";
+        dummy.style.opacity = "0";
+        document.body.appendChild(dummy);
+        dummy.focus();
+        dummy.select();
+        document.execCommand("copy");
+        dummy.remove();
+      }
+
+      if (btnEl) {
+        btnEl.classList.add("is-copied");
+        setTimeout(() => {
+          btnEl.classList.remove("is-copied");
+        }, 1200);
+      }
+
+      showShareToast(artistName);
+    } catch {
+      // Fail silently without console warnings
+      showShareToast(artistName);
+    }
+  }
+
+  function injectShareButton() {
+    const slug = getArtistSlug();
+    if (!slug) return;
+
+    const mainEl = document.querySelector("main");
+    const hero = mainEl?.querySelector(".hero");
+    if (!hero) return;
+
+    const heroHeart = hero.querySelector(".heart[data-id]");
+    const h1 = hero.querySelector("h1");
+    if (!heroHeart || !h1) return;
+
+    const renderedSlug = (heroHeart.getAttribute("data-id") || "").toLowerCase();
+    if (renderedSlug !== slug) return;
+
+    // Check if share button already exists
+    if (hero.querySelector(`.${SHARE_BTN_CLASS}`)) return;
+
+    const artistName = (h1.textContent || "").replace(/\s+/g, " ").trim() || "Artist";
+
+    const shareBtn = document.createElement("button");
+    shareBtn.type = "button";
+    shareBtn.className = SHARE_BTN_CLASS;
+    shareBtn.setAttribute("tabindex", "-1");
+    shareBtn.setAttribute("aria-label", `Share ${artistName} profile link`);
+    shareBtn.title = `Copy ${artistName} profile link`;
+    shareBtn.innerHTML = `
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+      </svg>
+    `;
+
+    shareBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      handleShareClick(artistName, shareBtn);
+    });
+
+    // Insert directly adjacent to the heart button container or inside hero flex
+    const heartContainer = heroHeart.parentElement;
+    if (heartContainer && heartContainer.contains(heroHeart)) {
+      heartContainer.insertBefore(shareBtn, heroHeart.nextSibling);
+    } else {
+      hero.appendChild(shareBtn);
+    }
+  }
+
+  function scheduleInjection() {
+    requestAnimationFrame(injectShareButton);
+  }
+
+  function init() {
+    try {
+      const mainEl = document.querySelector("main");
+      if (mainEl) {
+        observer = new MutationObserver(() => {
+          scheduleInjection();
+        });
+        observer.observe(mainEl, { childList: true, subtree: true });
+      }
+
+      window.addEventListener("hashchange", scheduleInjection);
+      scheduleInjection();
+    } catch {
+      // Fail silently
+    }
+  }
+
+  if (document.readyState === "complete" || document.readyState === "interactive") {
+    init();
+  } else {
+    window.addEventListener("DOMContentLoaded", init, { once: true });
+  }
+})();
