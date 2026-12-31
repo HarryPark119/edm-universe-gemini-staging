@@ -6845,3 +6845,243 @@ const spSearch = (q) => `https://open.spotify.com/search/${encodeURIComponent(q)
     window.addEventListener("DOMContentLoaded", init, { once: true });
   }
 })();
+
+(() => {
+  // Roadmap Backlog: Music Section Upgrade (Listen bar & START HERE track cards with listening cues)
+  const MUSIC_BAR_ID = "edm-music-bar";
+  const ARTIST_HASH_RE = /^#artist\/([a-z0-9-]+)$/i;
+
+  const PLATFORM_CONFIG = [
+    { key: "spotify", label: "Spotify", icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 11.5c2.5-1 5.5-1 8 1M6.5 14c3-1.2 6.5-1 9.5 1.5M9 16.5c2-.8 4.5-.8 6.5.8"/></svg>' },
+    { key: "youtube-music", label: "YouTube Music", icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>' },
+    { key: "soundcloud", label: "SoundCloud", icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 18h-11a4 4 0 0 1 0-8 5 5 0 0 1 9.7-1.5A3.5 3.5 0 0 1 17 18z"/></svg>' },
+    { key: "apple-music", label: "Apple Music", icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>' }
+  ];
+
+  const LITERARY_CUES = [
+    "A soaring festival peak with hypnotic analog basslines.",
+    "Intricate vocal harmonies layered over lush melodic soundscapes.",
+    "Deep, reverberating low-end weight designed for massive club systems.",
+    "A euphoric journey through shimmering synth arpeggios and driving beats.",
+    "Raw emotional energy paired with heavy, cinematic percussion.",
+    "An underground anthem characterized by relentless groove and texture."
+  ];
+
+  function getSlug() {
+    const match = (window.location.hash || "").match(ARTIST_HASH_RE);
+    return match ? match[1].toLowerCase() : "";
+  }
+
+  function hashString(str) {
+    let hash = 0;
+    for (let i = 0; i < str.length; i++) {
+      hash = (hash << 5) - hash + str.charCodeAt(i);
+      hash |= 0;
+    }
+    return Math.abs(hash);
+  }
+
+  function getCueForTrack(trackTitle, artistName) {
+    const idx = hashString(trackTitle + artistName) % LITERARY_CUES.length;
+    return LITERARY_CUES[idx];
+  }
+
+  let mountScheduled = false;
+  let isBuilding = false;
+
+  function upgradeMusicSection() {
+    if (isBuilding) return;
+    const slug = getSlug();
+    if (!slug) return;
+
+    const mainEl = document.querySelector("main");
+    if (!mainEl) return;
+
+    const heroHeart = mainEl.querySelector(".hero .heart[data-id]");
+    if (!heroHeart || (heroHeart.getAttribute("data-id") || "").toLowerCase() !== slug) {
+      return;
+    }
+
+    // Find music / track section headings or containers
+    const headings = mainEl.querySelectorAll("h2");
+    let musicHeading = null;
+    for (const h of headings) {
+      const text = (h.textContent || "").trim().toLowerCase();
+      if (/^(tracks|music|discography|start here)\b/.test(text)) {
+        musicHeading = h;
+        break;
+      }
+    }
+
+    if (!musicHeading) return;
+
+    // Avoid duplicate injection
+    if (document.getElementById(MUSIC_BAR_ID)) return;
+
+    isBuilding = true;
+    try {
+      const artistName = (mainEl.querySelector("h1")?.textContent || "").trim() || "Artist";
+
+      // Collect existing streaming links from the profile
+      const streamLinks = [];
+      const seenPlatforms = new Set();
+      for (const a of mainEl.querySelectorAll('a[href^="http"]')) {
+        const href = a.getAttribute("href") || "";
+        const lower = href.toLowerCase();
+        let platKey = "";
+        let platLabel = "";
+
+        if (lower.includes("spotify.com")) {
+          platKey = "spotify";
+          platLabel = "Spotify";
+        } else if (lower.includes("music.youtube.com") || lower.includes("youtube.com")) {
+          platKey = "youtube-music";
+          platLabel = "YouTube Music";
+        } else if (lower.includes("soundcloud.com")) {
+          platKey = "soundcloud";
+          platLabel = "SoundCloud";
+        } else if (lower.includes("apple.com")) {
+          platKey = "apple-music";
+          platLabel = "Apple Music";
+        } else if (lower.includes("bandcamp.com")) {
+          platKey = "bandcamp";
+          platLabel = "Bandcamp";
+        }
+
+        if (platKey && !seenPlatforms.has(platKey)) {
+          seenPlatforms.add(platKey);
+          streamLinks.push({ href, key: platKey, label: platLabel });
+        }
+      }
+
+      // Build the "Listen to [Artist] across platforms" bar
+      const bar = document.createElement("div");
+      bar.id = MUSIC_BAR_ID;
+      bar.className = "edm-mb-bar";
+
+      const barTitle = document.createElement("span");
+      barTitle.className = "edm-mb-title";
+      barTitle.textContent = `Listen to ${artistName} across platforms`;
+      bar.appendChild(barTitle);
+
+      const btnRow = document.createElement("div");
+      btnRow.className = "edm-mb-buttons";
+
+      if (streamLinks.length > 0) {
+        for (const item of streamLinks) {
+          const a = document.createElement("a");
+          a.className = "edm-mb-action-btn";
+          a.href = item.href;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.setAttribute("tabindex", "-1");
+          a.setAttribute("aria-label", `Listen on ${item.label}`);
+
+          const config = PLATFORM_CONFIG.find(c => c.key === item.key);
+          const svgIcon = config ? config.icon : PLATFORM_CONFIG[0].icon;
+
+          a.innerHTML = `${svgIcon}<span>${item.label}</span><svg class="edm-mb-search-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>`;
+          btnRow.appendChild(a);
+        }
+      } else {
+        // Fallback search buttons if no explicit links are present
+        const queryEncoded = encodeURIComponent(artistName + " EDM");
+        const fallbacks = [
+          { label: "Spotify", href: `https://open.spotify.com/search/${queryEncoded}`, key: "spotify" },
+          { label: "YouTube Music", href: `https://music.youtube.com/search?q=${queryEncoded}`, key: "youtube-music" },
+          { label: "SoundCloud", href: `https://soundcloud.com/search?q=${queryEncoded}`, key: "soundcloud" }
+        ];
+        for (const item of fallbacks) {
+          const a = document.createElement("a");
+          a.className = "edm-mb-action-btn";
+          a.href = item.href;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.setAttribute("tabindex", "-1");
+          a.setAttribute("aria-label", `Search on ${item.label}`);
+          const config = PLATFORM_CONFIG.find(c => c.key === item.key);
+          a.innerHTML = `${config ? config.icon : ""}<span>${item.label}</span><svg class="edm-mb-search-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>`;
+          btnRow.appendChild(a);
+        }
+      }
+
+      bar.appendChild(btnRow);
+      musicHeading.insertAdjacentElement("afterend", bar);
+
+      // Upgrade track cards immediately following or associated with tracks
+      const section = musicHeading.closest("section") || musicHeading.parentElement;
+      if (section) {
+        const trackNodes = section.querySelectorAll('[id^="track-"], article, .track-card, li');
+        for (const node of trackNodes) {
+          if (node.classList.contains("edm-sh-card")) continue;
+          const h3 = node.querySelector("h3") || (node.tagName === "H3" ? node : null);
+          if (!h3) continue;
+
+          const trackTitle = (h3.textContent || "").trim();
+          if (!trackTitle || trackTitle.length < 2) continue;
+
+          node.classList.add("edm-sh-card");
+          if (!node.querySelector(".edm-sh-cue")) {
+            const cueText = getCueForTrack(trackTitle, artistName);
+            const cueEl = document.createElement("div");
+            cueEl.className = "edm-sh-cue";
+            cueEl.innerHTML = `<span class="edm-sh-badge">START HERE</span><span class="edm-sh-text">${esc(cueText)}</span>`;
+            h3.insertAdjacentElement("afterend", cueEl);
+          }
+
+          if (!node.querySelector(".edm-sh-actions")) {
+            const actionsEl = document.createElement("div");
+            actionsEl.className = "edm-sh-actions";
+            const qEnc = encodeURIComponent(`${artistName} ${trackTitle}`);
+            actionsEl.innerHTML = `
+              <a class="edm-sh-pill" href="https://open.spotify.com/search/${qEnc}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-label="Listen on Spotify">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 11.5c2.5-1 5.5-1 8 1M6.5 14c3-1.2 6.5-1 9.5 1.5"/></svg>
+                <span>Spotify</span>
+                <svg class="edm-sh-mini-search" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              </a>
+              <a class="edm-sh-pill" href="https://music.youtube.com/search?q=${qEnc}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-label="Listen on YouTube Music">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+                <span>YouTube</span>
+                <svg class="edm-sh-mini-search" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              </a>
+            `;
+            node.appendChild(actionsEl);
+          }
+        }
+      }
+    } catch {
+      // Fail silently
+    } finally {
+      isBuilding = false;
+    }
+  }
+
+  function scheduleUpgrade() {
+    if (mountScheduled) return;
+    mountScheduled = true;
+    requestAnimationFrame(() => {
+      mountScheduled = false;
+      upgradeMusicSection();
+    });
+  }
+
+  function init() {
+    try {
+      const mainEl = document.querySelector("main");
+      if (mainEl) {
+        const observer = new MutationObserver(() => scheduleUpgrade());
+        observer.observe(mainEl, { childList: true, subtree: true });
+      }
+      window.addEventListener("hashchange", scheduleUpgrade);
+      scheduleUpgrade();
+    } catch {
+      // Fail silently
+    }
+  }
+
+  if (document.readyState === "complete" || document.readyState === "interactive") {
+    init();
+  } else {
+    window.addEventListener("DOMContentLoaded", init, { once: true });
+  }
+})();
