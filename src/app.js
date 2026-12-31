@@ -7588,3 +7588,104 @@ const spSearch = (q) => `https://open.spotify.com/search/${encodeURIComponent(q)
     window.addEventListener("DOMContentLoaded", init, { once: true });
   }
 })();
+
+(() => {
+  // Roadmap Backlog: Monochrome white artist wordmark/logo overlays on directory cards
+  const CARD_LOGO_SLOTS = ["card"];
+  let mountScheduled = false;
+  let isProcessing = false;
+
+  function enrichDirectoryCards() {
+    if (isProcessing) return;
+    isProcessing = true;
+    try {
+      const articles = document.querySelectorAll("article");
+      if (!articles || articles.length === 0) return;
+
+      // Extract artists array or map if available in scope
+      // In app.js, artists is a global variable. Let's inspect rendered art canvases or links.
+      for (const article of articles) {
+        if (article.dataset.logoEnhanced === "true") continue;
+
+        const link = article.querySelector('a[href^="#artist/"]');
+        if (!link) continue;
+
+        const href = link.getAttribute("href") || "";
+        const slugMatch = href.match(/^#artist\/([a-z0-9-]+)$/i);
+        if (!slugMatch) continue;
+        const slug = slugMatch[1].toLowerCase();
+
+        const canvas = article.querySelector("canvas[data-art]");
+        if (!canvas) continue;
+
+        const artIdx = Number(canvas.dataset.art);
+        // Access artists array from parent scope if available
+        if (typeof artists !== "undefined" && Array.isArray(artists)) {
+          const artist = artists[artIdx];
+          if (artist && artist.assets) {
+            // Check for a logo or wordmark asset
+            const logoAsset = artist.assets.find(
+              (asset) =>
+                asset.placements &&
+                asset.placements.includes("logo") &&
+                asset.src
+            );
+
+            if (logoAsset) {
+              const mediaFig = article.querySelector(".media");
+              if (mediaFig && !mediaFig.querySelector(".edm-card-logo-overlay")) {
+                const overlay = document.createElement("div");
+                overlay.className = "edm-card-logo-overlay";
+                overlay.setAttribute("aria-hidden", "true");
+
+                const img = document.createElement("img");
+                img.className = "edm-card-logo-img";
+                img.src = logoAsset.src;
+                img.alt = "";
+                img.loading = "lazy";
+                img.decoding = "async";
+
+                overlay.appendChild(img);
+                mediaFig.appendChild(overlay);
+                article.dataset.logoEnhanced = "true";
+              }
+            }
+          }
+        }
+      }
+    } catch {
+      // Fail silently
+    } finally {
+      isProcessing = false;
+    }
+  }
+
+  function scheduleEnrichment() {
+    if (mountScheduled) return;
+    mountScheduled = true;
+    requestAnimationFrame(() => {
+      mountScheduled = false;
+      enrichDirectoryCards();
+    });
+  }
+
+  function init() {
+    try {
+      const mainEl = document.querySelector("main");
+      if (mainEl) {
+        const observer = new MutationObserver(() => scheduleEnrichment());
+        observer.observe(mainEl, { childList: true, subtree: true });
+      }
+      window.addEventListener("hashchange", scheduleEnrichment);
+      scheduleEnrichment();
+    } catch {
+      // Fail silently
+    }
+  }
+
+  if (document.readyState === "complete" || document.readyState === "interactive") {
+    init();
+  } else {
+    window.addEventListener("DOMContentLoaded", init, { once: true });
+  }
+})();

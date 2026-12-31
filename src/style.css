@@ -4937,3 +4937,53 @@ a.edm-ev-jump:hover .edm-ev-jump-arrow {
     background: Canvas;
   }
 }
+
+/* Monochrome white artist wordmark/logo overlay on Artist Directory cards */
+.media.card-media {
+  position: relative;
+}
+
+.edm-card-logo-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 24px;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.85;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+article:hover .edm-card-logo-overlay,
+article:focus-within .edm-card-logo-overlay {
+  opacity: 1;
+  transform: scale(1.03);
+}
+
+.edm-card-logo-img {
+  max-width: 72%;
+  max-height: 48px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  filter: brightness(0) invert(1) drop-shadow(0 2px 8px rgba(0, 0, 0, 0.65));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edm-card-logo-overlay {
+    transition: none;
+  }
+  article:hover .edm-card-logo-overlay,
+  article:focus-within .edm-card-logo-overlay {
+    transform: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .edm-card-logo-overlay {
+    display: none;
+  }
+}
+</CSS>
