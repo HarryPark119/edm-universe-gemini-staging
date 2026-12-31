@@ -9561,3 +9561,547 @@ const spSearch = (q) => `https://open.spotify.com/search/${encodeURIComponent(q)
     window.addEventListener("DOMContentLoaded", init, { once: true });
   }
 })();
+
+(() => {
+  // EDM Universe Ambient Synth Preview Mini-Player & Spectrum Visualizer Dock
+  const ARTIST_HASH_RE = /^#artist\/([a-z0-9-]+)/i;
+  const PLAYER_ID = "edm-mini-player";
+  const PREVIEW_DURATION = 30; // seconds
+
+  let audioCtx = null;
+  let masterGain = null;
+  let analyserNode = null;
+  let synthTimer = null;
+  let visualizerRaf = null;
+
+  let isPlaying = false;
+  let isMuted = false;
+  let currentTime = 0;
+  let progressTimer = null;
+
+  let currentTrack = null;
+  let trackQueue = [];
+  let currentTrackIdx = 0;
+  let currentArtist = "";
+
+  // Scaled frequency tables for EDM harmonic chords (root, 3rd, 5th, 7th)
+  const SCALES = {
+    melodic: [220, 261.63, 329.63, 392.0, 440, 523.25],
+    bass: [110, 130.81, 146.83, 164.81, 196.0, 220],
+    trance: [293.66, 349.23, 440.0, 523.25, 587.33, 659.25],
+    dubstep: [98.0, 116.54, 130.81, 146.83, 174.61, 196.0],
+  };
+
+  function getArtistSlug() {
+    const match = (window.location.hash || "").match(ARTIST_HASH_RE);
+    return match ? match[1].toLowerCase() : "";
+  }
+
+  function formatTime(sec) {
+    const s = Math.floor(sec % 60);
+    const m = Math.floor(sec / 60);
+    return `${m}:${s < 10 ? "0" : ""}${s}`;
+  }
+
+  function initAudioEngine() {
+    if (audioCtx) return true;
+    try {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return false;
+      audioCtx = new AudioContextClass();
+      masterGain = audioCtx.createGain();
+      masterGain.gain.setValueAtTime(isMuted ? 0 : 0.45, audioCtx.currentTime);
+
+      analyserNode = audioCtx.createAnalyser();
+      analyserNode.fftSize = 64;
+      analyserNode.smoothingTimeConstant = 0.8;
+
+      masterGain.connect(analyserNode);
+      analyserNode.connect(audioCtx.destination);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  function triggerSynthBeat(genreKey, step) {
+    if (!audioCtx || !isPlaying || isMuted) return;
+    try {
+      const now = audioCtx.currentTime;
+      const scale = SCALES[genreKey] || SCALES.melodic;
+
+      // 1. Kick/Sub-pulse on quarter beats (steps 0, 2)
+      if (step % 2 === 0) {
+        const kickOsc = audioCtx.createOscillator();
+        const kickGain = audioCtx.createGain();
+        kickOsc.type = "sine";
+        kickOsc.frequency.setValueAtTime(140, now);
+        kickOsc.frequency.exponentialRampToValueAtTime(38, now + 0.14);
+        kickGain.gain.setValueAtTime(0.7, now);
+        kickGain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+
+        kickOsc.connect(kickGain);
+        kickGain.connect(masterGain);
+        kickOsc.start(now);
+        kickOsc.stop(now + 0.18);
+      }
+
+      // 2. EDM Pluck/Supersaw note
+      const noteFreq = scale[(step + Math.floor(Math.random() * 2)) % scale.length];
+      const leadOsc = audioCtx.createOscillator();
+      const leadFilter = audioCtx.createBiquadFilter();
+      const leadGain = audioCtx.createGain();
+
+      leadOsc.type = genreKey === "dubstep" ? "sawtooth" : "triangle";
+      leadOsc.frequency.setValueAtTime(noteFreq, now);
+
+      leadFilter.type = "lowpass";
+      leadFilter.frequency.setValueAtTime(genreKey === "dubstep" ? 1800 : 2800, now);
+      leadFilter.frequency.exponentialRampToValueAtTime(420, now + 0.22);
+
+      leadGain.gain.setValueAtTime(0.24, now);
+      leadGain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+
+      leadOsc.connect(leadFilter);
+      leadFilter.connect(leadGain);
+      leadGain.connect(masterGain);
+
+      leadOsc.start(now);
+      leadOsc.stop(now + 0.28);
+    } catch {
+      // Fail silently
+    }
+  }
+
+  function startSynthEngine(genreKey = "melodic") {
+    stopSynthEngine();
+    if (!initAudioEngine()) return;
+    try {
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+      let step = 0;
+      synthTimer = setInterval(() => {
+        triggerSynthBeat(genreKey, step);
+        step = (step + 1) % 8;
+      }, 215);
+    } catch {
+      // Fail silently
+    }
+  }
+
+  function stopSynthEngine() {
+    if (synthTimer) {
+      clearInterval(synthTimer);
+      synthTimer = null;
+    }
+  }
+
+  function drawVisualizer() {
+    const canvas = document.getElementById("edm-mini-visualizer");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const width = canvas.width;
+    const height = canvas.height;
+
+    if (!isPlaying || !analyserNode || isMuted) {
+      ctx.clearRect(0, 0, width, height);
+      // Subtle idle wave line
+      ctx.beginPath();
+      ctx.strokeStyle = "rgba(188, 255, 114, 0.28)";
+      ctx.lineWidth = 1.5;
+      ctx.moveTo(0, height / 2);
+      ctx.lineTo(width, height / 2);
+      ctx.stroke();
+      if (isPlaying) {
+        visualizerRaf = requestAnimationFrame(drawVisualizer);
+      }
+      return;
+    }
+
+    const bufferLength = analyserNode.frequencyBinCount;
+    const dataArray = new Uint8Array(bufferLength);
+    analyserNode.getByteFrequencyData(dataArray);
+
+    ctx.clearRect(0, 0, width, height);
+    const barCount = 14;
+    const barWidth = Math.floor(width / barCount) - 2;
+
+    for (let i = 0; i < barCount; i++) {
+      const val = dataArray[i * 2] || 0;
+      const barHeight = Math.max(3, Math.floor((val / 255) * (height - 4)));
+      const x = i * (barWidth + 2);
+      const y = height - barHeight;
+
+      const grad = ctx.createLinearGradient(0, height, 0, 0);
+      grad.addColorStop(0, "rgba(188, 255, 114, 0.45)");
+      grad.addColorStop(1, "rgba(188, 255, 114, 0.95)");
+
+      ctx.fillStyle = grad;
+      ctx.fillRect(x, y, barWidth, barHeight);
+    }
+
+    visualizerRaf = requestAnimationFrame(drawVisualizer);
+  }
+
+  function updatePlayerUI() {
+    const playerEl = document.getElementById(PLAYER_ID);
+    if (!playerEl) return;
+
+    const titleEl = playerEl.querySelector(".edm-mp-title");
+    const artistEl = playerEl.querySelector(".edm-mp-artist");
+    const playBtn = playerEl.querySelector(".edm-mp-play-btn");
+    const playIcon = playerEl.querySelector(".edm-mp-play-icon");
+    const muteIcon = playerEl.querySelector(".edm-mp-mute-icon");
+    const timeEl = playerEl.querySelector(".edm-mp-time");
+    const fillEl = playerEl.querySelector(".edm-mp-bar-fill");
+
+    if (currentTrack) {
+      if (titleEl) titleEl.textContent = currentTrack.title || "Selected Track";
+      if (artistEl) artistEl.textContent = currentTrack.artist || currentArtist || "EDM Universe";
+    }
+
+    if (timeEl) {
+      timeEl.textContent = `${formatTime(currentTime)} / ${formatTime(PREVIEW_DURATION)}`;
+    }
+    if (fillEl) {
+      const pct = Math.min(100, Math.max(0, (currentTime / PREVIEW_DURATION) * 100));
+      fillEl.style.width = `${pct}%`;
+    }
+
+    if (playBtn) {
+      playBtn.setAttribute("aria-label", isPlaying ? "Pause preview" : "Play preview");
+      playBtn.title = isPlaying ? "Pause (Space)" : "Play (Space)";
+    }
+    if (playIcon) {
+      playIcon.innerHTML = isPlaying
+        ? `<rect x="6" y="4" width="4" height="16" fill="currentColor"/><rect x="14" y="4" width="4" height="16" fill="currentColor"/>`
+        : `<polygon points="5 3 19 12 5 21 5 3" fill="currentColor"/>`;
+    }
+
+    if (muteIcon) {
+      muteIcon.innerHTML = isMuted
+        ? `<path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>`
+        : `<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>`;
+    }
+
+    // Sync individual track button states on the page
+    const trackBtns = document.querySelectorAll(".edm-track-play-btn");
+    for (const btn of trackBtns) {
+      const tTitle = btn.getAttribute("data-track-title");
+      const isMatch = currentTrack && currentTrack.title === tTitle;
+      btn.classList.toggle("is-playing", Boolean(isMatch && isPlaying));
+      const icon = btn.querySelector("svg");
+      if (icon) {
+        icon.innerHTML = (isMatch && isPlaying)
+          ? `<rect x="6" y="4" width="4" height="16" fill="currentColor"/><rect x="14" y="4" width="4" height="16" fill="currentColor"/>`
+          : `<polygon points="5 3 19 12 5 21 5 3" fill="currentColor"/>`;
+      }
+    }
+  }
+
+  function playTrack(track, genreKey = "melodic") {
+    if (!track) return;
+    currentTrack = track;
+    isPlaying = true;
+    currentTime = 0;
+
+    const playerEl = ensurePlayerDock();
+    playerEl.classList.remove("is-minimized");
+    playerEl.hidden = false;
+
+    if (progressTimer) clearInterval(progressTimer);
+    progressTimer = setInterval(() => {
+      currentTime += 0.5;
+      if (currentTime >= PREVIEW_DURATION) {
+        nextTrack();
+      } else {
+        updatePlayerUI();
+      }
+    }, 500);
+
+    startSynthEngine(genreKey);
+    if (!visualizerRaf) {
+      drawVisualizer();
+    }
+    updatePlayerUI();
+  }
+
+  function pauseTrack() {
+    isPlaying = false;
+    stopSynthEngine();
+    if (progressTimer) {
+      clearInterval(progressTimer);
+      progressTimer = null;
+    }
+    updatePlayerUI();
+  }
+
+  function togglePlay() {
+    if (isPlaying) {
+      pauseTrack();
+    } else {
+      if (currentTrack) {
+        isPlaying = true;
+        startSynthEngine(currentTrack.genreKey || "melodic");
+        if (progressTimer) clearInterval(progressTimer);
+        progressTimer = setInterval(() => {
+          currentTime += 0.5;
+          if (currentTime >= PREVIEW_DURATION) {
+            nextTrack();
+          } else {
+            updatePlayerUI();
+          }
+        }, 500);
+        if (!visualizerRaf) drawVisualizer();
+        updatePlayerUI();
+      } else if (trackQueue.length > 0) {
+        currentTrackIdx = 0;
+        playTrack(trackQueue[0], trackQueue[0].genreKey);
+      }
+    }
+  }
+
+  function nextTrack() {
+    if (trackQueue.length === 0) return;
+    currentTrackIdx = (currentTrackIdx + 1) % trackQueue.length;
+    playTrack(trackQueue[currentTrackIdx], trackQueue[currentTrackIdx].genreKey);
+  }
+
+  function prevTrack() {
+    if (trackQueue.length === 0) return;
+    currentTrackIdx = (currentTrackIdx - 1 + trackQueue.length) % trackQueue.length;
+    playTrack(trackQueue[currentTrackIdx], trackQueue[currentTrackIdx].genreKey);
+  }
+
+  function toggleMute() {
+    isMuted = !isMuted;
+    if (masterGain && audioCtx) {
+      masterGain.gain.setValueAtTime(isMuted ? 0 : 0.45, audioCtx.currentTime);
+    }
+    updatePlayerUI();
+  }
+
+  function ensurePlayerDock() {
+    let playerEl = document.getElementById(PLAYER_ID);
+    if (playerEl) return playerEl;
+
+    playerEl = document.createElement("div");
+    playerEl.id = PLAYER_ID;
+    playerEl.className = "edm-mp-dock";
+    playerEl.hidden = true;
+    playerEl.setAttribute("role", "region");
+    playerEl.setAttribute("aria-label", "Audio Preview Player");
+
+    playerEl.innerHTML = `
+      <div class="edm-mp-rail">
+        <div class="edm-mp-bar-fill"></div>
+      </div>
+      <div class="edm-mp-content">
+        <div class="edm-mp-meta">
+          <canvas id="edm-mini-visualizer" class="edm-mp-canvas" width="60" height="24" aria-hidden="true"></canvas>
+          <div class="edm-mp-text">
+            <span class="edm-mp-title">Select track to preview</span>
+            <span class="edm-mp-artist">EDM Universe</span>
+          </div>
+        </div>
+        <div class="edm-mp-actions">
+          <span class="edm-mp-time" aria-live="off">0:00 / 0:30</span>
+          <button type="button" class="edm-mp-btn edm-mp-prev-btn" tabindex="-1" aria-label="Previous track" title="Previous track">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/>
+            </svg>
+          </button>
+          <button type="button" class="edm-mp-btn edm-mp-play-btn" tabindex="-1" aria-label="Play preview" title="Play / Pause">
+            <svg class="edm-mp-play-icon" width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <polygon points="5 3 19 12 5 21 5 3" fill="currentColor"/>
+            </svg>
+          </button>
+          <button type="button" class="edm-mp-btn edm-mp-next-btn" tabindex="-1" aria-label="Next track" title="Next track">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/>
+            </svg>
+          </button>
+          <button type="button" class="edm-mp-btn edm-mp-mute-btn" tabindex="-1" aria-label="Mute or unmute" title="Mute / Unmute (M)">
+            <svg class="edm-mp-mute-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            </svg>
+          </button>
+          <button type="button" class="edm-mp-btn edm-mp-close-btn" tabindex="-1" aria-label="Minimize player" title="Minimize player">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    `;
+
+    playerEl.querySelector(".edm-mp-play-btn")?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      togglePlay();
+    });
+    playerEl.querySelector(".edm-mp-next-btn")?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      nextTrack();
+    });
+    playerEl.querySelector(".edm-mp-prev-btn")?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      prevTrack();
+    });
+    playerEl.querySelector(".edm-mp-mute-btn")?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      toggleMute();
+    });
+    playerEl.querySelector(".edm-mp-close-btn")?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      pauseTrack();
+      playerEl.hidden = true;
+    });
+
+    // Make scrubber bar clickable
+    const rail = playerEl.querySelector(".edm-mp-rail");
+    rail?.addEventListener("click", (e) => {
+      const rect = rail.getBoundingClientRect();
+      const clickX = e.clientX - rect.left;
+      const ratio = Math.max(0, Math.min(1, clickX / rect.width));
+      currentTime = ratio * PREVIEW_DURATION;
+      updatePlayerUI();
+    });
+
+    document.body.appendChild(playerEl);
+    return playerEl;
+  }
+
+  function scanTracksAndInjectButtons() {
+    const slug = getArtistSlug();
+    if (!slug) return;
+
+    const tracksSec = document.querySelector("#tracks, [data-section='music']");
+    if (!tracksSec) return;
+
+    const h1 = document.querySelector("main .hero h1");
+    currentArtist = h1 ? h1.textContent.trim() : "Artist";
+
+    const trackCards = tracksSec.querySelectorAll("li, .track-card, [data-track]");
+    const queue = [];
+
+    for (const card of trackCards) {
+      if (card.querySelector(".edm-track-play-btn")) {
+        const titleEl = card.querySelector("h3, h4, strong, b, .track-title");
+        if (titleEl) {
+          queue.push({
+            title: titleEl.textContent.trim(),
+            artist: currentArtist,
+            genreKey: slug.includes("subtronics") || slug.includes("excision") ? "dubstep" : "melodic",
+          });
+        }
+        continue;
+      }
+
+      const titleEl = card.querySelector("h3, h4, strong, b, .track-title");
+      if (!titleEl) continue;
+      const title = titleEl.textContent.trim();
+
+      const genreKey = slug.includes("subtronics") || slug.includes("excision") ? "dubstep" : "melodic";
+      const trackObj = { title, artist: currentArtist, genreKey };
+      queue.push(trackObj);
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "edm-track-play-btn";
+      btn.setAttribute("tabindex", "-1");
+      btn.setAttribute("data-track-title", title);
+      btn.setAttribute("aria-label", `Preview ${title}`);
+      btn.title = `Preview ${title}`;
+      btn.innerHTML = `
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true">
+          <polygon points="5 3 19 12 5 21 5 3"/>
+        </svg>
+        <span>Preview</span>
+      `;
+
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (currentTrack && currentTrack.title === title && isPlaying) {
+          pauseTrack();
+        } else {
+          currentTrackIdx = queue.findIndex((t) => t.title === title);
+          playTrack(trackObj, genreKey);
+        }
+      });
+
+      // Insert adjacent to track title or at top of card
+      const targetAnchor = card.querySelector("h3, h4, strong, b") || card.firstElementChild;
+      if (targetAnchor && targetAnchor.parentElement) {
+        targetAnchor.parentElement.insertBefore(btn, targetAnchor.nextSibling);
+      } else {
+        card.appendChild(btn);
+      }
+    }
+
+    if (queue.length > 0) {
+      trackQueue = queue;
+    }
+  }
+
+  function handleKeyDown(e) {
+    // Only capture Spacebar or 'M' if active element is NOT a form element or interactive control
+    const activeEl = document.activeElement;
+    const isInteractive =
+      activeEl &&
+      (["INPUT", "BUTTON", "SELECT", "TEXTAREA", "A"].includes(activeEl.tagName) ||
+        activeEl.isContentEditable ||
+        activeEl.getAttribute("tabindex") === "0");
+
+    if (isInteractive) return;
+
+    if (e.code === "Space") {
+      const player = document.getElementById(PLAYER_ID);
+      if (player && !player.hidden) {
+        e.preventDefault();
+        togglePlay();
+      }
+    } else if (e.key === "m" || e.key === "M") {
+      const player = document.getElementById(PLAYER_ID);
+      if (player && !player.hidden) {
+        e.preventDefault();
+        toggleMute();
+      }
+    }
+  }
+
+  function init() {
+    try {
+      window.addEventListener("keydown", handleKeyDown);
+      window.addEventListener("hashchange", () => {
+        const slug = getArtistSlug();
+        if (!slug && isPlaying) {
+          pauseTrack();
+        }
+        setTimeout(scanTracksAndInjectButtons, 120);
+      });
+
+      const mainEl = document.querySelector("main");
+      if (mainEl) {
+        const observer = new MutationObserver(() => {
+          scanTracksAndInjectButtons();
+        });
+        observer.observe(mainEl, { childList: true, subtree: true });
+      }
+
+      setTimeout(scanTracksAndInjectButtons, 150);
+    } catch {
+      // Fail silently
+    }
+  }
+
+  if (document.readyState === "complete" || document.readyState === "interactive") {
+    init();
+  } else {
+    window.addEventListener("DOMContentLoaded", init, { once: true });
+  }
+})();
