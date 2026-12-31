@@ -8151,3 +8151,476 @@ const spSearch = (q) => `https://open.spotify.com/search/${encodeURIComponent(q)
     window.addEventListener("DOMContentLoaded", init, { once: true });
   }
 })();
+
+(() => {
+  // Sticky "Now Reading" Artist Bar & Live Reading Progress Rail
+  const ARTIST_HASH_RE = /^#artist\/([a-z0-9-]+)/i;
+  const BAR_ID = "edm-nr-bar";
+  const VISIBLE_CLASS = "edm-nr-visible";
+  const BAR_HEIGHT = 48;
+
+  const GENRE_ACCENTS = [
+    { re: /melodic\s+dubstep/i, color: "#7df9ff" },
+    { re: /future\s+bass/i, color: "#c9a7ff" },
+    { re: /riddim|metalstep|heavy\s+dubstep|dubstep/i, color: "#ff7e67" },
+    { re: /drum\s*(?:&|n|and|['’]n['’])\s*bass|dnb/i, color: "#5ef2a6" },
+    { re: /trance/i, color: "#6cb8ff" },
+    { re: /techno/i, color: "#b6c2ff" },
+    { re: /house|disco/i, color: "#ffd166" },
+    { re: /future\s+funk|electro[-\s]*soul/i, color: "#ff9f6e" },
+    { re: /trap/i, color: "#ff6b9d" },
+    { re: /melodic\s+bass/i, color: "#bcff72" },
+  ];
+
+  const LABEL_RULES = [
+    { re: /^(music|tracks?|start\s+here)\b/i, label: "MUSIC" },
+    { re: /^(deep\s+dive|biography|story|chapters?)\b/i, label: "DEEP DIVE" },
+    { re: /^(timeline|history|milestones?)\b/i, label: "TIMELINE" },
+    { re: /^(explore|related|similar|vibes?)\b/i, label: "EXPLORE" },
+    { re: /^(events?|shows?|tour|dates?)\b/i, label: "EVENTS" },
+    { re: /^(sources?|citations?|references?)\b/i, label: "SOURCES" },
+    { re: /^(gallery|media|photos?)\b/i, label: "MEDIA" },
+  ];
+
+  let barEl = null;
+  let dotEl = null;
+  let nameEl = null;
+  let sectionEl = null;
+  let pctEl = null;
+  let prevBtn = null;
+  let nextBtn = null;
+  let fillEl = null;
+
+  let currentSlug = "";
+  let isVisible = false;
+  let activeLabel = "";
+  let activeSectionIdx = -1;
+  let cachedSections = [];
+  let rafId = 0;
+  let sectionsDirty = true;
+  let observer = null;
+  let lastTapLabel = "";
+
+  const prefersReducedMotion = () => {
+    try {
+      return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    } catch {
+      return false;
+    }
+  };
+
+  function getArtistSlug() {
+    const match = (window.location.hash || "").match(ARTIST_HASH_RE);
+    return match ? match[1].toLowerCase() : "";
+  }
+
+  function subtleHaptic() {
+    try {
+      if (navigator && typeof navigator.vibrate === "function") {
+        navigator.vibrate(8);
+      }
+    } catch {
+      // Ignore if vibration API is blocked
+    }
+  }
+
+  function resolveAccentColor(heroEl) {
+    if (!heroEl) return "#bcff72";
+    const textParts = [];
+    const metaNodes = heroEl.querySelectorAll("small, b, p, .hero-meta, .genre, .chip");
+    for (const node of metaNodes) {
+      if (node.closest("button")) continue;
+      if (node.textContent) textParts.push(node.textContent);
+    }
+    const haystack = textParts.join(" ");
+    for (const entry of GENRE_ACCENTS) {
+      if (entry.re.test(haystack)) return entry.color;
+    }
+    return "#bcff72";
+  }
+
+  function classifySectionLabel(rawText) {
+    const cleaned = String(rawText || "").replace(/\s+/g, " ").trim();
+    if (!cleaned) return "SECTION";
+    for (const rule of LABEL_RULES) {
+      if (rule.re.test(cleaned)) return rule.label;
+    }
+    return cleaned.length > 14 ? cleaned.slice(0, 12).trim() + "…" : cleaned.toUpperCase();
+  }
+
+  function isElementVisible(el) {
+    if (!el || !el.isConnected) return false;
+    if (el.hidden) return false;
+    if (el.closest(".edm-ph-hidden")) return false;
+    const rects = el.getClientRects();
+    return rects && rects.length > 0;
+  }
+
+  function scanVisibleSections() {
+    sectionsDirty = false;
+    const mainEl = document.querySelector("main");
+    if (!mainEl) {
+      cachedSections = [];
+      return cachedSections;
+    }
+
+    const candidates = mainEl.querySelectorAll("h2, #tracks, #sources, #events, #reading");
+    const seen = new Set();
+    const list = [];
+
+    for (const el of candidates) {
+      if (el.closest(".hero")) continue;
+      if (el.closest(`#${BAR_ID}`)) continue;
+      if (!isElementVisible(el)) continue;
+
+      // Avoid double-registering a heading and its immediate wrapper for the same section
+      if (el.id === "reading") {
+        const heading = el.querySelector("h2");
+        if (heading && isElementVisible(heading)) continue;
+      }
+
+      const rawLabel =
+        el.matches("h2")
+          ? el.textContent
+          : el.querySelector("h2")?.textContent || el.id || "";
+      const label = classifySectionLabel(rawLabel);
+
+      const topOffset = el.getBoundingClientRect().top + window.scrollY;
+      const dedupeKey = `${label}@${Math.round(topOffset / 40)}`;
+      if (seen.has(dedupeKey)) continue;
+      seen.add(dedupeKey);
+
+      list.push({ el, label });
+    }
+
+    list.sort((a, b) => {
+      const pos = a.el.compareDocumentPosition(b.el);
+      if (pos & Node.DOCUMENT_POSITION_FOLLOWING) return -1;
+      if (pos & Node.DOCUMENT_POSITION_PRECEDING) return 1;
+      return 0;
+    });
+
+    cachedSections = list;
+    return cachedSections;
+  }
+
+  function createBar() {
+    if (barEl && barEl.isConnected) return barEl;
+    const existing = document.getElementById(BAR_ID);
+    if (existing) {
+      barEl = existing;
+      dotEl = existing.querySelector(".edm-nr-dot");
+      nameEl = existing.querySelector(".edm-nr-name");
+      sectionEl = existing.querySelector(".edm-nr-section");
+      pctEl = existing.querySelector(".edm-nr-pct");
+      prevBtn = existing.querySelector('.edm-nr-step[data-dir="-1"]');
+      nextBtn = existing.querySelector('.edm-nr-step[data-dir="1"]');
+      fillEl = existing.querySelector(".edm-nr-fill");
+      return barEl;
+    }
+
+    const bar = document.createElement("div");
+    bar.id = BAR_ID;
+    bar.className = "edm-nr-bar";
+    bar.setAttribute("role", "region");
+    bar.setAttribute("aria-label", "Artist reading progress");
+    bar.setAttribute("aria-hidden", "true");
+
+    const inner = document.createElement("div");
+    inner.className = "edm-nr-inner";
+
+    const identity = document.createElement("button");
+    identity.type = "button";
+    identity.className = "edm-nr-identity";
+    identity.setAttribute("tabindex", "-1");
+    identity.setAttribute("aria-label", "Scroll to top of artist profile");
+    identity.title = "Back to top";
+
+    const dot = document.createElement("span");
+    dot.className = "edm-nr-dot";
+    dot.setAttribute("aria-hidden", "true");
+
+    const name = document.createElement("span");
+    name.className = "edm-nr-name";
+
+    const section = document.createElement("span");
+    section.className = "edm-nr-section";
+    section.textContent = "OVERVIEW";
+
+    identity.appendChild(dot);
+    identity.appendChild(name);
+    identity.appendChild(section);
+
+    const controls = document.createElement("div");
+    controls.className = "edm-nr-controls";
+
+    const pct = document.createElement("span");
+    pct.className = "edm-nr-pct";
+    pct.setAttribute("aria-hidden", "true");
+    pct.textContent = "0%";
+
+    const prev = document.createElement("button");
+    prev.type = "button";
+    prev.className = "edm-nr-step";
+    prev.dataset.dir = "-1";
+    prev.setAttribute("tabindex", "-1");
+    prev.setAttribute("aria-label", "Jump to previous section");
+    prev.title = "Previous section";
+    prev.innerHTML =
+      '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>';
+
+    const next = document.createElement("button");
+    next.type = "button";
+    next.className = "edm-nr-step";
+    next.dataset.dir = "1";
+    next.setAttribute("tabindex", "-1");
+    next.setAttribute("aria-label", "Jump to next section");
+    next.title = "Next section";
+    next.innerHTML =
+      '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+
+    controls.appendChild(pct);
+    controls.appendChild(prev);
+    controls.appendChild(next);
+
+    inner.appendChild(identity);
+    inner.appendChild(controls);
+
+    const rail = document.createElement("div");
+    rail.className = "edm-nr-rail";
+    rail.setAttribute("aria-hidden", "true");
+
+    const fill = document.createElement("div");
+    fill.className = "edm-nr-fill";
+    rail.appendChild(fill);
+
+    bar.appendChild(inner);
+    bar.appendChild(rail);
+
+    identity.addEventListener("click", () => {
+      subtleHaptic();
+      try {
+        window.scrollTo({
+          top: 0,
+          behavior: prefersReducedMotion() ? "auto" : "smooth",
+        });
+      } catch {
+        window.scrollTo(0, 0);
+      }
+    });
+
+    const handleStep = (dir) => {
+      scanVisibleSections();
+      if (cachedSections.length === 0) return;
+
+      let targetIdx = activeSectionIdx + dir;
+      if (activeSectionIdx === -1) {
+        targetIdx = dir > 0 ? 0 : cachedSections.length - 1;
+      }
+      targetIdx = Math.max(0, Math.min(cachedSections.length - 1, targetIdx));
+      const target = cachedSections[targetIdx];
+      if (!target || !target.el) return;
+
+      subtleHaptic();
+      const y = Math.max(
+        0,
+        target.el.getBoundingClientRect().top + window.scrollY - BAR_HEIGHT - 16,
+      );
+      try {
+        window.scrollTo({
+          top: y,
+          behavior: prefersReducedMotion() ? "auto" : "smooth",
+        });
+      } catch {
+        window.scrollTo(0, y);
+      }
+    };
+
+    prev.addEventListener("click", () => handleStep(-1));
+    next.addEventListener("click", () => handleStep(1));
+
+    document.body.appendChild(bar);
+
+    barEl = bar;
+    dotEl = dot;
+    nameEl = name;
+    sectionEl = section;
+    pctEl = pct;
+    prevBtn = prev;
+    nextBtn = next;
+    fillEl = fill;
+
+    return barEl;
+  }
+
+  function setVisibility(show) {
+    if (!barEl) return;
+    if (isVisible === show) return;
+    isVisible = show;
+    barEl.classList.toggle("is-visible", show);
+    barEl.setAttribute("aria-hidden", show ? "false" : "true");
+    document.documentElement.classList.toggle(VISIBLE_CLASS, show);
+  }
+
+  function syncArtistMeta() {
+    const slug = getArtistSlug();
+    if (!slug) {
+      currentSlug = "";
+      cachedSections = [];
+      activeSectionIdx = -1;
+      setVisibility(false);
+      return false;
+    }
+
+    const mainEl = document.querySelector("main");
+    const hero = mainEl?.querySelector(".hero");
+    const heroHeart = hero?.querySelector(".heart[data-id]");
+    const h1 = hero?.querySelector("h1");
+
+    if (!mainEl || !hero || !heroHeart || !h1) {
+      setVisibility(false);
+      return false;
+    }
+
+    const renderedSlug = (heroHeart.getAttribute("data-id") || "").toLowerCase();
+    if (renderedSlug !== slug) {
+      setVisibility(false);
+      return false;
+    }
+
+    createBar();
+
+    if (currentSlug !== slug || lastTapLabel !== h1.textContent) {
+      currentSlug = slug;
+      const artistName = (h1.textContent || "").replace(/\s+/g, " ").trim();
+      lastTapLabel = h1.textContent || "";
+      if (nameEl) nameEl.textContent = artistName;
+      const accent = resolveAccentColor(hero);
+      if (barEl) barEl.style.setProperty("--edm-nr-accent", accent);
+      sectionsDirty = true;
+    }
+
+    return true;
+  }
+
+  function updateBarState() {
+    rafId = 0;
+    if (!syncArtistMeta()) return;
+
+    const mainEl = document.querySelector("main");
+    const hero = mainEl?.querySelector(".hero");
+    if (!hero || !barEl) return;
+
+    const scrollY = window.scrollY || window.pageYOffset || 0;
+    const viewportH = window.innerHeight || document.documentElement.clientHeight || 0;
+    const docH = Math.max(
+      document.documentElement.scrollHeight || 0,
+      document.body.scrollHeight || 0,
+    );
+    const maxScroll = Math.max(0, docH - viewportH);
+
+    // Show only once scrolled cleanly past the hero banner on scrollable profiles
+    const heroRect = hero.getBoundingClientRect();
+    const shouldShow = maxScroll >= 140 && heroRect.bottom <= 24;
+    setVisibility(shouldShow);
+
+    const progress = maxScroll > 0 ? Math.max(0, Math.min(1, scrollY / maxScroll)) : 0;
+    if (fillEl) {
+      fillEl.style.transform = `scaleX(${progress.toFixed(4)})`;
+    }
+    if (pctEl) {
+      pctEl.textContent = `${Math.round(progress * 100)}%`;
+    }
+
+    if (!shouldShow) return;
+
+    if (sectionsDirty || cachedSections.length === 0) {
+      scanVisibleSections();
+    }
+
+    let idx = -1;
+    const probeLine = BAR_HEIGHT + 84;
+    for (let i = 0; i < cachedSections.length; i++) {
+      const sec = cachedSections[i];
+      if (!sec.el || !sec.el.isConnected) {
+        sectionsDirty = true;
+        continue;
+      }
+      const top = sec.el.getBoundingClientRect().top;
+      if (top <= probeLine) idx = i;
+    }
+
+    activeSectionIdx = idx;
+    const nextLabel = idx >= 0 && cachedSections[idx] ? cachedSections[idx].label : "OVERVIEW";
+
+    if (sectionEl && nextLabel !== activeLabel) {
+      activeLabel = nextLabel;
+      sectionEl.textContent = nextLabel;
+      sectionEl.classList.remove("is-swapping");
+      void sectionEl.offsetWidth;
+      sectionEl.classList.add("is-swapping");
+    }
+
+    const total = cachedSections.length;
+    if (prevBtn) {
+      prevBtn.disabled = total === 0 || idx <= 0;
+    }
+    if (nextBtn) {
+      nextBtn.disabled = total === 0 || idx >= total - 1;
+    }
+  }
+
+  function scheduleUpdate(markDirty = false) {
+    if (markDirty) sectionsDirty = true;
+    if (rafId) return;
+    rafId = requestAnimationFrame(updateBarState);
+  }
+
+  function init() {
+    try {
+      window.addEventListener("scroll", () => scheduleUpdate(false), { passive: true });
+      window.addEventListener("resize", () => scheduleUpdate(true), { passive: true });
+      window.addEventListener("hashchange", () => {
+        activeLabel = "";
+        activeSectionIdx = -1;
+        sectionsDirty = true;
+        setVisibility(false);
+        scheduleUpdate(true);
+      });
+
+      const mainEl = document.querySelector("main");
+      if (mainEl) {
+        observer = new MutationObserver(() => {
+          scheduleUpdate(true);
+        });
+        observer.observe(mainEl, {
+          childList: true,
+          subtree: true,
+          attributes: true,
+          attributeFilter: ["class", "hidden"],
+        });
+      }
+
+      // Sync when clicking profile hub filter cards/pills that show/hide sections
+      document.addEventListener(
+        "click",
+        (event) => {
+          if (event.target && event.target.closest && event.target.closest("#edm-ph-hub")) {
+            setTimeout(() => scheduleUpdate(true), 60);
+          }
+        },
+        { passive: true },
+      );
+
+      scheduleUpdate(true);
+    } catch {
+      // Fail silently
+    }
+  }
+
+  if (document.readyState === "complete" || document.readyState === "interactive") {
+    init();
+  } else {
+    window.addEventListener("DOMContentLoaded", init, { once: true });
+  }
+})();
