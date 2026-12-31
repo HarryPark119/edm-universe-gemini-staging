@@ -6240,3 +6240,608 @@ const spSearch = (q) => `https://open.spotify.com/search/${encodeURIComponent(q)
     window.addEventListener("DOMContentLoaded", init, { once: true });
   }
 })();
+
+(() => {
+  // Self-contained Roadmap Backlog Module:
+  // Artist Profile 4-Card Section Navigation Hub (Music, Deep Dive, Timeline, Explore)
+  // with Acid-Lime Active Glow, Scroll-Spy, and Centered "Full profile" Toggle Pill.
+
+  const HUB_ID = "edm-profile-hub";
+  const ARTIST_HASH_RE = /^#artist\/([a-z0-9-]+)$/i;
+  const CHAPTER_ID_RE = /^chapter-\d+$/;
+  const STOP_IDS = new Set([
+    HUB_ID,
+    "tracks",
+    "reading",
+    "timeline",
+    "related",
+    "explore",
+    "sources",
+    "edm-recently-viewed",
+    "edm-cmd-dock",
+  ]);
+  const HIDDEN_CLASS = "edm-ph-hidden";
+  const FOCUS_IN_CLASS = "edm-ph-focus-in";
+  const TARGET_CLASS = "edm-ph-target";
+
+  const ICONS = {
+    music:
+      '<svg class="edm-ph-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>',
+    deepdive:
+      '<svg class="edm-ph-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+    timeline:
+      '<svg class="edm-ph-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>',
+    explore:
+      '<svg class="edm-ph-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><polygon points="16.2 7.8 14.1 14.1 7.8 16.2 9.9 9.9 16.2 7.8"/></svg>',
+    layers:
+      '<svg class="edm-ph-pill-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
+  };
+
+  let currentSlug = "";
+  let sections = [];
+  let activeId = "";
+  let focusedMode = false;
+  let spyObserver = null;
+  let spyLockedUntil = 0;
+  let mountScheduled = false;
+  let isBuilding = false;
+  let hubEl = null;
+
+  function getArtistSlug() {
+    const match = (window.location.hash || "").match(ARTIST_HASH_RE);
+    return match ? match[1].toLowerCase() : "";
+  }
+
+  function prefersReducedMotion() {
+    try {
+      return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    } catch {
+      return false;
+    }
+  }
+
+  function isProtectedNode(el) {
+    if (!el || el.nodeType !== Node.ELEMENT_NODE) return true;
+    if (
+      el.id === HUB_ID ||
+      el.id === "contents" ||
+      el.id === "sources" ||
+      el.classList.contains("hero") ||
+      el.classList.contains("contents") ||
+      el.classList.contains("edm-vibe-picker-module") ||
+      el.tagName === "FOOTER" ||
+      el.tagName === "ASIDE"
+    ) {
+      return true;
+    }
+    if (el.querySelector(".hero, .contents, #" + HUB_ID)) return true;
+    return false;
+  }
+
+  function collectSectionNodes(marker, claimed) {
+    if (!marker) return [];
+    const safePush = (node, list) => {
+      if (!node || claimed.has(node) || isProtectedNode(node)) return false;
+      list.push(node);
+      return true;
+    };
+
+    // Case 1: Dedicated semantic section container
+    if (
+      marker.tagName === "SECTION" &&
+      !isProtectedNode(marker) &&
+      !claimed.has(marker)
+    ) {
+      return [marker];
+    }
+
+    // Case 2: Heading or anchor inside a clean dedicated <section>
+    const parentSection = marker.closest("section");
+    if (
+      parentSection &&
+      parentSection !== document.querySelector("main") &&
+      !isProtectedNode(parentSection) &&
+      !claimed.has(parentSection)
+    ) {
+      const majorHeadings = parentSection.querySelectorAll("h2");
+      if (majorHeadings.length <= 1) {
+        return [parentSection];
+      }
+    }
+
+    // Case 3: Flat heading + sibling content blocks
+    const nodes = [];
+    if (!safePush(marker, nodes)) return [];
+    let sibling = marker.nextElementSibling;
+    while (sibling) {
+      if (
+        isProtectedNode(sibling) ||
+        claimed.has(sibling) ||
+        sibling.tagName === "H2" ||
+        sibling.tagName === "SECTION" ||
+        STOP_IDS.has(sibling.id)
+      ) {
+        break;
+      }
+      nodes.push(sibling);
+      sibling = sibling.nextElementSibling;
+    }
+    return nodes;
+  }
+
+  function findHeadingByPattern(mainEl, regex, excluded) {
+    const headings = mainEl.querySelectorAll("h2, h3");
+    for (const h of headings) {
+      if (h.closest(".hero, .contents, #" + HUB_ID + ", #reading, #sources")) {
+        continue;
+      }
+      if (excluded && excluded.has(h)) continue;
+      const text = (h.textContent || "").trim();
+      if (regex.test(text)) return h;
+    }
+    return null;
+  }
+
+  function countTracks(nodes) {
+    const ids = new Set();
+    let listItems = 0;
+    for (const node of nodes) {
+      if (node.id && node.id.startsWith("track-")) ids.add(node.id);
+      for (const el of node.querySelectorAll('[id^="track-"]')) {
+        ids.add(el.id);
+      }
+      if (ids.size === 0) {
+        listItems += node.querySelectorAll("li, article").length;
+      }
+    }
+    return ids.size || listItems;
+  }
+
+  function countChapters(nodes) {
+    const ids = new Set();
+    let subheadings = 0;
+    for (const node of nodes) {
+      if (node.id && CHAPTER_ID_RE.test(node.id)) ids.add(node.id);
+      for (const el of node.querySelectorAll('[id^="chapter-"]')) {
+        if (CHAPTER_ID_RE.test(el.id)) ids.add(el.id);
+      }
+      if (ids.size === 0) {
+        subheadings += node.querySelectorAll("h3").length;
+      }
+    }
+    return ids.size || subheadings;
+  }
+
+  function countMilestones(nodes) {
+    let total = 0;
+    for (const node of nodes) {
+      const items = node.querySelectorAll(
+        "li, dt, article, .timeline-item, .milestone",
+      );
+      total += items.length;
+    }
+    return total;
+  }
+
+  function countRelated(nodes, slug) {
+    const seen = new Set();
+    for (const node of nodes) {
+      for (const a of node.querySelectorAll('a[href^="#artist/"]')) {
+        const match = (a.getAttribute("href") || "").match(ARTIST_HASH_RE);
+        if (!match) continue;
+        const targetSlug = match[1].toLowerCase();
+        if (targetSlug !== slug) seen.add(targetSlug);
+      }
+    }
+    return seen.size;
+  }
+
+  function formatCountLabel(id, count) {
+    if (id === "music") {
+      if (count <= 0) return "Tracks";
+      return count === 1 ? "1 track" : count + " tracks";
+    }
+    if (id === "deepdive") {
+      if (count <= 0) return "Chapters";
+      return count === 1 ? "1 chapter" : count + " chapters";
+    }
+    if (id === "timeline") {
+      if (count <= 0) return "History";
+      return count === 1 ? "1 milestone" : count + " milestones";
+    }
+    if (count <= 0) return "Related";
+    return count === 1 ? "1 artist" : count + " artists";
+  }
+
+  function discoverSections(mainEl, slug) {
+    const claimed = new Set();
+    const found = [];
+
+    const register = (id, title, marker, countFn) => {
+      if (!marker) return;
+      const nodes = collectSectionNodes(marker, claimed);
+      if (!nodes.length) return;
+      for (const n of nodes) claimed.add(n);
+      const count = countFn(nodes);
+      const target = nodes[0];
+      target.classList.add(TARGET_CLASS);
+      found.push({
+        id,
+        title,
+        target,
+        nodes,
+        count,
+        subtitle: formatCountLabel(id, count),
+      });
+    };
+
+    // 1. Music / Tracks
+    const tracksMarker =
+      mainEl.querySelector("#tracks") ||
+      mainEl.querySelector('[id^="track-"]')?.closest("section") ||
+      findHeadingByPattern(mainEl, /^(tracks?|music|listen|discography|start here)\b/i);
+    register("music", "Music", tracksMarker, countTracks);
+
+    // 2. Deep Dive / Reading
+    const readingMarker =
+      mainEl.querySelector("#reading") ||
+      mainEl.querySelector("#chapter-0")?.closest("section") ||
+      findHeadingByPattern(mainEl, /^(deep\s*dive|story|bio|biography|profile)\b/i);
+    register("deepdive", "Deep Dive", readingMarker, countChapters);
+
+    // 3. Timeline
+    const timelineMarker =
+      mainEl.querySelector("#timeline") ||
+      findHeadingByPattern(mainEl, /^(timeline|milestones?|career|history)\b/i);
+    register("timeline", "Timeline", timelineMarker, countMilestones);
+
+    // 4. Explore / Related artists
+    const exploreMarker =
+      mainEl.querySelector("#related, #explore") ||
+      findHeadingByPattern(mainEl, /^(related(\s+artists)?|explore|similar)\b/i);
+    register("explore", "Explore", exploreMarker, (nodes) =>
+      countRelated(nodes, slug),
+    );
+
+    return found;
+  }
+
+  function disconnectSpy() {
+    if (spyObserver) {
+      spyObserver.disconnect();
+      spyObserver = null;
+    }
+  }
+
+  function clearFocusHiding() {
+    for (const s of sections) {
+      for (const node of s.nodes) {
+        node.classList.remove(HIDDEN_CLASS, FOCUS_IN_CLASS);
+      }
+    }
+  }
+
+  function applyVisibility() {
+    for (const s of sections) {
+      const isSelected = !focusedMode || s.id === activeId;
+      for (const node of s.nodes) {
+        if (isSelected) {
+          const wasHidden = node.classList.contains(HIDDEN_CLASS);
+          node.classList.remove(HIDDEN_CLASS);
+          if (focusedMode && wasHidden && !prefersReducedMotion()) {
+            node.classList.remove(FOCUS_IN_CLASS);
+            void node.offsetWidth;
+            node.classList.add(FOCUS_IN_CLASS);
+          }
+        } else {
+          node.classList.add(HIDDEN_CLASS);
+          node.classList.remove(FOCUS_IN_CLASS);
+        }
+      }
+    }
+  }
+
+  function syncHubUI() {
+    if (!hubEl) return;
+    const cards = hubEl.querySelectorAll(".edm-ph-card");
+    for (const card of cards) {
+      const isActive = card.dataset.section === activeId;
+      card.classList.toggle("is-active", isActive);
+      card.setAttribute("aria-pressed", isActive ? "true" : "false");
+    }
+    const pill = hubEl.querySelector(".edm-ph-full-pill");
+    if (pill) {
+      const fullOn = !focusedMode;
+      pill.classList.toggle("is-active", fullOn);
+      pill.setAttribute("aria-pressed", fullOn ? "true" : "false");
+      pill.setAttribute(
+        "title",
+        fullOn
+          ? "Focus on the selected section only"
+          : "Show all profile sections at once",
+      );
+      const label = pill.querySelector(".edm-ph-pill-label");
+      if (label) {
+        label.textContent = fullOn ? "Full profile" : "Show full profile";
+      }
+    }
+  }
+
+  function selectSection(id) {
+    const entry = sections.find((s) => s.id === id);
+    if (!entry) return;
+    activeId = id;
+    spyLockedUntil = Date.now() + 700;
+    applyVisibility();
+    syncHubUI();
+
+    try {
+      if (focusedMode) {
+        const anchor = hubEl || entry.target;
+        const rect = anchor.getBoundingClientRect();
+        if (rect.top < 0 || rect.top > window.innerHeight * 0.45) {
+          anchor.scrollIntoView({
+            behavior: prefersReducedMotion() ? "auto" : "smooth",
+            block: "start",
+          });
+        }
+      } else {
+        entry.target.scrollIntoView({
+          behavior: prefersReducedMotion() ? "auto" : "smooth",
+          block: "start",
+        });
+      }
+    } catch {
+      // Ignore scroll errors on unsupported environments
+    }
+  }
+
+  function toggleFullProfile() {
+    focusedMode = !focusedMode;
+    if (!activeId && sections.length) activeId = sections[0].id;
+    applyVisibility();
+    syncHubUI();
+    if (!focusedMode) {
+      startScrollSpy();
+    } else {
+      disconnectSpy();
+    }
+  }
+
+  function startScrollSpy() {
+    disconnectSpy();
+    if (focusedMode || !sections.length || !("IntersectionObserver" in window)) {
+      return;
+    }
+    try {
+      const map = new Map();
+      for (const s of sections) {
+        map.set(s.target, s.id);
+      }
+      spyObserver = new IntersectionObserver(
+        (entries) => {
+          if (focusedMode || Date.now() < spyLockedUntil) return;
+          let best = null;
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            if (!best || entry.boundingClientRect.top < best.boundingClientRect.top) {
+              best = entry;
+            }
+          }
+          if (best) {
+            const nextId = map.get(best.target);
+            if (nextId && nextId !== activeId) {
+              activeId = nextId;
+              syncHubUI();
+            }
+          }
+        },
+        {
+          rootMargin: "-14% 0px -58% 0px",
+          threshold: [0, 0.15, 0.4],
+        },
+      );
+      for (const s of sections) {
+        spyObserver.observe(s.target);
+      }
+    } catch {
+      // Fail silently
+    }
+  }
+
+  function buildHubElement(items) {
+    const nav = document.createElement("nav");
+    nav.id = HUB_ID;
+    nav.className = "edm-ph-hub";
+    nav.setAttribute("aria-label", "Artist profile sections");
+
+    const grid = document.createElement("div");
+    grid.className = "edm-ph-grid";
+    grid.dataset.count = String(items.length);
+
+    for (const item of items) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "edm-ph-card";
+      btn.dataset.section = item.id;
+      btn.setAttribute("tabindex", "-1");
+      btn.setAttribute("aria-pressed", item.id === activeId ? "true" : "false");
+      btn.setAttribute(
+        "aria-label",
+        `${item.title}, ${item.subtitle}`,
+      );
+
+      const top = document.createElement("span");
+      top.className = "edm-ph-card-top";
+      top.innerHTML = ICONS[item.id] || "";
+
+      const dot = document.createElement("span");
+      dot.className = "edm-ph-card-dot";
+      dot.setAttribute("aria-hidden", "true");
+      top.appendChild(dot);
+
+      const title = document.createElement("span");
+      title.className = "edm-ph-card-title edm-ph-title-text";
+      title.setAttribute("data-label", item.title);
+      title.setAttribute("aria-hidden", "true");
+
+      const meta = document.createElement("span");
+      meta.className = "edm-ph-card-meta";
+      meta.textContent = item.subtitle;
+
+      btn.appendChild(top);
+      btn.appendChild(title);
+      btn.appendChild(meta);
+
+      btn.addEventListener("click", () => selectSection(item.id));
+      grid.appendChild(btn);
+    }
+
+    const pillRow = document.createElement("div");
+    pillRow.className = "edm-ph-pill-row";
+
+    const pill = document.createElement("button");
+    pill.type = "button";
+    pill.className = "edm-ph-full-pill is-active";
+    pill.setAttribute("tabindex", "-1");
+    pill.setAttribute("aria-pressed", "true");
+    pill.setAttribute("title", "Focus on the selected section only");
+    pill.innerHTML = ICONS.layers;
+
+    const pillLabel = document.createElement("span");
+    pillLabel.className = "edm-ph-pill-label";
+    pillLabel.textContent = "Full profile";
+    pill.appendChild(pillLabel);
+
+    const pillDot = document.createElement("span");
+    pillDot.className = "edm-ph-pill-dot";
+    pillDot.setAttribute("aria-hidden", "true");
+    pill.appendChild(pillDot);
+
+    pill.addEventListener("click", toggleFullProfile);
+    pillRow.appendChild(pill);
+
+    nav.appendChild(grid);
+    nav.appendChild(pillRow);
+    return nav;
+  }
+
+  function teardown() {
+    disconnectSpy();
+    clearFocusHiding();
+    sections = [];
+    activeId = "";
+    focusedMode = false;
+    if (hubEl && hubEl.parentNode) {
+      hubEl.remove();
+    }
+    hubEl = null;
+  }
+
+  function mountIfReady() {
+    mountScheduled = false;
+    if (isBuilding) return;
+
+    const slug = getArtistSlug();
+    if (!slug) {
+      if (currentSlug || hubEl) {
+        currentSlug = "";
+        teardown();
+      }
+      return;
+    }
+
+    const mainEl = document.querySelector("main");
+    const heroEl = mainEl?.querySelector(".hero");
+    const heartBtn = heroEl?.querySelector(".heart[data-id]");
+    if (!mainEl || !heroEl || !heartBtn) return;
+
+    // Ensure rendered artist matches the URL hash before mounting
+    const renderedSlug = (heartBtn.getAttribute("data-id") || "").toLowerCase();
+    if (renderedSlug !== slug) return;
+
+    const existingHub = document.getElementById(HUB_ID);
+    if (slug === currentSlug && existingHub && existingHub.isConnected) {
+      return;
+    }
+
+    isBuilding = true;
+    try {
+      teardown();
+      currentSlug = slug;
+      sections = discoverSections(mainEl, slug);
+      if (sections.length < 2) {
+        sections = [];
+        return;
+      }
+
+      activeId = sections[0].id;
+      focusedMode = false;
+      hubEl = buildHubElement(sections);
+      heroEl.insertAdjacentElement("afterend", hubEl);
+      syncHubUI();
+      startScrollSpy();
+    } catch {
+      teardown();
+    } finally {
+      isBuilding = false;
+    }
+  }
+
+  function scheduleMount() {
+    if (mountScheduled) return;
+    mountScheduled = true;
+    requestAnimationFrame(mountIfReady);
+  }
+
+  function handleDeepFocusReveal(event) {
+    if (!focusedMode || !event.target) return;
+    const target = event.target;
+    for (const s of sections) {
+      const inside = s.nodes.some((n) => n === target || n.contains(target));
+      if (inside && s.id !== activeId) {
+        focusedMode = false;
+        activeId = s.id;
+        applyVisibility();
+        syncHubUI();
+        startScrollSpy();
+        break;
+      }
+    }
+  }
+
+  function init() {
+    try {
+      const mainEl = document.querySelector("main");
+      if (mainEl) {
+        const observer = new MutationObserver(() => {
+          if (!isBuilding) scheduleMount();
+        });
+        observer.observe(mainEl, { childList: true });
+        mainEl.addEventListener("focusin", handleDeepFocusReveal);
+      }
+
+      window.addEventListener("hashchange", () => {
+        const nextSlug = getArtistSlug();
+        if (nextSlug !== currentSlug) {
+          currentSlug = "";
+          teardown();
+        }
+        scheduleMount();
+      });
+
+      scheduleMount();
+    } catch {
+      // Fail silently
+    }
+  }
+
+  if (
+    document.readyState === "complete" ||
+    document.readyState === "interactive"
+  ) {
+    init();
+  } else {
+    window.addEventListener("DOMContentLoaded", init, { once: true });
+  }
+})();
