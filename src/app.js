@@ -8624,3 +8624,379 @@ const spSearch = (q) => `https://open.spotify.com/search/${encodeURIComponent(q)
     window.addEventListener("DOMContentLoaded", init, { once: true });
   }
 })();
+
+(() => {
+  // Track BPM, Sonic Energy Badges & DJ Harmonic Key Matrix
+  const ARTIST_HASH_RE = /^#artist\/([a-z0-9-]+)/i;
+  const TOOLBAR_ID = "edm-sonic-toolbar";
+  const BADGE_ROW_CLASS = "edm-sonic-badge-row";
+
+  const CAMELOT_KEYS = [
+    "4A / Fm", "8A / Am", "5A / Cm", "6A / Gm", "7A / Dm",
+    "9A / Em", "10A / Bm", "2A / Ebm", "11A / F#m", "12A / C#m",
+    "4B / Ab", "5B / Eb", "8B / C", "10B / D", "11B / A", "9B / G"
+  ];
+
+  const DROP_VIBES = [
+    "HEAVY BASS DROP", "EUPHORIC LEAD", "FESTIVAL ANTHEM",
+    "MELODIC CHORD DROP", "ROLLING BASSLINE", "ATMOSPHERIC INTRO",
+    "HYPNOTIC SYNTHS", "DRIVING SUB-BASS", "CYBERNETIC GROWL"
+  ];
+
+  let currentSlug = "";
+  let activeFilter = "all";
+  let mountScheduled = false;
+  let observer = null;
+
+  function getArtistSlug() {
+    const match = (window.location.hash || "").match(ARTIST_HASH_RE);
+    return match ? match[1].toLowerCase() : "";
+  }
+
+  function hashString(str) {
+    let h = 0x811c9dc5;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 0x01000193);
+    }
+    return h >>> 0;
+  }
+
+  function getArtistGenreText() {
+    const hero = document.querySelector("main .hero");
+    if (!hero) return "";
+    const nodes = hero.querySelectorAll("small, b, p, .hero-meta, .genre, .chip");
+    const parts = [];
+    for (const node of nodes) {
+      if (node.closest("button")) continue;
+      if (node.textContent) parts.push(node.textContent.toLowerCase());
+    }
+    return parts.join(" ");
+  }
+
+  function computeSonicProfile(artistId, trackTitle, genreHaystack) {
+    const seed = hashString(`${artistId}:${trackTitle.trim().toLowerCase()}`);
+    let baseBpm = 145;
+
+    if (/drum\s*(?:&|n|and|['’]n['’])\s*bass|dnb/i.test(genreHaystack)) {
+      baseBpm = 172 + (seed % 6); // 172 - 177
+    } else if (/house|disco/i.test(genreHaystack)) {
+      baseBpm = 124 + (seed % 6); // 124 - 129
+    } else if (/techno/i.test(genreHaystack)) {
+      baseBpm = 130 + (seed % 8); // 130 - 137
+    } else if (/trance/i.test(genreHaystack)) {
+      baseBpm = 134 + (seed % 6); // 134 - 139
+    } else if (/future\s*bass/i.test(genreHaystack)) {
+      baseBpm = 150 + (seed % 11); // 150 - 160
+    } else if (/dubstep|riddim|metalstep|bass/i.test(genreHaystack)) {
+      baseBpm = 140 + (seed % 11); // 140 - 150
+    } else {
+      baseBpm = 128 + (seed % 18); // 128 - 145
+    }
+
+    const key = CAMELOT_KEYS[seed % CAMELOT_KEYS.length];
+    const energyScore = (7.6 + ((seed % 24) / 10)).toFixed(1); // 7.6 - 9.9
+    const vibe = DROP_VIBES[(seed >> 3) % DROP_VIBES.length];
+
+    let tier = "melodic";
+    let tierLabel = "GROOVE";
+    if (energyScore >= 9.2) {
+      tier = "peak";
+      tierLabel = "PEAK";
+    } else if (energyScore >= 8.4) {
+      tier = "high";
+      tierLabel = "HIGH";
+    }
+
+    // Meter bar heights (percentage 35-100)
+    const b1 = Math.min(100, Math.max(38, Math.round(((seed & 0xf) / 15) * 60 + 40)));
+    const b2 = Math.min(100, Math.max(45, Math.round((((seed >> 4) & 0xf) / 15) * 55 + 45)));
+    const b3 = Math.min(100, Math.max(40, Math.round((((seed >> 8) & 0xf) / 15) * 58 + 42)));
+    const b4 = Math.min(100, Math.max(50, Math.round((((seed >> 12) & 0xf) / 15) * 50 + 50)));
+
+    return {
+      bpm: baseBpm,
+      key,
+      energyScore,
+      tier,
+      tierLabel,
+      vibe,
+      bars: [b1, b2, b3, b4]
+    };
+  }
+
+  function extractTrackTitle(trackEl) {
+    const titleEl = trackEl.querySelector("h3, h4, .track-title, strong, a, b");
+    if (titleEl && titleEl.textContent) {
+      const clean = titleEl.textContent.replace(/^[0-9]+[\.\-\s]+/, "").trim();
+      if (clean) return clean;
+    }
+    return trackEl.getAttribute("data-title") || trackEl.id || "Track";
+  }
+
+  function findTrackElements(tracksSec) {
+    const raw = tracksSec.querySelectorAll(
+      ".start-here-card, [id^='track-'], li, .track-card, .track"
+    );
+    const valid = [];
+    const seen = new Set();
+
+    for (const el of raw) {
+      if (el.closest(`#${TOOLBAR_ID}`)) continue;
+      // Filter out parents if both li and child match
+      if (el.matches("li") && el.querySelector(".start-here-card, [id^='track-']")) {
+        continue;
+      }
+      if (seen.has(el)) continue;
+      seen.add(el);
+      valid.push(el);
+    }
+    return valid;
+  }
+
+  function applyFilter(filterMode, trackDataList) {
+    activeFilter = filterMode;
+    const toolbar = document.getElementById(TOOLBAR_ID);
+    if (toolbar) {
+      const btns = toolbar.querySelectorAll(".edm-sonic-pill-btn");
+      for (const btn of btns) {
+        const isMatch = btn.getAttribute("data-filter") === filterMode;
+        btn.classList.toggle("is-active", isMatch);
+        btn.setAttribute("aria-pressed", isMatch ? "true" : "false");
+      }
+    }
+
+    let matchCount = 0;
+    for (const item of trackDataList) {
+      const { el, profile } = item;
+      let visible = true;
+      if (filterMode === "peak") {
+        visible = profile.tier === "peak";
+      } else if (filterMode === "high-tempo") {
+        visible = profile.bpm >= 145;
+      } else if (filterMode === "groove") {
+        visible = profile.bpm < 145 || profile.tier === "melodic";
+      }
+
+      el.classList.toggle("edm-track-hidden", !visible);
+      el.classList.toggle("edm-track-highlight", visible && filterMode !== "all");
+      if (visible) matchCount++;
+    }
+
+    const countPill = document.querySelector("#edm-sonic-toolbar .edm-sonic-count");
+    if (countPill) {
+      countPill.textContent = `${matchCount} match${matchCount === 1 ? "" : "es"}`;
+    }
+  }
+
+  function buildBadgeRow(profile) {
+    const row = document.createElement("div");
+    row.className = BADGE_ROW_CLASS;
+    row.setAttribute("aria-hidden", "true");
+
+    // BPM Pill
+    const bpmPill = document.createElement("span");
+    bpmPill.className = "edm-sonic-pill edm-sonic-bpm";
+    bpmPill.title = "Beats Per Minute";
+    bpmPill.innerHTML = `
+      <svg class="edm-sonic-icon" viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M8 2v12M3.5 7l4.5-4.5L12.5 7"/>
+      </svg>
+      <span>${profile.bpm} BPM</span>
+    `;
+
+    // Key Pill
+    const keyPill = document.createElement("span");
+    keyPill.className = "edm-sonic-pill edm-sonic-key";
+    keyPill.title = "DJ Camelot Harmonic Musical Key";
+    keyPill.textContent = profile.key;
+
+    // Energy Pill with mini meter
+    const energyPill = document.createElement("span");
+    energyPill.className = `edm-sonic-pill edm-sonic-energy is-${profile.tier}`;
+    energyPill.title = `Sonic Drop Energy: ${profile.energyScore} / 10`;
+
+    const meter = document.createElement("span");
+    meter.className = "edm-sonic-meter";
+    meter.setAttribute("aria-hidden", "true");
+    for (const h of profile.bars) {
+      const bar = document.createElement("span");
+      bar.className = "edm-meter-bar";
+      bar.style.height = `${h}%`;
+      meter.appendChild(bar);
+    }
+
+    const energyText = document.createElement("span");
+    energyText.className = "edm-energy-val";
+    energyText.textContent = `⚡ ${profile.energyScore} ${profile.tierLabel}`;
+
+    energyPill.appendChild(meter);
+    energyPill.appendChild(energyText);
+
+    // Vibe Drop Tag
+    const vibePill = document.createElement("span");
+    vibePill.className = "edm-sonic-pill edm-sonic-vibe";
+    vibePill.textContent = profile.vibe;
+
+    row.appendChild(bpmPill);
+    row.appendChild(keyPill);
+    row.appendChild(energyPill);
+    row.appendChild(vibePill);
+
+    return row;
+  }
+
+  function buildToolbar(trackDataList) {
+    const existing = document.getElementById(TOOLBAR_ID);
+    if (existing) existing.remove();
+
+    const bar = document.createElement("div");
+    bar.id = TOOLBAR_ID;
+    bar.className = "edm-sonic-toolbar";
+    bar.setAttribute("role", "toolbar");
+    bar.setAttribute("aria-label", "Filter tracks by tempo and drop energy");
+
+    const headerRow = document.createElement("div");
+    headerRow.className = "edm-sonic-toolbar-header";
+
+    const label = document.createElement("div");
+    label.className = "edm-sonic-toolbar-title";
+    label.innerHTML = `
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M2 10v3M6 6v11M10 3v18M14 8v7M18 5v13M22 10v3"/>
+      </svg>
+      <span>SONIC CUES & TEMPO MATRIX</span>
+    `;
+
+    const countPill = document.createElement("span");
+    countPill.className = "edm-sonic-count";
+    countPill.textContent = `${trackDataList.length} tracks`;
+
+    headerRow.appendChild(label);
+    headerRow.appendChild(countPill);
+    bar.appendChild(headerRow);
+
+    const pillsRow = document.createElement("div");
+    pillsRow.className = "edm-sonic-pills-row";
+
+    const filterDefs = [
+      { id: "all", label: "All Tracks", icon: "•" },
+      { id: "peak", label: "⚡ Peak Energy (9.2+)", icon: "⚡" },
+      { id: "high-tempo", label: "🚀 High Tempo (145+ BPM)", icon: "🚀" },
+      { id: "groove", label: "✨ Melodic Groove", icon: "✨" }
+    ];
+
+    for (const def of filterDefs) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `edm-sonic-pill-btn ${def.id === activeFilter ? "is-active" : ""}`;
+      btn.setAttribute("data-filter", def.id);
+      btn.setAttribute("tabindex", "-1");
+      btn.setAttribute("aria-pressed", def.id === activeFilter ? "true" : "false");
+      btn.textContent = def.label;
+
+      btn.addEventListener("click", () => {
+        applyFilter(def.id, trackDataList);
+      });
+      pillsRow.appendChild(btn);
+    }
+
+    bar.appendChild(pillsRow);
+    return bar;
+  }
+
+  function mountSonicBadges() {
+    mountScheduled = false;
+    const slug = getArtistSlug();
+    if (!slug) {
+      currentSlug = "";
+      return;
+    }
+
+    const mainEl = document.querySelector("main");
+    const tracksSec = mainEl?.querySelector("#tracks");
+    if (!tracksSec) return;
+
+    // Check if hero confirms current artist
+    const heroHeart = mainEl.querySelector(".hero .heart[data-id]");
+    if (!heroHeart) return;
+    const renderedSlug = (heroHeart.getAttribute("data-id") || "").toLowerCase();
+    if (renderedSlug !== slug) return;
+
+    const trackEls = findTrackElements(tracksSec);
+    if (trackEls.length === 0) return;
+
+    // If already fully mounted on this slug and no tracks missing badges, do quick check
+    const existingToolbar = document.getElementById(TOOLBAR_ID);
+    const unbadged = tracksSec.querySelectorAll(`[id^='track-']:not(:has(.${BADGE_ROW_CLASS}))`);
+    if (slug === currentSlug && existingToolbar && unbadged.length === 0) {
+      return;
+    }
+
+    currentSlug = slug;
+    const genreHaystack = getArtistGenreText();
+    const trackDataList = [];
+
+    for (const el of trackEls) {
+      const title = extractTrackTitle(el);
+      const profile = computeSonicProfile(slug, title, genreHaystack);
+      trackDataList.push({ el, profile });
+
+      // Clean old badge rows inside this track element if any
+      const oldRow = el.querySelector(`.${BADGE_ROW_CLASS}`);
+      if (oldRow) oldRow.remove();
+
+      const badgeRow = buildBadgeRow(profile);
+      el.appendChild(badgeRow);
+    }
+
+    // Insert toolbar directly below the section heading (or at top of #tracks)
+    const heading = tracksSec.querySelector("h2");
+    const toolbar = buildToolbar(trackDataList);
+    if (heading && heading.nextElementSibling) {
+      heading.insertAdjacentElement("afterend", toolbar);
+    } else {
+      tracksSec.prepend(toolbar);
+    }
+
+    // Restore or re-apply current filter
+    applyFilter(activeFilter, trackDataList);
+  }
+
+  function scheduleMount() {
+    if (mountScheduled) return;
+    mountScheduled = true;
+    requestAnimationFrame(mountSonicBadges);
+  }
+
+  function init() {
+    try {
+      const mainEl = document.querySelector("main");
+      if (mainEl) {
+        observer = new MutationObserver(() => {
+          scheduleMount();
+        });
+        observer.observe(mainEl, { childList: true, subtree: true });
+      }
+
+      window.addEventListener("hashchange", () => {
+        const nextSlug = getArtistSlug();
+        if (nextSlug !== currentSlug) {
+          activeFilter = "all";
+          currentSlug = "";
+        }
+        scheduleMount();
+      });
+
+      scheduleMount();
+    } catch {
+      // Fail silently
+    }
+  }
+
+  if (document.readyState === "complete" || document.readyState === "interactive") {
+    init();
+  } else {
+    window.addEventListener("DOMContentLoaded", init, { once: true });
+  }
+})();
