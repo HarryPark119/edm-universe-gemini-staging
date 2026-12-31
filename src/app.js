@@ -9151,3 +9151,413 @@ const spSearch = (q) => `https://open.spotify.com/search/${encodeURIComponent(q)
     window.addEventListener("DOMContentLoaded", init, { once: true });
   }
 })();
+
+(() => {
+  // Native-App Motion & Tactile Feedback Suite
+  const FX_LAYER_ID = "edm-fx-layer";
+  const PRESS_CLASS = "edm-fx-pressing";
+  const VIEW_ENTER_CLASS = "edm-fx-view-enter";
+  const CARD_IN_CLASS = "edm-fx-card-in";
+  const MAX_CONCURRENT_RIPPLES = 4;
+  const MAX_STAGGER_CARDS = 9;
+  const STAGGER_STEP_MS = 28;
+
+  const INTERACTIVE_SELECTOR = [
+    "article a",
+    ".heart",
+    ".edm-share-profile-btn",
+    ".edm-ph-card",
+    ".edm-ph-full-pill",
+    ".edm-sonic-pill-btn",
+    ".edm-ev-pill",
+    "a.edm-ev-jump",
+    ".edm-nr-step",
+    "#scroll-top",
+  ].join(",");
+
+  const SPOTLIGHT_SELECTOR = "article, .edm-ph-card";
+
+  const reducedMotionMQ =
+    typeof window.matchMedia === "function"
+      ? window.matchMedia("(prefers-reduced-motion: reduce)")
+      : null;
+  const forcedColorsMQ =
+    typeof window.matchMedia === "function"
+      ? window.matchMedia("(forced-colors: active)")
+      : null;
+  const finePointerMQ =
+    typeof window.matchMedia === "function"
+      ? window.matchMedia("(hover: hover) and (pointer: fine)")
+      : null;
+
+  const isReducedMotion = () => Boolean(reducedMotionMQ && reducedMotionMQ.matches);
+  const isForcedColors = () => Boolean(forcedColorsMQ && forcedColorsMQ.matches);
+  const isFinePointer = () => Boolean(finePointerMQ && finePointerMQ.matches);
+
+  let fxLayer = null;
+  let activeRoute = "";
+  let viewEnterTimer = null;
+  let activePressedEl = null;
+  let pressReleaseTimer = null;
+  let parallaxRaf = 0;
+  let spotlightRaf = 0;
+  let pendingPointerEvent = null;
+  let lastSpotlightEl = null;
+
+  function getRouteKey() {
+    const hash = (window.location.hash || "").toLowerCase();
+    if (hash.startsWith("#artist/")) return hash.split(/[?#]/)[0];
+    if (hash === "#favorites") return "favorites";
+    return "discover";
+  }
+
+  function isExcludedTarget(el) {
+    if (!el || typeof el.closest !== "function") return true;
+    return Boolean(
+      el.closest("#reading") ||
+        el.closest("header") ||
+        el.closest("input, select, textarea"),
+    );
+  }
+
+  function ensureFxLayer() {
+    if (fxLayer && fxLayer.isConnected) return fxLayer;
+    const existing = document.getElementById(FX_LAYER_ID);
+    if (existing) {
+      fxLayer = existing;
+      return fxLayer;
+    }
+    const layer = document.createElement("div");
+    layer.id = FX_LAYER_ID;
+    layer.className = "edm-fx-layer";
+    layer.setAttribute("aria-hidden", "true");
+    document.body.appendChild(layer);
+    fxLayer = layer;
+    return layer;
+  }
+
+  function releasePressed() {
+    if (pressReleaseTimer) {
+      clearTimeout(pressReleaseTimer);
+      pressReleaseTimer = null;
+    }
+    if (activePressedEl) {
+      activePressedEl.classList.remove(PRESS_CLASS);
+      activePressedEl = null;
+    }
+  }
+
+  function triggerSafeHaptic(event, target) {
+    try {
+      if (
+        !event.isTrusted ||
+        event.pointerType !== "touch" ||
+        typeof navigator === "undefined" ||
+        typeof navigator.vibrate !== "function"
+      ) {
+        return;
+      }
+      if (
+        navigator.userActivation &&
+        !navigator.userActivation.isActive
+      ) {
+        return;
+      }
+      const strong = target.matches(".heart, .edm-share-profile-btn");
+      navigator.vibrate(strong ? 10 : 6);
+    } catch {
+      // Fail silently on unsupported platforms
+    }
+  }
+
+  function spawnRipple(event, target) {
+    if (isReducedMotion() || isForcedColors()) return;
+    if (isExcludedTarget(target)) return;
+
+    const rect = target.getBoundingClientRect();
+    if (rect.width < 12 || rect.height < 12) return;
+
+    const layer = ensureFxLayer();
+    while (layer.childElementCount >= MAX_CONCURRENT_RIPPLES) {
+      layer.firstElementChild?.remove();
+    }
+
+    const computed = window.getComputedStyle(target);
+    const clipHost = document.createElement("span");
+    clipHost.className = "edm-fx-ripple-clip";
+    clipHost.style.left = `${rect.left}px`;
+    clipHost.style.top = `${rect.top}px`;
+    clipHost.style.width = `${rect.width}px`;
+    clipHost.style.height = `${rect.height}px`;
+    clipHost.style.borderRadius = computed.borderRadius || "0px";
+
+    const wave = document.createElement("span");
+    const isLimeAccent = target.matches(
+      ".heart, .edm-share-profile-btn, .edm-ph-card, .edm-sonic-pill-btn, .edm-ev-pill",
+    );
+    wave.className = `edm-fx-ripple-wave${isLimeAccent ? " is-lime" : ""}`;
+
+    const diameter = Math.ceil(Math.hypot(rect.width, rect.height) * 2.05);
+    const originX =
+      event.clientX >= rect.left && event.clientX <= rect.right
+        ? event.clientX - rect.left
+        : rect.width / 2;
+    const originY =
+      event.clientY >= rect.top && event.clientY <= rect.bottom
+        ? event.clientY - rect.top
+        : rect.height / 2;
+
+    wave.style.width = `${diameter}px`;
+    wave.style.height = `${diameter}px`;
+    wave.style.left = `${originX}px`;
+    wave.style.top = `${originY}px`;
+
+    clipHost.appendChild(wave);
+    layer.appendChild(clipHost);
+
+    let cleaned = false;
+    const cleanup = () => {
+      if (cleaned) return;
+      cleaned = true;
+      clipHost.remove();
+    };
+    wave.addEventListener("animationend", cleanup, { once: true });
+    setTimeout(cleanup, 650);
+  }
+
+  function handlePointerDown(event) {
+    try {
+      if (event.button !== undefined && event.button !== 0) return;
+      const target =
+        event.target && event.target.closest
+          ? event.target.closest(INTERACTIVE_SELECTOR)
+          : null;
+      if (!target || isExcludedTarget(target)) return;
+      if (target.disabled || target.getAttribute("aria-disabled") === "true") {
+        return;
+      }
+
+      releasePressed();
+      if (!isReducedMotion()) {
+        activePressedEl = target;
+        target.classList.add(PRESS_CLASS);
+        pressReleaseTimer = setTimeout(releasePressed, 280);
+      }
+
+      spawnRipple(event, target);
+      triggerSafeHaptic(event, target);
+    } catch {
+      // Fail silently
+    }
+  }
+
+  function applySpotlightFrame() {
+    spotlightRaf = 0;
+    const event = pendingPointerEvent;
+    pendingPointerEvent = null;
+    if (!event || !isFinePointer() || isReducedMotion() || isForcedColors()) {
+      return;
+    }
+
+    const card =
+      event.target && event.target.closest
+        ? event.target.closest(SPOTLIGHT_SELECTOR)
+        : null;
+
+    if (!card || isExcludedTarget(card)) {
+      if (lastSpotlightEl) {
+        lastSpotlightEl.classList.remove("edm-fx-spot-on");
+        lastSpotlightEl = null;
+      }
+      return;
+    }
+
+    if (lastSpotlightEl && lastSpotlightEl !== card) {
+      lastSpotlightEl.classList.remove("edm-fx-spot-on");
+    }
+
+    const rect = card.getBoundingClientRect();
+    const x = event.clientX - rect.left;
+    const y = event.clientY - rect.top;
+    card.style.setProperty("--edm-mx", `${x.toFixed(1)}px`);
+    card.style.setProperty("--edm-my", `${y.toFixed(1)}px`);
+    card.classList.add("edm-fx-spot-on");
+    lastSpotlightEl = card;
+  }
+
+  function handlePointerMove(event) {
+    if (!isFinePointer() || isReducedMotion() || isForcedColors()) return;
+    pendingPointerEvent = event;
+    if (!spotlightRaf) {
+      spotlightRaf = requestAnimationFrame(applySpotlightFrame);
+    }
+  }
+
+  function handlePointerLeaveDoc() {
+    if (lastSpotlightEl) {
+      lastSpotlightEl.classList.remove("edm-fx-spot-on");
+      lastSpotlightEl = null;
+    }
+  }
+
+  function clearParallax() {
+    const backdrops = document.querySelectorAll("main .hero img.backdrop");
+    for (const img of backdrops) {
+      img.style.removeProperty("transform");
+      img.style.removeProperty("will-change");
+    }
+  }
+
+  function applyParallaxFrame() {
+    parallaxRaf = 0;
+    if (isReducedMotion() || isForcedColors()) {
+      clearParallax();
+      return;
+    }
+    const hero = document.querySelector("main .hero");
+    const img = hero ? hero.querySelector("img.backdrop") : null;
+    if (!hero || !img) return;
+
+    const scrollY = window.scrollY || window.pageYOffset || 0;
+    const maxScroll = Math.max(260, hero.offsetHeight + 180);
+    if (scrollY <= 0) {
+      img.style.transform = "translate3d(0, 0, 0) scale(1)";
+      return;
+    }
+    if (scrollY > maxScroll) return;
+
+    const offset = Math.min(40, scrollY * 0.12);
+    const scale = 1 + Math.min(0.055, scrollY / (maxScroll * 18));
+    img.style.willChange = "transform";
+    img.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
+  }
+
+  function scheduleParallax() {
+    if (parallaxRaf) return;
+    parallaxRaf = requestAnimationFrame(applyParallaxFrame);
+  }
+
+  function animateDirectoryCards() {
+    if (isReducedMotion() || isForcedColors()) return;
+    const grid = document.querySelector("main .grid");
+    if (!grid) return;
+
+    const cards = grid.querySelectorAll("article");
+    const count = Math.min(cards.length, MAX_STAGGER_CARDS);
+    for (let i = 0; i < count; i++) {
+      const card = cards[i];
+      card.style.setProperty("--edm-stagger", `${i * STAGGER_STEP_MS}ms`);
+      card.classList.remove(CARD_IN_CLASS);
+      // Restart animation cleanly
+      void card.offsetWidth;
+      card.classList.add(CARD_IN_CLASS);
+
+      const delay = i * STAGGER_STEP_MS;
+      setTimeout(() => {
+        card.classList.remove(CARD_IN_CLASS);
+        card.style.removeProperty("--edm-stagger");
+      }, delay + 360);
+    }
+  }
+
+  function triggerViewTransition(routeKey) {
+    if (isReducedMotion() || isForcedColors()) return;
+    const mainEl = document.querySelector("main");
+    if (!mainEl) return;
+
+    if (viewEnterTimer) {
+      clearTimeout(viewEnterTimer);
+      viewEnterTimer = null;
+    }
+
+    mainEl.classList.remove(VIEW_ENTER_CLASS);
+    void mainEl.offsetWidth;
+    mainEl.classList.add(VIEW_ENTER_CLASS);
+
+    viewEnterTimer = setTimeout(() => {
+      mainEl.classList.remove(VIEW_ENTER_CLASS);
+      viewEnterTimer = null;
+    }, 320);
+
+    if (routeKey === "discover" || routeKey === "favorites") {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(animateDirectoryCards);
+      });
+    }
+  }
+
+  function handleRouteChange() {
+    try {
+      const nextRoute = getRouteKey();
+      if (nextRoute === activeRoute) return;
+      activeRoute = nextRoute;
+      if (lastSpotlightEl) {
+        lastSpotlightEl.classList.remove("edm-fx-spot-on");
+        lastSpotlightEl = null;
+      }
+      clearParallax();
+      triggerViewTransition(nextRoute);
+      scheduleParallax();
+    } catch {
+      // Fail silently
+    }
+  }
+
+  function init() {
+    try {
+      activeRoute = getRouteKey();
+
+      document.addEventListener("pointerdown", handlePointerDown, {
+        passive: true,
+        capture: true,
+      });
+      document.addEventListener("pointerup", releasePressed, { passive: true });
+      document.addEventListener("pointercancel", releasePressed, {
+        passive: true,
+      });
+      window.addEventListener("blur", releasePressed, { passive: true });
+
+      document.addEventListener("pointermove", handlePointerMove, {
+        passive: true,
+      });
+      document.documentElement.addEventListener(
+        "pointerleave",
+        handlePointerLeaveDoc,
+        { passive: true },
+      );
+
+      window.addEventListener("scroll", scheduleParallax, { passive: true });
+      window.addEventListener("resize", scheduleParallax, { passive: true });
+      window.addEventListener("hashchange", handleRouteChange);
+
+      if (reducedMotionMQ && typeof reducedMotionMQ.addEventListener === "function") {
+        reducedMotionMQ.addEventListener("change", () => {
+          if (isReducedMotion()) {
+            releasePressed();
+            clearParallax();
+            handlePointerLeaveDoc();
+          }
+        });
+      }
+
+      // Subtle initial entrance once archive view settles
+      requestAnimationFrame(() => {
+        if (activeRoute === "discover" || activeRoute === "favorites") {
+          animateDirectoryCards();
+        }
+        scheduleParallax();
+      });
+    } catch {
+      // Fail silently
+    }
+  }
+
+  if (
+    document.readyState === "complete" ||
+    document.readyState === "interactive"
+  ) {
+    init();
+  } else {
+    window.addEventListener("DOMContentLoaded", init, { once: true });
+  }
+})();
