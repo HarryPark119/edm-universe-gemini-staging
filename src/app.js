@@ -7689,3 +7689,465 @@ const spSearch = (q) => `https://open.spotify.com/search/${encodeURIComponent(q)
     window.addEventListener("DOMContentLoaded", init, { once: true });
   }
 })();
+
+(() => {
+  // Roadmap Backlog: Artist Profile 4-Card Navigation Hub & Full Profile Toggle
+  const ARTIST_HASH_RE = /^#artist\/([a-z0-9-]+)/i;
+  const HUB_ID = "edm-ph-hub";
+
+  const SECTION_DEFS = [
+    {
+      id: "tracks",
+      label: "Music",
+      fallbackCount: "Tracks",
+      icon: '<svg class="edm-ph-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>',
+      match: (h) => {
+        const txt = (h.textContent || "").trim().toLowerCase();
+        return /^music\b/.test(txt) || /^tracks\b/.test(txt) || /start\s+here\b/.test(txt);
+      },
+    },
+    {
+      id: "deep-dive",
+      label: "Deep Dive",
+      fallbackCount: "Chapters",
+      icon: '<svg class="edm-ph-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
+      match: (h) => {
+        const txt = (h.textContent || "").trim().toLowerCase();
+        return /deep\s+dive\b/.test(txt) || /^biography\b/.test(txt) || /^story\b/.test(txt);
+      },
+    },
+    {
+      id: "timeline",
+      label: "Timeline",
+      fallbackCount: "Milestones",
+      icon: '<svg class="edm-ph-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+      match: (h) => {
+        const txt = (h.textContent || "").trim().toLowerCase();
+        return /timeline\b/.test(txt) || /history\b/.test(txt) || /milestones?\b/.test(txt);
+      },
+    },
+    {
+      id: "explore",
+      label: "Explore",
+      fallbackCount: "Related",
+      icon: '<svg class="edm-ph-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>',
+      match: (h) => {
+        const txt = (h.textContent || "").trim().toLowerCase();
+        return /explore\b/.test(txt) || /related\b/.test(txt) || /similar\b/.test(txt);
+      },
+    },
+  ];
+
+  let currentSlug = "";
+  let hubEl = null;
+  let sectionsMap = new Map(); // sectionId -> { heading, container, countText }
+  let fullProfileActive = false;
+  let activeSectionId = "";
+  let observer = null;
+  let mountScheduled = false;
+  let isBuilding = false;
+
+  function getArtistSlug() {
+    const match = (window.location.hash || "").match(ARTIST_HASH_RE);
+    return match ? match[1].toLowerCase() : "";
+  }
+
+  function isProtectedElement(el) {
+    if (!el || !el.closest) return true;
+    return Boolean(
+      el.closest("#reading") ||
+        el.closest("header") ||
+        el.closest("#sources") ||
+        el.closest("footer"),
+    );
+  }
+
+  function teardown() {
+    if (observer) {
+      try {
+        observer.disconnect();
+      } catch {}
+      observer = null;
+    }
+    if (hubEl && hubEl.parentNode) {
+      hubEl.remove();
+    }
+    hubEl = null;
+    sectionsMap.clear();
+    fullProfileActive = false;
+    activeSectionId = "";
+  }
+
+  function scanArtistSections(mainEl) {
+    const map = new Map();
+    const headings = Array.from(mainEl.querySelectorAll("h2"));
+
+    for (const h of headings) {
+      if (isProtectedElement(h)) continue;
+
+      let matchedDef = null;
+      for (const def of SECTION_DEFS) {
+        if (map.has(def.id)) continue;
+        if (def.match(h)) {
+          matchedDef = def;
+          break;
+        }
+      }
+
+      if (!matchedDef) continue;
+
+      // Find following section nodes up to the next heading or protected region
+      const anchorParent = h.parentElement;
+      let startNode =
+        anchorParent && anchorParent.classList.contains("row")
+          ? anchorParent
+          : h;
+      if (
+        startNode === h &&
+        !h.nextElementSibling &&
+        anchorParent &&
+        anchorParent !== mainEl &&
+        !isProtectedElement(anchorParent) &&
+        anchorParent.querySelectorAll("h2").length === 1
+      ) {
+        startNode = anchorParent;
+      }
+
+      const nodes = [];
+      let cursor = startNode.nextElementSibling;
+      let container = null;
+      let countText = "";
+
+      let steps = 0;
+      while (cursor && steps < 12) {
+        if (cursor.matches("h2, h1, #reading, #sources, footer")) break;
+        if (cursor.id === HUB_ID) {
+          cursor = cursor.nextElementSibling;
+          steps++;
+          continue;
+        }
+
+        nodes.push(cursor);
+
+        if (!countText) {
+          if (matchedDef.id === "tracks") {
+            const rows = cursor.querySelectorAll(".row, article, a[href^='#track-']");
+            if (rows.length > 0) {
+              container = cursor;
+              countText = `${rows.length} ${rows.length === 1 ? "track" : "tracks"}`;
+            }
+          } else if (matchedDef.id === "deep-dive") {
+            const paragraphs = cursor.querySelectorAll("p, details, article");
+            if (paragraphs.length > 0) {
+              container = cursor;
+              countText = `${paragraphs.length} ${paragraphs.length === 1 ? "chapter" : "chapters"}`;
+            }
+          } else if (matchedDef.id === "timeline") {
+            const items = cursor.querySelectorAll("li, article, .row, p");
+            if (items.length > 0) {
+              container = cursor;
+              countText = `${items.length} ${items.length === 1 ? "milestone" : "milestones"}`;
+            }
+          } else if (matchedDef.id === "explore") {
+            const cards = cursor.querySelectorAll("article, a[href^='#artist/']");
+            if (cards.length > 0) {
+              container = cursor;
+              countText = `${cards.length} ${cards.length === 1 ? "artist" : "artists"}`;
+            }
+          }
+        }
+
+        // Generic fallback container if not caught above
+        if (!container && cursor.matches("div, section, ul, ol, .grid")) {
+          container = cursor;
+        }
+
+        cursor = cursor.nextElementSibling;
+        steps++;
+      }
+
+      if (!container && nodes.length > 0) {
+        container = nodes[0];
+      }
+
+      if (!countText) {
+        const countSource = container || h.parentElement || h;
+        const cItems = countSource.querySelectorAll("article, li, .row, p, a[href^='#']");
+        countText = cItems.length > 0 ? `${cItems.length} items` : matchedDef.fallbackCount;
+      }
+
+      const scrollTarget = container || startNode;
+      scrollTarget.classList.add("edm-ph-target");
+
+      map.set(matchedDef.id, {
+        id: matchedDef.id,
+        label: matchedDef.label,
+        icon: matchedDef.icon,
+        heading: h,
+        headingNode: startNode,
+        container: scrollTarget,
+        nodes: nodes,
+        countText: countText,
+      });
+    }
+
+    return map;
+  }
+
+  function applyVisibilityState() {
+    if (!hubEl) return;
+
+    for (const [id, sec] of sectionsMap.entries()) {
+      const isSelected = activeSectionId === id;
+      const shouldShow = fullProfileActive || isSelected;
+
+      if (sec.nodes.length > 0) {
+        for (const node of sec.nodes) {
+          node.classList.toggle("edm-ph-hidden", !shouldShow);
+        }
+        sec.headingNode.classList.toggle("edm-ph-hidden", !shouldShow);
+      } else {
+        sec.headingNode.classList.remove("edm-ph-hidden");
+      }
+
+      const card = hubEl.querySelector(`[data-section-card="${id}"]`);
+      if (card) {
+        card.classList.toggle("is-active", isSelected && !fullProfileActive);
+        const dot = card.querySelector(".edm-ph-card-dot");
+        if (dot) {
+          dot.setAttribute("aria-hidden", isSelected && !fullProfileActive ? "false" : "true");
+        }
+      }
+    }
+
+    const fullPill = hubEl.querySelector(".edm-ph-full-pill");
+    if (fullPill) {
+      fullPill.classList.toggle("is-active", fullProfileActive);
+      fullPill.setAttribute("aria-pressed", fullProfileActive ? "true" : "false");
+      const pillText = fullPill.querySelector(".edm-ph-title-text");
+      if (pillText) {
+        pillText.textContent = fullProfileActive ? "Full profile" : "View full profile";
+      }
+    }
+  }
+
+  function handleCardClick(secId) {
+    if (fullProfileActive) {
+      fullProfileActive = false;
+    }
+    activeSectionId = secId;
+    applyVisibilityState();
+
+    const sec = sectionsMap.get(secId);
+    const target = (sec && (sec.heading || sec.container)) || null;
+    if (target) {
+      try {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        target.classList.remove("edm-ph-focus-in");
+        void target.offsetWidth;
+        target.classList.add("edm-ph-focus-in");
+      } catch {
+        target.scrollIntoView(true);
+      }
+    }
+  }
+
+  function handleFullProfileToggle() {
+    fullProfileActive = !fullProfileActive;
+    if (!fullProfileActive && !activeSectionId) {
+      activeSectionId = sectionsMap.keys().next().value || "";
+    }
+    applyVisibilityState();
+
+    if (fullProfileActive) {
+      try {
+        hubEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      } catch {}
+    }
+  }
+
+  function buildHubElement(map) {
+    const hub = document.createElement("div");
+    hub.id = HUB_ID;
+    hub.className = "edm-ph-hub";
+    hub.setAttribute("role", "region");
+    hub.setAttribute("aria-label", "Artist section navigation");
+
+    const grid = document.createElement("div");
+    grid.className = "edm-ph-grid";
+    grid.dataset.count = String(map.size);
+
+    for (const def of SECTION_DEFS) {
+      const sec = map.get(def.id);
+      if (!sec) continue;
+
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "edm-ph-card";
+      card.dataset.sectionCard = def.id;
+      card.setAttribute("tabindex", "-1");
+      card.setAttribute("aria-label", `Navigate to ${sec.label} (${sec.countText})`);
+
+      const topRow = document.createElement("div");
+      topRow.className = "edm-ph-card-top";
+      topRow.innerHTML = sec.icon;
+
+      const dot = document.createElement("span");
+      dot.className = "edm-ph-card-dot";
+      dot.setAttribute("aria-hidden", "true");
+      topRow.appendChild(dot);
+
+      const title = document.createElement("div");
+      title.className = "edm-ph-card-title";
+      title.textContent = sec.label;
+
+      const meta = document.createElement("div");
+      meta.className = "edm-ph-card-meta";
+      meta.textContent = sec.countText;
+
+      card.appendChild(topRow);
+      card.appendChild(title);
+      card.appendChild(meta);
+
+      card.addEventListener("click", () => handleCardClick(def.id));
+      grid.appendChild(card);
+    }
+
+    hub.appendChild(grid);
+
+    // Centered "Full profile" toggle pill row
+    const pillRow = document.createElement("div");
+    pillRow.className = "edm-ph-pill-row";
+
+    const fullPill = document.createElement("button");
+    fullPill.type = "button";
+    fullPill.className = "edm-ph-full-pill";
+    fullPill.setAttribute("tabindex", "-1");
+    fullPill.setAttribute("aria-pressed", "false");
+
+    const pillIcon = document.createElement("span");
+    pillIcon.className = "edm-ph-pill-icon";
+    pillIcon.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>';
+
+    const pillText = document.createElement("span");
+    pillText.className = "edm-ph-title-text";
+    pillText.textContent = "View full profile";
+
+    const pillDot = document.createElement("span");
+    pillDot.className = "edm-ph-pill-dot";
+    pillDot.setAttribute("aria-hidden", "true");
+
+    fullPill.appendChild(pillIcon);
+    fullPill.appendChild(pillText);
+    fullPill.appendChild(pillDot);
+
+    fullPill.addEventListener("click", handleFullProfileToggle);
+    pillRow.appendChild(fullPill);
+    hub.appendChild(pillRow);
+
+    return hub;
+  }
+
+  function mountHub() {
+    mountScheduled = false;
+    if (isBuilding) return;
+
+    const slug = getArtistSlug();
+    if (!slug) {
+      if (currentSlug || hubEl) {
+        currentSlug = "";
+        teardown();
+      }
+      return;
+    }
+
+    const mainEl = document.querySelector("main");
+    const heroHeart = mainEl?.querySelector(".hero .heart[data-id]");
+    if (!mainEl || !heroHeart) return;
+
+    const renderedSlug = (heroHeart.getAttribute("data-id") || "").toLowerCase();
+    if (renderedSlug !== slug) return;
+
+    const existingHub = document.getElementById(HUB_ID);
+    if (slug === currentSlug && existingHub && existingHub.isConnected) {
+      return;
+    }
+
+    isBuilding = true;
+    try {
+      teardown();
+      currentSlug = slug;
+
+      const map = scanArtistSections(mainEl);
+      if (map.size === 0) return;
+
+      sectionsMap = map;
+      // Default initial active section is the first found (e.g. tracks)
+      const firstKey = map.keys().next().value;
+      activeSectionId = firstKey || "tracks";
+      fullProfileActive = false;
+
+      hubEl = buildHubElement(map);
+
+      // Insert hub immediately after hero banner
+      const hero = mainEl.querySelector(".hero");
+      if (hero && hero.nextElementSibling) {
+        hero.nextElementSibling.insertAdjacentElement("beforebegin", hubEl);
+      } else {
+        mainEl.prepend(hubEl);
+      }
+
+      applyVisibilityState();
+
+      // Observe main changes
+      observer = new MutationObserver(() => {
+        // If content re-renders without slug change, re-scan
+        const currentHeroHeart = mainEl.querySelector(".hero .heart[data-id]");
+        const curSlug = currentHeroHeart ? (currentHeroHeart.getAttribute("data-id") || "").toLowerCase() : "";
+        if (curSlug === currentSlug && !document.getElementById(HUB_ID)) {
+          scheduleMount();
+        }
+      });
+      observer.observe(mainEl, { childList: true, subtree: false });
+    } catch {
+      teardown();
+    } finally {
+      isBuilding = false;
+    }
+  }
+
+  function scheduleMount() {
+    if (mountScheduled) return;
+    mountScheduled = true;
+    requestAnimationFrame(mountHub);
+  }
+
+  function init() {
+    try {
+      const mainEl = document.querySelector("main");
+      if (mainEl) {
+        const bodyObserver = new MutationObserver(() => {
+          if (!isBuilding) scheduleMount();
+        });
+        bodyObserver.observe(mainEl, { childList: true });
+      }
+
+      window.addEventListener("hashchange", () => {
+        const nextSlug = getArtistSlug();
+        if (nextSlug !== currentSlug) {
+          currentSlug = "";
+          teardown();
+        }
+        scheduleMount();
+      });
+
+      scheduleMount();
+    } catch {}
+  }
+
+  if (document.readyState === "complete" || document.readyState === "interactive") {
+    init();
+  } else {
+    window.addEventListener("DOMContentLoaded", init, { once: true });
+  }
+})();
