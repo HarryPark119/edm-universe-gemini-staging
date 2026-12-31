@@ -7085,3 +7085,506 @@ const spSearch = (q) => `https://open.spotify.com/search/${encodeURIComponent(q)
     window.addEventListener("DOMContentLoaded", init, { once: true });
   }
 })();
+
+(() => {
+  // Roadmap Backlog: "EXPLORE MORE VIBES" Panel above Related Artists card grid
+  const PANEL_ID = "edm-explore-vibes";
+  const ARTIST_HASH_RE = /^#artist\/([a-z0-9-]+)$/i;
+  const CARD_HREF_RE = /^#artist\/([a-z0-9-]+)$/i;
+
+  const VIBE_DEFS = [
+    {
+      id: "all",
+      label: "All vibes",
+      re: null,
+      icon: '<svg class="edm-ev-pill-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18"/><path d="M3.6 9h16.8M3.6 15h16.8"/></svg>',
+    },
+    {
+      id: "euphoric",
+      label: "Euphoric melodic",
+      re: /\b(melodic\s+dubstep|melodic\s+bass|melodic|future\s+bass|trance|progressive\s+trance|progressive\s+house|electronic\s+pop|electropop|indie\s+electronic|alternative\s+pop|folk\s+bass|downtempo|euphoric|ambient|uplifting)\b/i,
+      icon: '<svg class="edm-ev-pill-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"/></svg>',
+    },
+    {
+      id: "heavy",
+      label: "Heavy & bass",
+      re: /\b(dubstep|riddim|metalstep|heavy\s+bass|bass\s+music|trap|edm\s+trap|midtempo\s+bass|midtempo|experimental\s+bass|drum\s*(?:&|and|['’]?n['’]?)\s*bass|dnb|bass\s+house|rock\s+crossover|heavy|brostep)\b/i,
+      icon: '<svg class="edm-ev-pill-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+    },
+    {
+      id: "festival",
+      label: "Festival anthems",
+      re: /\b(big\s+room(?:\s+house)?|progressive\s+house|progressive\s+trance|electro\s+house|house|trance|disco|dance-pop|future\s+funk|electro-soul|electro|techno|festival|anthem)\b/i,
+      icon: '<svg class="edm-ev-pill-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h2l2-5 3 10 3-14 3 16 3-9 2 2h2"/></svg>',
+    },
+  ];
+
+  const COMPASS_ICON =
+    '<svg class="edm-ev-eyebrow-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>';
+
+  const ARROW_ICON =
+    '<svg class="edm-ev-jump-arrow" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>';
+
+  let currentSlug = "";
+  let panelEl = null;
+  let trackedCards = [];
+  let activeVibe = "all";
+  let hubSyncObserver = null;
+  let mountScheduled = false;
+  let isBuilding = false;
+
+  function getArtistSlug() {
+    const match = (window.location.hash || "").match(ARTIST_HASH_RE);
+    return match ? match[1].toLowerCase() : "";
+  }
+
+  function isInsideProtectedZone(el) {
+    if (!el || !el.closest) return true;
+    return Boolean(
+      el.closest("#reading") ||
+        el.closest("header") ||
+        el.closest("#edm-ph-hub") ||
+        el.closest("#sources"),
+    );
+  }
+
+  function isBeforeCombine(el) {
+    const combine = document.getElementById("combine");
+    if (!combine || !el) return false;
+    const pos = el.compareDocumentPosition(combine);
+    return Boolean(pos & Node.DOCUMENT_POSITION_FOLLOWING);
+  }
+
+  function findRelatedTarget(mainEl) {
+    const headings = Array.from(mainEl.querySelectorAll("h2"));
+    let heading =
+      headings.find((h) => {
+        if (isInsideProtectedZone(h)) return false;
+        const txt = (h.textContent || "").trim().toLowerCase();
+        return /^related\b/.test(txt);
+      }) ||
+      headings.find((h) => {
+        if (isInsideProtectedZone(h)) return false;
+        const txt = (h.textContent || "").trim().toLowerCase();
+        return /^(explore|similar|more\s+artists)\b/.test(txt);
+      });
+
+    if (!heading) return null;
+
+    const anchorParent = heading.parentElement;
+    const startNode =
+      anchorParent && anchorParent.classList.contains("row")
+        ? anchorParent
+        : heading;
+
+    let cursor = startNode.nextElementSibling;
+    let steps = 0;
+    while (cursor && steps < 4) {
+      if (cursor.id === PANEL_ID) {
+        cursor = cursor.nextElementSibling;
+        steps++;
+        continue;
+      }
+      if (cursor.matches("h2, h1, #reading, #sources")) break;
+
+      const hasGridClass = cursor.classList.contains("grid");
+      const articleCards = cursor.querySelectorAll("article");
+      const linkCards = cursor.querySelectorAll('a[href^="#artist/"]');
+
+      if (hasGridClass || articleCards.length > 0 || linkCards.length > 0) {
+        const container = cursor;
+        const rawItems =
+          articleCards.length > 0
+            ? Array.from(articleCards)
+            : Array.from(linkCards);
+        const cards = rawItems.filter((node) => {
+          const link = node.matches('a[href^="#artist/"]')
+            ? node
+            : node.querySelector('a[href^="#artist/"]');
+          return Boolean(link);
+        });
+        if (cards.length > 0 && !isInsideProtectedZone(container) && !isBeforeCombine(container)) {
+          return { heading, container, cards };
+        }
+      }
+
+      cursor = cursor.nextElementSibling;
+      steps++;
+    }
+    return null;
+  }
+
+  function classifyVibes(text) {
+    const matched = new Set(["all"]);
+    if (!text) return matched;
+    for (const def of VIBE_DEFS) {
+      if (def.re && def.re.test(text)) {
+        matched.add(def.id);
+      }
+    }
+    return matched;
+  }
+
+  function extractCardData(cardEl) {
+    const link = cardEl.matches('a[href^="#artist/"]')
+      ? cardEl
+      : cardEl.querySelector('a[href^="#artist/"]');
+    const href = link ? link.getAttribute("href") || "" : "";
+    const match = href.match(CARD_HREF_RE);
+    const slug = match ? match[1].toLowerCase() : "";
+
+    const titleEl = cardEl.querySelector("h3, h4");
+    const name = (titleEl ? titleEl.textContent : link ? link.textContent : "")
+      .replace(/\s+/g, " ")
+      .trim();
+
+    const genreParts = [];
+    for (const meta of cardEl.querySelectorAll(
+      "small, .genre, .genres, .tags, p",
+    )) {
+      if (meta.classList.contains("track-match")) continue;
+      const t = (meta.textContent || "").trim();
+      if (t) genreParts.push(t);
+    }
+    const genreText = genreParts.join(" · ");
+    const vibes = classifyVibes(genreText);
+
+    const initials = name
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((part) => part.charAt(0).toUpperCase())
+      .join("")
+      .slice(0, 2) || "✦";
+
+    return {
+      el: cardEl,
+      slug,
+      name: name || slug,
+      href: slug ? `#artist/${slug}` : href,
+      genreText,
+      initials,
+      vibes,
+    };
+  }
+
+  function disconnectHubSync() {
+    if (hubSyncObserver) {
+      try {
+        hubSyncObserver.disconnect();
+      } catch {
+        // Fail silently
+      }
+      hubSyncObserver = null;
+    }
+  }
+
+  function teardown() {
+    disconnectHubSync();
+    for (const item of trackedCards) {
+      if (item.el) {
+        item.el.classList.remove("edm-ev-hidden", "edm-ev-match");
+      }
+    }
+    trackedCards = [];
+    activeVibe = "all";
+    if (panelEl && panelEl.parentNode) {
+      panelEl.remove();
+    }
+    panelEl = null;
+  }
+
+  function applyVibeFilter(nextVibe) {
+    if (!panelEl || !trackedCards.length) return;
+    activeVibe = nextVibe;
+
+    let visibleCount = 0;
+    const totalCount = trackedCards.length;
+    const isFiltered = activeVibe !== "all";
+
+    for (const item of trackedCards) {
+      const matches = !isFiltered || item.vibes.has(activeVibe);
+      item.el.classList.toggle("edm-ev-hidden", !matches);
+      item.el.classList.toggle("edm-ev-match", isFiltered && matches);
+      if (matches) visibleCount++;
+    }
+
+    for (const btn of panelEl.querySelectorAll(".edm-ev-pill")) {
+      const isActive = btn.dataset.vibe === activeVibe;
+      btn.classList.toggle("is-active", isActive);
+      btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+    }
+
+    for (const chip of panelEl.querySelectorAll(".edm-ev-jump")) {
+      const slug = chip.dataset.slug || "";
+      const item = trackedCards.find((c) => c.slug === slug);
+      const matches = !isFiltered || Boolean(item && item.vibes.has(activeVibe));
+      chip.classList.toggle("is-filtered-out", !matches);
+    }
+
+    const statusEl = panelEl.querySelector(".edm-ev-status");
+    if (statusEl) {
+      statusEl.textContent = isFiltered
+        ? `${visibleCount} of ${totalCount} shown`
+        : `${totalCount} ${totalCount === 1 ? "artist" : "artists"}`;
+    }
+
+    const emptyEl = panelEl.querySelector(".edm-ev-empty");
+    if (emptyEl) {
+      emptyEl.hidden = !(isFiltered && visibleCount === 0);
+    }
+
+    const jumpWrap = panelEl.querySelector(".edm-ev-jump-section");
+    if (jumpWrap) {
+      jumpWrap.hidden = isFiltered && visibleCount === 0;
+    }
+  }
+
+  function buildPanel(slug, items) {
+    const panel = document.createElement("div");
+    panel.id = PANEL_ID;
+    panel.className = "edm-ev-panel";
+    panel.dataset.artist = slug;
+    panel.setAttribute("role", "region");
+    panel.setAttribute("aria-label", "Explore more vibes");
+
+    // Header row
+    const head = document.createElement("div");
+    head.className = "edm-ev-head";
+
+    const eyebrow = document.createElement("div");
+    eyebrow.className = "edm-ev-eyebrow";
+    eyebrow.innerHTML = COMPASS_ICON;
+    const eyebrowText = document.createElement("span");
+    eyebrowText.textContent = "EXPLORE MORE VIBES";
+    eyebrow.appendChild(eyebrowText);
+
+    const status = document.createElement("span");
+    status.className = "edm-ev-status";
+    status.setAttribute("aria-live", "polite");
+    status.textContent = `${items.length} ${items.length === 1 ? "artist" : "artists"}`;
+
+    head.appendChild(eyebrow);
+    head.appendChild(status);
+    panel.appendChild(head);
+
+    // Mood filter pills
+    const pillsRow = document.createElement("div");
+    pillsRow.className = "edm-ev-pills";
+    pillsRow.setAttribute("role", "group");
+    pillsRow.setAttribute("aria-label", "Filter related artists by vibe");
+
+    for (const def of VIBE_DEFS) {
+      const count =
+        def.id === "all"
+          ? items.length
+          : items.filter((item) => item.vibes.has(def.id)).length;
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "edm-ev-pill" + (def.id === "all" ? " is-active" : "");
+      if (count === 0 && def.id !== "all") {
+        btn.classList.add("is-empty");
+      }
+      btn.dataset.vibe = def.id;
+      btn.setAttribute("tabindex", "-1");
+      btn.setAttribute("aria-pressed", def.id === "all" ? "true" : "false");
+      btn.innerHTML = def.icon;
+
+      const labelSpan = document.createElement("span");
+      labelSpan.className = "edm-ev-pill-label";
+      labelSpan.textContent = def.label;
+      btn.appendChild(labelSpan);
+
+      const countSpan = document.createElement("span");
+      countSpan.className = "edm-ev-pill-count";
+      countSpan.textContent = String(count);
+      countSpan.setAttribute("aria-hidden", "true");
+      btn.appendChild(countSpan);
+
+      btn.addEventListener("click", () => applyVibeFilter(def.id));
+      pillsRow.appendChild(btn);
+    }
+
+    panel.appendChild(pillsRow);
+
+    // Quick-jump artist link pills
+    const jumpSection = document.createElement("div");
+    jumpSection.className = "edm-ev-jump-section";
+
+    const jumpLabel = document.createElement("span");
+    jumpLabel.className = "edm-ev-jump-label";
+    jumpLabel.textContent = "Quick jump";
+    jumpSection.appendChild(jumpLabel);
+
+    const jumpRow = document.createElement("div");
+    jumpRow.className = "edm-ev-jumps";
+
+    const seenSlugs = new Set();
+    for (const item of items) {
+      if (!item.slug || seenSlugs.has(item.slug)) continue;
+      seenSlugs.add(item.slug);
+
+      const a = document.createElement("a");
+      a.className = "edm-ev-jump";
+      a.href = item.href;
+      a.dataset.slug = item.slug;
+      a.setAttribute("tabindex", "-1");
+      a.setAttribute("aria-label", `Jump to ${item.name} profile`);
+
+      const dot = document.createElement("span");
+      dot.className = "edm-ev-jump-dot";
+      dot.textContent = item.initials;
+      dot.setAttribute("aria-hidden", "true");
+
+      const nameSpan = document.createElement("span");
+      nameSpan.className = "edm-ev-jump-name";
+      nameSpan.textContent = item.name;
+
+      a.appendChild(dot);
+      a.appendChild(nameSpan);
+      a.insertAdjacentHTML("beforeend", ARROW_ICON);
+      jumpRow.appendChild(a);
+    }
+
+    jumpSection.appendChild(jumpRow);
+    panel.appendChild(jumpSection);
+
+    // Inline empty state for 0-match mood filter
+    const empty = document.createElement("div");
+    empty.className = "edm-ev-empty";
+    empty.hidden = true;
+
+    const emptyText = document.createElement("span");
+    emptyText.className = "edm-ev-empty-text";
+    emptyText.textContent = "No related artists directly match this vibe.";
+
+    const resetBtn = document.createElement("button");
+    resetBtn.type = "button";
+    resetBtn.className = "edm-ev-reset";
+    resetBtn.setAttribute("tabindex", "-1");
+    resetBtn.textContent = "Show all vibes";
+    resetBtn.addEventListener("click", () => applyVibeFilter("all"));
+
+    empty.appendChild(emptyText);
+    empty.appendChild(resetBtn);
+    panel.appendChild(empty);
+
+    return panel;
+  }
+
+  function syncWithSectionHub(heading, container) {
+    disconnectHubSync();
+    const sync = () => {
+      if (!panelEl) return;
+      const hiddenByHub =
+        heading.classList.contains("edm-ph-hidden") ||
+        container.classList.contains("edm-ph-hidden");
+      panelEl.classList.toggle("edm-ph-hidden", hiddenByHub);
+    };
+    sync();
+    try {
+      hubSyncObserver = new MutationObserver(sync);
+      hubSyncObserver.observe(heading, {
+        attributes: true,
+        attributeFilter: ["class"],
+      });
+      hubSyncObserver.observe(container, {
+        attributes: true,
+        attributeFilter: ["class"],
+      });
+    } catch {
+      // Fail silently
+    }
+  }
+
+  function mountIfReady() {
+    mountScheduled = false;
+    if (isBuilding) return;
+
+    const slug = getArtistSlug();
+    if (!slug) {
+      if (currentSlug || panelEl) {
+        currentSlug = "";
+        teardown();
+      }
+      return;
+    }
+
+    const mainEl = document.querySelector("main");
+    const heroHeart = mainEl?.querySelector(".hero .heart[data-id]");
+    if (!mainEl || !heroHeart) return;
+
+    const renderedSlug = (heroHeart.getAttribute("data-id") || "").toLowerCase();
+    if (renderedSlug !== slug) return;
+
+    const existing = document.getElementById(PANEL_ID);
+    if (
+      slug === currentSlug &&
+      existing &&
+      existing.isConnected &&
+      existing.dataset.artist === slug
+    ) {
+      return;
+    }
+
+    const target = findRelatedTarget(mainEl);
+    if (!target) return;
+
+    isBuilding = true;
+    try {
+      teardown();
+      currentSlug = slug;
+      trackedCards = target.cards.map(extractCardData);
+      if (trackedCards.length === 0) return;
+
+      panelEl = buildPanel(slug, trackedCards);
+      target.container.insertAdjacentElement("beforebegin", panelEl);
+      syncWithSectionHub(target.heading, target.container);
+    } catch {
+      teardown();
+    } finally {
+      isBuilding = false;
+    }
+  }
+
+  function scheduleMount() {
+    if (mountScheduled) return;
+    mountScheduled = true;
+    requestAnimationFrame(mountIfReady);
+  }
+
+  function init() {
+    try {
+      const mainEl = document.querySelector("main");
+      if (mainEl) {
+        const observer = new MutationObserver(() => {
+          if (!isBuilding) scheduleMount();
+        });
+        observer.observe(mainEl, { childList: true });
+      }
+
+      window.addEventListener("hashchange", () => {
+        const nextSlug = getArtistSlug();
+        if (nextSlug !== currentSlug) {
+          currentSlug = "";
+          teardown();
+        }
+        scheduleMount();
+      });
+
+      scheduleMount();
+    } catch {
+      // Fail silently
+    }
+  }
+
+  if (
+    document.readyState === "complete" ||
+    document.readyState === "interactive"
+  ) {
+    init();
+  } else {
+    window.addEventListener("DOMContentLoaded", init, { once: true });
+  }
+})();
