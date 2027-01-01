@@ -7248,3 +7248,335 @@ a.edm-stream-btn:active {
     display: none;
   }
 }
+
+/* ==========================================================================
+   Artist Directory Card & Profile Hero Monochrome Wordmark Overlays
+   ========================================================================== */
+
+.edm-art-wordmark {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 26px 18px 16px;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  box-sizing: border-box;
+  overflow: hidden;
+  text-align: center;
+  background:
+    radial-gradient(
+      ellipse 88% 72% at 50% 52%,
+      rgba(11, 12, 16, 0.5) 0%,
+      rgba(11, 12, 16, 0.18) 64%,
+      rgba(11, 12, 16, 0.04) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(11, 12, 16, 0.24) 0%,
+      rgba(11, 12, 16, 0.08) 44%,
+      rgba(20, 21, 28, 0.84) 100%
+    );
+  transition: background-color 220ms ease, opacity 220ms ease;
+}
+
+.edm-art-wordmark::before {
+  content: attr(data-wordmark);
+  display: block;
+  max-width: 100%;
+  color: rgba(255, 255, 255, 0.94);
+  font-size: clamp(19px, 2.3vw, 29px);
+  line-height: 1.02;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  word-break: normal;
+  text-shadow:
+    0 2px 14px rgba(0, 0, 0, 0.65),
+    0 1px 2px rgba(0, 0, 0, 0.82);
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 200ms ease,
+    text-shadow 220ms ease,
+    letter-spacing 240ms ease;
+}
+
+.edm-art-wordmark::after {
+  content: "";
+  display: block;
+  width: 28px;
+  height: 1.5px;
+  margin-top: 9px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.72),
+    transparent
+  );
+  opacity: 0.72;
+  transition:
+    width 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 200ms ease,
+    background 200ms ease;
+}
+
+/* Length-aware balanced sizing */
+.edm-art-wordmark.len-short::before {
+  font-size: clamp(24px, 3vw, 36px);
+}
+.edm-art-wordmark.len-med::before {
+  font-size: clamp(20px, 2.35vw, 29px);
+}
+.edm-art-wordmark.len-long::before {
+  font-size: clamp(16px, 1.9vw, 23px);
+}
+.edm-art-wordmark.len-xl::before {
+  font-size: clamp(14px, 1.65vw, 20px);
+}
+
+/* Six festival-grade monochrome typographic variants */
+.edm-art-wordmark--wide::before {
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  padding-left: 0.14em;
+}
+.edm-art-wordmark--wide::after {
+  width: 44px;
+  height: 1px;
+}
+
+.edm-art-wordmark--bold::before {
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+}
+.edm-art-wordmark--bold::after {
+  width: 20px;
+  height: 2.5px;
+  background: rgba(255, 255, 255, 0.88);
+}
+
+.edm-art-wordmark--italic::before {
+  text-transform: uppercase;
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  transform: skewX(-6deg);
+}
+.edm-art-wordmark--italic::after {
+  width: 34px;
+  transform: skewX(-18deg);
+}
+
+.edm-art-wordmark--outline::before {
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding-left: 0.06em;
+  color: rgba(255, 255, 255, 0.14);
+  -webkit-text-stroke: 1.35px rgba(255, 255, 255, 0.94);
+  text-shadow: 0 3px 16px rgba(0, 0, 0, 0.55);
+}
+.edm-art-wordmark--outline::after {
+  width: 36px;
+  height: 1px;
+}
+
+.edm-art-wordmark--bracket::before {
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  padding: 5px 12px 5px calc(12px + 0.11em);
+  border-left: 1.5px solid rgba(255, 255, 255, 0.72);
+  border-right: 1.5px solid rgba(255, 255, 255, 0.72);
+}
+.edm-art-wordmark--bracket::after {
+  display: none;
+}
+
+.edm-art-wordmark--editorial::before {
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  padding-left: 0.08em;
+}
+.edm-art-wordmark--editorial::after {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+}
+
+/* Tactile hover & focus lift on directory cards */
+article:hover .edm-art-wordmark::before,
+article:focus-within .edm-art-wordmark::before {
+  color: #ffffff;
+  transform: scale(1.045);
+  text-shadow:
+    0 4px 22px rgba(0, 0, 0, 0.78),
+    0 0 18px rgba(188, 255, 114, 0.22);
+}
+
+article:hover .edm-art-wordmark--italic::before,
+article:focus-within .edm-art-wordmark--italic::before {
+  transform: skewX(-6deg) scale(1.045);
+}
+
+article:hover .edm-art-wordmark--outline::before,
+article:focus-within .edm-art-wordmark--outline::before {
+  color: rgba(255, 255, 255, 0.94);
+  -webkit-text-stroke-color: #ffffff;
+}
+
+article:hover .edm-art-wordmark::after,
+article:focus-within .edm-art-wordmark::after {
+  width: 50px;
+  opacity: 1;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(188, 255, 114, 0.88),
+    transparent
+  );
+}
+
+article:hover .edm-art-wordmark--editorial::after,
+article:focus-within .edm-art-wordmark--editorial::after {
+  width: 6px;
+  background: var(--lime, #bcff72);
+}
+
+article:hover .edm-art-wordmark--bracket::before,
+article:focus-within .edm-art-wordmark--bracket::before {
+  border-left-color: rgba(188, 255, 114, 0.88);
+  border-right-color: rgba(188, 255, 114, 0.88);
+}
+
+/* Subtle desktop Artist Profile Hero monochrome monogram watermark */
+.edm-hero-watermark {
+  display: none;
+}
+
+@media (min-width: 851px) {
+  .edm-hero-watermark {
+    position: absolute;
+    right: 42px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: -1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 148px;
+    max-width: 30%;
+    padding: 18px 22px;
+    border-radius: 20px;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-select: none;
+    text-align: center;
+    background: radial-gradient(
+      ellipse at center,
+      rgba(11, 12, 16, 0.46) 0%,
+      rgba(11, 12, 16, 0.14) 70%,
+      transparent 100%
+    );
+  }
+
+  .edm-hero-watermark::before {
+    content: attr(data-monogram);
+    display: block;
+    font-size: clamp(46px, 5.4vw, 76px);
+    font-weight: 700;
+    line-height: 0.95;
+    letter-spacing: 0.08em;
+    padding-left: 0.08em;
+    color: rgba(255, 255, 255, 0.24);
+    text-shadow: 0 4px 24px rgba(0, 0, 0, 0.55);
+  }
+
+  .edm-hero-watermark::after {
+    content: attr(data-wordmark);
+    display: block;
+    margin-top: 8px;
+    max-width: 180px;
+    font: 600 10.5px monospace;
+    letter-spacing: 0.22em;
+    padding-left: 0.22em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.34);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .edm-hero-watermark--outline::before {
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.3);
+  }
+
+  .edm-hero-watermark--italic::before {
+    font-style: italic;
+    transform: skewX(-6deg);
+  }
+
+  .edm-hero-watermark--bracket::before {
+    padding: 4px 16px 4px calc(16px + 0.08em);
+    border-left: 1px solid rgba(255, 255, 255, 0.22);
+    border-right: 1px solid rgba(255, 255, 255, 0.22);
+  }
+
+  .edm-hero-watermark--editorial::before {
+    font-weight: 300;
+    letter-spacing: 0.14em;
+    padding-left: 0.14em;
+  }
+}
+
+@media (max-width: 600px) {
+  .edm-art-wordmark {
+    padding: 28px 16px 14px;
+  }
+  .edm-art-wordmark.len-short::before {
+    font-size: clamp(26px, 8vw, 36px);
+  }
+  .edm-art-wordmark.len-med::before {
+    font-size: clamp(21px, 6.4vw, 29px);
+  }
+  .edm-art-wordmark.len-long::before {
+    font-size: clamp(17px, 5vw, 24px);
+  }
+  .edm-art-wordmark.len-xl::before {
+    font-size: clamp(15px, 4.4vw, 21px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edm-art-wordmark,
+  .edm-art-wordmark::before,
+  .edm-art-wordmark::after {
+    transition: none;
+  }
+  article:hover .edm-art-wordmark::before,
+  article:focus-within .edm-art-wordmark::before {
+    transform: none;
+  }
+  article:hover .edm-art-wordmark--italic::before,
+  article:focus-within .edm-art-wordmark--italic::before {
+    transform: skewX(-6deg);
+  }
+}
+
+@media (forced-colors: active) {
+  .edm-art-wordmark,
+  .edm-hero-watermark {
+    display: none;
+  }
+}

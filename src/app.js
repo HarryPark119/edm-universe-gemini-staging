@@ -12346,3 +12346,340 @@ const spSearch = (q) => `https://open.spotify.com/search/${encodeURIComponent(q)
     window.addEventListener("DOMContentLoaded", init, { once: true });
   }
 })();
+
+(() => {
+  const ARTIST_HREF_RE = /^#artist\/([a-z0-9-]+)$/i;
+  const ARTIST_HASH_RE = /^#artist\/([a-z0-9-]+)$/i;
+  const CARD_OVERLAY_CLASS = "edm-art-wordmark";
+  const HERO_WATERMARK_CLASS = "edm-hero-watermark";
+  const STYLE_VARIANTS = [
+    "wide",
+    "bold",
+    "italic",
+    "outline",
+    "bracket",
+    "editorial",
+  ];
+  const STOP_WORDS = new Set(["the", "of", "and", "a", "an", "&"]);
+
+  let isMutating = false;
+  let rafId = 0;
+  let resizeObserver = null;
+  let observedTargets = new WeakSet();
+
+  function hashString(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+
+  function getPureArtistName(heading) {
+    if (!heading) return "";
+    let text = "";
+    for (const node of heading.childNodes) {
+      if (node.nodeType === Node.TEXT_NODE) {
+        text += node.nodeValue || "";
+      }
+    }
+    const cleaned = text.replace(/\s+/g, " ").trim();
+    return cleaned || (heading.textContent || "").replace(/\s+/g, " ").trim();
+  }
+
+  function getWordmarkStyle(slug, name) {
+    const key = String(slug || name || "").toLowerCase();
+    return STYLE_VARIANTS[hashString(key) % STYLE_VARIANTS.length];
+  }
+
+  function getLengthClass(name) {
+    const len = name.length;
+    const words = name.split(/\s+/).filter(Boolean);
+    const maxWord = words.reduce((m, w) => Math.max(m, w.length), 0);
+    if (len <= 6 && maxWord <= 6) return "len-short";
+    if (len <= 12 && maxWord <= 9) return "len-med";
+    if (len <= 18 && maxWord <= 12) return "len-long";
+    return "len-xl";
+  }
+
+  function buildMonogram(name) {
+    const rawWords = name
+      .replace(/[^\p{L}\p{N}\s&]/gu, "")
+      .split(/\s+/)
+      .filter(Boolean);
+    const significant = rawWords.filter(
+      (w) => !STOP_WORDS.has(w.toLowerCase()),
+    );
+    const pool = significant.length ? significant : rawWords;
+    if (pool.length === 0) return "";
+    if (pool.length === 1) {
+      const w = pool[0];
+      if (w.length <= 4) return w.toUpperCase();
+      return w.slice(0, 2).toUpperCase();
+    }
+    return (pool[0][0] + pool[1][0]).toUpperCase();
+  }
+
+  function findArtworkEl(card) {
+    return (
+      card.querySelector("a > img.backdrop") ||
+      card.querySelector("a > canvas[data-art]") ||
+      card.querySelector("img.backdrop") ||
+      card.querySelector("canvas[data-art]")
+    );
+  }
+
+  function hasApprovedPhoto(container, selector) {
+    const fig = container.querySelector(selector);
+    if (!fig) return false;
+    const img = fig.querySelector("img");
+    if (!img) return false;
+    return img.style.display !== "none";
+  }
+
+  function measureArtBox(card, artEl) {
+    if (!artEl) return null;
+    const cardRect = card.getBoundingClientRect();
+    const artRect = artEl.getBoundingClientRect();
+    if (cardRect.width <= 0 || artRect.height < 64) return null;
+    const top = Math.max(0, Math.round(artRect.top - cardRect.top));
+    const height = Math.round(artRect.height);
+    return { top, height };
+  }
+
+  function ensureResizeObserver() {
+    if (resizeObserver || typeof ResizeObserver === "undefined") return;
+    resizeObserver = new ResizeObserver(() => {
+      scheduleSync();
+    });
+  }
+
+  function observeTarget(el) {
+    if (!el || !resizeObserver || observedTargets.has(el)) return;
+    observedTargets.add(el);
+    resizeObserver.observe(el);
+  }
+
+  function syncCardOverlay(card, measurements) {
+    if (
+      card.closest("#tracks, #reading, .edm-sonic-dna-panel, .edm-platforms-bar")
+    ) {
+      return;
+    }
+    const link = card.querySelector('a[href^="#artist/"]');
+    if (!link) return;
+
+    const match = (link.getAttribute("href") || "").match(ARTIST_HREF_RE);
+    if (!match) return;
+    const slug = match[1].toLowerCase();
+
+    const existing = card.querySelector(`:scope > .${CARD_OVERLAY_CLASS}`);
+    if (hasApprovedPhoto(card, "figure.card-media")) {
+      if (existing) existing.remove();
+      return;
+    }
+
+    const artEl = findArtworkEl(card);
+    if (!artEl) {
+      if (existing) existing.remove();
+      return;
+    }
+
+    const name = getPureArtistName(card.querySelector("h3"));
+    if (!name) return;
+
+    const box = measurements.get(card);
+    if (!box) return;
+
+    const variant = getWordmarkStyle(slug, name);
+    const lenCls = getLengthClass(name);
+    const expectedClass = `${CARD_OVERLAY_CLASS} ${CARD_OVERLAY_CLASS}--${variant} ${lenCls}`;
+
+    let overlay = existing;
+    if (!overlay) {
+      overlay = document.createElement("div");
+      overlay.setAttribute("aria-hidden", "true");
+      overlay.className = expectedClass;
+      overlay.dataset.wordmark = name;
+      overlay.dataset.slug = slug;
+      // Place directly before .heart so the heart button paints cleanly on top
+      // without disturbing sibling relationships inside <a>.
+      const heartBtn = card.querySelector(":scope > button.heart");
+      if (heartBtn) {
+        heartBtn.insertAdjacentElement("beforebegin", overlay);
+      } else {
+        card.appendChild(overlay);
+      }
+    } else {
+      if (overlay.className !== expectedClass) {
+        overlay.className = expectedClass;
+      }
+      if (overlay.dataset.wordmark !== name) {
+        overlay.dataset.wordmark = name;
+      }
+      if (overlay.dataset.slug !== slug) {
+        overlay.dataset.slug = slug;
+      }
+    }
+
+    const topVal = `${box.top}px`;
+    const heightVal = `${box.height}px`;
+    if (overlay.style.top !== topVal) overlay.style.top = topVal;
+    if (overlay.style.height !== heightVal) overlay.style.height = heightVal;
+  }
+
+  function syncHeroWatermark(mainEl) {
+    const hashMatch = (window.location.hash || "").match(ARTIST_HASH_RE);
+    const hero = mainEl.querySelector(".hero");
+    if (!hashMatch || !hero) return;
+
+    const slug = hashMatch[1].toLowerCase();
+    const existing = hero.querySelector(`:scope > .${HERO_WATERMARK_CLASS}`);
+    if (hasApprovedPhoto(hero, "figure.hero-media")) {
+      if (existing) existing.remove();
+      return;
+    }
+
+    const hasArt = Boolean(
+      hero.querySelector("img.backdrop, canvas[data-art]"),
+    );
+    if (!hasArt) {
+      if (existing) existing.remove();
+      return;
+    }
+
+    const name = getPureArtistName(hero.querySelector("h1"));
+    if (!name) return;
+
+    const variant = getWordmarkStyle(slug, name);
+    const monogram = buildMonogram(name);
+    const expectedClass = `${HERO_WATERMARK_CLASS} ${HERO_WATERMARK_CLASS}--${variant}`;
+
+    let mark = existing;
+    if (!mark) {
+      mark = document.createElement("div");
+      mark.setAttribute("aria-hidden", "true");
+      mark.className = expectedClass;
+      mark.dataset.monogram = monogram;
+      mark.dataset.wordmark = name;
+      hero.appendChild(mark);
+    } else {
+      if (mark.className !== expectedClass) mark.className = expectedClass;
+      if (mark.dataset.monogram !== monogram) mark.dataset.monogram = monogram;
+      if (mark.dataset.wordmark !== name) mark.dataset.wordmark = name;
+    }
+  }
+
+  function syncAll() {
+    if (isMutating) return;
+    const mainEl = document.querySelector("main");
+    if (!mainEl || mainEl.querySelector(".loading")) return;
+
+    ensureResizeObserver();
+
+    const grids = mainEl.querySelectorAll(".grid");
+    const cards = [];
+    grids.forEach((grid) => {
+      observeTarget(grid);
+      grid.querySelectorAll(":scope > article").forEach((card) => {
+        cards.push(card);
+      });
+    });
+
+    // Single read pass before any DOM writes to avoid layout thrashing
+    const measurements = new Map();
+    for (let i = 0; i < cards.length; i++) {
+      const card = cards[i];
+      const artEl = findArtworkEl(card);
+      if (artEl) {
+        const box = measureArtBox(card, artEl);
+        if (box) measurements.set(card, box);
+      }
+    }
+
+    isMutating = true;
+    try {
+      for (let i = 0; i < cards.length; i++) {
+        syncCardOverlay(cards[i], measurements);
+      }
+      syncHeroWatermark(mainEl);
+    } catch {
+      // Fail silently to keep directory rendering intact
+    } finally {
+      queueMicrotask(() => {
+        isMutating = false;
+      });
+    }
+  }
+
+  function scheduleSync() {
+    if (rafId) return;
+    rafId = requestAnimationFrame(() => {
+      rafId = 0;
+      syncAll();
+    });
+  }
+
+  function init() {
+    try {
+      const mainEl = document.querySelector("main");
+      if (!mainEl) return;
+
+      const observer = new MutationObserver((records) => {
+        if (isMutating) return;
+        for (let i = 0; i < records.length; i++) {
+          const t = records[i].target;
+          if (
+            t &&
+            t.nodeType === Node.ELEMENT_NODE &&
+            (t.classList.contains(CARD_OVERLAY_CLASS) ||
+              t.classList.contains(HERO_WATERMARK_CLASS))
+          ) {
+            continue;
+          }
+          scheduleSync();
+          return;
+        }
+      });
+      observer.observe(mainEl, { childList: true, subtree: true });
+
+      // Re-measure when lazy backdrop artwork finishes decoding or errors out
+      mainEl.addEventListener(
+        "load",
+        (event) => {
+          const target = event.target;
+          if (target && target.matches && target.matches("img.backdrop")) {
+            scheduleSync();
+          }
+        },
+        true,
+      );
+      mainEl.addEventListener(
+        "error",
+        (event) => {
+          const target = event.target;
+          if (target && target.matches && target.matches(".media img")) {
+            scheduleSync();
+          }
+        },
+        true,
+      );
+
+      window.addEventListener("hashchange", scheduleSync);
+      window.addEventListener("resize", scheduleSync, { passive: true });
+      scheduleSync();
+    } catch {
+      // Fail silently
+    }
+  }
+
+  if (
+    document.readyState === "complete" ||
+    document.readyState === "interactive"
+  ) {
+    init();
+  } else {
+    window.addEventListener("DOMContentLoaded", init, { once: true });
+  }
+})();
