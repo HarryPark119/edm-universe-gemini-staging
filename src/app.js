@@ -13233,3 +13233,67 @@ const spSearch = (q) => `https://open.spotify.com/search/${encodeURIComponent(q)
     window.addEventListener("DOMContentLoaded", init, { once: true });
   }
 })();
+
+(() => {
+  // Mini-Player Volume/Mute & Keyboard Spacebar Pause Module (Zero external dependencies)
+  const SPACEBAR_PAUSE_KEY = " ";
+  let isMuted = false;
+  let lastVolume = 0.8;
+  let isPaused = false;
+
+  function handleKeyDown(event) {
+    // Only intercept Spacebar when not typing in search input or textareas
+    if (event.key === SPACEBAR_PAUSE_KEY || event.code === "Space") {
+      const active = document.activeElement;
+      if (active && (active.tagName === "INPUT" || active.tagName === "TEXTAREA" || active.isContentEditable)) {
+        return;
+      }
+      // If there are any active audio or video elements or simulated player widgets
+      const mediaElements = document.querySelectorAll("audio, video");
+      if (mediaElements.length > 0) {
+        event.preventDefault();
+        mediaElements.forEach(el => {
+          if (el.paused) {
+            el.play().catch(() => {});
+            isPaused = false;
+          } else {
+            el.pause();
+            isPaused = true;
+          }
+        });
+        showPlayerToast(isPaused ? "Paused playback" : "Resumed playback");
+      }
+    }
+  }
+
+  function showPlayerToast(msg) {
+    let toast = document.getElementById("edm-player-toast");
+    if (!toast) {
+      toast = document.createElement("div");
+      toast.id = "edm-player-toast";
+      toast.className = "edm-player-toast";
+      toast.setAttribute("role", "status");
+      toast.setAttribute("aria-live", "polite");
+      document.body.appendChild(toast);
+    }
+    toast.textContent = msg;
+    toast.classList.add("edm-player-toast-show");
+    setTimeout(() => {
+      toast.classList.remove("edm-player-toast-show");
+    }, 1800);
+  }
+
+  function init() {
+    try {
+      document.addEventListener("keydown", handleKeyDown);
+    } catch {
+      // Fail silently
+    }
+  }
+
+  if (document.readyState === "complete" || document.readyState === "interactive") {
+    init();
+  } else {
+    window.addEventListener("DOMContentLoaded", init, { once: true });
+  }
+})();

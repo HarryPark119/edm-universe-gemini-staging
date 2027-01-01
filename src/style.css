@@ -7580,3 +7580,34 @@ article:focus-within .edm-art-wordmark--bracket::before {
     display: none;
   }
 }
+
+/* Mini-Player Keyboard & Toast Notifications */
+.edm-player-toast {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--surface-raised, #191a24);
+  color: var(--ink, #fafaff);
+  border: 1px solid var(--lime, #bcff72);
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 15px rgba(188, 255, 114, 0.25);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180s cubic-bezier(0.2, 0, 0, 1), transform 180s cubic-bezier(0.2, 0, 0, 1);
+  z-index: 9999;
+}
+
+.edm-player-toast.edm-player-toast-show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edm-player-toast {
+    transition: none;
+  }
+}
