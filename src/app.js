@@ -11040,3 +11040,276 @@ const spSearch = (q) => `https://open.spotify.com/search/${encodeURIComponent(q)
     window.addEventListener("DOMContentLoaded", init, { once: true });
   }
 })();
+
+(() => {
+  const ARTIST_HASH_RE = /^#artist\/([a-z0-9-]+)$/i;
+  const DASHBOARD_ID = "edm-profile-nav-dashboard";
+  let lastSlug = "";
+  let lastSignature = "";
+  let isMutating = false;
+  let scheduledFrame = 0;
+  let showAllSections = false;
+
+  function getArtistSlug() {
+    const match = (window.location.hash || "").match(ARTIST_HASH_RE);
+    return match ? match[1].toLowerCase() : "";
+  }
+
+  function getHeroElement(mainEl) {
+    return mainEl.querySelector(".hero");
+  }
+
+  function findProfileSections(mainEl) {
+    const musicSec = mainEl.querySelector("#tracks");
+    const diveSec = mainEl.querySelector("#reading") || mainEl.querySelector("[data-section='reading']");
+    const timeSec = mainEl.querySelector("#timeline") || mainEl.querySelector("[data-section='timeline']");
+    const exploreSec = mainEl.querySelector("#related") || mainEl.querySelector("[data-section='explore']") || mainEl.querySelector(".edm-vibes-panel")?.parentElement;
+
+    // Count items in each section
+    const musicCount = musicSec ? musicSec.querySelectorAll('article, .track-item, [id^="track-"]').length : 0;
+    const diveCount = diveSec ? diveSec.querySelectorAll('h3, h4, p, [id^="chapter-"]').length : 0;
+    const timeCount = timeSec ? timeSec.querySelectorAll('li, tr, .timeline-item, [id^="milestone-"]').length : 0;
+    const exploreCount = exploreSec ? exploreSec.querySelectorAll('a[href^="#artist/"]').length : 0;
+
+    return {
+      music: { el: musicSec, count: Math.max(musicCount, musicSec ? 1 : 0) },
+      dive: { el: diveSec, count: Math.max(diveCount, diveSec ? 1 : 0) },
+      timeline: { el: timeSec, count: Math.max(timeCount, timeSec ? 1 : 0) },
+      explore: { el: exploreSec, count: Math.max(exploreCount, exploreSec ? 1 : 0) },
+    };
+  }
+
+  function buildDashboard(sectionsData) {
+    const wrap = document.createElement("div");
+    wrap.id = DASHBOARD_ID;
+    wrap.className = "edm-nav-dash-wrap";
+    wrap.setAttribute("role", "region");
+    wrap.setAttribute("aria-label", "Artist Profile Navigation Dashboard");
+
+    const grid = document.createElement("div");
+    grid.className = "edm-nav-dash-grid";
+
+    const defs = [
+      {
+        id: "music",
+        label: "Music",
+        desc: "Tracks & audio",
+        icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>',
+        target: sectionsData.music.el,
+        count: sectionsData.music.count,
+        unit: "tracks",
+      },
+      {
+        id: "dive",
+        label: "Deep Dive",
+        desc: "Bio & chapters",
+        icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10M6 10h10"/></svg>',
+        target: sectionsData.dive.el,
+        count: sectionsData.dive.count,
+        unit: "chapters",
+      },
+      {
+        id: "timeline",
+        label: "Timeline",
+        desc: "Milestones & era",
+        icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+        target: sectionsData.timeline.el,
+        count: sectionsData.timeline.count,
+        unit: "milestones",
+      },
+      {
+        id: "explore",
+        label: "Explore",
+        desc: "Related artists",
+        icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+        target: sectionsData.explore.el,
+        count: sectionsData.explore.count,
+        unit: "artists",
+      },
+    ];
+
+    for (const def of defs) {
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "edm-nav-dash-card";
+      card.setAttribute("tabindex", "-1");
+      card.setAttribute("data-section-key", def.id);
+      card.setAttribute("aria-label", `${def.label}, ${def.count} ${def.unit}`);
+
+      const headerRow = document.createElement("div");
+      headerRow.className = "edm-nav-dash-card-header";
+
+      const iconWrap = document.createElement("span");
+      iconWrap.className = "edm-nav-dash-icon";
+      iconWrap.innerHTML = def.icon;
+
+      const badge = document.createElement("span");
+      badge.className = "edm-nav-dash-badge";
+      badge.textContent = `${def.count} ${def.unit}`;
+
+      headerRow.appendChild(iconWrap);
+      headerRow.appendChild(badge);
+
+      const titleEl = document.createElement("span");
+      titleEl.className = "edm-nav-dash-title";
+      titleEl.textContent = def.label;
+
+      const descEl = document.createElement("span");
+      descEl.className = "edm-nav-dash-desc";
+      descEl.textContent = def.desc;
+
+      card.appendChild(headerRow);
+      card.appendChild(titleEl);
+      card.appendChild(descEl);
+
+      card.addEventListener("click", (e) => {
+        e.preventDefault();
+        if (def.target) {
+          def.target.scrollIntoView({ behavior: "smooth", block: "start" });
+          def.target.focus({ preventScroll: true });
+        }
+      });
+
+      grid.appendChild(card);
+    }
+
+    wrap.appendChild(grid);
+
+    // Toggle pill container
+    const toggleWrap = document.createElement("div");
+    toggleWrap.className = "edm-nav-dash-toggle-wrap";
+
+    const toggleBtn = document.createElement("button");
+    toggleBtn.type = "button";
+    toggleBtn.className = `edm-nav-dash-toggle-pill${showAllSections ? " is-active" : ""}`;
+    toggleBtn.setAttribute("tabindex", "-1");
+    toggleBtn.setAttribute("aria-pressed", showAllSections ? "true" : "false");
+    toggleBtn.innerHTML = `
+      <span class="edm-nav-dash-toggle-dot" aria-hidden="true"></span>
+      <span class="edm-nav-dash-toggle-text">${showAllSections ? "Viewing full profile" : "Full profile view"}</span>
+    `;
+
+    toggleBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      showAllSections = !showAllSections;
+      toggleBtn.classList.toggle("is-active", showAllSections);
+      toggleBtn.setAttribute("aria-pressed", showAllSections ? "true" : "false");
+      const textSpan = toggleBtn.querySelector(".edm-nav-dash-toggle-text");
+      if (textSpan) {
+        textSpan.textContent = showAllSections ? "Viewing full profile" : "Full profile view";
+      }
+      applyFullProfileState(sectionsData);
+    });
+
+    toggleWrap.appendChild(toggleBtn);
+    wrap.appendChild(toggleWrap);
+
+    return wrap;
+  }
+
+  function applyFullProfileState(sectionsData) {
+    const mainEl = document.querySelector("main");
+    if (!mainEl) return;
+
+    const sections = [
+      sectionsData.music.el,
+      sectionsData.dive.el,
+      sectionsData.timeline.el,
+      sectionsData.explore.el,
+    ];
+
+    for (const sec of sections) {
+      if (!sec) continue;
+      if (showAllSections) {
+        sec.classList.remove("edm-sec-collapsed");
+        sec.classList.add("edm-sec-expanded");
+      } else {
+        sec.classList.remove("edm-sec-expanded");
+      }
+    }
+    mainEl.classList.toggle("edm-full-profile-active", showAllSections);
+  }
+
+  function syncDashboard() {
+    if (isMutating) return;
+    const slug = getArtistSlug();
+    if (!slug) {
+      lastSlug = "";
+      lastSignature = "";
+      showAllSections = false;
+      return;
+    }
+
+    if (slug !== lastSlug) {
+      lastSlug = slug;
+      lastSignature = "";
+      showAllSections = false;
+    }
+
+    const mainEl = document.querySelector("main");
+    if (!mainEl || mainEl.querySelector(".loading")) return;
+
+    const hero = getHeroElement(mainEl);
+    if (!hero) return;
+
+    const sectionsData = findProfileSections(mainEl);
+    const sig = `${slug}|${sectionsData.music.count}|${sectionsData.dive.count}|${sectionsData.timeline.count}|${sectionsData.explore.count}`;
+
+    const existing = mainEl.querySelector(`#${DASHBOARD_ID}`);
+    if (existing && sig === lastSignature) {
+      return;
+    }
+
+    isMutating = true;
+    try {
+      if (existing) existing.remove();
+
+      const dashboard = buildDashboard(sectionsData);
+      hero.insertAdjacentElement("afterend", dashboard);
+
+      applyFullProfileState(sectionsData);
+      lastSignature = sig;
+    } finally {
+      queueMicrotask(() => {
+        isMutating = false;
+      });
+    }
+  }
+
+  function scheduleSync() {
+    if (scheduledFrame) cancelAnimationFrame(scheduledFrame);
+    scheduledFrame = requestAnimationFrame(() => {
+      scheduledFrame = 0;
+      syncDashboard();
+    });
+  }
+
+  function init() {
+    try {
+      const mainEl = document.querySelector("main");
+      if (!mainEl) return;
+
+      const observer = new MutationObserver(() => {
+        if (!isMutating && getArtistSlug()) {
+          scheduleSync();
+        }
+      });
+      observer.observe(mainEl, { childList: true, subtree: true });
+
+      window.addEventListener("hashchange", () => {
+        lastSignature = "";
+        scheduleSync();
+      });
+
+      scheduleSync();
+    } catch {
+      // Fail silently
+    }
+  }
+
+  if (document.readyState === "complete" || document.readyState === "interactive") {
+    init();
+  } else {
+    window.addEventListener("DOMContentLoaded", init, { once: true });
+  }
+})();
