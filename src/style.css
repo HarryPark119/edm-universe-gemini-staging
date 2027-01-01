@@ -6703,3 +6703,299 @@ main.edm-full-profile-active section {
     color: ButtonText;
   }
 }
+
+/* ==========================================================================
+   Listen to Artist Across Platforms Bar & START HERE Music Cards
+   ========================================================================== */
+
+.edm-platforms-bar {
+  margin: 12px 0 20px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: rgba(20, 21, 28, 0.75);
+  border: 1px solid var(--line, #272834);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.edm-platforms-header {
+  margin-bottom: 10px;
+}
+
+.edm-platforms-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font: 700 11px monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--lime, #bcff72);
+}
+
+.edm-platforms-pills {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.edm-platform-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--line, #272834);
+  color: var(--ink, #fafaff);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  box-sizing: border-box;
+  transition:
+    transform 140ms cubic-bezier(0.2, 0, 0, 1),
+    border-color 160ms ease,
+    background-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.edm-platform-pill:hover {
+  transform: translateY(-1.5px);
+  background: rgba(255, 255, 255, 0.09);
+  color: #ffffff;
+}
+
+.edm-platform-pill:active {
+  transform: scale(0.96);
+}
+
+.edm-pill-spotify:hover {
+  border-color: rgba(30, 215, 96, 0.6);
+  box-shadow: 0 4px 14px rgba(30, 215, 96, 0.22);
+}
+.edm-pill-spotify .edm-platform-icon {
+  color: #1ed760;
+}
+
+.edm-pill-ytmusic:hover {
+  border-color: rgba(255, 0, 0, 0.6);
+  box-shadow: 0 4px 14px rgba(255, 0, 0, 0.22);
+}
+.edm-pill-ytmusic .edm-platform-icon {
+  color: #ff3333;
+}
+
+.edm-pill-soundcloud:hover {
+  border-color: rgba(255, 119, 0, 0.6);
+  box-shadow: 0 4px 14px rgba(255, 119, 0, 0.22);
+}
+.edm-pill-soundcloud .edm-platform-icon {
+  color: #ff7700;
+}
+
+.edm-pill-apple:hover {
+  border-color: rgba(250, 46, 74, 0.6);
+  box-shadow: 0 4px 14px rgba(250, 46, 74, 0.22);
+}
+.edm-pill-apple .edm-platform-icon {
+  color: #fa2e4a;
+}
+
+.edm-platform-launch {
+  opacity: 0.6;
+  margin-left: 2px;
+  transition: transform 140ms ease, opacity 140ms ease;
+}
+
+.edm-platform-pill:hover .edm-platform-launch {
+  opacity: 1;
+  transform: translate(1px, -1px);
+}
+
+/* START HERE Track Card Upgrade */
+#tracks article.edm-track-starthere-card,
+#tracks .track-item.edm-track-starthere-card {
+  border-color: rgba(188, 255, 114, 0.45);
+  background: linear-gradient(135deg, rgba(188, 255, 114, 0.06), var(--surface, #14151c) 55%);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), 0 0 18px rgba(188, 255, 114, 0.12);
+}
+
+.edm-track-cue-wrap {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.09);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-sizing: border-box;
+}
+
+.edm-starthere-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--lime, #bcff72);
+  color: #0b0c10;
+  font: 700 10.5px monospace;
+  letter-spacing: 0.06em;
+  box-shadow: 0 0 10px rgba(188, 255, 114, 0.35);
+}
+
+.edm-starthere-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #0b0c10;
+  animation: edm-starthere-pulse 1.8s infinite;
+}
+
+@keyframes edm-starthere-pulse {
+  0%, 100% {
+    transform: scale(0.9);
+    opacity: 0.75;
+  }
+  50% {
+    transform: scale(1.3);
+    opacity: 1;
+  }
+}
+
+.edm-starthere-text {
+  font-weight: 800;
+}
+
+.edm-starthere-sub {
+  font-size: 9.5px;
+  font-weight: 600;
+  opacity: 0.85;
+  padding-left: 4px;
+  border-left: 1px solid rgba(0, 0, 0, 0.25);
+}
+
+.edm-track-cue-text {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 0;
+  font-size: 0.81rem;
+  line-height: 1.45;
+  color: var(--ink-muted, #c8c9d6);
+  font-style: italic;
+}
+
+.edm-track-cue-text svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+  color: var(--lime, #bcff72);
+  opacity: 0.85;
+}
+
+.edm-track-platform-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-top: 2px;
+}
+
+.edm-track-mini-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 27px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--line, #272834);
+  color: var(--ink-muted, #c8c9d6);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 120ms ease,
+    background-color 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease;
+}
+
+.edm-track-mini-pill:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+.edm-mini-spotify:hover {
+  border-color: rgba(30, 215, 96, 0.55);
+}
+.edm-mini-spotify svg:first-child {
+  color: #1ed760;
+}
+
+.edm-mini-ytmusic:hover {
+  border-color: rgba(255, 0, 0, 0.55);
+}
+.edm-mini-ytmusic svg:first-child {
+  color: #ff3333;
+}
+
+@media (max-width: 480px) {
+  .edm-platforms-bar {
+    padding: 12px 14px;
+    margin: 10px 0 16px;
+  }
+  .edm-platform-pill {
+    min-height: 32px;
+    padding: 4px 11px;
+    font-size: 0.76rem;
+  }
+  .edm-track-cue-text {
+    font-size: 0.77rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edm-platform-pill,
+  .edm-track-mini-pill,
+  .edm-starthere-dot {
+    animation: none;
+    transition: none;
+  }
+  .edm-platform-pill:hover,
+  .edm-platform-pill:active,
+  .edm-track-mini-pill:hover {
+    transform: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .edm-platforms-bar {
+    background: Canvas;
+    color: CanvasText;
+    border: 1px solid CanvasText;
+  }
+  .edm-platform-pill,
+  .edm-track-mini-pill {
+    background: ButtonFace;
+    color: ButtonText;
+    border: 1px solid ButtonText;
+  }
+  .edm-starthere-badge {
+    background: Highlight;
+    color: HighlightText;
+  }
+  .edm-starthere-dot {
+    background: HighlightText;
+  }
+}
