@@ -10105,3 +10105,383 @@ const spSearch = (q) => `https://open.spotify.com/search/${encodeURIComponent(q)
     window.addEventListener("DOMContentLoaded", init, { once: true });
   }
 })();
+
+(() => {
+  const DOCK_ID = "edm-trail-dock";
+  const STORAGE_KEY = "edm_universe_recent_v1";
+  const MAX_RECENT = 8;
+  const ARTIST_HASH_RE = /^#artist\/([a-z0-9-]+)$/i;
+
+  const artistCache = new Map();
+  let recentList = loadRecent();
+  let lastRecordedKey = "";
+  let lastRenderSig = "";
+  let lastShuffledId = "";
+  let isMutating = false;
+  let scheduledFrame = 0;
+
+  function loadRecent() {
+    try {
+      const raw = window.localStorage.getItem(STORAGE_KEY);
+      if (!raw) return [];
+      const parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed)) return [];
+      return parsed
+        .filter(
+          (item) =>
+            item &&
+            typeof item.id === "string" &&
+            typeof item.name === "string" &&
+            item.id.length > 0 &&
+            item.name.length > 0,
+        )
+        .slice(0, MAX_RECENT);
+    } catch {
+      return [];
+    }
+  }
+
+  function saveRecent(list) {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    } catch {
+      // Ignore storage quota or private browsing errors
+    }
+  }
+
+  function getArtistSlug() {
+    const match = (window.location.hash || "").match(ARTIST_HASH_RE);
+    return match ? match[1].toLowerCase() : "";
+  }
+
+  function isDirectoryView() {
+    const h = (window.location.hash || "#discover").toLowerCase();
+    return h === "" || h === "#discover" || h === "#favorites" || h.startsWith("#discover/") || h.startsWith("#favorites/");
+  }
+
+  function hashHue(str) {
+    let hash = 2166136261;
+    for (let i = 0; i < str.length; i++) {
+      hash ^= str.charCodeAt(i);
+      hash = Math.imul(hash, 16777619);
+    }
+    return (hash >>> 0) % 360;
+  }
+
+  function accentColorFor(id) {
+    const hue = hashHue(id || "edm");
+    return `hsl(${hue}, 88%, 68%)`;
+  }
+
+  function harvestArtistsFromDOM(mainEl) {
+    if (!mainEl) return;
+    const cards = mainEl.querySelectorAll(".grid article");
+    for (const card of cards) {
+      const link = card.querySelector('a[href^="#artist/"]');
+      if (!link) continue;
+      const href = link.getAttribute("href") || "";
+      const match = href.match(ARTIST_HASH_RE);
+      if (!match) continue;
+      const id = match[1].toLowerCase();
+      const titleEl = card.querySelector("h3");
+      const name = titleEl
+        ? Array.from(titleEl.childNodes)
+            .filter((n) => n.nodeType === Node.TEXT_NODE)
+            .map((n) => n.textContent)
+            .join("")
+            .trim() || titleEl.textContent.trim()
+        : "";
+      const genreEl = card.querySelector("small:not(.track-match)");
+      const genreText = genreEl ? genreEl.textContent.split("·")[0].trim() : "";
+      if (name) {
+        artistCache.set(id, {
+          id,
+          name,
+          genre: genreText || artistCache.get(id)?.genre || "",
+        });
+      }
+    }
+
+    const links = mainEl.querySelectorAll('a[href^="#artist/"]');
+    for (const link of links) {
+      const href = link.getAttribute("href") || "";
+      const match = href.match(ARTIST_HASH_RE);
+      if (!match) continue;
+      const id = match[1].toLowerCase();
+      if (!artistCache.has(id)) {
+        const label =
+          link.querySelector("h3, h4, strong, .edm-explore-name")?.textContent?.trim() ||
+          link.textContent.trim().split("\n")[0].trim();
+        if (label && label.length < 60) {
+          artistCache.set(id, { id, name: label, genre: "" });
+        }
+      }
+    }
+  }
+
+  function recordCurrentArtist(mainEl, slug) {
+    if (!slug || !mainEl) return;
+    const h1 = mainEl.querySelector(".hero h1");
+    if (!h1) return;
+    const name = h1.textContent.trim();
+    if (!name) return;
+
+    const genreLabel =
+      mainEl.querySelector(".hero b")?.textContent?.trim() ||
+      artistCache.get(slug)?.genre ||
+      "";
+    const entry = {
+      id: slug,
+      name,
+      genre: genreLabel,
+    };
+    artistCache.set(slug, entry);
+
+    const recordKey = `${slug}:${name}`;
+    if (lastRecordedKey === recordKey && recentList[0]?.id === slug) return;
+    lastRecordedKey = recordKey;
+
+    recentList = [
+      entry,
+      ...recentList.filter((item) => item.id !== slug),
+    ].slice(0, MAX_RECENT);
+    saveRecent(recentList);
+  }
+
+  function getShufflePool(excludeId) {
+    const poolMap = new Map();
+    for (const [id, info] of artistCache.entries()) {
+      if (id !== excludeId) poolMap.set(id, info);
+    }
+    for (const item of recentList) {
+      if (item.id !== excludeId && !poolMap.has(item.id)) {
+        poolMap.set(item.id, item);
+      }
+    }
+    return Array.from(poolMap.values());
+  }
+
+  function handleShuffle(currentSlug) {
+    const pool = getShufflePool(currentSlug);
+    if (pool.length === 0) {
+      window.location.hash = "#discover";
+      return;
+    }
+    const filtered =
+      pool.length > 1 && lastShuffledId
+        ? pool.filter((item) => item.id !== lastShuffledId)
+        : pool;
+    const pick = filtered[Math.floor(Math.random() * filtered.length)];
+    if (!pick) return;
+    lastShuffledId = pick.id;
+    window.location.hash = `#artist/${pick.id}`;
+  }
+
+  function clearHistory() {
+    recentList = [];
+    lastRecordedKey = "";
+    saveRecent([]);
+    lastRenderSig = "";
+    syncTrailDock();
+  }
+
+  function buildDockElement(currentSlug) {
+    const dock = document.createElement("section");
+    dock.id = DOCK_ID;
+    dock.className = "edm-trail-dock";
+    dock.setAttribute("aria-label", "Discovery Trail");
+
+    const header = document.createElement("div");
+    header.className = "edm-trail-header";
+
+    const titleWrap = document.createElement("div");
+    titleWrap.className = "edm-trail-title-wrap";
+    titleWrap.innerHTML = `
+      <span class="edm-trail-eyebrow">
+        <svg class="edm-trail-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/>
+          <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+        </svg>
+        Discovery Trail
+      </span>
+      <span class="edm-trail-count">${recentList.length} explored</span>
+    `;
+
+    const actions = document.createElement("div");
+    actions.className = "edm-trail-actions";
+
+    if (recentList.length > 0) {
+      const clearBtn = document.createElement("button");
+      clearBtn.type = "button";
+      clearBtn.className = "edm-trail-clear-btn";
+      clearBtn.setAttribute("tabindex", "-1");
+      clearBtn.textContent = "Clear";
+      clearBtn.setAttribute("aria-label", "Clear discovery trail history");
+      clearBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        clearHistory();
+      });
+      actions.appendChild(clearBtn);
+    }
+
+    const pool = getShufflePool(currentSlug);
+    if (pool.length > 0 || currentSlug) {
+      const shuffleBtn = document.createElement("button");
+      shuffleBtn.type = "button";
+      shuffleBtn.className = "edm-trail-shuffle-btn";
+      shuffleBtn.setAttribute("tabindex", "-1");
+      shuffleBtn.setAttribute(
+        "aria-label",
+        pool.length > 0 ? "Jump to a random artist" : "Back to Discover directory",
+      );
+      shuffleBtn.innerHTML = `
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="16 3 21 3 21 8"/>
+          <line x1="4" y1="20" x2="21" y2="3"/>
+          <polyline points="21 16 21 21 16 21"/>
+          <line x1="15" y1="15" x2="21" y2="21"/>
+          <line x1="4" y1="4" x2="9" y2="9"/>
+        </svg>
+        <span>${pool.length > 0 ? "Surprise Me" : "Explore All"}</span>
+      `;
+      shuffleBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        handleShuffle(currentSlug);
+      });
+      actions.appendChild(shuffleBtn);
+    }
+
+    header.appendChild(titleWrap);
+    header.appendChild(actions);
+    dock.appendChild(header);
+
+    if (recentList.length > 0) {
+      const chipsWrap = document.createElement("div");
+      chipsWrap.className = "edm-trail-chips";
+
+      for (const item of recentList) {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        const isCurrent = currentSlug && item.id === currentSlug;
+        chip.className = `edm-trail-chip${isCurrent ? " is-current" : ""}`;
+        chip.setAttribute("tabindex", "-1");
+        chip.setAttribute(
+          "aria-label",
+          isCurrent ? `Currently viewing ${item.name}` : `Open ${item.name}`,
+        );
+        chip.style.setProperty("--edm-chip-accent", accentColorFor(item.id));
+
+        const dot = document.createElement("span");
+        dot.className = "edm-trail-chip-dot";
+        dot.setAttribute("aria-hidden", "true");
+
+        const nameSpan = document.createElement("span");
+        nameSpan.className = "edm-trail-chip-name";
+        nameSpan.textContent = item.name;
+
+        chip.appendChild(dot);
+        chip.appendChild(nameSpan);
+
+        if (item.genre) {
+          const genreSpan = document.createElement("span");
+          genreSpan.className = "edm-trail-chip-genre";
+          genreSpan.textContent = item.genre.split(",")[0].trim();
+          chip.appendChild(genreSpan);
+        }
+
+        if (!isCurrent) {
+          chip.addEventListener("click", (e) => {
+            e.preventDefault();
+            window.location.hash = `#artist/${item.id}`;
+          });
+        } else {
+          chip.addEventListener("click", (e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          });
+        }
+
+        chipsWrap.appendChild(chip);
+      }
+
+      dock.appendChild(chipsWrap);
+    } else {
+      const emptyNote = document.createElement("p");
+      emptyNote.className = "edm-trail-hint";
+      emptyNote.textContent =
+        "Open any artist profile or hit Surprise Me to build your listening trail.";
+      dock.appendChild(emptyNote);
+    }
+
+    return dock;
+  }
+
+  function syncTrailDock() {
+    if (isMutating) return;
+    const mainEl = document.querySelector("main");
+    if (!mainEl || mainEl.querySelector(".loading")) return;
+
+    const slug = getArtistSlug();
+    if (!slug && !isDirectoryView()) return;
+
+    harvestArtistsFromDOM(mainEl);
+    if (slug) {
+      recordCurrentArtist(mainEl, slug);
+    }
+
+    const poolSize = getShufflePool(slug).length;
+    const sig = `${slug}|${poolSize > 0 ? 1 : 0}|${recentList.map((r) => `${r.id}:${r.name}`).join(",")}`;
+    const existing = mainEl.querySelector(`#${DOCK_ID}`);
+
+    if (existing && existing === mainEl.lastElementChild && lastRenderSig === sig) {
+      return;
+    }
+
+    isMutating = true;
+    try {
+      if (existing) existing.remove();
+      const dock = buildDockElement(slug);
+      mainEl.appendChild(dock);
+      lastRenderSig = sig;
+    } finally {
+      queueMicrotask(() => {
+        isMutating = false;
+      });
+    }
+  }
+
+  function scheduleSync() {
+    if (scheduledFrame) cancelAnimationFrame(scheduledFrame);
+    scheduledFrame = requestAnimationFrame(() => {
+      scheduledFrame = 0;
+      syncTrailDock();
+    });
+  }
+
+  function init() {
+    try {
+      const mainEl = document.querySelector("main");
+      if (!mainEl) return;
+
+      const observer = new MutationObserver(() => {
+        if (!isMutating) scheduleSync();
+      });
+      observer.observe(mainEl, { childList: true, subtree: false });
+
+      window.addEventListener("hashchange", () => {
+        lastRenderSig = "";
+        scheduleSync();
+      });
+
+      scheduleSync();
+    } catch {
+      // Fail silently
+    }
+  }
+
+  if (document.readyState === "complete" || document.readyState === "interactive") {
+    init();
+  } else {
+    window.addEventListener("DOMContentLoaded", init, { once: true });
+  }
+})();
