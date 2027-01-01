@@ -12068,3 +12068,281 @@ const spSearch = (q) => `https://open.spotify.com/search/${encodeURIComponent(q)
     window.addEventListener("DOMContentLoaded", init, { once: true });
   }
 })();
+
+(() => {
+  const ARTIST_HASH_RE = /^#artist\/([a-z0-9-]+)$/i;
+  const EXCLUDE_SELECTOR = [
+    "#reading",
+    "header",
+    "#combine",
+    ".edm-platforms-bar",
+    ".edm-platform-pill",
+    ".edm-track-mini-pill",
+    ".edm-trail-dock",
+    ".edm-nav-dash-wrap",
+    ".edm-sonic-dna-panel",
+  ].join(", ");
+
+  const PLATFORMS = [
+    {
+      id: "spotify",
+      name: "Spotify",
+      hosts: ["spotify.com"],
+      aliases: ["spotify", "on spotify", "open spotify", "spotify profile", "spotify artist"],
+      svg: '<svg class="edm-stream-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm4.59 14.42a.75.75 0 0 1-1.03.25c-2.82-1.72-6.37-2.11-10.55-1.16a.75.75 0 1 1-.33-1.46c4.57-1.05 8.5-.6 11.66 1.34.35.22.46.68.25 1.03Zm1.47-3.26a.94.94 0 0 1-1.29.31c-3.23-1.99-8.15-2.56-11.97-1.4a.94.94 0 1 1-.54-1.8c4.37-1.32 9.8-.68 13.5 1.6.44.27.58.85.3 1.29Zm.13-3.4C14.32 7.46 7.93 7.25 4.24 8.37a1.12 1.12 0 1 1-.65-2.15c4.24-1.29 11.29-1.04 15.74 1.6a1.12 1.12 0 0 1-1.14 1.94Z"/></svg>',
+    },
+    {
+      id: "ytmusic",
+      name: "YouTube Music",
+      hosts: ["music.youtube.com"],
+      aliases: ["youtube music", "yt music", "ytmusic", "on youtube music"],
+      svg: '<svg class="edm-stream-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="5.3" stroke-width="1.4"/><path d="M10.2 9.2v5.6L15 12l-4.8-2.8Z" fill="currentColor" stroke="none"/></svg>',
+    },
+    {
+      id: "youtube",
+      name: "YouTube",
+      hosts: ["youtube.com", "youtu.be"],
+      aliases: ["youtube", "yt", "on youtube", "youtube channel"],
+      svg: '<svg class="edm-stream-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.75 12 4.75 12 4.75s-5.93 0-7.64.49A2.75 2.75 0 0 0 2.42 7.2 28.8 28.8 0 0 0 2 12c0 1.65.14 3.26.42 4.81a2.75 2.75 0 0 0 1.94 1.95c1.71.49 7.64.49 7.64.49s5.93 0 7.64-.49a2.75 2.75 0 0 0 1.94-1.95c.28-1.55.42-3.16.42-4.81 0-1.65-.14-3.26-.42-4.81ZM10 15.15V8.85L15.4 12 10 15.15Z"/></svg>',
+    },
+    {
+      id: "soundcloud",
+      name: "SoundCloud",
+      hosts: ["soundcloud.com"],
+      aliases: ["soundcloud", "sound cloud", "on soundcloud"],
+      svg: '<svg class="edm-stream-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M10.8 16.5h6.7a3.2 3.2 0 0 0 .32-6.38 4.4 4.4 0 0 0-8.46-.8 2.65 2.65 0 0 0-1.02.21v6.97h2.46Zm-4.2-6.25a.65.65 0 0 0-.65.65v4.95a.65.65 0 0 0 1.3 0V10.9a.65.65 0 0 0-.65-.65Zm-2.3 1.4a.65.65 0 0 0-.65.65v3.55a.65.65 0 0 0 1.3 0V12.3a.65.65 0 0 0-.65-.65ZM2.1 13.1a.6.6 0 0 0-.6.6v1.6a.6.6 0 0 0 1.2 0v-1.6a.6.6 0 0 0-.6-.6Z"/></svg>',
+    },
+    {
+      id: "apple",
+      name: "Apple Music",
+      hosts: ["music.apple.com", "itunes.apple.com"],
+      aliases: ["apple music", "apple", "itunes", "on apple music"],
+      svg: '<svg class="edm-stream-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M17.5 3.6a.75.75 0 0 0-.9-.72l-7.8 1.6a.75.75 0 0 0-.6.73v9.6a2.85 2.85 0 1 0 1.5 2.51V9.3l6.3-1.29v5.48a2.85 2.85 0 1 0 1.5 2.51V3.6Z"/></svg>',
+    },
+    {
+      id: "bandcamp",
+      name: "Bandcamp",
+      hosts: ["bandcamp.com"],
+      aliases: ["bandcamp", "band camp", "on bandcamp"],
+      svg: '<svg class="edm-stream-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M3 16.8 8.3 7.2H21l-5.3 9.6H3Z"/></svg>',
+    },
+    {
+      id: "beatport",
+      name: "Beatport",
+      hosts: ["beatport.com"],
+      aliases: ["beatport", "on beatport"],
+      svg: '<svg class="edm-stream-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 13v-1a7.5 7.5 0 0 1 15 0v1"/><rect x="3.5" y="13" width="4" height="6" rx="1.6" fill="currentColor" stroke="none"/><rect x="16.5" y="13" width="4" height="6" rx="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="14.5" r="2.2" fill="currentColor" stroke="none"/></svg>',
+    },
+    {
+      id: "tidal",
+      name: "Tidal",
+      hosts: ["tidal.com"],
+      aliases: ["tidal", "on tidal"],
+      svg: '<svg class="edm-stream-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 6.8 14.6 9.4 12 12 9.4 9.4 12 6.8Zm-5.2 0L9.4 9.4 6.8 12 4.2 9.4l2.6-2.6Zm10.4 0 2.6 2.6-2.6 2.6-2.6-2.6 2.6-2.6ZM12 12l2.6 2.6-2.6 2.6-2.6-2.6L12 12Z"/></svg>',
+    },
+    {
+      id: "deezer",
+      name: "Deezer",
+      hosts: ["deezer.com"],
+      aliases: ["deezer", "on deezer"],
+      svg: '<svg class="edm-stream-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><rect x="3" y="13.5" width="3.4" height="4.5" rx="0.8"/><rect x="7.8" y="10.5" width="3.4" height="7.5" rx="0.8"/><rect x="12.6" y="12" width="3.4" height="6" rx="0.8"/><rect x="17.4" y="6" width="3.4" height="12" rx="0.8"/></svg>',
+    },
+    {
+      id: "mixcloud",
+      name: "Mixcloud",
+      hosts: ["mixcloud.com"],
+      aliases: ["mixcloud", "on mixcloud"],
+      svg: '<svg class="edm-stream-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 16.5h11a3.2 3.2 0 0 0 .35-6.38 4.4 4.4 0 0 0-8.46-.7A2.9 2.9 0 0 0 6.5 16.5Z"/><path d="M8.5 13v-1.2M11 13.8V10.5M13.5 13v-1.6M16 13.5v-1"/></svg>',
+    },
+    {
+      id: "amazon",
+      name: "Amazon Music",
+      hosts: ["music.amazon.com"],
+      aliases: ["amazon music", "amazon", "on amazon music"],
+      svg: '<svg class="edm-stream-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 15.2c4.4 3.4 10.6 3.4 15 0"/><path d="M16.8 14.9h2.7v2.7"/><path d="M9.5 12.2V6.8l5-1.2v5.4"/><circle cx="8" cy="12.2" r="1.5" fill="currentColor" stroke="none"/><circle cx="13" cy="11" r="1.5" fill="currentColor" stroke="none"/></svg>',
+    },
+  ];
+
+  let isMutating = false;
+  let scheduledFrame = 0;
+
+  function isArtistView() {
+    return ARTIST_HASH_RE.test(window.location.hash || "");
+  }
+
+  function matchHost(host, domain) {
+    return host === domain || host.endsWith("." + domain);
+  }
+
+  function detectPlatform(href) {
+    if (!href) return null;
+    try {
+      const url = new URL(href, window.location.origin);
+      if (url.protocol !== "https:" && url.protocol !== "http:") return null;
+      const host = url.hostname.toLowerCase();
+      for (const platform of PLATFORMS) {
+        if (platform.hosts.some((h) => matchHost(host, h))) {
+          return platform;
+        }
+      }
+      return null;
+    } catch {
+      return null;
+    }
+  }
+
+  function normalizeLabel(text) {
+    return String(text || "")
+      .toLowerCase()
+      .replace(/^[•·\-–—|:\s]+|[•·\-–—|:\s↗→]+$/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function upgradeLink(link) {
+    if (link.dataset.edmStreamUpgraded === "1") return false;
+    if (link.querySelector(".edm-stream-icon")) return false;
+    if (link.closest(EXCLUDE_SELECTOR)) return false;
+
+    const platform = detectPlatform(link.getAttribute("href"));
+    if (!platform) return false;
+
+    // Skip links containing complex media/card layouts or existing icon svgs
+    if (link.querySelector("img, picture, canvas, figure, h1, h2, h3, h4, svg")) {
+      return false;
+    }
+
+    const rawText = (link.textContent || "").replace(/\s+/g, " ").trim();
+    if (!rawText) return false;
+
+    const norm = normalizeLabel(rawText);
+    const isIconOnly = platform.aliases.includes(norm);
+
+    const existingAria = link.getAttribute("aria-label");
+    if (!existingAria) {
+      link.setAttribute("aria-label", rawText);
+    }
+    if (!link.getAttribute("title")) {
+      link.setAttribute("title", rawText);
+    }
+
+    link.dataset.edmStreamUpgraded = "1";
+    link.dataset.edmBrand = platform.id;
+    link.dataset.edmTooltip = existingAria || rawText;
+    link.classList.add(
+      "edm-stream-btn",
+      `edm-stream-btn--${platform.id}`,
+      isIconOnly ? "edm-stream-btn--icon" : "edm-stream-btn--pill",
+    );
+
+    const labelSpan = document.createElement("span");
+    labelSpan.className = isIconOnly
+      ? "edm-stream-label edm-stream-sr-only"
+      : "edm-stream-label";
+    while (link.firstChild) {
+      labelSpan.appendChild(link.firstChild);
+    }
+
+    const iconHolder = document.createElement("span");
+    iconHolder.className = "edm-stream-icon-wrap";
+    iconHolder.setAttribute("aria-hidden", "true");
+    iconHolder.innerHTML = platform.svg;
+
+    link.appendChild(iconHolder);
+    link.appendChild(labelSpan);
+
+    return true;
+  }
+
+  function enhanceLinkGroups(mainEl) {
+    const seen = new Set();
+    mainEl.querySelectorAll(".edm-stream-btn--icon").forEach((btn) => {
+      const parent = btn.parentElement;
+      if (!parent || seen.has(parent)) return;
+      seen.add(parent);
+      if (parent.closest(EXCLUDE_SELECTOR)) return;
+
+      const directButtons = Array.from(parent.children).filter((el) =>
+        el.matches("a.edm-stream-btn"),
+      );
+      if (directButtons.length < 2) return;
+
+      // Only convert to a clean icon row when parent contains exclusively streaming links and separators
+      const hasOtherElements = Array.from(parent.children).some(
+        (el) => !el.matches("a.edm-stream-btn"),
+      );
+      const hasMeaningfulText = Array.from(parent.childNodes).some((node) => {
+        if (node.nodeType !== Node.TEXT_NODE) return false;
+        const cleaned = (node.textContent || "").replace(/[\s•·,;|/–—]+/g, "");
+        return cleaned.length > 0;
+      });
+      if (!hasOtherElements && !hasMeaningfulText) {
+        parent.classList.add("edm-stream-btn-row");
+        // Clear standalone separator text nodes so spacing stays uniform
+        Array.from(parent.childNodes).forEach((node) => {
+          if (node.nodeType === Node.TEXT_NODE) {
+            const cleaned = (node.textContent || "").replace(/[\s•·,;|/–—]+/g, "");
+            if (cleaned.length === 0) node.textContent = "";
+          }
+        });
+      }
+    });
+  }
+
+  function syncStreamingButtons() {
+    if (isMutating || !isArtistView()) return;
+    const mainEl = document.querySelector("main");
+    if (!mainEl || mainEl.querySelector(".loading")) return;
+
+    isMutating = true;
+    try {
+      const links = mainEl.querySelectorAll("a[href]");
+      let changed = false;
+      links.forEach((link) => {
+        if (upgradeLink(link)) changed = true;
+      });
+      if (changed) {
+        enhanceLinkGroups(mainEl);
+      }
+    } catch {
+      // Fail silently to preserve core rendering
+    } finally {
+      queueMicrotask(() => {
+        isMutating = false;
+      });
+    }
+  }
+
+  function scheduleSync() {
+    if (scheduledFrame) cancelAnimationFrame(scheduledFrame);
+    scheduledFrame = requestAnimationFrame(() => {
+      scheduledFrame = 0;
+      syncStreamingButtons();
+    });
+  }
+
+  function init() {
+    try {
+      const mainEl = document.querySelector("main");
+      if (!mainEl) return;
+
+      const observer = new MutationObserver(() => {
+        if (!isMutating && isArtistView()) {
+          scheduleSync();
+        }
+      });
+      observer.observe(mainEl, { childList: true, subtree: true });
+
+      window.addEventListener("hashchange", scheduleSync);
+      scheduleSync();
+    } catch {
+      // Fail silently
+    }
+  }
+
+  if (document.readyState === "complete" || document.readyState === "interactive") {
+    init();
+  } else {
+    window.addEventListener("DOMContentLoaded", init, { once: true });
+  }
+})();
