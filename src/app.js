@@ -12683,3 +12683,553 @@ const spSearch = (q) => `https://open.spotify.com/search/${encodeURIComponent(q)
     window.addEventListener("DOMContentLoaded", init, { once: true });
   }
 })();
+
+(() => {
+  const ARTIST_HASH_RE = /^#artist\/([a-z0-9-]+)$/i;
+  const STICKY_ID = "edm-sticky-bar";
+  const TOP_PROGRESS_ID = "edm-top-progress";
+  const SECTION_MAP = [
+    { selector: "#tracks", label: "Music" },
+    { selector: "#reading", label: "Deep Dive" },
+    { selector: "#timeline", label: "Timeline" },
+    { selector: "#events", label: "Shows" },
+    { selector: "#related", label: "Explore" },
+    { selector: "#sources", label: "Sources" },
+  ];
+  const HEADING_LABELS = [
+    [/track|music|listen|start here/i, "Music"],
+    [/deep dive|story|chapter|bio|about/i, "Deep Dive"],
+    [/timeline|milestone|career|history/i, "Timeline"],
+    [/show|event|tour|live/i, "Shows"],
+    [/related|explore|vibe|similar/i, "Explore"],
+    [/source|reference|credit|citation/i, "Sources"],
+  ];
+
+  let stickyBar = null;
+  let stickyIdentityBtn = null;
+  let stickyTitleEl = null;
+  let stickySubEl = null;
+  let stickyPctEl = null;
+  let stickyFavBtn = null;
+  let stickyTopBtn = null;
+  let stickyFillEl = null;
+  let topProgress = null;
+  let topProgressFill = null;
+
+  let rafId = 0;
+  let viewRafId = 0;
+  let currentSlug = "";
+  let cachedArtistName = "";
+  let cachedGenre = "";
+  let cachedAccent = "#bcff72";
+  let cachedSections = [];
+  let lastProgress = -1;
+  let lastSubText = "";
+  let lastPctText = "";
+  let lastTitleText = "";
+  let lastFavPressed = "";
+  let lastAccent = "";
+  let lastBarShown = null;
+  let lastTopShown = null;
+  let lastRouteKey = "";
+
+  function prefersReducedMotion() {
+    try {
+      return Boolean(
+        window.matchMedia &&
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+      );
+    } catch {
+      return false;
+    }
+  }
+
+  function isCoarsePointer() {
+    try {
+      return Boolean(
+        window.matchMedia && window.matchMedia("(pointer: coarse)").matches,
+      );
+    } catch {
+      return false;
+    }
+  }
+
+  function triggerHaptic(ms) {
+    try {
+      if (isCoarsePointer() && typeof navigator.vibrate === "function") {
+        navigator.vibrate(ms || 7);
+      }
+    } catch {
+      // Fail silently on unsupported or restricted browsers
+    }
+  }
+
+  function parseArtistSlug() {
+    const match = (window.location.hash || "").match(ARTIST_HASH_RE);
+    return match ? match[1].toLowerCase() : "";
+  }
+
+  function scrollToTopSmooth() {
+    triggerHaptic(6);
+    try {
+      window.scrollTo({
+        top: 0,
+        behavior: prefersReducedMotion() ? "auto" : "smooth",
+      });
+    } catch {
+      window.scrollTo(0, 0);
+    }
+  }
+
+  function ensureElements() {
+    if (stickyBar && topProgress) return;
+    if (!document.body) return;
+
+    stickyBar = document.getElementById(STICKY_ID);
+    if (!stickyBar) {
+      stickyBar = document.createElement("div");
+      stickyBar.id = STICKY_ID;
+      stickyBar.className = "edm-sticky-bar";
+      stickyBar.setAttribute("role", "region");
+      stickyBar.setAttribute("aria-label", "Artist quick controls");
+      stickyBar.hidden = true;
+      stickyBar.innerHTML =
+        '<div class="edm-sticky-bar-inner">' +
+        '<button type="button" class="edm-sticky-identity" tabindex="-1" aria-label="Scroll to top of artist profile">' +
+        '<span class="edm-sticky-accent-dot" aria-hidden="true"></span>' +
+        '<span class="edm-sticky-text">' +
+        '<span class="edm-sticky-title"></span>' +
+        '<span class="edm-sticky-sub"></span>' +
+        "</span>" +
+        "</button>" +
+        '<div class="edm-sticky-actions">' +
+        '<span class="edm-sticky-pct" aria-hidden="true">0%</span>' +
+        '<button type="button" class="edm-sticky-btn edm-sticky-fav" tabindex="-1" aria-label="Favorite artist" aria-pressed="false" title="Save to Favorites">' +
+        '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">' +
+        '<path d="M12 21 3 12C-3 4 7-1 12 6 17-1 27 4 21 12Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>' +
+        "</svg>" +
+        "</button>" +
+        '<button type="button" class="edm-sticky-btn edm-sticky-top" tabindex="-1" aria-label="Back to top" title="Back to top">' +
+        '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<path d="m18 15-6-6-6 6"/>' +
+        "</svg>" +
+        "</button>" +
+        "</div>" +
+        "</div>" +
+        '<div class="edm-sticky-progress-track" aria-hidden="true">' +
+        '<div class="edm-sticky-progress-fill"></div>' +
+        "</div>";
+      document.body.appendChild(stickyBar);
+    }
+
+    stickyIdentityBtn = stickyBar.querySelector(".edm-sticky-identity");
+    stickyTitleEl = stickyBar.querySelector(".edm-sticky-title");
+    stickySubEl = stickyBar.querySelector(".edm-sticky-sub");
+    stickyPctEl = stickyBar.querySelector(".edm-sticky-pct");
+    stickyFavBtn = stickyBar.querySelector(".edm-sticky-fav");
+    stickyTopBtn = stickyBar.querySelector(".edm-sticky-top");
+    stickyFillEl = stickyBar.querySelector(".edm-sticky-progress-fill");
+
+    topProgress = document.getElementById(TOP_PROGRESS_ID);
+    if (!topProgress) {
+      topProgress = document.createElement("div");
+      topProgress.id = TOP_PROGRESS_ID;
+      topProgress.className = "edm-top-progress";
+      topProgress.setAttribute("aria-hidden", "true");
+      topProgress.hidden = true;
+      topProgress.innerHTML = '<div class="edm-top-progress-fill"></div>';
+      document.body.appendChild(topProgress);
+    }
+    topProgressFill = topProgress.querySelector(".edm-top-progress-fill");
+
+    if (stickyIdentityBtn) {
+      stickyIdentityBtn.addEventListener("click", scrollToTopSmooth);
+    }
+    if (stickyTopBtn) {
+      stickyTopBtn.addEventListener("click", scrollToTopSmooth);
+    }
+    if (stickyFavBtn) {
+      stickyFavBtn.addEventListener("click", handleStickyFavoriteClick);
+    }
+  }
+
+  function findHeroHeart() {
+    return document.querySelector("main .hero button.heart");
+  }
+
+  function handleStickyFavoriteClick() {
+    const heroHeart = findHeroHeart();
+    if (!heroHeart) return;
+    triggerHaptic(9);
+    heroHeart.click();
+    if (stickyFavBtn) {
+      stickyFavBtn.classList.remove("edm-sticky-fav-pop");
+      if (!prefersReducedMotion()) {
+        // Trigger restart on next frame without forcing synchronous layout
+        requestAnimationFrame(() => {
+          if (stickyFavBtn) stickyFavBtn.classList.add("edm-sticky-fav-pop");
+        });
+      }
+    }
+    queueMicrotask(syncFavoriteState);
+  }
+
+  function syncFavoriteState() {
+    if (!stickyFavBtn) return;
+    const heroHeart = findHeroHeart();
+    if (!heroHeart) {
+      stickyFavBtn.hidden = true;
+      return;
+    }
+    stickyFavBtn.hidden = false;
+    const pressed = heroHeart.getAttribute("aria-pressed") === "true" ? "true" : "false";
+    if (pressed !== lastFavPressed) {
+      lastFavPressed = pressed;
+      stickyFavBtn.setAttribute("aria-pressed", pressed);
+    }
+    const label = heroHeart.getAttribute("aria-label") || "Favorite artist";
+    if (stickyFavBtn.getAttribute("aria-label") !== label) {
+      stickyFavBtn.setAttribute("aria-label", label);
+    }
+    const title =
+      heroHeart.title ||
+      (pressed === "true" ? "Remove from Favorites" : "Save to Favorites");
+    if (stickyFavBtn.title !== title) {
+      stickyFavBtn.title = title;
+    }
+  }
+
+  function detectAccentColor(hero) {
+    if (!hero) return "#bcff72";
+    const img = hero.querySelector("img.backdrop");
+    const src = (img && (img.getAttribute("src") || "")) || "";
+    if (src.includes("melodic-dubstep")) return "#c084fc";
+    if (src.includes("future-bass")) return "#38bdf8";
+    if (src.includes("heavy-dubstep")) return "#fb7185";
+    return "#bcff72";
+  }
+
+  function extractPrimaryGenre(hero) {
+    if (!hero) return "";
+    const eyebrow = hero.querySelector("b");
+    if (eyebrow) {
+      const text = (eyebrow.textContent || "")
+        .replace(/\s+/g, " ")
+        .trim();
+      if (text) {
+        const first = text.split(/\s*[•·/|]\s*/)[0].trim();
+        if (first && first.length <= 28) return first;
+      }
+    }
+    const meta = hero.querySelector(".hero-meta");
+    if (meta) {
+      const first = (meta.textContent || "").split(/\s*[•·]\s*/)[0].trim();
+      if (first && first.length <= 28) return first;
+    }
+    return "";
+  }
+
+  function collectSections(mainEl) {
+    const found = [];
+    const seen = new Set();
+
+    for (let i = 0; i < SECTION_MAP.length; i++) {
+      const item = SECTION_MAP[i];
+      const el = mainEl.querySelector(item.selector);
+      if (el && !seen.has(el)) {
+        seen.add(el);
+        found.push({ el, label: item.label });
+      }
+    }
+
+    if (found.length < 2) {
+      const headings = mainEl.querySelectorAll("h2");
+      for (let i = 0; i < headings.length; i++) {
+        const h = headings[i];
+        if (seen.has(h)) continue;
+        const text = (h.textContent || "").replace(/\s+/g, " ").trim();
+        if (!text) continue;
+        for (let j = 0; j < HEADING_LABELS.length; j++) {
+          const [re, label] = HEADING_LABELS[j];
+          if (re.test(text)) {
+            seen.add(h);
+            found.push({ el: h, label });
+            break;
+          }
+        }
+      }
+    }
+
+    return found;
+  }
+
+  function refreshArtistContext(slug, mainEl) {
+    const hero = mainEl.querySelector(".hero");
+    if (!hero) {
+      cachedArtistName = "";
+      cachedGenre = "";
+      cachedSections = [];
+      return false;
+    }
+    const h1 = hero.querySelector("h1");
+    const name = h1
+      ? (h1.textContent || "").replace(/\s+/g, " ").trim()
+      : slug;
+    cachedArtistName = name;
+    cachedGenre = extractPrimaryGenre(hero);
+    cachedAccent = detectAccentColor(hero);
+    cachedSections = collectSections(mainEl);
+    currentSlug = slug;
+    return true;
+  }
+
+  function detectActiveSection() {
+    if (!cachedSections.length) return "";
+    const threshold = 132;
+    let bestLabel = "";
+    let bestTop = -Infinity;
+
+    for (let i = 0; i < cachedSections.length; i++) {
+      const entry = cachedSections[i];
+      if (!entry.el || !entry.el.isConnected) continue;
+      const top = entry.el.getBoundingClientRect().top;
+      if (top <= threshold && top > bestTop) {
+        bestTop = top;
+        bestLabel = entry.label;
+      }
+    }
+    return bestLabel;
+  }
+
+  function getScrollProgress() {
+    const doc = document.documentElement;
+    const maxScroll = Math.max(0, doc.scrollHeight - window.innerHeight);
+    if (maxScroll <= 0) return { ratio: 0, maxScroll: 0 };
+    const ratio = Math.max(0, Math.min(1, window.scrollY / maxScroll));
+    return { ratio, maxScroll };
+  }
+
+  function updateUI() {
+    ensureElements();
+    if (!stickyBar || !topProgress) return;
+
+    const mainEl = document.querySelector("main");
+    if (!mainEl || mainEl.querySelector(".loading")) {
+      if (lastBarShown !== false) {
+        stickyBar.hidden = true;
+        stickyBar.classList.remove("is-visible");
+        lastBarShown = false;
+      }
+      if (lastTopShown !== false) {
+        topProgress.hidden = true;
+        lastTopShown = false;
+      }
+      return;
+    }
+
+    const slug = parseArtistSlug();
+    const { ratio, maxScroll } = getScrollProgress();
+
+    if (!slug) {
+      currentSlug = "";
+      cachedSections = [];
+      if (lastBarShown !== false) {
+        stickyBar.hidden = true;
+        stickyBar.classList.remove("is-visible");
+        lastBarShown = false;
+      }
+      const showTop = maxScroll > 160 && window.scrollY > 40;
+      if (showTop !== lastTopShown) {
+        topProgress.hidden = !showTop;
+        lastTopShown = showTop;
+      }
+      if (showTop && topProgressFill) {
+        const rounded = Math.round(ratio * 1000) / 1000;
+        if (rounded !== lastProgress) {
+          lastProgress = rounded;
+          topProgressFill.style.transform = `scaleX(${rounded})`;
+        }
+      }
+      return;
+    }
+
+    // Artist profile view: hide generic directory hairline
+    if (lastTopShown !== false) {
+      topProgress.hidden = true;
+      lastTopShown = false;
+    }
+
+    const hero = mainEl.querySelector(".hero");
+    if (!hero) {
+      if (lastBarShown !== false) {
+        stickyBar.hidden = true;
+        stickyBar.classList.remove("is-visible");
+        lastBarShown = false;
+      }
+      return;
+    }
+
+    if (slug !== currentSlug || !cachedArtistName) {
+      refreshArtistContext(slug, mainEl);
+    } else if (
+      cachedSections.length > 0 &&
+      !cachedSections[0].el.isConnected
+    ) {
+      cachedSections = collectSections(mainEl);
+    }
+
+    const heroRect = hero.getBoundingClientRect();
+    const showBar = heroRect.bottom < 8;
+
+    if (showBar !== lastBarShown) {
+      lastBarShown = showBar;
+      if (showBar) {
+        stickyBar.hidden = false;
+        stickyBar.classList.add("is-visible");
+        syncFavoriteState();
+      } else {
+        stickyBar.classList.remove("is-visible");
+        stickyBar.hidden = true;
+      }
+    }
+
+    if (!showBar) return;
+
+    if (cachedAccent !== lastAccent) {
+      lastAccent = cachedAccent;
+      stickyBar.style.setProperty("--edm-sticky-accent", cachedAccent);
+    }
+
+    if (cachedArtistName !== lastTitleText && stickyTitleEl) {
+      lastTitleText = cachedArtistName;
+      stickyTitleEl.textContent = cachedArtistName;
+    }
+
+    const section = detectActiveSection();
+    let subText = "";
+    if (cachedGenre && section) {
+      subText = `${cachedGenre} · ${section}`;
+    } else {
+      subText = section || cachedGenre || "Artist profile";
+    }
+    if (subText !== lastSubText && stickySubEl) {
+      lastSubText = subText;
+      stickySubEl.textContent = subText;
+    }
+
+    const rounded = Math.round(ratio * 1000) / 1000;
+    if (rounded !== lastProgress && stickyFillEl) {
+      lastProgress = rounded;
+      stickyFillEl.style.transform = `scaleX(${rounded})`;
+    }
+
+    const pctStr = `${Math.round(ratio * 100)}%`;
+    if (pctStr !== lastPctText && stickyPctEl) {
+      lastPctText = pctStr;
+      stickyPctEl.textContent = pctStr;
+    }
+
+    syncFavoriteState();
+  }
+
+  function scheduleUpdate() {
+    if (rafId) return;
+    rafId = requestAnimationFrame(() => {
+      rafId = 0;
+      try {
+        updateUI();
+      } catch {
+        // Fail silently
+      }
+    });
+  }
+
+  function triggerViewEntrance() {
+    if (prefersReducedMotion()) return;
+    const mainEl = document.querySelector("main");
+    if (!mainEl) return;
+
+    const hash = window.location.hash || "#discover";
+    const routeKey = hash.startsWith("#artist/")
+      ? hash
+      : hash.split("?")[0] || "#discover";
+    if (routeKey === lastRouteKey) return;
+    lastRouteKey = routeKey;
+
+    if (viewRafId) cancelAnimationFrame(viewRafId);
+    mainEl.classList.remove("edm-view-enter");
+    viewRafId = requestAnimationFrame(() => {
+      viewRafId = 0;
+      mainEl.classList.add("edm-view-enter");
+    });
+  }
+
+  function handleRouteChange() {
+    currentSlug = "";
+    cachedArtistName = "";
+    cachedGenre = "";
+    cachedSections = [];
+    lastTitleText = "";
+    lastSubText = "";
+    lastFavPressed = "";
+    lastProgress = -1;
+    lastPctText = "";
+    triggerViewEntrance();
+    scheduleUpdate();
+    // Re-sync after async profile render completes
+    setTimeout(scheduleUpdate, 120);
+  }
+
+  function handleDocumentClick(event) {
+    const target = event.target;
+    if (!target || !target.closest) return;
+    if (target.closest("main button.heart")) {
+      triggerHaptic(8);
+      queueMicrotask(syncFavoriteState);
+      return;
+    }
+    if (
+      target.closest(
+        ".edm-platform-pill, .edm-stream-btn, .edm-track-mini-pill",
+      )
+    ) {
+      triggerHaptic(5);
+    }
+  }
+
+  function init() {
+    try {
+      ensureElements();
+      lastRouteKey = (window.location.hash || "#discover").split("?")[0];
+
+      window.addEventListener("scroll", scheduleUpdate, { passive: true });
+      window.addEventListener("resize", scheduleUpdate, { passive: true });
+      window.addEventListener("hashchange", handleRouteChange);
+      document.addEventListener("click", handleDocumentClick, { passive: true });
+
+      const mainEl = document.querySelector("main");
+      if (mainEl) {
+        // Observe only direct child swaps (loading -> rendered view) to stay lightweight
+        const observer = new MutationObserver(() => {
+          if (parseArtistSlug() && !cachedArtistName) {
+            scheduleUpdate();
+          }
+        });
+        observer.observe(mainEl, { childList: true });
+      }
+
+      scheduleUpdate();
+    } catch {
+      // Fail silently
+    }
+  }
+
+  if (
+    document.readyState === "complete" ||
+    document.readyState === "interactive"
+  ) {
+    init();
+  } else {
+    window.addEventListener("DOMContentLoaded", init, { once: true });
+  }
+})();
