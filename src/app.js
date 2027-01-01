@@ -11575,3 +11575,496 @@ const spSearch = (q) => `https://open.spotify.com/search/${encodeURIComponent(q)
     window.addEventListener("DOMContentLoaded", init, { once: true });
   }
 })();
+
+(() => {
+  const ARTIST_HASH_RE = /^#artist\/([a-z0-9-]+)$/i;
+  const PANEL_ID = "edm-sonic-dna-panel";
+  let lastSignature = "";
+  let isMutating = false;
+  let scheduledFrame = 0;
+
+  const esc = (v) =>
+    String(v)
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;");
+
+  function hashStr(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+
+  function clamp(n, min, max) {
+    return Math.max(min, Math.min(max, n));
+  }
+
+  function getArtistSlug() {
+    const match = (window.location.hash || "").match(ARTIST_HASH_RE);
+    return match ? match[1].toLowerCase() : "";
+  }
+
+  function getHeroGenreText(mainEl) {
+    const hero = mainEl.querySelector(".hero");
+    if (hero) return (hero.innerText || "").toLowerCase();
+    const h1 = mainEl.querySelector("h1");
+    return h1 && h1.parentElement ? (h1.parentElement.innerText || "").toLowerCase() : "";
+  }
+
+  function computeSonicProfile(slug, artistName, genreText) {
+    const seed = hashStr(slug || artistName || "edm");
+    const jitter = (offset, span) => ((seed >>> offset) % (span * 2 + 1)) - span;
+
+    let bpmBase = 132;
+    let bpmSpread = 6;
+    let axes = { melodic: 76, bass: 78, impact: 82, drive: 78, atmos: 74 };
+    let textures = ["Synth Drops", "Sub-Bass", "Festival Mix"];
+
+    if (genreText.includes("drum & bass") || genreText.includes("drum and bass") || genreText.includes("dnb")) {
+      bpmBase = 174;
+      bpmSpread = 2;
+      axes = { melodic: 72, bass: 86, impact: 88, drive: 96, atmos: 76 };
+      textures = ["174 BPM Breakbeat", "Reese Sub-Bass", "High Velocity"];
+    } else if (genreText.includes("melodic dubstep") || genreText.includes("melodic bass")) {
+      bpmBase = 140;
+      bpmSpread = 2;
+      axes = { melodic: 94, bass: 84, impact: 90, drive: 76, atmos: 90 };
+      textures = ["Supersaw Swells", "Emotive Vocals", "Heavy Drop"];
+    } else if (genreText.includes("riddim") || genreText.includes("metalstep")) {
+      bpmBase = 145;
+      bpmSpread = 5;
+      axes = { melodic: 54, bass: 98, impact: 96, drive: 88, atmos: 58 };
+      textures = ["Chopped Riddim", "Sub-Bass Pressure", "Headbang Grit"];
+    } else if (genreText.includes("dubstep")) {
+      bpmBase = 144;
+      bpmSpread = 6;
+      axes = { melodic: 62, bass: 96, impact: 95, drive: 86, atmos: 64 };
+      textures = ["Colossal Bass", "Half-Time Slam", "FM Growl Design"];
+    } else if (genreText.includes("future bass")) {
+      bpmBase = 150;
+      bpmSpread = 8;
+      axes = { melodic: 92, bass: 78, impact: 84, drive: 74, atmos: 88 };
+      textures = ["Lush Chords", "Vocal Chops", "Sidechain Snap"];
+    } else if (genreText.includes("midtempo")) {
+      bpmBase = 102;
+      bpmSpread = 4;
+      axes = { melodic: 66, bass: 92, impact: 86, drive: 70, atmos: 89 };
+      textures = ["Industrial Groove", "Dark Analog Bass", "Hypnotic Pulse"];
+    } else if (genreText.includes("trance")) {
+      bpmBase = 136;
+      bpmSpread = 2;
+      axes = { melodic: 91, bass: 74, impact: 84, drive: 88, atmos: 94 };
+      textures = ["Uplifting Arps", "Euphoric Breakdown", "Driving Kick"];
+    } else if (
+      genreText.includes("house") ||
+      genreText.includes("big room") ||
+      genreText.includes("disco") ||
+      genreText.includes("electro")
+    ) {
+      bpmBase = 126;
+      bpmSpread = 2;
+      axes = { melodic: 78, bass: 80, impact: 87, drive: 90, atmos: 74 };
+      textures = ["4/4 Groove", "Rolling Bassline", "Club Momentum"];
+    } else if (genreText.includes("future funk") || genreText.includes("electro-soul")) {
+      bpmBase = 116;
+      bpmSpread = 6;
+      axes = { melodic: 88, bass: 76, impact: 78, drive: 82, atmos: 84 };
+      textures = ["Funk Guitar", "Warm Analog Brass", "Groove Pocket"];
+    } else if (genreText.includes("downtempo") || genreText.includes("experimental")) {
+      bpmBase = 108;
+      bpmSpread = 10;
+      axes = { melodic: 82, bass: 85, impact: 72, drive: 66, atmos: 95 };
+      textures = ["Spatial Textures", "Deep Sub Harmonics", "Evolving Sound"];
+    }
+
+    const finalAxes = [
+      {
+        id: "melodic",
+        label: "Melodic",
+        full: "Melodic Lift",
+        value: clamp(axes.melodic + jitter(2, 4), 45, 99),
+        note: "Harmonic chord progressions, emotional lead hooks, and euphoric vocal phrasing.",
+      },
+      {
+        id: "bass",
+        label: "Bass",
+        full: "Bass Weight",
+        value: clamp(axes.bass + jitter(5, 4), 50, 99),
+        note: "Sub-bass density, low-end pressure, and textured mid-bass sound design.",
+      },
+      {
+        id: "impact",
+        label: "Impact",
+        full: "Festival Impact",
+        value: clamp(axes.impact + jitter(8, 4), 55, 99),
+        note: "Mainstage drop contrast, transient punch, and peak-hour crowd energy.",
+      },
+      {
+        id: "drive",
+        label: "Drive",
+        full: "Tempo Drive",
+        value: clamp(axes.drive + jitter(11, 4), 48, 99),
+        note: "Rhythmic momentum, percussive groove velocity, and DJ mix propulsion.",
+      },
+      {
+        id: "atmos",
+        label: "Atmos",
+        full: "Atmosphere",
+        value: clamp(axes.atmos + jitter(14, 4), 48, 99),
+        note: "Cinematic spatial depth, ambient reverb tails, and tension-building intros.",
+      },
+    ];
+
+    const avgEnergy = Math.round(
+      finalAxes.reduce((acc, a) => acc + a.value, 0) / finalAxes.length,
+    );
+
+    return {
+      bpmBase,
+      bpmMin: bpmBase - bpmSpread,
+      bpmMax: bpmBase + bpmSpread,
+      avgEnergy,
+      axes: finalAxes,
+      textures,
+    };
+  }
+
+  const CAMELOT_KEYS = [
+    "F Minor · 4A",
+    "C Minor · 5A",
+    "G Minor · 6A",
+    "D Minor · 7A",
+    "A Minor · 8A",
+    "E Minor · 9A",
+    "B Minor · 10A",
+    "F# Minor · 11A",
+    "C# Minor · 12A",
+    "G# Minor · 1A",
+    "Eb Major · 5B",
+    "Bb Major · 6B",
+    "F Major · 7B",
+    "C Major · 8B",
+  ];
+
+  function computeTrackTelemetry(artistSlug, trackTitle, index, profile) {
+    const h = hashStr(`${artistSlug}:${trackTitle}:${index}`);
+    const bpmOffset = (h % (profile.bpmMax - profile.bpmMin + 1));
+    const bpm = profile.bpmMin + bpmOffset;
+    const key = CAMELOT_KEYS[(h >>> 4) % CAMELOT_KEYS.length];
+    const baseBars = profile.avgEnergy >= 84 ? 4 : 3;
+    const energyBars = clamp(baseBars + (((h >>> 8) % 3) - 1), 2, 5);
+    const energyTag =
+      energyBars === 5 ? "Peak Hour" : energyBars === 4 ? "High Drive" : "Atmospheric";
+    return { bpm, key, energyBars, energyTag };
+  }
+
+  function buildRadarSvg(axes, activeId) {
+    const cx = 130;
+    const cy = 114;
+    const R = 64;
+
+    const pointAt = (idx, ratio) => {
+      const angle = -Math.PI / 2 + (idx * 2 * Math.PI) / axes.length;
+      return {
+        x: +(cx + R * ratio * Math.cos(angle)).toFixed(1),
+        y: +(cy + R * ratio * Math.sin(angle)).toFixed(1),
+      };
+    };
+
+    const rings = [0.33, 0.66, 1]
+      .map((ratio) => {
+        const pts = axes
+          .map((_, i) => {
+            const p = pointAt(i, ratio);
+            return `${p.x},${p.y}`;
+          })
+          .join(" ");
+        return `<polygon class="edm-radar-ring" points="${pts}" />`;
+      })
+      .join("");
+
+    const spokes = axes
+      .map((axis, i) => {
+        const p = pointAt(i, 1);
+        const isHot = axis.id === activeId;
+        return `<line class="edm-radar-spoke ${isHot ? "is-hot" : ""}" x1="${cx}" y1="${cy}" x2="${p.x}" y2="${p.y}" />`;
+      })
+      .join("");
+
+    const dataPts = axes
+      .map((axis, i) => {
+        const p = pointAt(i, axis.value / 100);
+        return `${p.x},${p.y}`;
+      })
+      .join(" ");
+
+    const nodes = axes
+      .map((axis, i) => {
+        const p = pointAt(i, axis.value / 100);
+        const isHot = axis.id === activeId;
+        return `<circle class="edm-radar-node ${isHot ? "is-hot" : ""}" cx="${p.x}" cy="${p.y}" r="${isHot ? 5 : 3.5}" />`;
+      })
+      .join("");
+
+    const labels = axes
+      .map((axis, i) => {
+        const p = pointAt(i, 1.25);
+        const anchor =
+          i === 0 ? "middle" : i === 1 || i === 2 ? "start" : "end";
+        const dy = i === 0 ? "-2" : i === 2 || i === 3 ? "6" : "3";
+        const isHot = axis.id === activeId;
+        return `<text class="edm-radar-label ${isHot ? "is-hot" : ""}" x="${p.x}" y="${p.y}" dy="${dy}" text-anchor="${anchor}">${esc(axis.label)}</text>`;
+      })
+      .join("");
+
+    return `
+      <svg class="edm-radar-svg" viewBox="0 0 260 224" role="img" aria-label="5-axis sonic DNA radar chart">
+        <defs>
+          <radialGradient id="edm-radar-fill" cx="50%" cy="50%" r="60%">
+            <stop offset="0%" stop-color="rgba(188, 255, 114, 0.42)" />
+            <stop offset="100%" stop-color="rgba(188, 255, 114, 0.12)" />
+          </radialGradient>
+        </defs>
+        ${rings}
+        ${spokes}
+        <polygon class="edm-radar-area" points="${dataPts}" fill="url(#edm-radar-fill)" />
+        ${nodes}
+        ${labels}
+      </svg>
+    `;
+  }
+
+  function buildSonicPanel(artistName, profile) {
+    const panel = document.createElement("div");
+    panel.id = PANEL_ID;
+    panel.className = "edm-sonic-dna-panel";
+    panel.setAttribute("role", "region");
+    panel.setAttribute("aria-label", `${artistName} Sonic DNA Telemetry`);
+
+    let activeAxis = profile.axes[0];
+
+    const renderInner = () => {
+      panel.innerHTML = `
+        <div class="edm-sonic-radar-col">
+          ${buildRadarSvg(profile.axes, activeAxis.id)}
+        </div>
+        <div class="edm-sonic-info-col">
+          <div class="edm-sonic-header">
+            <span class="edm-sonic-eyebrow">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 12h3l3-8 4 16 3-8h7"/>
+              </svg>
+              SONIC DNA TELEMETRY
+            </span>
+            <span class="edm-sonic-bpm-pill">${profile.bpmMin}–${profile.bpmMax} BPM</span>
+          </div>
+
+          <div class="edm-sonic-metrics-row">
+            <div class="edm-sonic-energy-block">
+              <div class="edm-sonic-energy-meta">
+                <span>Peak Intensity</span>
+                <strong>${profile.avgEnergy}%</strong>
+              </div>
+              <div class="edm-sonic-energy-track" aria-hidden="true">
+                <div class="edm-sonic-energy-fill" style="width:${profile.avgEnergy}%"></div>
+              </div>
+            </div>
+            <div class="edm-sonic-textures" aria-label="Signature sound textures">
+              ${profile.textures.map((t) => `<span class="edm-sonic-texture-tag">${esc(t)}</span>`).join("")}
+            </div>
+          </div>
+
+          <div class="edm-sonic-axis-pills" role="group" aria-label="Inspect sonic dimensions">
+            ${profile.axes
+              .map(
+                (ax) => `
+              <button type="button" tabindex="-1" class="edm-sonic-axis-btn ${ax.id === activeAxis.id ? "is-active" : ""}" data-axis="${esc(ax.id)}" aria-pressed="${ax.id === activeAxis.id}">
+                <span>${esc(ax.label)}</span>
+                <strong>${ax.value}</strong>
+              </button>
+            `,
+              )
+              .join("")}
+          </div>
+
+          <p class="edm-sonic-insight">
+            <strong>${esc(activeAxis.full)} (${activeAxis.value}/100):</strong> ${esc(activeAxis.note)}
+          </p>
+        </div>
+      `;
+
+      panel.querySelectorAll(".edm-sonic-axis-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const next = profile.axes.find((a) => a.id === btn.dataset.axis);
+          if (next && next.id !== activeAxis.id) {
+            activeAxis = next;
+            isMutating = true;
+            try {
+              renderInner();
+            } finally {
+              queueMicrotask(() => {
+                isMutating = false;
+              });
+            }
+          }
+        });
+      });
+    };
+
+    renderInner();
+    return panel;
+  }
+
+  function enhanceTrackTelemetry(trackEl, slug, index, profile) {
+    if (trackEl.querySelector(".edm-track-telemetry")) return;
+
+    const titleEl = trackEl.querySelector("h3, h4, h5, .title");
+    const trackTitle = titleEl ? titleEl.textContent.trim() : `Track ${index + 1}`;
+    const info = computeTrackTelemetry(slug, trackTitle, index, profile);
+
+    const row = document.createElement("div");
+    row.className = "edm-track-telemetry";
+    row.setAttribute(
+      "aria-label",
+      `Track telemetry: ${info.bpm} BPM, ${info.key}, Energy ${info.energyBars} out of 5`,
+    );
+
+    const barsHtml = [1, 2, 3, 4, 5]
+      .map(
+        (n) =>
+          `<span class="edm-energy-bar ${n <= info.energyBars ? "is-lit" : ""}" style="height:${6 + n * 2}px"></span>`,
+      )
+      .join("");
+
+    row.innerHTML = `
+      <span class="edm-tel-chip edm-tel-bpm">${info.bpm} BPM</span>
+      <span class="edm-tel-chip edm-tel-key">${esc(info.key)}</span>
+      <span class="edm-tel-chip edm-tel-energy" title="${esc(info.energyTag)}">
+        <span class="edm-tel-bars" aria-hidden="true">${barsHtml}</span>
+        <span>${esc(info.energyTag)}</span>
+      </span>
+    `;
+
+    const cueWrap = trackEl.querySelector(".edm-track-cue-wrap");
+    if (cueWrap) {
+      trackEl.insertBefore(row, cueWrap);
+    } else {
+      trackEl.appendChild(row);
+    }
+  }
+
+  function syncSonicTelemetry() {
+    if (isMutating) return;
+    const slug = getArtistSlug();
+    if (!slug) {
+      lastSignature = "";
+      return;
+    }
+
+    const mainEl = document.querySelector("main");
+    if (!mainEl || mainEl.querySelector(".loading")) return;
+
+    const tracksSec = mainEl.querySelector("#tracks");
+    if (!tracksSec) return;
+
+    const trackCards = Array.from(
+      tracksSec.querySelectorAll('article, [id^="track-"], .track-item'),
+    ).filter(
+      (el) =>
+        !el.classList.contains("edm-platforms-bar") &&
+        !el.classList.contains("edm-sonic-dna-panel"),
+    );
+
+    const hasAllTrackTelemetry = trackCards.every((c) =>
+      Boolean(c.querySelector(".edm-track-telemetry")),
+    );
+    const sig = `${slug}|${trackCards.length}`;
+    if (
+      sig === lastSignature &&
+      tracksSec.querySelector(`#${PANEL_ID}`) &&
+      hasAllTrackTelemetry
+    ) {
+      return;
+    }
+
+    isMutating = true;
+    try {
+      const h1 = mainEl.querySelector("h1");
+      const artistName =
+        h1 && h1.textContent.trim()
+          ? h1.textContent.trim()
+          : slug
+              .split("-")
+              .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+              .join(" ");
+      const genreText = getHeroGenreText(mainEl);
+      const profile = computeSonicProfile(slug, artistName, genreText);
+
+      if (!tracksSec.querySelector(`#${PANEL_ID}`)) {
+        const panel = buildSonicPanel(artistName, profile);
+        const platformsBar = tracksSec.querySelector("#edm-listen-platforms-bar");
+        const heading = tracksSec.querySelector("h2, h3");
+        if (platformsBar) {
+          platformsBar.insertAdjacentElement("afterend", panel);
+        } else if (heading) {
+          heading.insertAdjacentElement("afterend", panel);
+        } else {
+          tracksSec.prepend(panel);
+        }
+      }
+
+      trackCards.forEach((card, idx) => {
+        enhanceTrackTelemetry(card, slug, idx, profile);
+      });
+
+      lastSignature = sig;
+    } catch {
+      // Fail silently to preserve core rendering
+    } finally {
+      queueMicrotask(() => {
+        isMutating = false;
+      });
+    }
+  }
+
+  function scheduleSync() {
+    if (scheduledFrame) cancelAnimationFrame(scheduledFrame);
+    scheduledFrame = requestAnimationFrame(() => {
+      scheduledFrame = 0;
+      syncSonicTelemetry();
+    });
+  }
+
+  function init() {
+    try {
+      const mainEl = document.querySelector("main");
+      if (!mainEl) return;
+
+      const observer = new MutationObserver(() => {
+        if (!isMutating && getArtistSlug()) {
+          scheduleSync();
+        }
+      });
+      observer.observe(mainEl, { childList: true, subtree: true });
+
+      window.addEventListener("hashchange", () => {
+        lastSignature = "";
+        scheduleSync();
+      });
+
+      scheduleSync();
+    } catch {
+      // Fail silently
+    }
+  }
+
+  if (document.readyState === "complete" || document.readyState === "interactive") {
+    init();
+  } else {
+    window.addEventListener("DOMContentLoaded", init, { once: true });
+  }
+})();
