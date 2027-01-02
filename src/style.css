@@ -8049,3 +8049,243 @@ a.edm-vibe-jump:active {
     background: CanvasText;
   }
 }
+
+/* ==========================================================================
+   Interactive Artist Profile Section Dashboard & Full-Profile Toggle
+   ========================================================================== */
+
+.edm-profile-dash {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  margin: 16px 0 24px;
+  box-sizing: border-box;
+  z-index: 5;
+}
+
+.edm-dash-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 18px;
+  border-radius: 20px;
+  background:
+    radial-gradient(
+      ellipse 60% 80% at 0% 0%,
+      rgba(188, 255, 114, 0.07) 0%,
+      transparent 65%
+    ),
+    linear-gradient(145deg, rgba(20, 21, 28, 0.95), rgba(11, 12, 16, 0.98));
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 10px 30px rgba(0, 0, 0, 0.32);
+}
+
+.edm-dash-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 900px) {
+  .edm-dash-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .edm-dash-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+.edm-dash-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 54px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--ink, #fafaff);
+  text-align: left;
+  overflow: hidden;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 140ms cubic-bezier(0.2, 0, 0, 1),
+    background-color 150ms ease,
+    border-color 150ms ease,
+    box-shadow 170ms ease;
+}
+
+.edm-dash-card:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(188, 255, 114, 0.45);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.edm-dash-card:active {
+  transform: scale(0.97);
+}
+
+.edm-dash-card.is-active {
+  background: rgba(188, 255, 114, 0.08);
+  border-color: var(--lime, #bcff72);
+  box-shadow:
+    inset 0 1px 0 rgba(188, 255, 114, 0.2),
+    0 0 20px rgba(188, 255, 114, 0.22);
+}
+
+.edm-dash-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ink-subtle, #a7a8b8);
+  flex-shrink: 0;
+  transition: color 150ms ease, background-color 150ms ease;
+}
+
+.edm-dash-card:hover .edm-dash-icon,
+.edm-dash-card.is-active .edm-dash-icon {
+  color: var(--lime, #bcff72);
+  background: rgba(188, 255, 114, 0.12);
+}
+
+.edm-dash-content {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 2px;
+}
+
+.edm-dash-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink, #fafaff);
+}
+
+.edm-dash-count {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--ink-subtle, #a7a8b8);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.edm-dash-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--lime, #bcff72), transparent);
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+
+.edm-dash-card.is-active .edm-dash-glow {
+  opacity: 1;
+}
+
+.edm-dash-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 6px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.08);
+}
+
+.edm-dash-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 6px 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--ink-muted, #c8c9d6);
+  font-size: 0.83rem;
+  font-weight: 600;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 130ms cubic-bezier(0.2, 0, 0, 1),
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    box-shadow 170ms ease;
+}
+
+.edm-dash-pill-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ink-subtle, #a7a8b8);
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+
+.edm-dash-pill:hover {
+  transform: translateY(-1px);
+  color: #ffffff;
+  border-color: rgba(188, 255, 114, 0.5);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.edm-dash-pill:active {
+  transform: scale(0.96);
+}
+
+.edm-dash-pill.is-active {
+  color: #0b0c10;
+  background: var(--lime, #bcff72);
+  border-color: var(--lime, #bcff72);
+  box-shadow: 0 0 16px rgba(188, 255, 114, 0.3);
+}
+
+.edm-dash-pill.is-active .edm-dash-pill-dot {
+  background: #0b0c10;
+  transform: scale(1.2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edm-dash-card,
+  .edm-dash-pill,
+  .edm-dash-card:hover,
+  .edm-dash-pill:hover {
+    transform: none;
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .edm-dash-inner {
+    background: Canvas;
+    color: CanvasText;
+    border: 1px solid CanvasText;
+  }
+  .edm-dash-card,
+  .edm-dash-pill {
+    background: ButtonFace;
+    color: ButtonText;
+    border: 1px solid ButtonText;
+  }
+  .edm-dash-card.is-active,
+  .edm-dash-pill.is-active {
+    background: Highlight;
+    color: HighlightText;
+    border-color: Highlight;
+  }
+}

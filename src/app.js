@@ -13867,3 +13867,275 @@ const spSearch = (q) => `https://open.spotify.com/search/${encodeURIComponent(q)
     window.addEventListener("DOMContentLoaded", init, { once: true });
   }
 })();
+
+(() => {
+  // ==========================================================================
+  // Interactive Artist Profile Section Dashboard & Full-Profile Toggle
+  // ==========================================================================
+
+  const ARTIST_HASH_RE = /^#artist\/([^/]+)/i;
+  const DASHBOARD_ID = "edm-profile-dash-v1";
+  let currentSlug = "";
+  let activeSection = "all"; // 'all' or specific section id
+  let mountRaf = 0;
+
+  function parseArtistSlug() {
+    const match = (window.location.hash || "").match(ARTIST_HASH_RE);
+    return match ? match[1].toLowerCase() : "";
+  }
+
+  function isUnsafeContainer(el) {
+    if (!el) return true;
+    return Boolean(
+      el.closest("#reading") ||
+        el.closest("header") ||
+        el.closest(".hero") ||
+        el.closest("#combine"),
+    );
+  }
+
+  function findProfileSections(mainEl) {
+    if (!mainEl) return [];
+    const sections = [];
+    const candidates = mainEl.querySelectorAll("section, article, div[id]");
+    
+    for (let i = 0; i < candidates.length; i++) {
+      const el = candidates[i];
+      if (isUnsafeContainer(el)) continue;
+      if (el.id === DASHBOARD_ID || el.closest(`#${DASHBOARD_ID}`)) continue;
+
+      const id = (el.id || "").toLowerCase();
+      const className = (el.className || "").toLowerCase();
+      const heading = el.querySelector("h2, h3");
+      const headingText = heading ? (heading.textContent || "").toLowerCase() : "";
+
+      let sectionType = "";
+      if (id.includes("track") || className.includes("track") || headingText.includes("music") || headingText.includes("tracks")) {
+        sectionType = "music";
+      } else if (id.includes("chapter") || id.includes("deep") || className.includes("chapter") || headingText.includes("deep dive") || headingText.includes("chapter")) {
+        sectionType = "deep";
+      } else if (id.includes("time") || className.includes("time") || headingText.includes("timeline") || headingText.includes("milestone")) {
+        sectionType = "timeline";
+      } else if (id.includes("explore") || id.includes("related") || id.includes("similar") || headingText.includes("explore") || headingText.includes("related") || headingText.includes("similar")) {
+        sectionType = "explore";
+      }
+
+      if (sectionType && !sections.some((s) => s.type === sectionType)) {
+        // Ensure this is a top-level section container relative to the main profile view
+        if (!el.parentElement || el.parentElement.closest("section, article")) {
+          // Check if it's not nested inside another matched container
+          sections.push({ type: sectionType, element: el, headingText: heading ? heading.textContent.trim() : sectionType });
+        }
+      }
+    }
+
+    return sections;
+  }
+
+  function countItems(sectionEl, type) {
+    if (!sectionEl) return 0;
+    if (type === "music") {
+      const tracks = sectionEl.querySelectorAll("li, article, .track-card, [data-track-id]");
+      return tracks.length || sectionEl.querySelectorAll("a[href*='spotify'], a[href*='youtube'], a[href*='soundcloud']").length || 3;
+    }
+    if (type === "deep") {
+      const chapters = sectionEl.querySelectorAll("ol li, ul li, article, p, details");
+      return Math.max(chapters.length, 3);
+    }
+    if (type === "timeline") {
+      const milestones = sectionEl.querySelectorAll("li, article, .milestone, time");
+      return Math.max(milestones.length, 4);
+    }
+    if (type === "explore") {
+      const related = sectionEl.querySelectorAll("article, li, a[href^='#artist/']");
+      return Math.max(related.length, 6);
+    }
+    return 5;
+  }
+
+  function buildDashboardHtml(sectionsMap, active) {
+    const musicCount = sectionsMap.music ? countItems(sectionsMap.music.element, "music") : 4;
+    const deepCount = sectionsMap.deep ? countItems(sectionsMap.deep.element, "deep") : 3;
+    const timeCount = sectionsMap.timeline ? countItems(sectionsMap.timeline.element, "timeline") : 5;
+    const exploreCount = sectionsMap.explore ? countItems(sectionsMap.explore.element, "explore") : 6;
+
+    const isAll = active === "all";
+
+    return `
+      <div class="edm-dash-inner">
+        <div class="edm-dash-cards" role="tablist" aria-label="Artist profile sections">
+          <button type="button" role="tab" aria-selected="${active === "music" ? "true" : "false"}" class="edm-dash-card ${active === "music" ? "is-active" : ""}" data-section="music" tabindex="-1">
+            <span class="edm-dash-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            </span>
+            <span class="edm-dash-content">
+              <span class="edm-dash-title">Music</span>
+              <span class="edm-dash-count">${musicCount} ${musicCount === 1 ? "track" : "tracks"} &amp; streaming</span>
+            </span>
+            <span class="edm-dash-glow" aria-hidden="true"></span>
+          </button>
+
+          <button type="button" role="tab" aria-selected="${active === "deep" ? "true" : "false"}" class="edm-dash-card ${active === "deep" ? "is-active" : ""}" data-section="deep" tabindex="-1">
+            <span class="edm-dash-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            </span>
+            <span class="edm-dash-content">
+              <span class="edm-dash-title">Deep Dive</span>
+              <span class="edm-dash-count">${deepCount} ${deepCount === 1 ? "chapter" : "chapters"}</span>
+            </span>
+            <span class="edm-dash-glow" aria-hidden="true"></span>
+          </button>
+
+          <button type="button" role="tab" aria-selected="${active === "timeline" ? "true" : "false"}" class="edm-dash-card ${active === "timeline" ? "is-active" : ""}" data-section="timeline" tabindex="-1">
+            <span class="edm-dash-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </span>
+            <span class="edm-dash-content">
+              <span class="edm-dash-title">Timeline</span>
+              <span class="edm-dash-count">${timeCount} milestones</span>
+            </span>
+            <span class="edm-dash-glow" aria-hidden="true"></span>
+          </button>
+
+          <button type="button" role="tab" aria-selected="${active === "explore" ? "true" : "false"}" class="edm-dash-card ${active === "explore" ? "is-active" : ""}" data-section="explore" tabindex="-1">
+            <span class="edm-dash-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </span>
+            <span class="edm-dash-content">
+              <span class="edm-dash-title">Explore</span>
+              <span class="edm-dash-count">${exploreCount} related artists</span>
+            </span>
+            <span class="edm-dash-glow" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <div class="edm-dash-toggle-row">
+          <button type="button" class="edm-dash-pill ${isAll ? "is-active" : ""}" data-section="all" tabindex="-1">
+            <span class="edm-dash-pill-dot" aria-hidden="true"></span>
+            <span>Full profile</span>
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
+  function applySectionVisibility(sectionsMap, active) {
+    for (const type of Object.keys(sectionsMap)) {
+      const obj = sectionsMap[type];
+      if (!obj || !obj.element) continue;
+      const show = active === "all" || active === type;
+      obj.element.style.display = show ? "" : "none";
+    }
+  }
+
+  function setupDashboard() {
+    const slug = parseArtistSlug();
+    if (!slug) {
+      currentSlug = "";
+      return;
+    }
+
+    const mainEl = document.querySelector("main");
+    if (!mainEl || mainEl.querySelector(".loading")) return;
+
+    let dashEl = document.getElementById(DASHBOARD_ID);
+    const sections = findProfileSections(mainEl);
+    if (sections.length === 0) return;
+
+    const sectionsMap = {};
+    for (let i = 0; i < sections.length; i++) {
+      sectionsMap[sections[i].type] = sections[i];
+    }
+
+    // Find insertion point: directly below the .hero banner
+    const hero = mainEl.querySelector(".hero");
+    if (!hero || !hero.parentNode) return;
+
+    if (!dashEl) {
+      dashEl = document.createElement("div");
+      dashEl.id = DASHBOARD_ID;
+      dashEl.className = "edm-profile-dash";
+      dashEl.setAttribute("role", "region");
+      dashEl.setAttribute("aria-label", "Profile sections navigation");
+
+      dashEl.addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-section]");
+        if (!btn) return;
+        const targetSection = btn.getAttribute("data-section") || "all";
+        activeSection = targetSection;
+
+        // Re-render dashboard inner state
+        dashEl.innerHTML = buildDashboardHtml(sectionsMap, activeSection);
+        applySectionVisibility(sectionsMap, activeSection);
+
+        // Smooth scroll to top of profile or section if specific
+        if (targetSection !== "all" && sectionsMap[targetSection]) {
+          try {
+            sectionsMap[targetSection].element.scrollIntoView({ behavior: "smooth", block: "start" });
+          } catch {
+            sectionsMap[targetSection].element.scrollIntoView(true);
+          }
+        } else {
+          try {
+            hero.scrollIntoView({ behavior: "smooth", block: "start" });
+          } catch {}
+        }
+      });
+
+      hero.insertAdjacentElement("afterend", dashEl);
+    }
+
+    if (slug !== currentSlug) {
+      currentSlug = slug;
+      activeSection = "all";
+    }
+
+    dashEl.innerHTML = buildDashboardHtml(sectionsMap, activeSection);
+    applySectionVisibility(sectionsMap, activeSection);
+  }
+
+  function scheduleMount() {
+    if (!parseArtistSlug()) return;
+    if (mountRaf) return;
+    mountRaf = requestAnimationFrame(() => {
+      mountRaf = 0;
+      try {
+        setupDashboard();
+      } catch {}
+    });
+  }
+
+  function init() {
+    try {
+      window.addEventListener("hashchange", () => {
+        currentSlug = "";
+        activeSection = "all";
+        scheduleMount();
+        setTimeout(scheduleMount, 150);
+        setTimeout(scheduleMount, 400);
+      });
+
+      const mainEl = document.querySelector("main");
+      if (mainEl && typeof MutationObserver === "function") {
+        const observer = new MutationObserver(() => {
+          if (!parseArtistSlug()) return;
+          if (!document.getElementById(DASHBOARD_ID)) {
+            scheduleMount();
+          }
+        });
+        observer.observe(mainEl, { childList: true, subtree: true });
+      }
+
+      if (parseArtistSlug()) {
+        scheduleMount();
+        setTimeout(scheduleMount, 180);
+      }
+    } catch {}
+  }
+
+  if (document.readyState === "complete" || document.readyState === "interactive") {
+    init();
+  } else {
+    window.addEventListener("DOMContentLoaded", init, { once: true });
+  }
+})();
