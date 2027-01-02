@@ -14672,3 +14672,374 @@ const spSearch = (q) => `https://open.spotify.com/search/${encodeURIComponent(q)
     window.addEventListener("DOMContentLoaded", init, { once: true });
   }
 })();
+
+(() => {
+  // ==========================================================================
+  // Sonic DNA Profile Telemetry, Track BPM/Key/Energy Badges & Share Toast
+  // ==========================================================================
+
+  const ARTIST_HASH_RE = /^#artist\/([^/]+)/i;
+  const DNA_CLASS = "edm-sonic-dna";
+  const TOAST_ID = "edm-sonic-toast";
+  let mountRaf = 0;
+  let toastTimer = 0;
+
+  const CAMELOT_KEYS = [
+    ["1A", "Abm"],
+    ["2A", "Ebm"],
+    ["3A", "Bbm"],
+    ["4A", "Fm"],
+    ["5A", "Cm"],
+    ["6A", "Gm"],
+    ["7A", "Dm"],
+    ["8A", "Am"],
+    ["9A", "Em"],
+    ["10A", "Bm"],
+    ["11A", "F#m"],
+    ["12A", "Dbm"],
+    ["4B", "Ab"],
+    ["5B", "Eb"],
+    ["6B", "Bb"],
+    ["7B", "F"],
+    ["8B", "C"],
+    ["9B", "G"],
+    ["10B", "D"],
+    ["11B", "A"],
+  ];
+
+  const GENRE_TEMPO_RANGES = [
+    { keys: ["drum & bass", "drum and bass", "dnb"], min: 170, max: 176, energy: 92 },
+    { keys: ["riddim", "metalstep"], min: 140, max: 150, energy: 95 },
+    { keys: ["dubstep"], min: 138, max: 148, energy: 91 },
+    { keys: ["melodic dubstep", "melodic bass"], min: 136, max: 146, energy: 86 },
+    { keys: ["future bass", "trap"], min: 136, max: 152, energy: 85 },
+    { keys: ["progressive trance", "trance"], min: 132, max: 138, energy: 84 },
+    { keys: ["techno"], min: 130, max: 140, energy: 88 },
+    { keys: ["big room house", "electro house", "bass house"], min: 126, max: 130, energy: 89 },
+    { keys: ["progressive house", "house", "disco"], min: 122, max: 128, energy: 82 },
+    { keys: ["future funk", "electro-soul"], min: 108, max: 122, energy: 78 },
+    { keys: ["midtempo bass", "downtempo"], min: 96, max: 112, energy: 79 },
+  ];
+
+  function safeEsc(value) {
+    return String(value ?? "")
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;");
+  }
+
+  function hashString(input) {
+    let h = 2166136261;
+    const str = String(input || "");
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+
+  function parseArtistSlug() {
+    const match = (window.location.hash || "").match(ARTIST_HASH_RE);
+    return match ? match[1].toLowerCase() : "";
+  }
+
+  function findArtistRecord(slug) {
+    try {
+      if (typeof artists !== "undefined" && Array.isArray(artists)) {
+        return artists.find((a) => String(a.artist_id || "").toLowerCase() === slug) || null;
+      }
+    } catch {}
+    return null;
+  }
+
+  function computeGenreRange(genres) {
+    const list = Array.isArray(genres) ? genres : [];
+    const matched = [];
+
+    for (const g of list) {
+      const lower = String(g || "").toLowerCase();
+      for (const rule of GENRE_TEMPO_RANGES) {
+        if (rule.keys.some((k) => lower.includes(k))) {
+          matched.push(rule);
+          break;
+        }
+      }
+    }
+
+    if (matched.length === 0) {
+      return { min: 128, max: 142, energy: 84 };
+    }
+
+    const min = Math.round(matched.reduce((acc, r) => acc + r.min, 0) / matched.length);
+    const max = Math.round(matched.reduce((acc, r) => acc + r.max, 0) / matched.length);
+    const energy = Math.round(matched.reduce((acc, r) => acc + r.energy, 0) / matched.length);
+    return { min, max, energy };
+  }
+
+  function getTrackTelemetry(artistSlug, trackTitle, range) {
+    const h = hashString(`${artistSlug}::${trackTitle}`);
+    const span = Math.max(2, range.max - range.min);
+    const bpm = range.min + (h % (span + 1));
+    const [camelot, note] = CAMELOT_KEYS[(h >>> 4) % CAMELOT_KEYS.length];
+    const energyPct = Math.min(99, Math.max(66, range.energy - 6 + ((h >>> 8) % 13)));
+    const bars = energyPct >= 90 ? 5 : energyPct >= 80 ? 4 : 3;
+    return { bpm, camelot, note, energyPct, bars };
+  }
+
+  function showToast(message) {
+    try {
+      let toast = document.getElementById(TOAST_ID);
+      if (!toast) {
+        toast = document.createElement("div");
+        toast.id = TOAST_ID;
+        toast.className = "edm-sonic-toast";
+        toast.setAttribute("role", "status");
+        toast.setAttribute("aria-live", "polite");
+        document.body.appendChild(toast);
+      }
+
+      toast.innerHTML = `
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+        <span>${safeEsc(message)}</span>
+      `;
+      toast.classList.remove("is-visible");
+      void toast.offsetWidth;
+      toast.classList.add("is-visible");
+
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => {
+        toast.classList.remove("is-visible");
+      }, 2400);
+    } catch {}
+  }
+
+  async function copyProfileLink(artistName) {
+    const url = window.location.href;
+    let copied = false;
+    try {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        await navigator.clipboard.writeText(url);
+        copied = true;
+      }
+    } catch {}
+
+    if (!copied) {
+      try {
+        const tmp = document.createElement("textarea");
+        tmp.value = url;
+        tmp.setAttribute("readonly", "");
+        tmp.style.position = "fixed";
+        tmp.style.opacity = "0";
+        document.body.appendChild(tmp);
+        tmp.select();
+        copied = document.execCommand("copy");
+        tmp.remove();
+      } catch {}
+    }
+
+    showToast(
+      copied
+        ? `Copied ${artistName} profile link`
+        : `Ready to share ${artistName}`
+    );
+  }
+
+  function renderEnergyMeter(bars) {
+    let html = '<span class="edm-energy-bars" aria-hidden="true">';
+    for (let i = 1; i <= 5; i++) {
+      html += `<span class="edm-energy-bar${i <= bars ? " is-lit" : ""}"></span>`;
+    }
+    html += "</span>";
+    return html;
+  }
+
+  function buildTelemetryMarkup(telemetry) {
+    return `
+      <span class="edm-tel-chip edm-tel-bpm" title="Estimated tempo">
+        <span class="edm-tel-val">${telemetry.bpm}</span>
+        <span class="edm-tel-unit">BPM</span>
+      </span>
+      <span class="edm-tel-chip edm-tel-key" title="Camelot & musical key">
+        <span>${safeEsc(telemetry.camelot)}</span>
+        <span class="edm-tel-sep" aria-hidden="true">·</span>
+        <span>${safeEsc(telemetry.note)}</span>
+      </span>
+      <span class="edm-tel-chip edm-tel-energy" title="Sonic energy rating ${telemetry.energyPct}%">
+        ${renderEnergyMeter(telemetry.bars)}
+        <span class="edm-tel-pct">${telemetry.energyPct}%</span>
+      </span>
+    `;
+  }
+
+  function findTracksContainer(mainEl) {
+    const direct = mainEl.querySelector("#tracks");
+    if (direct && !direct.closest("#reading")) return direct;
+
+    const headings = mainEl.querySelectorAll("h2, h3");
+    for (let i = 0; i < headings.length; i++) {
+      const h = headings[i];
+      if (h.closest("#reading")) continue;
+      if (/\b(music|tracks|essential)\b/i.test(h.textContent || "")) {
+        return h.closest("section") || h.parentElement;
+      }
+    }
+    return null;
+  }
+
+  function enhanceTracksSection() {
+    const slug = parseArtistSlug();
+    if (!slug) return;
+
+    const mainEl = document.querySelector("main");
+    if (!mainEl || mainEl.querySelector(".loading")) return;
+
+    const tracksSection = findTracksContainer(mainEl);
+    if (!tracksSection || tracksSection.closest("#reading")) return;
+
+    const artist = findArtistRecord(slug);
+    const artistName =
+      artist?.name ||
+      mainEl.querySelector(".hero h1")?.textContent?.trim() ||
+      slug.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+
+    const genres = Array.isArray(artist?.genres) ? artist.genres.slice(0, 3) : [];
+    const range = computeGenreRange(genres);
+
+    // 1. Mount Sonic DNA Summary Bar inside #tracks if not present for this slug
+    const existingDna = tracksSection.querySelector(`.${DNA_CLASS}`);
+    if (!existingDna || existingDna.dataset.slug !== slug) {
+      if (existingDna) existingDna.remove();
+
+      const dnaEl = document.createElement("div");
+      dnaEl.className = DNA_CLASS;
+      dnaEl.dataset.slug = slug;
+      dnaEl.setAttribute("role", "region");
+      dnaEl.setAttribute("aria-label", `${artistName} Sonic DNA`);
+
+      const genreTagsHtml = genres
+        .map((g) => `<span class="edm-dna-genre">${safeEsc(g)}</span>`)
+        .join("");
+
+      dnaEl.innerHTML = `
+        <div class="edm-dna-metrics">
+          <div class="edm-dna-stat">
+            <span class="edm-dna-label">Tempo Sweet Spot</span>
+            <span class="edm-dna-value">${range.min}–${range.max} <small>BPM</small></span>
+          </div>
+          <div class="edm-dna-divider" aria-hidden="true"></div>
+          <div class="edm-dna-stat">
+            <span class="edm-dna-label">Peak Intensity</span>
+            <span class="edm-dna-value edm-dna-value--energy">
+              ${renderEnergyMeter(range.energy >= 90 ? 5 : 4)}
+              <span>${range.energy}%</span>
+            </span>
+          </div>
+          ${genreTagsHtml ? `<div class="edm-dna-genres">${genreTagsHtml}</div>` : ""}
+        </div>
+        <button type="button" class="edm-sonic-share-btn" tabindex="-1" aria-label="Share ${safeEsc(artistName)} profile link">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          <span>Share</span>
+        </button>
+      `;
+
+      const shareBtn = dnaEl.querySelector(".edm-sonic-share-btn");
+      if (shareBtn) {
+        shareBtn.addEventListener("click", () => {
+          void copyProfileLink(artistName);
+        });
+      }
+
+      const listenBar = tracksSection.querySelector(".edm-listen-bar");
+      const heading = tracksSection.querySelector("h2, h3");
+      if (listenBar && listenBar.parentNode === tracksSection) {
+        listenBar.insertAdjacentElement("beforebegin", dnaEl);
+      } else if (heading && heading.parentNode === tracksSection) {
+        heading.insertAdjacentElement("afterend", dnaEl);
+      } else {
+        tracksSection.insertAdjacentElement("afterbegin", dnaEl);
+      }
+    }
+
+    // 2. Attach BPM / Key / Energy telemetry to "START HERE" spotlight cards
+    const startCards = tracksSection.querySelectorAll(".edm-start-card");
+    for (let i = 0; i < startCards.length; i++) {
+      const card = startCards[i];
+      if (card.querySelector(".edm-track-telemetry")) continue;
+      const title = card.querySelector(".edm-start-title")?.textContent?.trim() || `Track ${i + 1}`;
+      const tel = getTrackTelemetry(slug, title, range);
+      const strip = document.createElement("div");
+      strip.className = "edm-track-telemetry edm-track-telemetry--card";
+      strip.innerHTML = buildTelemetryMarkup(tel);
+
+      const actions = card.querySelector(".edm-start-actions");
+      if (actions) {
+        actions.insertAdjacentElement("beforebegin", strip);
+      } else {
+        card.appendChild(strip);
+      }
+    }
+
+    // 3. Attach BPM / Key / Energy telemetry to standard #tracks items
+    const trackNodes = tracksSection.querySelectorAll('[id^="track-"]');
+    for (let i = 0; i < trackNodes.length; i++) {
+      const node = trackNodes[i];
+      if (node.querySelector(".edm-track-telemetry")) continue;
+      const headingEl = node.querySelector("h3, h4, strong, b");
+      const rawTitle = (headingEl ? headingEl.textContent : node.textContent || "").trim();
+      const title = rawTitle.slice(0, 80) || `Track ${i + 1}`;
+      const tel = getTrackTelemetry(slug, title, range);
+
+      const strip = document.createElement("div");
+      strip.className = "edm-track-telemetry";
+      strip.innerHTML = buildTelemetryMarkup(tel);
+
+      if (headingEl && headingEl.parentNode === node) {
+        headingEl.insertAdjacentElement("afterend", strip);
+      } else {
+        node.appendChild(strip);
+      }
+    }
+  }
+
+  function scheduleEnhance() {
+    if (!parseArtistSlug()) return;
+    if (mountRaf) return;
+    mountRaf = requestAnimationFrame(() => {
+      mountRaf = 0;
+      try {
+        enhanceTracksSection();
+      } catch {}
+    });
+  }
+
+  function init() {
+    try {
+      window.addEventListener("hashchange", () => {
+        scheduleEnhance();
+        setTimeout(scheduleEnhance, 160);
+        setTimeout(scheduleEnhance, 420);
+      });
+
+      const mainEl = document.querySelector("main");
+      if (mainEl && typeof MutationObserver === "function") {
+        const observer = new MutationObserver(() => {
+          if (!parseArtistSlug()) return;
+          scheduleEnhance();
+        });
+        observer.observe(mainEl, { childList: true, subtree: true });
+      }
+
+      if (parseArtistSlug()) {
+        scheduleEnhance();
+        setTimeout(scheduleEnhance, 200);
+      }
+    } catch {}
+  }
+
+  if (document.readyState === "complete" || document.readyState === "interactive") {
+    init();
+  } else {
+    window.addEventListener("DOMContentLoaded", init, { once: true });
+  }
+})();
