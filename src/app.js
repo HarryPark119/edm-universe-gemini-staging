@@ -16437,3 +16437,570 @@ const spSearch = (q) => `https://open.spotify.com/search/${encodeURIComponent(q)
     window.addEventListener("DOMContentLoaded", init, { once: true });
   }
 })();
+
+(() => {
+  const PANEL_CLASS = "edm-vibes-panel";
+  const EMPTY_CLASS = "edm-vibes-empty";
+  const CARD_HIDDEN_ATTR = "data-vibe-hidden";
+  const CARD_SPOTLIGHT_CLASS = "edm-vibes-card-spotlight";
+  const CARD_ENTER_CLASS = "edm-vibes-card-enter";
+
+  const MOODS = [
+    {
+      id: "all",
+      label: "All vibes",
+      accent: "#bcff72",
+      accentRgb: "188, 255, 114",
+      icon: `<svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="5" height="5" rx="1.2"/><rect x="9" y="2" width="5" height="5" rx="1.2"/><rect x="2" y="9" width="5" height="5" rx="1.2"/><rect x="9" y="9" width="5" height="5" rx="1.2"/></svg>`,
+      pattern: null,
+    },
+    {
+      id: "euphoric",
+      label: "Euphoric melodic",
+      accent: "#72e8ff",
+      accentRgb: "114, 232, 255",
+      icon: `<svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 9.5c1.8-3.8 3.2-3.8 5 0s3.2 3.8 5 0 2.5-3.2 3-1.5"/><path d="M8 2.2v1.6M3.8 4l1.1 1.1M12.2 4l-1.1 1.1"/></svg>`,
+      pattern:
+        /\b(melodic\s*(?:dubstep|bass)|future\s*bass|trance|progressive\s*(?:trance|house)|electronic\s*pop|electropop|indie\s*electronic|dance-?\s*pop|alternative\s*pop|folk\s*bass|downtempo)\b/i,
+    },
+    {
+      id: "heavy",
+      label: "Heavy & bass",
+      accent: "#ff7272",
+      accentRgb: "255, 114, 114",
+      icon: `<svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.2 1.8 3.8 9h3.9l-.9 5.2L12.2 7H8.3l.9-5.2Z"/></svg>`,
+      pattern:
+        /\b(dubstep|riddim|metalstep|trap|bass\s*house|midtempo\s*bass|experimental\s*bass|heavy\s*bass|bass\s*music|melodic\s*(?:dubstep|bass)|drum\s*(?:&|and|['’]?n['’]?)\s*bass|dnb|electro\s*house|rock\s*crossover|techno)\b/i,
+    },
+    {
+      id: "festival",
+      label: "Festival anthems",
+      accent: "#ffd166",
+      accentRgb: "255, 209, 102",
+      icon: `<svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 1.6 1.7 4.2 4.5.4-3.4 3 1 4.4L8 11.3 4.2 13.6l1-4.4-3.4-3 4.5-.4L8 1.6Z"/></svg>`,
+      pattern:
+        /\b(house|big\s*room\s*house|progressive\s*(?:house|trance)|electro\s*house|bass\s*house|trance|future\s*bass|dance-?\s*pop|electronic\s*pop|electropop|disco|future\s*funk|electro-?\s*soul|techno|\belectro\b)\b/i,
+    },
+  ];
+
+  const MOOD_BY_ID = new Map(MOODS.map((m) => [m.id, m]));
+
+  let activeMood = "all";
+  let lastRouteSlug = "";
+  let syncRaf = 0;
+  let visibilityObserver = null;
+  let spotlightedCard = null;
+  let currentContext = null;
+
+  const esc = (v) =>
+    String(v ?? "")
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;")
+      .replaceAll("'", "&#39;");
+
+  const prefersReducedMotion = () => {
+    try {
+      return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    } catch {
+      return false;
+    }
+  };
+
+  function getArtistSlug() {
+    const match = (location.hash || "").match(/^#artist\/([^/?#]+)/);
+    return match ? decodeURIComponent(match[1]) : "";
+  }
+
+  function cleanText(raw) {
+    return String(raw || "").replace(/\s+/g, " ").trim();
+  }
+
+  function normalizeGenreText(raw) {
+    return cleanText(raw)
+      .normalize("NFKC")
+      .replace(/[’‘]/g, "'")
+      .replace(/[-_]+/g, " ");
+  }
+
+  function classifyGenres(genreText) {
+    const normalized = normalizeGenreText(genreText);
+    const matched = new Set(["all"]);
+    if (normalized) {
+      for (const mood of MOODS) {
+        if (mood.pattern && mood.pattern.test(normalized)) {
+          matched.add(mood.id);
+        }
+      }
+    }
+    return matched;
+  }
+
+  function primaryDotColor(moods) {
+    if (moods.has("euphoric") && !moods.has("heavy")) return "#72e8ff";
+    if (moods.has("heavy") && !moods.has("euphoric")) return "#ff7272";
+    if (moods.has("festival")) return "#ffd166";
+    return "#bcff72";
+  }
+
+  function findRelatedSection(mainEl) {
+    if (!mainEl) return null;
+
+    const candidates = Array.from(
+      mainEl.querySelectorAll("#related, #explore, h2"),
+    ).filter((el) => {
+      if (!el.isConnected) return false;
+      if (el.closest("#reading") || el.closest("header")) return false;
+      if (el.id === "related" || el.id === "explore") return true;
+      return /\brelated\s*artists?\b|\bexplore\b|\bsimilar\s*artists?\b/i.test(
+        cleanText(el.textContent),
+      );
+    });
+
+    for (const candidate of candidates) {
+      const heading = candidate.matches("h1,h2,h3")
+        ? candidate
+        : candidate.querySelector("h2,h3") || candidate;
+
+      // Anchor node directly preceding the grid (may be heading itself or its .row wrapper)
+      let anchor = heading;
+      const rowParent = heading.closest(".row");
+      if (rowParent && mainEl.contains(rowParent) && !rowParent.closest("#reading")) {
+        anchor = rowParent;
+      }
+
+      // Walk forward to locate the related artists card grid
+      let sibling = anchor.nextElementSibling;
+      let steps = 0;
+      let grid = null;
+
+      while (sibling && steps < 5) {
+        if (
+          sibling.classList.contains(PANEL_CLASS) ||
+          sibling.classList.contains(EMPTY_CLASS)
+        ) {
+          sibling = sibling.nextElementSibling;
+          continue;
+        }
+        if (
+          sibling.matches(".grid") ||
+          (sibling.querySelectorAll('article a[href^="#artist/"]').length > 0 &&
+            !sibling.matches("nav, aside, #reading"))
+        ) {
+          grid = sibling;
+          break;
+        }
+        // Check inside a section wrapper if heading was wrapped in a container
+        if (sibling.matches("h2, h3, #timeline, #tracks, #reading")) break;
+        sibling = sibling.nextElementSibling;
+        steps++;
+      }
+
+      // Fallback: if candidate itself contains a .grid directly
+      if (!grid && candidate.id && (candidate.id === "related" || candidate.id === "explore")) {
+        const innerGrid = candidate.querySelector(".grid");
+        if (innerGrid && !innerGrid.closest("#reading")) {
+          grid = innerGrid;
+          anchor = innerGrid.previousElementSibling || candidate;
+        }
+      }
+
+      if (grid && !grid.closest("#reading") && !grid.closest("header")) {
+        const cards = Array.from(grid.querySelectorAll("article")).filter(
+          (card) => Boolean(card.querySelector('a[href^="#artist/"]')),
+        );
+        if (cards.length > 0) {
+          return { heading, anchor, grid, cards };
+        }
+      }
+    }
+
+    return null;
+  }
+
+  function extractCardData(card, index) {
+    const link = card.querySelector('a[href^="#artist/"]');
+    const href = link ? link.getAttribute("href") || "" : "";
+    const slugMatch = href.match(/^#artist\/([^/?#]+)/);
+    const slug = slugMatch ? decodeURIComponent(slugMatch[1]) : `artist-${index}`;
+
+    let name = "";
+    const h3 = card.querySelector("h3");
+    if (h3) {
+      const clone = h3.cloneNode(true);
+      clone.querySelectorAll("span").forEach((s) => s.remove());
+      name = cleanText(clone.textContent);
+    }
+    if (!name && link) {
+      name = cleanText(link.getAttribute("aria-label") || slug.replace(/-/g, " "));
+    }
+
+    const smalls = Array.from(card.querySelectorAll("small")).filter(
+      (s) => !s.classList.contains("track-match"),
+    );
+    const genreText = smalls.map((s) => cleanText(s.textContent)).join(" · ");
+    const moods = classifyGenres(genreText);
+
+    return {
+      card,
+      href,
+      slug,
+      name: name || slug,
+      genreText,
+      moods,
+      dotColor: primaryDotColor(moods),
+    };
+  }
+
+  function clearSpotlight() {
+    if (spotlightedCard) {
+      spotlightedCard.classList.remove(CARD_SPOTLIGHT_CLASS);
+      spotlightedCard = null;
+    }
+  }
+
+  function setSpotlight(card) {
+    if (spotlightedCard === card) return;
+    clearSpotlight();
+    if (card && card.isConnected && !card.hasAttribute(CARD_HIDDEN_ATTR)) {
+      card.classList.add(CARD_SPOTLIGHT_CLASS);
+      spotlightedCard = card;
+    }
+  }
+
+  function syncSectionVisibility(ctx) {
+    if (!ctx || !ctx.panel || !ctx.grid) return;
+    const headingHidden =
+      ctx.heading.hidden ||
+      ctx.heading.style.display === "none" ||
+      (ctx.anchor &&
+        ctx.anchor !== ctx.heading &&
+        (ctx.anchor.hidden || ctx.anchor.style.display === "none"));
+    const gridHidden = ctx.grid.hidden || ctx.grid.style.display === "none";
+    const shouldHide = Boolean(headingHidden || gridHidden);
+
+    ctx.panel.hidden = shouldHide;
+    if (shouldHide && ctx.emptyEl) {
+      ctx.emptyEl.hidden = true;
+    } else if (ctx.emptyEl) {
+      const visibleCount = Number(ctx.panel.dataset.visibleCount || "0");
+      ctx.emptyEl.hidden = visibleCount > 0;
+    }
+  }
+
+  function applyMoodFilter(ctx, moodId, animate = false) {
+    if (!ctx || !ctx.panel || !ctx.panel.isConnected) return;
+    const mood = MOOD_BY_ID.get(moodId) || MOODS[0];
+    activeMood = mood.id;
+
+    // Update theme custom properties on the panel
+    ctx.panel.style.setProperty("--vibe-accent", mood.accent);
+    ctx.panel.style.setProperty("--vibe-accent-rgb", mood.accentRgb);
+    ctx.panel.dataset.activeMood = mood.id;
+
+    // Update mood filter pill active states
+    const pills = ctx.panel.querySelectorAll(".edm-vibes-pill");
+    for (const pill of pills) {
+      const isActive = pill.dataset.mood === mood.id;
+      pill.classList.toggle("is-active", isActive);
+      pill.setAttribute("aria-pressed", isActive ? "true" : "false");
+    }
+
+    // Filter related cards (keeping them in DOM & original order)
+    let visibleCount = 0;
+    const reduce = prefersReducedMotion();
+    const visibleSlugs = new Set();
+
+    for (const item of ctx.items) {
+      const matches = mood.id === "all" || item.moods.has(mood.id);
+      if (matches) {
+        visibleCount++;
+        visibleSlugs.add(item.slug);
+        const wasHidden = item.card.hasAttribute(CARD_HIDDEN_ATTR);
+        item.card.removeAttribute(CARD_HIDDEN_ATTR);
+        if (animate && !reduce && wasHidden) {
+          item.card.classList.remove(CARD_ENTER_CLASS);
+          void item.card.offsetWidth;
+          item.card.classList.add(CARD_ENTER_CLASS);
+        }
+      } else {
+        item.card.setAttribute(CARD_HIDDEN_ATTR, "true");
+        item.card.classList.remove(CARD_ENTER_CLASS);
+        if (spotlightedCard === item.card) clearSpotlight();
+      }
+    }
+
+    // Filter quick-jump artist link pills to match active mood
+    const jumps = ctx.panel.querySelectorAll(".edm-vibes-jump");
+    for (const jump of jumps) {
+      const matches = visibleSlugs.has(jump.dataset.slug || "");
+      jump.classList.toggle("is-dimmed", !matches);
+      jump.setAttribute("aria-hidden", matches ? "false" : "true");
+    }
+
+    // Update live counter
+    const total = ctx.items.length;
+    ctx.panel.dataset.visibleCount = String(visibleCount);
+    const countEl = ctx.panel.querySelector(".edm-vibes-count");
+    if (countEl) {
+      countEl.textContent =
+        mood.id === "all"
+          ? `${total} ${total === 1 ? "artist" : "artists"}`
+          : `${visibleCount} of ${total} matching`;
+    }
+
+    // Update empty state box
+    if (ctx.emptyEl) {
+      const msg = ctx.emptyEl.querySelector(".edm-vibes-empty-text");
+      if (msg) {
+        msg.textContent = `No related artists match "${mood.label}" here.`;
+      }
+      ctx.emptyEl.hidden = ctx.panel.hidden || visibleCount > 0;
+    }
+  }
+
+  function disconnectVisibilityObserver() {
+    if (visibilityObserver) {
+      try {
+        visibilityObserver.disconnect();
+      } catch {}
+      visibilityObserver = null;
+    }
+  }
+
+  function observeSectionVisibility(ctx) {
+    disconnectVisibilityObserver();
+    if (typeof MutationObserver !== "function") return;
+    try {
+      visibilityObserver = new MutationObserver(() => {
+        if (!ctx.panel.isConnected) {
+          disconnectVisibilityObserver();
+          return;
+        }
+        syncSectionVisibility(ctx);
+      });
+      const opts = { attributes: true, attributeFilter: ["hidden", "style", "class"] };
+      visibilityObserver.observe(ctx.heading, opts);
+      visibilityObserver.observe(ctx.grid, opts);
+      if (ctx.anchor && ctx.anchor !== ctx.heading && ctx.anchor !== ctx.grid) {
+        visibilityObserver.observe(ctx.anchor, opts);
+      }
+    } catch {}
+  }
+
+  function mountPanel() {
+    const slug = getArtistSlug();
+    const mainEl = document.querySelector("main");
+
+    if (!slug || !mainEl || mainEl.querySelector(".loading, .recovery")) {
+      lastRouteSlug = slug;
+      currentContext = null;
+      clearSpotlight();
+      disconnectVisibilityObserver();
+      return;
+    }
+
+    if (slug !== lastRouteSlug) {
+      lastRouteSlug = slug;
+      activeMood = "all";
+      clearSpotlight();
+    }
+
+    const section = findRelatedSection(mainEl);
+    if (!section) return;
+
+    const { heading, anchor, grid, cards } = section;
+    const items = cards.map((card, i) => extractCardData(card, i));
+    const key = `${slug}|${items.map((it) => it.slug).join(",")}`;
+
+    // Skip rebuilding if already mounted cleanly for the same artist & card list
+    const existingPanel = grid.previousElementSibling?.classList.contains(EMPTY_CLASS)
+      ? grid.previousElementSibling.previousElementSibling
+      : grid.previousElementSibling;
+
+    if (
+      existingPanel &&
+      existingPanel.classList.contains(PANEL_CLASS) &&
+      existingPanel.dataset.vibesKey === key
+    ) {
+      if (currentContext && currentContext.panel === existingPanel) {
+        syncSectionVisibility(currentContext);
+      }
+      return;
+    }
+
+    // Remove any stale panel / empty state tied to this grid
+    mainEl
+      .querySelectorAll(`.${PANEL_CLASS}, .${EMPTY_CLASS}`)
+      .forEach((el) => el.remove());
+
+    // Precompute counts per mood
+    const counts = new Map();
+    for (const mood of MOODS) {
+      if (mood.id === "all") {
+        counts.set("all", items.length);
+      } else {
+        let c = 0;
+        for (const item of items) {
+          if (item.moods.has(mood.id)) c++;
+        }
+        counts.set(mood.id, c);
+      }
+    }
+
+    // Build panel element
+    const panel = document.createElement("div");
+    panel.className = PANEL_CLASS;
+    panel.dataset.vibesKey = key;
+    panel.dataset.activeMood = activeMood;
+    panel.setAttribute("role", "region");
+    panel.setAttribute("aria-label", "Explore more vibes");
+
+    const moodButtonsHtml = MOODS.map((mood) => {
+      const c = counts.get(mood.id) || 0;
+      const isEmpty = c === 0 && mood.id !== "all";
+      const isActive = mood.id === activeMood;
+      return `
+        <button
+          type="button"
+          class="edm-vibes-pill${isActive ? " is-active" : ""}"
+          data-mood="${esc(mood.id)}"
+          data-empty="${isEmpty ? "true" : "false"}"
+          tabindex="-1"
+          aria-pressed="${isActive ? "true" : "false"}"
+          style="--pill-accent:${mood.accent};--pill-accent-rgb:${mood.accentRgb}"
+        >
+          <span class="edm-vibes-pill-icon" aria-hidden="true">${mood.icon}</span>
+          <span class="edm-vibes-pill-label">${esc(mood.label)}</span>
+          <span class="edm-vibes-pill-count">${c}</span>
+        </button>
+      `;
+    }).join("");
+
+    const jumpLinksHtml = items
+      .map(
+        (item) => `
+          <a
+            href="${esc(item.href)}"
+            class="edm-vibes-jump"
+            data-slug="${esc(item.slug)}"
+            tabindex="-1"
+            title="Jump to ${esc(item.name)}${item.genreText ? ` · ${esc(item.genreText)}` : ""}"
+          >
+            <span class="edm-vibes-jump-dot" style="--dot:${item.dotColor}" aria-hidden="true"></span>
+            <span class="edm-vibes-jump-name">${esc(item.name)}</span>
+            <svg class="edm-vibes-jump-arrow" viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg>
+          </a>
+        `,
+      )
+      .join("");
+
+    panel.innerHTML = `
+      <div class="edm-vibes-head">
+        <div class="edm-vibes-eyebrow">
+          <span class="edm-vibes-dot" aria-hidden="true"></span>
+          <span>EXPLORE MORE VIBES</span>
+        </div>
+        <span class="edm-vibes-count" aria-live="polite">${items.length} ${items.length === 1 ? "artist" : "artists"}</span>
+      </div>
+      <div class="edm-vibes-pills" role="group" aria-label="Filter related artists by vibe">
+        ${moodButtonsHtml}
+      </div>
+      <div class="edm-vibes-jumps-wrap">
+        <span class="edm-vibes-jumps-label">Quick jump</span>
+        <div class="edm-vibes-jumps" role="list" aria-label="Quick jump to related artists">
+          ${jumpLinksHtml}
+        </div>
+      </div>
+    `;
+
+    // Build graceful empty-state element for moods with zero matching artists
+    const emptyEl = document.createElement("div");
+    emptyEl.className = EMPTY_CLASS;
+    emptyEl.hidden = true;
+    emptyEl.innerHTML = `
+      <span class="edm-vibes-empty-text">No related artists match this vibe here.</span>
+      <button type="button" class="edm-vibes-reset" tabindex="-1">Show all vibes</button>
+    `;
+
+    // Insert cleanly directly above the Related artists card grid
+    grid.parentNode.insertBefore(panel, grid);
+    grid.parentNode.insertBefore(emptyEl, grid);
+
+    const cardBySlug = new Map(items.map((it) => [it.slug, it.card]));
+    const ctx = { heading, anchor, grid, panel, emptyEl, items, cardBySlug };
+    currentContext = ctx;
+
+    // Bind mood filter pill interactions
+    panel.addEventListener("click", (event) => {
+      const btn = event.target?.closest?.(".edm-vibes-pill");
+      if (!btn || !panel.contains(btn)) return;
+      const nextMood = btn.dataset.mood || "all";
+      applyMoodFilter(ctx, nextMood, true);
+    });
+
+    // Bind hover spotlight linking from quick-jump pills to grid cards
+    panel.addEventListener("pointerover", (event) => {
+      const jump = event.target?.closest?.(".edm-vibes-jump");
+      if (!jump || !panel.contains(jump)) return;
+      const target = cardBySlug.get(jump.dataset.slug || "");
+      setSpotlight(target || null);
+    });
+
+    panel.addEventListener("pointerout", (event) => {
+      const jump = event.target?.closest?.(".edm-vibes-jump");
+      if (!jump) return;
+      clearSpotlight();
+    });
+
+    panel.addEventListener("pointerleave", clearSpotlight);
+
+    // Bind empty-state reset button
+    emptyEl.querySelector(".edm-vibes-reset")?.addEventListener("click", () => {
+      applyMoodFilter(ctx, "all", true);
+    });
+
+    applyMoodFilter(ctx, activeMood, false);
+    syncSectionVisibility(ctx);
+    observeSectionVisibility(ctx);
+  }
+
+  function scheduleMount() {
+    if (syncRaf) return;
+    syncRaf = requestAnimationFrame(() => {
+      syncRaf = 0;
+      try {
+        mountPanel();
+      } catch {}
+    });
+  }
+
+  function init() {
+    try {
+      window.addEventListener("hashchange", () => {
+        clearSpotlight();
+        scheduleMount();
+        window.setTimeout(scheduleMount, 140);
+        window.setTimeout(scheduleMount, 360);
+      });
+
+      const mainEl = document.querySelector("main");
+      if (mainEl && typeof MutationObserver === "function") {
+        const observer = new MutationObserver(() => {
+          scheduleMount();
+        });
+        observer.observe(mainEl, { childList: true });
+      }
+
+      scheduleMount();
+      window.setTimeout(scheduleMount, 200);
+    } catch {}
+  }
+
+  if (document.readyState === "complete" || document.readyState === "interactive") {
+    init();
+  } else {
+    window.addEventListener("DOMContentLoaded", init, { once: true });
+  }
+})();
