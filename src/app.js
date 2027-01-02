@@ -13297,3 +13297,573 @@ const spSearch = (q) => `https://open.spotify.com/search/${encodeURIComponent(q)
     window.addEventListener("DOMContentLoaded", init, { once: true });
   }
 })();
+
+(() => {
+  // Explore More Vibes Panel — Mood Filter Pills & Quick-Jump Artist Links
+  const PANEL_ID = "edm-vibes-panel";
+  const FILTERED_CLASS = "edm-vibe-filtered-out";
+  const REVEAL_CLASS = "edm-vibe-reveal";
+  const ARTIST_HASH_RE = /^#artist\/([^/?#]+)/i;
+  const RELATED_HEADING_RE = /\b(related\s+artists?|related|similar\s+artists?|explore\s+more|more\s+like)\b/i;
+
+  const VIBES = [
+    {
+      id: "all",
+      label: "All vibes",
+      icon: '<svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.5l1.8 4.1 4.4.4-3.3 3 1 4.5L8 11.2 4.1 13.5l1-4.5-3.3-3 4.4-.4z"/></svg>',
+    },
+    {
+      id: "euphoric",
+      label: "Euphoric melodic",
+      icon: '<svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 9.5c2.2-5 4.2-5 6.5 0s4.3 5 6.5 0"/><circle cx="8" cy="4" r="1.2" fill="currentColor" stroke="none"/></svg>',
+    },
+    {
+      id: "heavy",
+      label: "Heavy & bass",
+      icon: '<svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.2 1.5L3 9h4.6l-.8 5.5L13 7H8.4z"/></svg>',
+    },
+    {
+      id: "festival",
+      label: "Festival anthems",
+      icon: '<svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 11.5v-5m3.5 7v-9m4 9v-6m3.5 4v-7"/></svg>',
+    },
+  ];
+
+  const EUPHORIC_RE =
+    /\b(melodic|future\s*bass|trance|progressive|euphoric|indie\s*electronic|electropop|dance[\s-]*pop|alternative\s*pop|electronic\s*pop|downtempo|electro[\s-]*soul|future\s*funk|disco|ambient|chill|dream|vocal|folk\s*bass)\b/i;
+  const HEAVY_RE =
+    /\b(dubstep|riddim|metalstep|bass\s*house|midtempo|experimental\s*bass|trap|drum\s*(?:&|and|['’]?n['’]?)\s*bass|dnb|heavy|rock\s*crossover|dark|industrial|hardstyle)\b/i;
+  const FESTIVAL_RE =
+    /\b(big\s*room|house|electro\s*house|progressive\s*house|progressive\s*trance|trance|festival|anthem|disco|electropop|dance[\s-]*pop|electro\b|future\s*funk|mainstage|trap)\b/i;
+
+  const KNOWN_EUPHORIC = new Set([
+    "seven-lions",
+    "illenium",
+    "jason-ross",
+    "dabin",
+    "trivecta",
+    "said-the-sky",
+    "william-black",
+    "sabai",
+    "porter-robinson",
+    "above-and-beyond",
+    "inzo",
+    "ninajirachi",
+    "san-holo",
+    "gryffin",
+    "nurko",
+    "mitis",
+    "audien",
+    "madeon",
+    "odesza",
+    "flume",
+  ]);
+  const KNOWN_HEAVY = new Set([
+    "excision",
+    "ray-volpe",
+    "wooli",
+    "sullivan-king",
+    "zeds-dead",
+    "subtronics",
+    "nghtmre",
+    "blanke",
+    "rezz",
+    "svdden-death",
+    "kai-wachi",
+    "marauda",
+    "kayzo",
+    "virtual-riot",
+    "griz",
+    "peekaboo",
+    "space-laces",
+    "crankdat",
+  ]);
+  const KNOWN_FESTIVAL = new Set([
+    "martin-garrix",
+    "calvin-harris",
+    "tiesto",
+    "above-and-beyond",
+    "slander",
+    "illenium",
+    "seven-lions",
+    "zeds-dead",
+    "porter-robinson",
+    "griz",
+    "alesso",
+    "zedd",
+    "hardwell",
+    "deadmau5",
+    "armin-van-buuren",
+    "diplo",
+    "skrillex",
+    "marshmello",
+    "david-guetta",
+    "kaskade",
+  ]);
+
+  let currentSlug = "";
+  let activeVibe = "all";
+  let entries = [];
+  let panelEl = null;
+  let observer = null;
+  let mountRaf = 0;
+
+  function parseArtistSlug() {
+    const match = (window.location.hash || "").match(ARTIST_HASH_RE);
+    return match ? match[1].toLowerCase() : "";
+  }
+
+  function isUnsafeContainer(el) {
+    if (!el) return true;
+    return Boolean(
+      el.closest("#reading") ||
+        el.closest("header") ||
+        el.closest(".hero") ||
+        el.closest("#tracks"),
+    );
+  }
+
+  function isBeforeCombine(el) {
+    const combine = document.getElementById("combine");
+    if (!combine || !el) return false;
+    const pos = el.compareDocumentPosition(combine);
+    return Boolean(pos & Node.DOCUMENT_POSITION_FOLLOWING);
+  }
+
+  function findRelatedGrid(mainEl) {
+    if (!mainEl) return null;
+
+    // Strategy 1: Explicit related / explore section containers
+    const explicitSelectors = [
+      "#related",
+      "#explore",
+      '[data-section="explore"]',
+      '[data-section="related"]',
+    ];
+    for (let i = 0; i < explicitSelectors.length; i++) {
+      const container = mainEl.querySelector(explicitSelectors[i]);
+      if (!container || isUnsafeContainer(container)) continue;
+      const grid = locateGridInside(container);
+      if (grid && !isUnsafeContainer(grid) && !isBeforeCombine(grid)) {
+        return grid;
+      }
+    }
+
+    // Strategy 2: Any heading mentioning Related/Similar artists
+    const headings = mainEl.querySelectorAll("h2, h3");
+    for (let i = 0; i < headings.length; i++) {
+      const heading = headings[i];
+      if (isUnsafeContainer(heading)) continue;
+      const text = (heading.textContent || "").replace(/\s+/g, " ").trim();
+      if (!RELATED_HEADING_RE.test(text)) continue;
+
+      // Check siblings following the heading first
+      let sibling = heading.nextElementSibling;
+      let steps = 0;
+      while (sibling && steps < 5) {
+        if (
+          sibling.id !== PANEL_ID &&
+          !isUnsafeContainer(sibling) &&
+          !isBeforeCombine(sibling)
+        ) {
+          const direct = extractCardsFromContainer(sibling);
+          if (direct.length > 0) return sibling;
+          const nested = locateGridInside(sibling);
+          if (nested) return nested;
+        }
+        sibling = sibling.nextElementSibling;
+        steps++;
+      }
+
+      // Check parent section if heading is nested inside a header wrapper
+      const section = heading.closest("section, div");
+      if (section && section !== mainEl && !isUnsafeContainer(section)) {
+        const grid = locateGridInside(section);
+        if (grid && !isUnsafeContainer(grid) && !isBeforeCombine(grid)) {
+          return grid;
+        }
+      }
+    }
+
+    return null;
+  }
+
+  function locateGridInside(container) {
+    if (!container) return null;
+    const candidates = container.querySelectorAll(".grid, ul, ol");
+    for (let i = 0; i < candidates.length; i++) {
+      const cand = candidates[i];
+      if (cand.id === PANEL_ID || cand.closest(`#${PANEL_ID}`)) continue;
+      if (extractCardsFromContainer(cand).length > 0) return cand;
+    }
+    if (extractCardsFromContainer(container).length > 0) return container;
+    return null;
+  }
+
+  function extractCardsFromContainer(container) {
+    if (!container) return [];
+    const directArticles = [];
+    const directItems = [];
+    const directLinks = [];
+    const children = container.children;
+    for (let i = 0; i < children.length; i++) {
+      const child = children[i];
+      if (child.id === PANEL_ID) continue;
+      if (child.matches("article") && child.querySelector('a[href^="#artist/"]')) {
+        directArticles.push(child);
+      } else if (
+        child.matches("li") &&
+        child.querySelector('a[href^="#artist/"]')
+      ) {
+        directItems.push(child);
+      } else if (child.matches('a[href^="#artist/"]')) {
+        directLinks.push(child);
+      }
+    }
+    if (directArticles.length > 0) return directArticles;
+    if (directItems.length > 0) return directItems;
+    if (directLinks.length > 0) return directLinks;
+    return [];
+  }
+
+  function cleanArtistName(card, link, slug) {
+    const heading = card.querySelector("h3, h4, strong, .name");
+    let raw = heading ? heading.textContent : link.textContent;
+    raw = (raw || "").replace(/[→↗›]/g, " ").replace(/\s+/g, " ").trim();
+    if (raw) return raw;
+    return slug
+      .split("-")
+      .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+      .join(" ");
+  }
+
+  function classifyVibes(slug, metaText) {
+    const moods = new Set(["all"]);
+    const text = (metaText || "").toLowerCase();
+
+    if (KNOWN_EUPHORIC.has(slug) || EUPHORIC_RE.test(text)) {
+      moods.add("euphoric");
+    }
+    if (KNOWN_HEAVY.has(slug) || HEAVY_RE.test(text)) {
+      moods.add("heavy");
+    }
+    if (KNOWN_FESTIVAL.has(slug) || FESTIVAL_RE.test(text)) {
+      moods.add("festival");
+    }
+
+    // Ensure every artist belongs to at least one mood beyond "all"
+    if (moods.size === 1) {
+      if (/\b(vocal|melod|pop|dream|chill|ambient|soft)\b/i.test(text)) {
+        moods.add("euphoric");
+      } else if (/\b(bass|step|heavy|dark|drop|grit|trap)\b/i.test(text)) {
+        moods.add("heavy");
+      } else {
+        moods.add("festival");
+      }
+    }
+
+    return moods;
+  }
+
+  function primaryDotClass(moods) {
+    if (moods.has("heavy") && !moods.has("euphoric")) return "is-heavy";
+    if (moods.has("euphoric")) return "is-euphoric";
+    if (moods.has("festival")) return "is-festival";
+    return "is-all";
+  }
+
+  function buildEntries(cards) {
+    const result = [];
+    const seenSlugs = new Set();
+
+    for (let i = 0; i < cards.length; i++) {
+      const card = cards[i];
+      const link = card.matches('a[href^="#artist/"]')
+        ? card
+        : card.querySelector('a[href^="#artist/"]');
+      if (!link) continue;
+
+      const href = link.getAttribute("href") || "";
+      const slug = href
+        .replace(/^#artist\//i, "")
+        .split(/[?#]/)[0]
+        .trim()
+        .toLowerCase();
+      if (!slug || seenSlugs.has(slug)) continue;
+      seenSlugs.add(slug);
+
+      const metaNodes = card.querySelectorAll("small, p, .genre, .genres, .tags");
+      let metaText = "";
+      for (let j = 0; j < metaNodes.length; j++) {
+        metaText += " " + (metaNodes[j].textContent || "");
+      }
+
+      const name = cleanArtistName(card, link, slug);
+      const moods = classifyVibes(slug, metaText);
+
+      result.push({
+        card,
+        slug,
+        href: `#artist/${encodeURIComponent(slug)}`,
+        name,
+        moods,
+        dotClass: primaryDotClass(moods),
+      });
+    }
+
+    return result;
+  }
+
+  function countForVibe(vibeId) {
+    if (vibeId === "all") return entries.length;
+    let total = 0;
+    for (let i = 0; i < entries.length; i++) {
+      if (entries[i].moods.has(vibeId)) total++;
+    }
+    return total;
+  }
+
+  function buildPanel() {
+    const section = document.createElement("div");
+    section.id = PANEL_ID;
+    section.className = "edm-vibes-panel";
+    section.setAttribute("data-edm-vibes", "true");
+    section.setAttribute("role", "region");
+    section.setAttribute("aria-label", "Explore more vibes");
+
+    const pillsHtml = VIBES.map((v) => {
+      const count = countForVibe(v.id);
+      const active = v.id === activeVibe;
+      return (
+        `<button type="button" class="edm-vibe-pill edm-vibe-pill--${v.id}${active ? " is-active" : ""}" ` +
+        `data-vibe="${v.id}" aria-pressed="${active ? "true" : "false"}" tabindex="-1">` +
+        `<span class="edm-vibe-pill-icon">${v.icon}</span>` +
+        `<span class="edm-vibe-pill-label">${v.label}</span>` +
+        `<span class="edm-vibe-pill-count">${count}</span>` +
+        `</button>`
+      );
+    }).join("");
+
+    const jumpsHtml = entries
+      .map((entry) => {
+        const escapedName = entry.name
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;");
+        return (
+          `<a href="${entry.href}" class="edm-vibe-jump" data-vibe-slug="${entry.slug}" tabindex="-1">` +
+          `<span class="edm-vibe-dot ${entry.dotClass}" aria-hidden="true"></span>` +
+          `<span class="edm-vibe-jump-name">${escapedName}</span>` +
+          `<svg class="edm-vibe-jump-arrow" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M6 4.5h5.5V10"/></svg>` +
+          `</a>`
+        );
+      })
+      .join("");
+
+    section.innerHTML =
+      `<div class="edm-vibes-head">` +
+      `<div class="edm-vibes-eyebrow-row">` +
+      `<span class="edm-vibes-eyebrow">` +
+      `<span class="edm-vibes-spark" aria-hidden="true"></span>` +
+      `EXPLORE MORE VIBES` +
+      `</span>` +
+      `<span class="edm-vibes-status" role="status" aria-live="polite"></span>` +
+      `</div>` +
+      `<p class="edm-vibes-hint">Filter related artists by sound and energy, or jump straight to a profile.</p>` +
+      `</div>` +
+      `<div class="edm-vibes-pills" role="group" aria-label="Filter related artists by vibe">${pillsHtml}</div>` +
+      `<div class="edm-vibes-jumps-wrap">` +
+      `<span class="edm-vibes-jumps-label">Quick jump</span>` +
+      `<div class="edm-vibes-jumps" role="group" aria-label="Quick-jump related artists">${jumpsHtml}</div>` +
+      `</div>` +
+      `<div class="edm-vibes-empty" hidden>` +
+      `<span>No related artists match this vibe yet.</span>` +
+      `<button type="button" class="edm-vibes-reset" tabindex="-1">Reset to All vibes</button>` +
+      `</div>`;
+
+    section.addEventListener("click", (event) => {
+      const target = event.target;
+      if (!target || !target.closest) return;
+
+      const pill = target.closest(".edm-vibe-pill[data-vibe]");
+      if (pill) {
+        const nextVibe = pill.getAttribute("data-vibe") || "all";
+        applyFilter(nextVibe, true);
+        return;
+      }
+
+      if (target.closest(".edm-vibes-reset")) {
+        applyFilter("all", true);
+      }
+    });
+
+    return section;
+  }
+
+  function applyFilter(vibeId, animateReveal) {
+    activeVibe = vibeId;
+    if (!panelEl) return;
+
+    const pills = panelEl.querySelectorAll(".edm-vibe-pill[data-vibe]");
+    let activeLabel = "All vibes";
+    for (let i = 0; i < pills.length; i++) {
+      const pill = pills[i];
+      const isMatch = pill.getAttribute("data-vibe") === vibeId;
+      pill.classList.toggle("is-active", isMatch);
+      pill.setAttribute("aria-pressed", isMatch ? "true" : "false");
+      if (isMatch) {
+        const labelEl = pill.querySelector(".edm-vibe-pill-label");
+        if (labelEl) activeLabel = labelEl.textContent || activeLabel;
+      }
+    }
+
+    let visibleCount = 0;
+    const jumps = panelEl.querySelectorAll(".edm-vibe-jump[data-vibe-slug]");
+    const matchedSlugs = new Set();
+
+    for (let i = 0; i < entries.length; i++) {
+      const entry = entries[i];
+      const matches = vibeId === "all" || entry.moods.has(vibeId);
+      if (matches) {
+        visibleCount++;
+        matchedSlugs.add(entry.slug);
+        entry.card.classList.remove(FILTERED_CLASS);
+        if (animateReveal) {
+          entry.card.classList.remove(REVEAL_CLASS);
+          requestAnimationFrame(() => {
+            entry.card.classList.add(REVEAL_CLASS);
+          });
+        }
+      } else {
+        entry.card.classList.remove(REVEAL_CLASS);
+        entry.card.classList.add(FILTERED_CLASS);
+      }
+    }
+
+    for (let i = 0; i < jumps.length; i++) {
+      const jump = jumps[i];
+      const slug = jump.getAttribute("data-vibe-slug") || "";
+      const show = matchedSlugs.has(slug);
+      jump.hidden = !show;
+    }
+
+    const jumpsWrap = panelEl.querySelector(".edm-vibes-jumps-wrap");
+    if (jumpsWrap) jumpsWrap.hidden = visibleCount === 0;
+
+    const emptyEl = panelEl.querySelector(".edm-vibes-empty");
+    if (emptyEl) emptyEl.hidden = visibleCount > 0;
+
+    const statusEl = panelEl.querySelector(".edm-vibes-status");
+    if (statusEl) {
+      if (vibeId === "all") {
+        statusEl.textContent = `${entries.length} ${entries.length === 1 ? "artist" : "artists"}`;
+      } else {
+        statusEl.textContent = `${activeLabel} · ${visibleCount} of ${entries.length}`;
+      }
+    }
+  }
+
+  function resetState() {
+    for (let i = 0; i < entries.length; i++) {
+      entries[i].card.classList.remove(FILTERED_CLASS, REVEAL_CLASS);
+    }
+    entries = [];
+    panelEl = null;
+    activeVibe = "all";
+  }
+
+  function tryMount() {
+    const slug = parseArtistSlug();
+    if (!slug) {
+      currentSlug = "";
+      resetState();
+      return;
+    }
+
+    const existing = document.getElementById(PANEL_ID);
+    if (existing && existing.isConnected && slug === currentSlug) {
+      return;
+    }
+
+    const mainEl = document.querySelector("main");
+    if (!mainEl || mainEl.querySelector(".loading")) return;
+
+    const grid = findRelatedGrid(mainEl);
+    if (!grid || !grid.parentNode) return;
+
+    const cards = extractCardsFromContainer(grid);
+    if (cards.length === 0) return;
+
+    // Clean up any stale panel before mounting fresh
+    if (existing && existing.isConnected) existing.remove();
+    resetState();
+
+    entries = buildEntries(cards);
+    if (entries.length === 0) return;
+
+    currentSlug = slug;
+    panelEl = buildPanel();
+    grid.parentNode.insertBefore(panelEl, grid);
+    applyFilter("all", false);
+  }
+
+  function scheduleMount() {
+    if (!parseArtistSlug()) return;
+    if (mountRaf) return;
+    mountRaf = requestAnimationFrame(() => {
+      mountRaf = 0;
+      try {
+        tryMount();
+      } catch {
+        // Fail silently
+      }
+    });
+  }
+
+  function handleHashChange() {
+    const slug = parseArtistSlug();
+    if (slug !== currentSlug) {
+      currentSlug = "";
+      resetState();
+    }
+    if (slug) {
+      scheduleMount();
+      setTimeout(scheduleMount, 140);
+      setTimeout(scheduleMount, 380);
+    }
+  }
+
+  function init() {
+    try {
+      window.addEventListener("hashchange", handleHashChange);
+
+      const mainEl = document.querySelector("main");
+      if (mainEl && typeof MutationObserver === "function") {
+        observer = new MutationObserver(() => {
+          // Fast bail-out on Discover / Favorites routes for zero directory overhead
+          if (!parseArtistSlug()) return;
+          if (document.getElementById(PANEL_ID)) return;
+          scheduleMount();
+        });
+        observer.observe(mainEl, { childList: true, subtree: true });
+      }
+
+      if (parseArtistSlug()) {
+        scheduleMount();
+        setTimeout(scheduleMount, 180);
+      }
+    } catch {
+      // Fail silently
+    }
+  }
+
+  if (
+    document.readyState === "complete" ||
+    document.readyState === "interactive"
+  ) {
+    init();
+  } else {
+    window.addEventListener("DOMContentLoaded", init, { once: true });
+  }
+})();
