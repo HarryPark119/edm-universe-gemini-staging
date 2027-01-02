@@ -9512,3 +9512,409 @@ button.edm-vibes-reset:active {
     border-color: Highlight;
   }
 }
+
+/* ==========================================================================
+   Sticky Artist Context Mini-Header (Apple Music / Spotify-style Scroll Bar)
+   ========================================================================== */
+
+.edm-ctx-bar {
+  --ctx-accent: #bcff72;
+  --ctx-accent-rgb: 188, 255, 114;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 880;
+  width: 100%;
+  max-width: 100vw;
+  padding: 6px 12px 0;
+  box-sizing: border-box;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(0, -110%, 0);
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 190ms ease;
+}
+
+.edm-ctx-bar.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  pointer-events: auto;
+}
+
+.edm-ctx-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  max-width: 1120px;
+  min-height: 54px;
+  margin: 0 auto;
+  padding: 6px 10px 6px 8px;
+  border-radius: 16px;
+  background:
+    radial-gradient(
+      ellipse 52% 140% at 0% 50%,
+      rgba(var(--ctx-accent-rgb), 0.14) 0%,
+      transparent 70%
+    ),
+    rgba(13, 14, 21, 0.88);
+  border: 1px solid rgba(var(--ctx-accent-rgb), 0.28);
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* Artist Identity + Monogram Badge */
+button.edm-ctx-identity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 2px 6px 2px 2px;
+  border-radius: 12px;
+  background: transparent;
+  border: 0;
+  color: var(--ink, #fafaff);
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 150ms ease, transform 120ms ease;
+}
+
+button.edm-ctx-identity:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+button.edm-ctx-identity:active {
+  transform: scale(0.985);
+}
+
+.edm-ctx-avatar {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  flex-shrink: 0;
+  background:
+    radial-gradient(
+      circle at 30% 25%,
+      rgba(var(--ctx-accent-rgb), 0.34),
+      rgba(16, 17, 25, 0.96) 72%
+    );
+  border: 1px solid rgba(var(--ctx-accent-rgb), 0.5);
+  box-shadow: 0 0 14px rgba(var(--ctx-accent-rgb), 0.22);
+  overflow: hidden;
+}
+
+.edm-ctx-monogram {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: #ffffff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
+}
+
+.edm-ctx-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 1.5px;
+  height: 6px;
+  margin-top: 2px;
+}
+
+.edm-ctx-eq i {
+  display: block;
+  width: 2px;
+  height: 3px;
+  border-radius: 1px;
+  background: var(--ctx-accent);
+  animation: edmCtxEqPulse 1.15s ease-in-out infinite;
+}
+
+.edm-ctx-eq i:nth-child(2) {
+  animation-delay: 0.22s;
+  height: 6px;
+}
+
+.edm-ctx-eq i:nth-child(3) {
+  animation-delay: 0.44s;
+  height: 4px;
+}
+
+@keyframes edmCtxEqPulse {
+  0%, 100% {
+    transform: scaleY(0.5);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.edm-ctx-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.edm-ctx-name {
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.18;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.edm-ctx-sub {
+  font: 600 10px monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ctx-accent);
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@keyframes edmCtxSubFade {
+  from {
+    opacity: 0.25;
+    transform: translateY(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.edm-ctx-sub.is-updating {
+  animation: edmCtxSubFade 180ms ease;
+}
+
+/* Section Quick-Jump Pills (Tablet & Desktop) */
+.edm-ctx-jumps {
+  display: none;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 auto;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+button.edm-ctx-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 30px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: transparent;
+  border: 0;
+  color: var(--ink-muted, #c8c9d6);
+  font-size: 0.76rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    transform 120ms ease;
+}
+
+button.edm-ctx-pill[hidden] {
+  display: none;
+}
+
+button.edm-ctx-pill:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+button.edm-ctx-pill:active {
+  transform: scale(0.95);
+}
+
+button.edm-ctx-pill.is-active {
+  color: #0b0c10;
+  background: var(--ctx-accent);
+  box-shadow: 0 0 12px rgba(var(--ctx-accent-rgb), 0.35);
+}
+
+/* Right Action Buttons */
+.edm-ctx-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+
+.edm-ctx-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--ink, #fafaff);
+  flex-shrink: 0;
+  box-sizing: border-box;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    transform 120ms ease;
+}
+
+.edm-ctx-btn[hidden] {
+  display: none;
+}
+
+.edm-ctx-btn:hover {
+  color: #ffffff;
+  background: rgba(var(--ctx-accent-rgb), 0.14);
+  border-color: rgba(var(--ctx-accent-rgb), 0.55);
+}
+
+.edm-ctx-btn:active {
+  transform: scale(0.92);
+}
+
+.edm-ctx-heart.is-saved {
+  color: var(--lime, #bcff72);
+  border-color: rgba(188, 255, 114, 0.55);
+  background: rgba(188, 255, 114, 0.12);
+}
+
+.edm-ctx-heart.is-saved svg {
+  fill: currentColor;
+}
+
+@keyframes edmCtxHeartPop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.22); }
+  100% { transform: scale(1); }
+}
+
+.edm-ctx-heart.is-popping {
+  animation: edmCtxHeartPop 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (min-width: 720px) {
+  .edm-ctx-jumps {
+    display: inline-flex;
+  }
+  .edm-ctx-bar {
+    padding: 8px 18px 0;
+  }
+}
+
+/* Edge-to-edge sleek mobile dock (prevents overflow down to 320px) */
+@media (max-width: 560px) {
+  .edm-ctx-bar {
+    padding: 0;
+  }
+  .edm-ctx-inner {
+    border-radius: 0 0 14px 14px;
+    border-left: 0;
+    border-right: 0;
+    border-top: 0;
+    min-height: 52px;
+    padding: 6px 10px;
+    gap: 8px;
+  }
+  .edm-ctx-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+  }
+  .edm-ctx-name {
+    font-size: 0.86rem;
+  }
+  .edm-ctx-btn {
+    width: 34px;
+    height: 34px;
+  }
+  .edm-ctx-actions {
+    gap: 5px;
+  }
+}
+
+@media (max-width: 360px) {
+  .edm-ctx-inner {
+    padding: 5px 8px;
+    gap: 6px;
+  }
+  .edm-ctx-top {
+    display: none;
+  }
+  .edm-ctx-name {
+    font-size: 0.82rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edm-ctx-bar,
+  button.edm-ctx-identity,
+  button.edm-ctx-pill,
+  .edm-ctx-btn {
+    transition: none;
+  }
+  .edm-ctx-eq i,
+  .edm-ctx-sub.is-updating,
+  .edm-ctx-heart.is-popping {
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .edm-ctx-inner {
+    background: Canvas;
+    color: CanvasText;
+    border: 1px solid CanvasText;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+  .edm-ctx-avatar,
+  .edm-ctx-btn,
+  button.edm-ctx-pill {
+    background: ButtonFace;
+    color: ButtonText;
+    border: 1px solid ButtonText;
+    box-shadow: none;
+  }
+  button.edm-ctx-pill.is-active,
+  .edm-ctx-heart.is-saved {
+    background: Highlight;
+    color: HighlightText;
+    border-color: Highlight;
+  }
+  .edm-ctx-eq {
+    display: none;
+  }
+}

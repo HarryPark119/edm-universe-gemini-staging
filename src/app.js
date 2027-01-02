@@ -17004,3 +17004,588 @@ const spSearch = (q) => `https://open.spotify.com/search/${encodeURIComponent(q)
     window.addEventListener("DOMContentLoaded", init, { once: true });
   }
 })();
+
+(() => {
+  const BAR_CLASS = "edm-ctx-bar";
+  const ACTIVE_CLASS = "is-visible";
+  const MAX_WIDTH_DESKTOP_BREAKPOINT = 720;
+
+  const GENRE_ACCENTS = [
+    {
+      pattern: /\b(melodic\s*dubstep|melodic\s*bass|future\s*bass|ambient|downtempo)\b/i,
+      hex: "#72e8ff",
+      rgb: "114, 232, 255",
+    },
+    {
+      pattern: /\b(riddim|metalstep|heavy\s*dubstep|dubstep|rock\s*crossover|\btrap\b)\b/i,
+      hex: "#ff6b7a",
+      rgb: "255, 107, 122",
+    },
+    {
+      pattern: /\b(house|big\s*room|progressive\s*house|disco|future\s*funk|electro-?\s*soul|dance-?\s*pop|electropop|electronic\s*pop)\b/i,
+      hex: "#ffd166",
+      rgb: "255, 209, 102",
+    },
+    {
+      pattern: /\b(trance|progressive\s*trance|indie\s*electronic|folk\s*bass)\b/i,
+      hex: "#b591ff",
+      rgb: "181, 145, 255",
+    },
+  ];
+
+  const DEFAULT_ACCENT = { hex: "#bcff72", rgb: "188, 255, 114" };
+
+  const SECTION_DEFS = [
+    { id: "music", label: "Music", selectors: ["#tracks"] },
+    { id: "story", label: "Story", selectors: ["#reading", "#chapter-0"] },
+    { id: "timeline", label: "Timeline", selectors: ["#timeline"] },
+    { id: "explore", label: "Explore", selectors: ["#related", "#explore"] },
+  ];
+
+  const SVG_HEART =
+    '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21 3 12C-3 4 7-1 12 6 17-1 27 4 21 12Z"/></svg>';
+  const SVG_ARROW_UP =
+    '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>';
+  const SVG_BACK =
+    '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>';
+  const SVG_EQ =
+    '<span class="edm-ctx-eq" aria-hidden="true"><i></i><i></i><i></i></span>';
+
+  let barEl = null;
+  let monogramEl = null;
+  let nameEl = null;
+  let sectionLabelEl = null;
+  let jumpsWrapEl = null;
+  let heartBtnEl = null;
+  let backLinkEl = null;
+
+  let currentSlug = "";
+  let currentHero = null;
+  let currentHeroHeart = null;
+  let currentSections = [];
+  let activeSectionId = "overview";
+  let isVisible = false;
+  let rafId = 0;
+  let heartObserver = null;
+  let heroObserver = null;
+  let mainObserver = null;
+  let jumpBtnMap = new Map();
+  let lastHeartPressed = null;
+
+  function cleanText(raw) {
+    return String(raw || "").replace(/\s+/g, " ").trim();
+  }
+
+  function getArtistSlug() {
+    const match = (location.hash || "").match(/^#artist\/([^/?#]+)/);
+    return match ? decodeURIComponent(match[1]) : "";
+  }
+
+  function prefersReducedMotion() {
+    try {
+      return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    } catch {
+      return false;
+    }
+  }
+
+  function deriveMonogram(name) {
+    const cleaned = cleanText(name)
+      .normalize("NFKC")
+      .replace(/[&+/\\()[\]{}:;,.!?'"’‘]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+    if (!cleaned) return "EU";
+    const parts = cleaned.split(" ").filter(Boolean);
+    const filtered =
+      parts.length >= 3
+        ? parts.filter((w) => !/^(the|and|of|a|an|x|vs|feat|ft)$/i.test(w))
+        : parts;
+    const words = filtered.length ? filtered : parts;
+    if (words.length >= 2) {
+      return (words[0].charAt(0) + words[1].charAt(0)).toUpperCase();
+    }
+    return words[0].slice(0, 2).toUpperCase();
+  }
+
+  function detectAccent(heroEl) {
+    if (!heroEl) return DEFAULT_ACCENT;
+    const genreCandidates = Array.from(
+      heroEl.querySelectorAll("b, small, .chips, .genres, p"),
+    )
+      .filter((el) => !el.classList.contains("hero-meta"))
+      .map((el) => cleanText(el.textContent))
+      .join(" ");
+    for (const entry of GENRE_ACCENTS) {
+      if (entry.pattern.test(genreCandidates)) {
+        return { hex: entry.hex, rgb: entry.rgb };
+      }
+    }
+    return DEFAULT_ACCENT;
+  }
+
+  function isElementDisplayed(el) {
+    if (!el || !el.isConnected) return false;
+    if (el.hidden) return false;
+    if (el.style && el.style.display === "none") return false;
+    const rect = el.getBoundingClientRect();
+    return rect.height > 0 || el.offsetParent !== null;
+  }
+
+  function findSectionTarget(mainEl, def) {
+    for (const selector of def.selectors) {
+      const el = mainEl.querySelector(selector);
+      if (el && !el.closest("header")) {
+        // Prefer enclosing section heading row if chapter-0 is matched inside #reading
+        if (selector === "#chapter-0") {
+          const reading = el.closest("#reading");
+          if (reading) return reading;
+        }
+        return el;
+      }
+    }
+    // Fallback heading text scan for Timeline / Related if IDs differ
+    const headings = mainEl.querySelectorAll("h2");
+    for (const h2 of headings) {
+      if (h2.closest("#reading") || h2.closest("header")) continue;
+      const text = cleanText(h2.textContent);
+      if (def.id === "timeline" && /\btimeline\b/i.test(text)) return h2;
+      if (
+        def.id === "explore" &&
+        /\brelated\s*artists?\b|\bexplore\b/i.test(text)
+      ) {
+        return h2;
+      }
+      if (def.id === "music" && /\bmusic\b|\btracks?\b/i.test(text)) return h2;
+      if (def.id === "story" && /\bdeep\s*dive\b|\bstory\b|\bbiography\b/i.test(text)) {
+        return h2;
+      }
+    }
+    return null;
+  }
+
+  function scrollToTop() {
+    try {
+      window.scrollTo({
+        top: 0,
+        behavior: prefersReducedMotion() ? "auto" : "smooth",
+      });
+    } catch {
+      window.scrollTo(0, 0);
+    }
+  }
+
+  function scrollToSection(targetEl) {
+    if (!targetEl || !targetEl.isConnected) return;
+    try {
+      const barH = barEl ? barEl.getBoundingClientRect().height || 56 : 56;
+      const extraGap = window.innerWidth >= MAX_WIDTH_DESKTOP_BREAKPOINT ? 24 : 14;
+      const rect = targetEl.getBoundingClientRect();
+      const targetY = Math.max(0, window.scrollY + rect.top - barH - extraGap);
+      window.scrollTo({
+        top: targetY,
+        behavior: prefersReducedMotion() ? "auto" : "smooth",
+      });
+    } catch {
+      targetEl.scrollIntoView?.();
+    }
+  }
+
+  function ensureBar() {
+    if (barEl && barEl.isConnected) return barEl;
+
+    const existing = document.querySelector(`.${BAR_CLASS}`);
+    if (existing) existing.remove();
+
+    const bar = document.createElement("div");
+    bar.className = BAR_CLASS;
+    bar.setAttribute("role", "region");
+    bar.setAttribute("aria-label", "Artist quick bar");
+    bar.setAttribute("aria-hidden", "true");
+
+    const inner = document.createElement("div");
+    inner.className = "edm-ctx-inner";
+
+    const identity = document.createElement("button");
+    identity.type = "button";
+    identity.className = "edm-ctx-identity";
+    identity.setAttribute("tabindex", "-1");
+    identity.setAttribute("title", "Scroll back to top");
+
+    const avatar = document.createElement("span");
+    avatar.className = "edm-ctx-avatar";
+    avatar.setAttribute("aria-hidden", "true");
+
+    const monogram = document.createElement("span");
+    monogram.className = "edm-ctx-monogram";
+    monogram.textContent = "EU";
+    avatar.appendChild(monogram);
+    avatar.insertAdjacentHTML("beforeend", SVG_EQ);
+
+    const meta = document.createElement("span");
+    meta.className = "edm-ctx-meta";
+
+    const name = document.createElement("span");
+    name.className = "edm-ctx-name";
+    name.textContent = "";
+
+    const sub = document.createElement("span");
+    sub.className = "edm-ctx-sub";
+    sub.textContent = "Overview";
+
+    meta.appendChild(name);
+    meta.appendChild(sub);
+    identity.appendChild(avatar);
+    identity.appendChild(meta);
+
+    const jumpsWrap = document.createElement("div");
+    jumpsWrap.className = "edm-ctx-jumps";
+    jumpsWrap.setAttribute("role", "group");
+    jumpsWrap.setAttribute("aria-label", "Profile sections");
+
+    const actions = document.createElement("div");
+    actions.className = "edm-ctx-actions";
+
+    const heartBtn = document.createElement("button");
+    heartBtn.type = "button";
+    heartBtn.className = "edm-ctx-btn edm-ctx-heart";
+    heartBtn.dataset.ctxHeart = "true";
+    heartBtn.setAttribute("tabindex", "-1");
+    heartBtn.setAttribute("aria-label", "Favorite artist");
+    heartBtn.setAttribute("aria-pressed", "false");
+    heartBtn.innerHTML = SVG_HEART;
+
+    const topBtn = document.createElement("button");
+    topBtn.type = "button";
+    topBtn.className = "edm-ctx-btn edm-ctx-top";
+    topBtn.setAttribute("tabindex", "-1");
+    topBtn.setAttribute("aria-label", "Back to top");
+    topBtn.setAttribute("title", "Back to top");
+    topBtn.innerHTML = SVG_ARROW_UP;
+
+    const backLink = document.createElement("a");
+    backLink.className = "edm-ctx-btn edm-ctx-back";
+    backLink.href = "#discover";
+    backLink.setAttribute("tabindex", "-1");
+    backLink.setAttribute("aria-label", "Back to Discover");
+    backLink.setAttribute("title", "Back to Discover");
+    backLink.innerHTML = SVG_BACK;
+
+    actions.appendChild(heartBtn);
+    actions.appendChild(topBtn);
+    actions.appendChild(backLink);
+
+    inner.appendChild(identity);
+    inner.appendChild(jumpsWrap);
+    inner.appendChild(actions);
+    bar.appendChild(inner);
+
+    identity.addEventListener("click", scrollToTop);
+    topBtn.addEventListener("click", scrollToTop);
+
+    heartBtn.addEventListener("click", () => {
+      if (currentHeroHeart && currentHeroHeart.isConnected) {
+        currentHeroHeart.click();
+        heartBtn.classList.remove("is-popping");
+        void heartBtn.offsetWidth;
+        heartBtn.classList.add("is-popping");
+        window.setTimeout(syncHeartState, 40);
+      }
+    });
+
+    document.body.appendChild(bar);
+
+    barEl = bar;
+    monogramEl = monogram;
+    nameEl = name;
+    sectionLabelEl = sub;
+    jumpsWrapEl = jumpsWrap;
+    heartBtnEl = heartBtn;
+    backLinkEl = backLink;
+    return bar;
+  }
+
+  function disconnectHeartObserver() {
+    if (heartObserver) {
+      try {
+        heartObserver.disconnect();
+      } catch {}
+      heartObserver = null;
+    }
+  }
+
+  function disconnectHeroObserver() {
+    if (heroObserver) {
+      try {
+        heroObserver.disconnect();
+      } catch {}
+      heroObserver = null;
+    }
+  }
+
+  function syncHeartState() {
+    if (!heartBtnEl) return;
+    if (!currentHeroHeart || !currentHeroHeart.isConnected) {
+      heartBtnEl.hidden = true;
+      return;
+    }
+    heartBtnEl.hidden = false;
+    const pressed = currentHeroHeart.getAttribute("aria-pressed") === "true";
+    const label =
+      currentHeroHeart.getAttribute("title") ||
+      currentHeroHeart.getAttribute("aria-label") ||
+      (pressed ? "Remove from Favorites" : "Save to Favorites");
+
+    heartBtnEl.setAttribute("aria-pressed", pressed ? "true" : "false");
+    heartBtnEl.setAttribute("aria-label", label);
+    heartBtnEl.setAttribute("title", label);
+    heartBtnEl.classList.toggle("is-saved", pressed);
+
+    if (lastHeartPressed !== null && lastHeartPressed !== pressed) {
+      heartBtnEl.classList.remove("is-popping");
+      void heartBtnEl.offsetWidth;
+      heartBtnEl.classList.add("is-popping");
+    }
+    lastHeartPressed = pressed;
+  }
+
+  function observeHeart(heartEl) {
+    disconnectHeartObserver();
+    if (!heartEl || typeof MutationObserver !== "function") return;
+    try {
+      heartObserver = new MutationObserver(() => {
+        syncHeartState();
+      });
+      heartObserver.observe(heartEl, {
+        attributes: true,
+        attributeFilter: ["aria-pressed", "title", "aria-label"],
+      });
+    } catch {}
+  }
+
+  function setBarVisibility(show) {
+    if (!barEl) return;
+    const next = Boolean(show && currentSlug && currentHero && currentHero.isConnected);
+    if (next === isVisible) return;
+    isVisible = next;
+    barEl.classList.toggle(ACTIVE_CLASS, next);
+    barEl.setAttribute("aria-hidden", next ? "false" : "true");
+  }
+
+  function rebuildJumpPills(mainEl) {
+    if (!jumpsWrapEl || !mainEl) return;
+    const found = [];
+    for (const def of SECTION_DEFS) {
+      const target = findSectionTarget(mainEl, def);
+      if (target) {
+        found.push({ id: def.id, label: def.label, target });
+      }
+    }
+    currentSections = found;
+
+    // Only rebuild DOM if section ids changed
+    const nextKey = found.map((s) => s.id).join("|");
+    if (jumpsWrapEl.dataset.sectionKey === nextKey) {
+      syncJumpPillVisibility();
+      return;
+    }
+
+    jumpsWrapEl.dataset.sectionKey = nextKey;
+    jumpsWrapEl.innerHTML = "";
+    jumpBtnMap = new Map();
+
+    for (const section of found) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "edm-ctx-pill";
+      btn.dataset.section = section.id;
+      btn.setAttribute("tabindex", "-1");
+      btn.textContent = section.label;
+      btn.addEventListener("click", () => {
+        scrollToSection(section.target);
+        setActiveSection(section.id, section.label);
+      });
+      jumpsWrapEl.appendChild(btn);
+      jumpBtnMap.set(section.id, btn);
+    }
+
+    syncJumpPillVisibility();
+  }
+
+  function syncJumpPillVisibility() {
+    for (const section of currentSections) {
+      const btn = jumpBtnMap.get(section.id);
+      if (!btn) continue;
+      btn.hidden = !isElementDisplayed(section.target);
+    }
+  }
+
+  function setActiveSection(id, label) {
+    if (activeSectionId !== id) {
+      activeSectionId = id;
+      if (sectionLabelEl) {
+        sectionLabelEl.textContent = label || "Overview";
+        sectionLabelEl.classList.remove("is-updating");
+        void sectionLabelEl.offsetWidth;
+        sectionLabelEl.classList.add("is-updating");
+      }
+    }
+    for (const [secId, btn] of jumpBtnMap.entries()) {
+      const isActive = secId === id;
+      btn.classList.toggle("is-active", isActive);
+      btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+    }
+  }
+
+  function updateScrollState() {
+    if (!currentSlug || !currentHero || !currentHero.isConnected) {
+      setBarVisibility(false);
+      return;
+    }
+
+    const heroRect = currentHero.getBoundingClientRect();
+    const shouldShow = heroRect.bottom <= 24 && window.scrollY > 80;
+    setBarVisibility(shouldShow);
+
+    if (!shouldShow) return;
+
+    syncJumpPillVisibility();
+
+    const barH = barEl ? barEl.getBoundingClientRect().height || 56 : 56;
+    const anchorY = Math.max(barH + 48, window.innerHeight * 0.28);
+
+    let chosenId = "overview";
+    let chosenLabel = "Overview";
+
+    for (const section of currentSections) {
+      if (!isElementDisplayed(section.target)) continue;
+      const rect = section.target.getBoundingClientRect();
+      if (rect.top <= anchorY) {
+        chosenId = section.id;
+        chosenLabel = section.label;
+      }
+    }
+
+    setActiveSection(chosenId, chosenLabel);
+  }
+
+  function scheduleUpdate() {
+    if (rafId) return;
+    rafId = requestAnimationFrame(() => {
+      rafId = 0;
+      try {
+        updateScrollState();
+      } catch {}
+    });
+  }
+
+  function observeHero(heroEl) {
+    disconnectHeroObserver();
+    if (!heroEl || typeof IntersectionObserver !== "function") return;
+    try {
+      heroObserver = new IntersectionObserver(
+        () => {
+          scheduleUpdate();
+        },
+        { threshold: [0, 0.1] },
+      );
+      heroObserver.observe(heroEl);
+    } catch {}
+  }
+
+  function syncProfile() {
+    const slug = getArtistSlug();
+    const mainEl = document.querySelector("main");
+
+    if (!slug || !mainEl || mainEl.querySelector(".loading, .recovery")) {
+      currentSlug = "";
+      currentHero = null;
+      currentHeroHeart = null;
+      currentSections = [];
+      lastHeartPressed = null;
+      activeSectionId = "overview";
+      disconnectHeartObserver();
+      disconnectHeroObserver();
+      setBarVisibility(false);
+      return;
+    }
+
+    const heroEl = mainEl.querySelector(".hero");
+    const h1El = heroEl ? heroEl.querySelector("h1") : mainEl.querySelector("h1");
+    if (!heroEl || !h1El) {
+      setBarVisibility(false);
+      return;
+    }
+
+    const artistName = cleanText(h1El.textContent) || slug.replace(/-/g, " ");
+    const bar = ensureBar();
+    const isNewArtist = slug !== currentSlug || heroEl !== currentHero;
+
+    currentSlug = slug;
+    currentHero = heroEl;
+
+    if (isNewArtist) {
+      activeSectionId = "overview";
+      lastHeartPressed = null;
+
+      const accent = detectAccent(heroEl);
+      bar.style.setProperty("--ctx-accent", accent.hex);
+      bar.style.setProperty("--ctx-accent-rgb", accent.rgb);
+
+      if (monogramEl) monogramEl.textContent = deriveMonogram(artistName);
+      if (nameEl) nameEl.textContent = artistName;
+      if (sectionLabelEl) sectionLabelEl.textContent = "Overview";
+      if (backLinkEl) backLinkEl.setAttribute("href", "#discover");
+
+      observeHero(heroEl);
+    }
+
+    const heroHeart = heroEl.querySelector(".heart");
+    if (heroHeart !== currentHeroHeart) {
+      currentHeroHeart = heroHeart;
+      syncHeartState();
+      observeHeart(heroHeart);
+    } else {
+      syncHeartState();
+    }
+
+    rebuildJumpPills(mainEl);
+    updateScrollState();
+  }
+
+  function init() {
+    try {
+      ensureBar();
+
+      window.addEventListener("scroll", scheduleUpdate, { passive: true });
+      window.addEventListener("resize", scheduleUpdate, { passive: true });
+
+      window.addEventListener("hashchange", () => {
+        try {
+          syncProfile();
+          window.setTimeout(syncProfile, 120);
+          window.setTimeout(syncProfile, 350);
+        } catch {}
+      });
+
+      const mainEl = document.querySelector("main");
+      if (mainEl && typeof MutationObserver === "function") {
+        mainObserver = new MutationObserver(() => {
+          try {
+            syncProfile();
+          } catch {}
+        });
+        mainObserver.observe(mainEl, { childList: true });
+      }
+
+      syncProfile();
+      window.setTimeout(syncProfile, 220);
+    } catch {}
+  }
+
+  if (document.readyState === "complete" || document.readyState === "interactive") {
+    init();
+  } else {
+    window.addEventListener("DOMContentLoaded", init, { once: true });
+  }
+})();
