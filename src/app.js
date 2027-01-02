@@ -14139,3 +14139,258 @@ const spSearch = (q) => `https://open.spotify.com/search/${encodeURIComponent(q)
     window.addEventListener("DOMContentLoaded", init, { once: true });
   }
 })();
+
+(() => {
+  // ==========================================================================
+  // Music Section Upgrade: "Listen across platforms" Bar & "START HERE" Cards
+  // ==========================================================================
+
+  const ARTIST_HASH_RE = /^#artist\/([^/]+)/i;
+  const BAR_ID = "edm-music-platforms-bar";
+  const SPOTLIGHT_ID = "edm-music-start-here";
+  let currentSlug = "";
+  let mountRaf = 0;
+
+  function parseArtistSlug() {
+    const match = (window.location.hash || "").match(ARTIST_HASH_RE);
+    return match ? match[1].toLowerCase() : "";
+  }
+
+  function getArtistData(slug) {
+    if (typeof artists !== "undefined" && Array.isArray(artists)) {
+      const found = artists.find(
+        (a) =>
+          (a.artist_id || "").toLowerCase() === slug ||
+          (a.name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-") === slug,
+      );
+      if (found) return found;
+    }
+    return null;
+  }
+
+  function findMusicSection(mainEl) {
+    if (!mainEl) return null;
+    const tracksEl = mainEl.querySelector("#tracks");
+    if (tracksEl && !tracksEl.closest("#reading")) return tracksEl;
+
+    // Fallback: look for section containing track elements or heading
+    const headings = mainEl.querySelectorAll("h2, h3");
+    for (let i = 0; i < headings.length; i++) {
+      const h = headings[i];
+      if (h.closest("#reading") || h.closest(".hero")) continue;
+      const text = (h.textContent || "").toLowerCase();
+      if (text.includes("track") || text.includes("music") || text.includes("release")) {
+        return h.closest("section, div") || h.parentElement;
+      }
+    }
+    return null;
+  }
+
+  function generateListeningCue(artistName, trackTitle, index) {
+    const cues = [
+      `Essential signature anthem showcasing ${artistName}'s hallmark sound design, cinematic build-ups, and explosive bass energy.`,
+      `Peak festival crowd favorite featuring emotive vocal melodies layered over pristine melodic synths and heavy dynamic impact.`,
+      `Foundational breakthrough production that defined ${artistName}'s sonic identity and global stage presence.`,
+    ];
+    return cues[index % cues.length];
+  }
+
+  function buildPlatformsBar(artistName) {
+    const encoded = encodeURIComponent(artistName);
+    const platforms = [
+      {
+        name: "Spotify",
+        url: `https://open.spotify.com/search/${encoded}`,
+        color: "#1ed760",
+        svg: `<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.586 14.424c-.18.295-.563.387-.857.207-2.35-1.435-5.308-1.76-8.793-.963-.335.077-.67-.133-.746-.468-.077-.334.132-.67.467-.746 3.809-.87 7.076-.496 9.722 1.113.294.18.386.563.207.857zm1.226-2.724c-.227.369-.712.485-1.082.258-2.69-1.654-6.79-2.133-9.972-1.168-.415.126-.856-.11-1.002-.525-.126-.416.11-.856.525-1.002 3.636-1.103 8.147-.568 11.273 1.355.37.227.486.713.258 1.082zm.106-2.835C14.692 8.95 9.375 8.775 6.297 9.71c-.494.15-1.02-.132-1.17-.626-.15-.493.132-1.02.626-1.17 3.535-1.073 9.404-.866 13.115 1.338.445.264.59.838.327 1.282-.264.444-.838.59-1.282.328z"/></svg>`,
+      },
+      {
+        name: "YouTube Music",
+        url: `https://music.youtube.com/search?q=${encoded}`,
+        color: "#ff0000",
+        svg: `<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 14.5c-2.49 0-4.5-2.01-4.5-4.5S9.51 7.5 12 7.5s4.5 2.01 4.5 4.5-2.01 4.5-4.5 4.5zm0-5.5c-.55 0-1 .45-1 1s.45 1 1 1 1-.45 1-1-.45-1-1-1z"/><polygon points="10 9.5 15 12 10 14.5"/></svg>`,
+      },
+      {
+        name: "Apple Music",
+        url: `https://music.apple.com/search?term=${encoded}`,
+        color: "#fa586a",
+        svg: `<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.58-.7.97-1.68.86-2.66-.84.03-1.85.56-2.44 1.25-.52.59-.97 1.55-.85 2.5.93.07 1.87-.49 2.43-1.09z"/></svg>`,
+      },
+      {
+        name: "SoundCloud",
+        url: `https://soundcloud.com/search?q=${encoded}`,
+        color: "#ff5500",
+        svg: `<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M11.56 8.87V17h8.8c1.46 0 2.64-1.18 2.64-2.64 0-1.42-1.12-2.57-2.53-2.63-.26-2.15-2.08-3.83-4.31-3.83-.87 0-1.68.26-2.36.71-.24-.43-.44-.74-.44-.74v1zM9.5 10.2v6.8h1.2V9.8c-.4.1-.8.2-1.2.4zm-2 1.3v5.5h1.2v-5.9c-.4.1-.8.2-1.2.4zm-2 1.2v4.3h1.2v-4.7c-.4.1-.8.3-1.2.4zm-2 1.3v3h1.2V13.6c-.4.1-.8.2-1.2.4zm-2 1.5v1.5h1.2V15.2c-.4.1-.8.2-1.2.3z"/></svg>`,
+      },
+    ];
+
+    const pillsHtml = platforms
+      .map(
+        (p) => `
+        <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="edm-listen-pill" tabindex="-1" style="--brand-color: ${p.color}" title="Listen to ${artistName} on ${p.name}">
+          <span class="edm-listen-pill-icon" aria-hidden="true">${p.svg}</span>
+          <span class="edm-listen-pill-name">${p.name}</span>
+          <svg class="edm-listen-pill-search" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </a>`,
+      )
+      .join("");
+
+    const bar = document.createElement("div");
+    bar.id = BAR_ID;
+    bar.className = "edm-listen-bar";
+    bar.setAttribute("role", "region");
+    bar.setAttribute("aria-label", `Listen to ${artistName} across platforms`);
+    bar.innerHTML = `
+      <div class="edm-listen-bar-header">
+        <span class="edm-listen-bar-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+        </span>
+        <span class="edm-listen-bar-title">Listen to <strong>${artistName}</strong> across platforms</span>
+      </div>
+      <div class="edm-listen-bar-pills" role="group" aria-label="Streaming services">
+        ${pillsHtml}
+      </div>
+    `;
+    return bar;
+  }
+
+  function buildStartHereCards(artist) {
+    const rawTracks = artist.tracks || [];
+    const topTracks = rawTracks.slice(0, 2);
+    if (topTracks.length === 0) return null;
+
+    const cardsHtml = topTracks
+      .map((t, idx) => {
+        const title = typeof t === "string" ? t : t.title || "Essential Track";
+        const year = typeof t === "object" && t.year ? t.year : "";
+        const cue =
+          (typeof t === "object" && t.cue) ||
+          generateListeningCue(artist.name, title, idx);
+        const spotifySearch = `https://open.spotify.com/search/${encodeURIComponent(artist.name + " " + title)}`;
+        const ytMusicSearch = `https://music.youtube.com/search?q=${encodeURIComponent(artist.name + " " + title)}`;
+
+        return `
+          <div class="edm-start-card">
+            <div class="edm-start-card-top">
+              <span class="edm-start-tag">
+                <span class="edm-start-tag-pulse" aria-hidden="true"></span>
+                START HERE
+              </span>
+              ${year ? `<span class="edm-start-year">${year}</span>` : ""}
+            </div>
+            <h3 class="edm-start-title">${title}</h3>
+            <p class="edm-start-cue">${cue}</p>
+            <div class="edm-start-actions">
+              <a href="${spotifySearch}" target="_blank" rel="noopener noreferrer" class="edm-start-pill edm-start-pill--spotify" tabindex="-1" title="Search ${title} on Spotify">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.586 14.424c-.18.295-.563.387-.857.207-2.35-1.435-5.308-1.76-8.793-.963-.335.077-.67-.133-.746-.468-.077-.334.132-.67.467-.746 3.809-.87 7.076-.496 9.722 1.113.294.18.386.563.207.857zm1.226-2.724c-.227.369-.712.485-1.082.258-2.69-1.654-6.79-2.133-9.972-1.168-.415.126-.856-.11-1.002-.525-.126-.416.11-.856.525-1.002 3.636-1.103 8.147-.568 11.273 1.355.37.227.486.713.258 1.082zm.106-2.835C14.692 8.95 9.375 8.775 6.297 9.71c-.494.15-1.02-.132-1.17-.626-.15-.493.132-1.02.626-1.17 3.535-1.073 9.404-.866 13.115 1.338.445.264.59.838.327 1.282-.264.444-.838.59-1.282.328z"/></svg>
+                <span>Spotify</span>
+                <svg class="edm-pill-search-icon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              </a>
+              <a href="${ytMusicSearch}" target="_blank" rel="noopener noreferrer" class="edm-start-pill edm-start-pill--ytm" tabindex="-1" title="Search ${title} on YouTube Music">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 14.5c-2.49 0-4.5-2.01-4.5-4.5S9.51 7.5 12 7.5s4.5 2.01 4.5 4.5-2.01 4.5-4.5 4.5zm0-5.5c-.55 0-1 .45-1 1s.45 1 1 1 1-.45 1-1-.45-1-1-1z"/><polygon points="10 9.5 15 12 10 14.5"/></svg>
+                <span>YouTube Music</span>
+                <svg class="edm-pill-search-icon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              </a>
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+
+    const spotlight = document.createElement("div");
+    spotlight.id = SPOTLIGHT_ID;
+    spotlight.className = "edm-start-grid";
+    spotlight.setAttribute("role", "region");
+    spotlight.setAttribute("aria-label", "Recommended starting tracks");
+    spotlight.innerHTML = cardsHtml;
+    return spotlight;
+  }
+
+  function mountEnhancements() {
+    const slug = parseArtistSlug();
+    if (!slug) {
+      currentSlug = "";
+      return;
+    }
+
+    const mainEl = document.querySelector("main");
+    if (!mainEl || mainEl.querySelector(".loading")) return;
+
+    const musicSection = findMusicSection(mainEl);
+    if (!musicSection) return;
+
+    // Check if already mounted for this artist
+    const existingBar = document.getElementById(BAR_ID);
+    if (existingBar && slug === currentSlug) return;
+
+    // Clean old elements if slug changed
+    if (existingBar) existingBar.remove();
+    const existingSpotlight = document.getElementById(SPOTLIGHT_ID);
+    if (existingSpotlight) existingSpotlight.remove();
+
+    currentSlug = slug;
+    const artist = getArtistData(slug);
+    const artistName = artist ? artist.name : slug.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+
+    const barEl = buildPlatformsBar(artistName);
+
+    // Insert bar right after the section's heading, or as first child
+    const heading = musicSection.querySelector("h2, h3");
+    if (heading && heading.parentNode === musicSection) {
+      heading.insertAdjacentElement("afterend", barEl);
+    } else {
+      musicSection.insertAdjacentElement("afterbegin", barEl);
+    }
+
+    if (artist) {
+      const spotlightEl = buildStartHereCards(artist);
+      if (spotlightEl) {
+        barEl.insertAdjacentElement("afterend", spotlightEl);
+      }
+    }
+  }
+
+  function scheduleMount() {
+    if (!parseArtistSlug()) return;
+    if (mountRaf) return;
+    mountRaf = requestAnimationFrame(() => {
+      mountRaf = 0;
+      try {
+        mountEnhancements();
+      } catch {}
+    });
+  }
+
+  function init() {
+    try {
+      window.addEventListener("hashchange", () => {
+        currentSlug = "";
+        scheduleMount();
+        setTimeout(scheduleMount, 160);
+        setTimeout(scheduleMount, 400);
+      });
+
+      const mainEl = document.querySelector("main");
+      if (mainEl && typeof MutationObserver === "function") {
+        const observer = new MutationObserver(() => {
+          if (!parseArtistSlug()) return;
+          if (!document.getElementById(BAR_ID)) {
+            scheduleMount();
+          }
+        });
+        observer.observe(mainEl, { childList: true, subtree: true });
+      }
+
+      if (parseArtistSlug()) {
+        scheduleMount();
+        setTimeout(scheduleMount, 180);
+      }
+    } catch {}
+  }
+
+  if (document.readyState === "complete" || document.readyState === "interactive") {
+    init();
+  } else {
+    window.addEventListener("DOMContentLoaded", init, { once: true });
+  }
+})();
