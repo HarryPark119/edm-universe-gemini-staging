@@ -15816,3 +15816,624 @@ const spSearch = (q) => `https://open.spotify.com/search/${encodeURIComponent(q)
     window.addEventListener("DOMContentLoaded", init, { once: true });
   }
 })();
+
+(() => {
+  const PROGRESS_ID = "edm-rc-progress";
+  const RIPPLE_LAYER_ID = "edm-ripple-layer";
+  const PILL_ID = "edm-rc-pill";
+  const SHEET_ID = "edm-rc-sheet";
+  const BACKDROP_ID = "edm-rc-backdrop";
+  const RING_CIRCUMFERENCE = 2 * Math.PI * 12.5;
+  const WPM = 220;
+
+  const RIPPLE_SELECTOR = [
+    "button.heart",
+    "article a",
+    "a.edm-listen-pill",
+    "a.edm-start-pill",
+    "a.edm-brand-stream-btn",
+    "button.edm-sonic-share-btn",
+    "button.edm-qj-btn",
+    "a.edm-qj-chip",
+    ".edm-dash-card",
+    ".edm-dash-pill",
+    ".edm-rc-pill",
+    ".edm-rc-item",
+    ".edm-rc-action",
+  ].join(", ");
+
+  const reducedMotionQuery =
+    typeof window.matchMedia === "function"
+      ? window.matchMedia("(prefers-reduced-motion: reduce)")
+      : null;
+
+  const isReducedMotion = () => Boolean(reducedMotionQuery?.matches);
+
+  const esc = (v) =>
+    String(v ?? "")
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;");
+
+  const cleanText = (v) => String(v ?? "").replace(/\s+/g, " ").trim();
+
+  let progressBarEl = null;
+  let progressFillEl = null;
+  let rippleLayerEl = null;
+  let pillEl = null;
+  let sheetEl = null;
+  let backdropEl = null;
+
+  let isArtistView = false;
+  let sheetOpen = false;
+  let sections = [];
+  let totalWords = 0;
+  let totalMinutes = 1;
+  let artistTitle = "";
+  let currentRouteKey = "";
+  let activeSectionIdx = -1;
+  let scrollRaf = 0;
+  let syncRaf = 0;
+  let flashTimer = 0;
+  let lastFlashedEl = null;
+
+  function vibrate(ms) {
+    if (isReducedMotion()) return;
+    try {
+      if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
+        navigator.vibrate(ms);
+      }
+    } catch {}
+  }
+
+  function parseArtistSlug() {
+    const hash = window.location.hash || "";
+    const match = hash.match(/^#artist\/([^/?#]+)/);
+    return match ? decodeURIComponent(match[1]) : "";
+  }
+
+  function ensureShellElements() {
+    if (!document.body) return false;
+
+    if (!progressBarEl || !progressBarEl.isConnected) {
+      progressBarEl = document.getElementById(PROGRESS_ID);
+      if (!progressBarEl) {
+        progressBarEl = document.createElement("div");
+        progressBarEl.id = PROGRESS_ID;
+        progressBarEl.className = "edm-rc-progress";
+        progressBarEl.setAttribute("aria-hidden", "true");
+        progressBarEl.innerHTML = `<div class="edm-rc-progress-fill"></div>`;
+        document.body.appendChild(progressBarEl);
+      }
+      progressFillEl = progressBarEl.querySelector(".edm-rc-progress-fill");
+    }
+
+    if (!rippleLayerEl || !rippleLayerEl.isConnected) {
+      rippleLayerEl = document.getElementById(RIPPLE_LAYER_ID);
+      if (!rippleLayerEl) {
+        rippleLayerEl = document.createElement("div");
+        rippleLayerEl.id = RIPPLE_LAYER_ID;
+        rippleLayerEl.className = "edm-ripple-layer";
+        rippleLayerEl.setAttribute("aria-hidden", "true");
+        document.body.appendChild(rippleLayerEl);
+      }
+    }
+
+    if (!backdropEl || !backdropEl.isConnected) {
+      backdropEl = document.getElementById(BACKDROP_ID);
+      if (!backdropEl) {
+        backdropEl = document.createElement("div");
+        backdropEl.id = BACKDROP_ID;
+        backdropEl.className = "edm-rc-backdrop";
+        backdropEl.setAttribute("aria-hidden", "true");
+        backdropEl.hidden = true;
+        backdropEl.addEventListener("click", () => setSheetOpen(false));
+        document.body.appendChild(backdropEl);
+      }
+    }
+
+    if (!sheetEl || !sheetEl.isConnected) {
+      sheetEl = document.getElementById(SHEET_ID);
+      if (!sheetEl) {
+        sheetEl = document.createElement("div");
+        sheetEl.id = SHEET_ID;
+        sheetEl.className = "edm-rc-sheet";
+        sheetEl.setAttribute("role", "dialog");
+        sheetEl.setAttribute("aria-modal", "false");
+        sheetEl.setAttribute("aria-label", "Chapter navigator");
+        sheetEl.hidden = true;
+        sheetEl.innerHTML = `
+          <div class="edm-rc-sheet-head">
+            <div class="edm-rc-sheet-titles">
+              <span class="edm-rc-sheet-eyebrow">Now Reading</span>
+              <strong class="edm-rc-sheet-artist"></strong>
+            </div>
+            <button type="button" class="edm-rc-sheet-close" tabindex="-1" aria-label="Close chapter navigator">×</button>
+          </div>
+          <div class="edm-rc-sheet-meter" aria-hidden="true">
+            <div class="edm-rc-sheet-meter-track">
+              <div class="edm-rc-sheet-meter-fill"></div>
+            </div>
+            <div class="edm-rc-sheet-meter-meta">
+              <span class="edm-rc-sheet-pct">0% complete</span>
+              <span class="edm-rc-sheet-est"></span>
+            </div>
+          </div>
+          <div class="edm-rc-sheet-list" role="list"></div>
+          <div class="edm-rc-sheet-foot">
+            <button type="button" class="edm-rc-action" data-rc-jump="top" tabindex="-1">↑ Top</button>
+            <button type="button" class="edm-rc-action" data-rc-jump="end" tabindex="-1">↓ End</button>
+          </div>
+        `;
+        document.body.appendChild(sheetEl);
+
+        sheetEl
+          .querySelector(".edm-rc-sheet-close")
+          ?.addEventListener("click", () => setSheetOpen(false));
+
+        sheetEl.addEventListener("click", (event) => {
+          const item = event.target?.closest?.(".edm-rc-item");
+          if (item) {
+            const idx = Number(item.dataset.rcIndex);
+            if (Number.isFinite(idx) && sections[idx]) {
+              jumpToSection(sections[idx]);
+              setSheetOpen(false);
+            }
+            return;
+          }
+          const action = event.target?.closest?.(".edm-rc-action");
+          if (action) {
+            const mode = action.dataset.rcJump;
+            vibrate(6);
+            setSheetOpen(false);
+            if (mode === "top") {
+              window.scrollTo({ top: 0, behavior: isReducedMotion() ? "auto" : "smooth" });
+            } else if (mode === "end") {
+              window.scrollTo({
+                top: Math.max(0, document.documentElement.scrollHeight - window.innerHeight),
+                behavior: isReducedMotion() ? "auto" : "smooth",
+              });
+            }
+          }
+        });
+      }
+    }
+
+    if (!pillEl || !pillEl.isConnected) {
+      pillEl = document.getElementById(PILL_ID);
+      if (!pillEl) {
+        pillEl = document.createElement("button");
+        pillEl.id = PILL_ID;
+        pillEl.type = "button";
+        pillEl.className = "edm-rc-pill";
+        pillEl.tabIndex = -1;
+        pillEl.hidden = true;
+        pillEl.setAttribute("aria-expanded", "false");
+        pillEl.setAttribute("aria-controls", SHEET_ID);
+        pillEl.setAttribute("aria-label", "Open chapter navigator and reading progress");
+        pillEl.innerHTML = `
+          <span class="edm-rc-ring-wrap" aria-hidden="true">
+            <svg class="edm-rc-ring" viewBox="0 0 32 32" width="28" height="28">
+              <circle class="edm-rc-ring-track" cx="16" cy="16" r="12.5" />
+              <circle class="edm-rc-ring-fill" cx="16" cy="16" r="12.5" />
+            </svg>
+            <span class="edm-rc-ring-core">
+              <span class="edm-rc-ring-num">0</span>
+              <svg class="edm-rc-ring-check" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3.2 8.4 6.5 11.7 12.8 4.8" />
+              </svg>
+            </span>
+          </span>
+          <span class="edm-rc-copy">
+            <span class="edm-rc-section">Overview</span>
+            <span class="edm-rc-meta">1m left</span>
+          </span>
+          <svg class="edm-rc-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m18 15-6-6-6 6" />
+          </svg>
+        `;
+        pillEl.addEventListener("click", () => {
+          vibrate(6);
+          setSheetOpen(!sheetOpen);
+        });
+        document.body.appendChild(pillEl);
+      }
+    }
+
+    return true;
+  }
+
+  function extractHeadingText(el, fallback) {
+    if (!el) return fallback;
+    const h = el.matches?.("h1,h2,h3,h4")
+      ? el
+      : el.querySelector?.("h2,h3,h4,summary,strong");
+    const raw = cleanText(h ? h.textContent : "");
+    if (!raw) return fallback;
+    return raw.length > 52 ? `${raw.slice(0, 50).trimEnd()}…` : raw;
+  }
+
+  function collectSections(mainEl) {
+    const found = [];
+    const seen = new Set();
+
+    const add = (el, kind, badge, title) => {
+      if (!el || seen.has(el) || !el.isConnected) return;
+      seen.add(el);
+      found.push({ el, kind, badge, title: cleanText(title) || badge });
+    };
+
+    const tracks = mainEl.querySelector("#tracks");
+    if (tracks) {
+      add(tracks, "music", "Music", "Music & Start Here");
+    }
+
+    const chapters = mainEl.querySelectorAll('#reading [id^="chapter-"], [id^="chapter-"]');
+    chapters.forEach((ch, idx) => {
+      const title = extractHeadingText(ch, `Chapter ${idx + 1}`);
+      add(ch, "chapter", `Ch ${idx + 1}`, title);
+    });
+
+    const timelineEl =
+      mainEl.querySelector("#timeline") ||
+      Array.from(mainEl.querySelectorAll("h2")).find((h) =>
+        /timeline|milestone|career|story arc/i.test(h.textContent || ""),
+      );
+    if (timelineEl) {
+      add(timelineEl, "timeline", "Era", "Timeline & Milestones");
+    }
+
+    const relatedEl =
+      mainEl.querySelector("#related, #explore") ||
+      Array.from(mainEl.querySelectorAll("h2")).find((h) =>
+        /related|explore|more vibes|similar/i.test(h.textContent || ""),
+      );
+    if (relatedEl) {
+      add(relatedEl, "explore", "Next", "Explore Related Artists");
+    }
+
+    found.sort((a, b) => {
+      if (a.el === b.el) return 0;
+      const pos = a.el.compareDocumentPosition(b.el);
+      return pos & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1;
+    });
+
+    return found;
+  }
+
+  function estimateWordCount(mainEl) {
+    const readingEl = mainEl.querySelector("#reading");
+    const target = readingEl || mainEl;
+    const text = cleanText(target?.textContent || "");
+    if (!text) return 0;
+    return text.split(" ").filter(Boolean).length;
+  }
+
+  function formatRemaining(progress) {
+    if (progress >= 0.94) return "Done";
+    const remainingWords = Math.max(0, totalWords * (1 - progress));
+    const minutes = remainingWords / WPM;
+    if (minutes < 0.75) return "< 1m left";
+    return `${Math.ceil(minutes)}m left`;
+  }
+
+  function renderSheetList() {
+    if (!sheetEl) return;
+    const artistNode = sheetEl.querySelector(".edm-rc-sheet-artist");
+    const estNode = sheetEl.querySelector(".edm-rc-sheet-est");
+    const listNode = sheetEl.querySelector(".edm-rc-sheet-list");
+    if (artistNode) artistNode.textContent = artistTitle || "Artist profile";
+    if (estNode) estNode.textContent = `${totalMinutes} min read`;
+    if (!listNode) return;
+
+    listNode.innerHTML = sections
+      .map(
+        (sec, i) => `
+          <button
+            type="button"
+            class="edm-rc-item"
+            role="listitem"
+            tabindex="-1"
+            data-rc-index="${i}"
+          >
+            <span class="edm-rc-item-node" aria-hidden="true"></span>
+            <span class="edm-rc-item-badge">${esc(sec.badge)}</span>
+            <span class="edm-rc-item-title">${esc(sec.title)}</span>
+          </button>
+        `,
+      )
+      .join("");
+  }
+
+  function setSheetOpen(open) {
+    if (!sheetEl || !pillEl || !backdropEl) return;
+    const next = Boolean(open && isArtistView && sections.length > 0);
+    if (sheetOpen === next) return;
+    sheetOpen = next;
+
+    pillEl.setAttribute("aria-expanded", next ? "true" : "false");
+    pillEl.classList.toggle("is-open", next);
+
+    if (next) {
+      updateScrollMetrics();
+      backdropEl.hidden = false;
+      sheetEl.hidden = false;
+      requestAnimationFrame(() => {
+        if (!sheetOpen) return;
+        backdropEl.classList.add("is-open");
+        sheetEl.classList.add("is-open");
+      });
+    } else {
+      backdropEl.classList.remove("is-open");
+      sheetEl.classList.remove("is-open");
+      window.setTimeout(() => {
+        if (!sheetOpen) {
+          backdropEl.hidden = true;
+          sheetEl.hidden = true;
+        }
+      }, 200);
+    }
+  }
+
+  function jumpToSection(sec) {
+    if (!sec || !sec.el || !sec.el.isConnected) return;
+    vibrate(6);
+    const rect = sec.el.getBoundingClientRect();
+    const targetTop = Math.max(0, window.scrollY + rect.top - 22);
+    window.scrollTo({
+      top: targetTop,
+      behavior: isReducedMotion() ? "auto" : "smooth",
+    });
+
+    if (lastFlashedEl) {
+      lastFlashedEl.classList.remove("edm-rc-target-flash");
+      lastFlashedEl = null;
+    }
+    window.clearTimeout(flashTimer);
+    if (!isReducedMotion()) {
+      const target = sec.el;
+      target.classList.remove("edm-rc-target-flash");
+      void target.offsetWidth;
+      target.classList.add("edm-rc-target-flash");
+      lastFlashedEl = target;
+      flashTimer = window.setTimeout(() => {
+        if (lastFlashedEl) {
+          lastFlashedEl.classList.remove("edm-rc-target-flash");
+          lastFlashedEl = null;
+        }
+      }, 1150);
+    }
+  }
+
+  function updateScrollMetrics() {
+    if (!ensureShellElements()) return;
+
+    const docEl = document.documentElement;
+    const maxScroll = Math.max(0, docEl.scrollHeight - window.innerHeight);
+    const scrollY = Math.max(0, window.scrollY || docEl.scrollTop || 0);
+    const progress = maxScroll > 8 ? Math.min(1, Math.max(0, scrollY / maxScroll)) : 0;
+    const pct = Math.round(progress * 100);
+
+    // 1. Update top acid-lime scroll progress bar across all views
+    if (progressFillEl) {
+      progressFillEl.style.transform = `scaleX(${progress.toFixed(4)})`;
+    }
+    if (progressBarEl) {
+      progressBarEl.classList.toggle("is-active", scrollY > 12);
+    }
+
+    // 2. Update floating Reading Companion pill on artist profiles only
+    if (!pillEl || !sheetEl) return;
+    const shouldShowPill = isArtistView && sections.length > 0 && scrollY > 140;
+    if (!isArtistView || sections.length === 0) {
+      pillEl.hidden = true;
+      pillEl.classList.remove("is-visible", "is-complete");
+      if (sheetOpen) setSheetOpen(false);
+      return;
+    }
+
+    pillEl.hidden = false;
+    pillEl.classList.toggle("is-visible", shouldShowPill);
+    pillEl.classList.toggle("is-complete", progress >= 0.94);
+
+    if (!shouldShowPill && sheetOpen) {
+      setSheetOpen(false);
+    }
+
+    // Determine currently active section
+    const probeY = window.innerHeight * 0.34;
+    let activeIdx = 0;
+    for (let i = 0; i < sections.length; i++) {
+      const rect = sections[i].el.getBoundingClientRect();
+      if (rect.top <= probeY) {
+        activeIdx = i;
+      } else {
+        break;
+      }
+    }
+    if (progress >= 0.96 && sections.length > 0) {
+      activeIdx = sections.length - 1;
+    }
+
+    const activeSec = sections[activeIdx] || sections[0];
+    const ringFill = pillEl.querySelector(".edm-rc-ring-fill");
+    const ringNum = pillEl.querySelector(".edm-rc-ring-num");
+    const secLabel = pillEl.querySelector(".edm-rc-section");
+    const metaLabel = pillEl.querySelector(".edm-rc-meta");
+
+    if (ringFill) {
+      const offset = RING_CIRCUMFERENCE * (1 - progress);
+      ringFill.style.strokeDashoffset = offset.toFixed(2);
+    }
+    if (ringNum) {
+      ringNum.textContent = String(pct);
+    }
+    if (secLabel && activeSec) {
+      secLabel.textContent = activeSec.badge === "Music" ? "Music" : activeSec.title;
+    }
+    if (metaLabel) {
+      metaLabel.textContent = `${formatRemaining(progress)} · ${pct}%`;
+    }
+
+    // Update expanded sheet state
+    const meterFill = sheetEl.querySelector(".edm-rc-sheet-meter-fill");
+    const pctNode = sheetEl.querySelector(".edm-rc-sheet-pct");
+    if (meterFill) {
+      meterFill.style.transform = `scaleX(${progress.toFixed(4)})`;
+    }
+    if (pctNode) {
+      pctNode.textContent =
+        progress >= 0.94 ? "Finished reading" : `${pct}% complete`;
+    }
+
+    if (activeIdx !== activeSectionIdx || sheetOpen) {
+      activeSectionIdx = activeIdx;
+      const items = sheetEl.querySelectorAll(".edm-rc-item");
+      for (let i = 0; i < items.length; i++) {
+        items[i].classList.toggle("is-active", i === activeIdx);
+        items[i].classList.toggle("is-passed", i < activeIdx || progress >= 0.96);
+        items[i].setAttribute("aria-current", i === activeIdx ? "true" : "false");
+      }
+    }
+  }
+
+  function scheduleScrollUpdate() {
+    if (scrollRaf) return;
+    scrollRaf = requestAnimationFrame(() => {
+      scrollRaf = 0;
+      try {
+        updateScrollMetrics();
+      } catch {}
+    });
+  }
+
+  function syncRouteContext() {
+    if (!ensureShellElements()) return;
+    const mainEl = document.querySelector("main");
+    const slug = parseArtistSlug();
+    const loading = Boolean(!mainEl || mainEl.querySelector(".loading, .recovery"));
+    const nextIsArtist = Boolean(slug && !loading && mainEl?.querySelector(".hero, #reading, #tracks"));
+    const routeKey = `${slug}|${nextIsArtist ? "1" : "0"}|${mainEl?.querySelectorAll('[id^="chapter-"]').length || 0}`;
+
+    if (routeKey !== currentRouteKey) {
+      if (sheetOpen && !nextIsArtist) setSheetOpen(false);
+      currentRouteKey = routeKey;
+    }
+
+    isArtistView = nextIsArtist;
+
+    if (isArtistView && mainEl) {
+      artistTitle = cleanText(mainEl.querySelector("h1")?.textContent || "") || slug;
+      sections = collectSections(mainEl);
+      totalWords = estimateWordCount(mainEl);
+      totalMinutes = Math.max(1, Math.round(totalWords / WPM));
+      activeSectionIdx = -1;
+      renderSheetList();
+    } else {
+      sections = [];
+      artistTitle = "";
+      totalWords = 0;
+      totalMinutes = 1;
+      activeSectionIdx = -1;
+    }
+
+    updateScrollMetrics();
+  }
+
+  function scheduleSync() {
+    if (syncRaf) return;
+    syncRaf = requestAnimationFrame(() => {
+      syncRaf = 0;
+      try {
+        syncRouteContext();
+      } catch {}
+    });
+  }
+
+  function spawnRipple(event) {
+    if (isReducedMotion()) return;
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    if (!rippleLayerEl || !rippleLayerEl.isConnected) return;
+
+    const target = event.target?.closest?.(RIPPLE_SELECTOR);
+    if (!target) return;
+
+    if (target.matches?.("button.heart")) {
+      vibrate(10);
+    }
+
+    const rect = target.getBoundingClientRect();
+    if (!rect || rect.width === 0 || rect.height === 0) return;
+
+    const size = Math.min(220, Math.max(56, Math.hypot(rect.width, rect.height) * 0.65));
+    const dot = document.createElement("span");
+    dot.className = "edm-ripple-dot";
+    dot.style.width = `${size.toFixed(0)}px`;
+    dot.style.height = `${size.toFixed(0)}px`;
+    dot.style.left = `${event.clientX.toFixed(1)}px`;
+    dot.style.top = `${event.clientY.toFixed(1)}px`;
+
+    // Clip ripple subtly to dark lime glow for hearts & action buttons
+    if (
+      target.matches?.(
+        "button.heart, button.edm-sonic-share-btn, .edm-rc-pill, .edm-rc-action",
+      )
+    ) {
+      dot.classList.add("is-lime");
+    }
+
+    rippleLayerEl.appendChild(dot);
+
+    let cleaned = false;
+    const cleanup = () => {
+      if (cleaned) return;
+      cleaned = true;
+      dot.remove();
+    };
+    dot.addEventListener("animationend", cleanup, { once: true });
+    window.setTimeout(cleanup, 520);
+  }
+
+  function init() {
+    try {
+      ensureShellElements();
+
+      window.addEventListener("scroll", scheduleScrollUpdate, { passive: true });
+      window.addEventListener("resize", scheduleScrollUpdate, { passive: true });
+
+      window.addEventListener("hashchange", () => {
+        setSheetOpen(false);
+        scheduleSync();
+        window.setTimeout(scheduleSync, 140);
+        window.setTimeout(scheduleSync, 380);
+      });
+
+      window.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && sheetOpen) {
+          event.preventDefault();
+          setSheetOpen(false);
+        }
+      });
+
+      document.addEventListener("pointerdown", spawnRipple, { passive: true });
+
+      const mainEl = document.querySelector("main");
+      if (mainEl && typeof MutationObserver === "function") {
+        const observer = new MutationObserver(() => {
+          scheduleSync();
+        });
+        observer.observe(mainEl, { childList: true });
+      }
+
+      scheduleSync();
+      window.setTimeout(scheduleSync, 220);
+    } catch {}
+  }
+
+  if (document.readyState === "complete" || document.readyState === "interactive") {
+    init();
+  } else {
+    window.addEventListener("DOMContentLoaded", init, { once: true });
+  }
+})();
