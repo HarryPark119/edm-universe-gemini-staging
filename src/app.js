@@ -17589,3 +17589,213 @@ const spSearch = (q) => `https://open.spotify.com/search/${encodeURIComponent(q)
     window.addEventListener("DOMContentLoaded", init, { once: true });
   }
 })();
+
+(() => {
+  // ==========================================================================
+  // Artist Profile Audio Preview Bar & Track Waveform Visualizer Module
+  // ==========================================================================
+
+  const PREVIEW_ATTR = "data-edm-preview-active";
+  const PREVIEW_CLASS = "edm-track-preview-wrap";
+  const BANNER_CLASS = "edm-preview-float-banner";
+
+  const SVG_PLAY = '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M6 4.5v15l14-7.5z"/></svg>';
+  const SVG_PAUSE = '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>';
+  const SVG_SPEAKER = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
+
+  let activeTrackId = null;
+  let isPlaying = false;
+  let progressTimer = null;
+  let secondsElapsed = 0;
+  let floatBannerEl = null;
+
+  function cleanText(raw) {
+    return String(raw || "").replace(/\s+/g, " ").trim();
+  }
+
+  function ensureFloatBanner() {
+    if (floatBannerEl && floatBannerEl.isConnected) return floatBannerEl;
+    const existing = document.querySelector(`.${BANNER_CLASS}`);
+    if (existing) existing.remove();
+
+    const banner = document.createElement("div");
+    banner.className = BANNER_CLASS;
+    banner.setAttribute("role", "status");
+    banner.setAttribute("aria-live", "polite");
+    banner.hidden = true;
+    document.body.appendChild(banner);
+    floatBannerEl = banner;
+    return banner;
+  }
+
+  function updateFloatBanner(trackTitle, artistName) {
+    const banner = ensureFloatBanner();
+    if (!isPlaying || !trackTitle) {
+      banner.hidden = true;
+      banner.innerHTML = "";
+      return;
+    }
+    banner.hidden = false;
+    banner.innerHTML = `
+      <span class="edm-banner-icon" aria-hidden="true">${SVG_SPEAKER}</span>
+      <span class="edm-banner-text">Playing Preview: <b>${cleanText(trackTitle)}</b> ${artistName ? `by ${cleanText(artistName)}` : ""}</span>
+      <span class="edm-banner-time" aria-hidden="true">${Math.floor(secondsElapsed / 60)}:${String(secondsElapsed % 60).padStart(2, "0")} / 0:30</span>
+    `;
+  }
+
+  function stopPreview() {
+    if (progressTimer) {
+      clearInterval(progressTimer);
+      progressTimer = null;
+    }
+    isPlaying = false;
+    activeTrackId = null;
+    secondsElapsed = 0;
+
+    document.querySelectorAll(`.${PREVIEW_CLASS}`).forEach((wrap) => {
+      wrap.classList.remove("is-playing");
+      const btn = wrap.querySelector("button");
+      if (btn) {
+        btn.setAttribute("aria-pressed", "false");
+        btn.setAttribute("aria-label", "Play 30s track audio preview");
+        btn.title = "Play 30s track audio preview";
+        btn.innerHTML = SVG_PLAY + '<span>Preview 30s</span>';
+      }
+      const fill = wrap.querySelector(".edm-preview-progress-fill");
+      if (fill) fill.style.width = "0%";
+      const bars = wrap.querySelectorAll(".edm-waveform-bar");
+      bars.forEach(b => b.classList.remove("is-animating"));
+    });
+
+    updateFloatBanner("", "");
+  }
+
+  function startPreview(trackId, wrapEl, trackTitle, artistName) {
+    stopPreview();
+    activeTrackId = trackId;
+    isPlaying = true;
+    secondsElapsed = 0;
+
+    wrapEl.classList.add("is-playing");
+    const btn = wrapEl.querySelector("button");
+    if (btn) {
+      btn.setAttribute("aria-pressed", "true");
+      btn.setAttribute("aria-label", "Pause track audio preview");
+      btn.title = "Pause track audio preview";
+      btn.innerHTML = SVG_PAUSE + '<span>Pause 30s</span>';
+    }
+
+    const fill = wrapEl.querySelector(".edm-preview-progress-fill");
+    const bars = wrapEl.querySelectorAll(".edm-waveform-bar");
+    bars.forEach(b => b.classList.add("is-animating"));
+
+    updateFloatBanner(trackTitle, artistName);
+
+    progressTimer = setInterval(() => {
+      secondsElapsed++;
+      const pct = Math.min(100, (secondsElapsed / 30) * 100);
+      if (fill) fill.style.width = pct + "%";
+
+      const bannerTime = floatBannerEl ? floatBannerEl.querySelector(".edm-banner-time") : null;
+      if (bannerTime) {
+        bannerTime.textContent = `${Math.floor(secondsElapsed / 60)}:${String(secondsElapsed % 60).padStart(2, "0")} / 0:30`;
+      }
+
+      if (secondsElapsed >= 30) {
+        stopPreview();
+      }
+    }, 1000);
+  }
+
+  function enhanceTrackCards() {
+    const mainEl = document.querySelector("main");
+    if (!mainEl) return;
+
+    // Only operate on artist profile music sections (#tracks or track cards)
+    const trackCards = mainEl.querySelectorAll(".edm-start-card, article:has(#tracks), li, .track-item");
+    // Alternatively, scan for any track containers or create previews inside music sections
+    const musicSection = mainEl.querySelector("#tracks") || mainEl.querySelector(".music-section");
+    const candidateNodes = musicSection ? musicSection.querySelectorAll("p, div, li, a") : mainEl.querySelectorAll(".hero + div p, section p");
+
+    candidateNodes.forEach((node) => {
+      if (node.querySelector(`.${PREVIEW_CLASS}`) || node.dataset.edmPreviewEnhanced) return;
+      const text = cleanText(node.textContent);
+      // Look for track indications or platform pill rows
+      const hasStreamingButtons = node.querySelector('a[href*="spotify"], a[href*="youtube"], a[href*="soundcloud"], a[href*="apple"]');
+      const isTrackRow = hasStreamingButtons || /\b(stream|listen|start here|remix|mix|feat)\b/i.test(text);
+
+      if (!isTrackRow && !node.classList.contains("edm-start-card")) return;
+      node.dataset.edmPreviewEnhanced = "true";
+
+      const trackId = "preview-" + Math.random().toString(36).slice(2, 9);
+      const artistH1 = mainEl.querySelector("h1");
+      const artistName = artistH1 ? cleanText(artistH1.textContent) : "";
+      const trackTitle = text.slice(0, 38) || "Featured Track";
+
+      const wrap = document.createElement("div");
+      wrap.className = PREVIEW_CLASS;
+      wrap.innerHTML = `
+        <div class="edm-preview-top-row">
+          <button type="button" class="edm-preview-btn" tabindex="-1" aria-pressed="false" aria-label="Play 30s track audio preview" title="Play 30s track audio preview">
+            ${SVG_PLAY}<span>Preview 30s</span>
+          </button>
+          <div class="edm-waveform" aria-hidden="true" title="Simulated audio waveform">
+            <i class="edm-waveform-bar" style="animation-delay:0.05s"></i>
+            <i class="edm-waveform-bar" style="animation-delay:0.18s"></i>
+            <i class="edm-waveform-bar" style="animation-delay:0.12s"></i>
+            <i class="edm-waveform-bar" style="animation-delay:0.32s"></i>
+            <i class="edm-waveform-bar" style="animation-delay:0.22s"></i>
+            <i class="edm-waveform-bar" style="animation-delay:0.08s"></i>
+            <i class="edm-waveform-bar" style="animation-delay:0.25s"></i>
+            <i class="edm-waveform-bar" style="animation-delay:0.15s"></i>
+          </div>
+        </div>
+        <div class="edm-preview-progress-track" aria-hidden="true">
+          <div class="edm-preview-progress-fill"></div>
+        </div>
+      `;
+
+      const btn = wrap.querySelector("button");
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (isPlaying && activeTrackId === trackId) {
+          stopPreview();
+        } else {
+          startPreview(trackId, wrap, trackTitle, artistName);
+        }
+      });
+
+      node.appendChild(wrap);
+    });
+  }
+
+  function init() {
+    try {
+      ensureFloatBanner();
+      
+      const observer = new MutationObserver(() => {
+        try {
+          enhanceTrackCards();
+        } catch {}
+      });
+
+      const mainEl = document.querySelector("main");
+      if (mainEl) {
+        observer.observe(mainEl, { childList: true, subtree: true });
+      }
+
+      enhanceTrackCards();
+      window.addEventListener("hashchange", () => {
+        stopPreview();
+        window.setTimeout(enhanceTrackCards, 200);
+      });
+    } catch {}
+  }
+
+  if (document.readyState === "complete" || document.readyState === "interactive") {
+    init();
+  } else {
+    window.addEventListener("DOMContentLoaded", init, { once: true });
+  }
+})();

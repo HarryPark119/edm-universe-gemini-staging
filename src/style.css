@@ -9918,3 +9918,260 @@ button.edm-ctx-pill.is-active {
     display: none;
   }
 }
+
+/* ==========================================================================
+   Artist Profile Audio Preview & Waveform Visualizer Module Styles
+   ========================================================================== */
+
+.edm-track-preview-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  max-width: 100%;
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-sizing: border-box;
+  transition: border-color 180s ease, background-color 180s ease;
+}
+
+.edm-track-preview-wrap.is-playing {
+  background: rgba(188, 255, 114, 0.06);
+  border-color: rgba(188, 255, 114, 0.42);
+  box-shadow: 0 0 16px rgba(188, 255, 114, 0.12);
+}
+
+.edm-preview-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+}
+
+button.edm-preview-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: var(--ink, #fafaff);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    transform 120ms ease;
+}
+
+button.edm-preview-btn:hover {
+  background: rgba(188, 255, 114, 0.16);
+  border-color: rgba(188, 255, 114, 0.55);
+  color: var(--lime, #bcff72);
+  transform: translateY(-1px);
+}
+
+button.edm-preview-btn:active {
+  transform: scale(0.96);
+}
+
+.edm-track-preview-wrap.is-playing button.edm-preview-btn {
+  background: var(--lime, #bcff72);
+  border-color: var(--lime, #bcff72);
+  color: #0b0c10;
+}
+
+/* Animated Waveform Visualizer */
+.edm-waveform {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.5px;
+  height: 18px;
+  padding: 0 4px;
+}
+
+.edm-waveform-bar {
+  display: block;
+  width: 3px;
+  height: 4px;
+  border-radius: 1.5px;
+  background: rgba(255, 255, 255, 0.28);
+  transition: background-color 150ms ease;
+}
+
+.edm-track-preview-wrap.is-playing .edm-waveform-bar {
+  background: var(--lime, #bcff72);
+}
+
+.edm-waveform-bar.is-animating {
+  animation: edmWaveformPulse 0.8s ease-in-out infinite alternate;
+}
+
+.edm-waveform-bar.is-animating:nth-child(2) { animation-delay: 0.15s; }
+.edm-waveform-bar.is-animating:nth-child(3) { animation-delay: 0.3s; }
+.edm-waveform-bar.is-animating:nth-child(4) { animation-delay: 0.1s; }
+.edm-waveform-bar.is-animating:nth-child(5) { animation-delay: 0.4s; }
+.edm-waveform-bar.is-animating:nth-child(6) { animation-delay: 0.2s; }
+.edm-waveform-bar.is-animating:nth-child(7) { animation-delay: 0.35s; }
+.edm-waveform-bar.is-animating:nth-child(8) { animation-delay: 0.05s; }
+
+@keyframes edmWaveformPulse {
+  0% { height: 4px; opacity: 0.4; }
+  100% { height: 16px; opacity: 1; }
+}
+
+/* Progress Bar */
+.edm-preview-progress-track {
+  width: 100%;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.edm-preview-progress-fill {
+  width: 0%;
+  height: 100%;
+  background: var(--lime, #bcff72);
+  border-radius: 999px;
+  transition: width 900ms linear;
+}
+
+/* Floating Audio Active Banner */
+.edm-preview-float-banner {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translate(-50%, 0);
+  z-index: 920;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: min(92vw, 520px);
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(13, 14, 21, 0.94);
+  border: 1px solid rgba(188, 255, 114, 0.45);
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.6),
+    0 0 20px rgba(188, 255, 114, 0.18);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: var(--ink, #fafaff);
+  font-size: 0.82rem;
+  box-sizing: border-box;
+  animation: edmBannerSlideUp 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.edm-preview-float-banner[hidden] {
+  display: none !important;
+}
+
+@keyframes edmBannerSlideUp {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 20px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.edm-banner-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--lime, #bcff72);
+  flex-shrink: 0;
+  animation: edmBannerIconPulse 1.2s ease-in-out infinite;
+}
+
+@keyframes edmBannerIconPulse {
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.15); opacity: 1; }
+}
+
+.edm-banner-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.edm-banner-text b {
+  color: #ffffff;
+}
+
+.edm-banner-time {
+  font: 700 11px monospace;
+  font-variant-numeric: tabular-nums;
+  color: var(--lime, #bcff72);
+  flex-shrink: 0;
+}
+
+@media (max-width: 480px) {
+  .edm-preview-float-banner {
+    bottom: 14px;
+    left: 12px;
+    right: 12px;
+    transform: none;
+    max-width: none;
+    border-radius: 16px;
+    padding: 9px 14px;
+  }
+  @keyframes edmBannerSlideUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edm-track-preview-wrap,
+  button.edm-preview-btn,
+  .edm-waveform-bar,
+  .edm-preview-progress-fill,
+  .edm-preview-float-banner,
+  .edm-banner-icon {
+    transition: none;
+    animation: none;
+  }
+  button.edm-preview-btn:hover {
+    transform: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .edm-track-preview-wrap,
+  .edm-preview-float-banner {
+    background: Canvas;
+    color: CanvasText;
+    border: 1px solid CanvasText;
+    box-shadow: none;
+  }
+  button.edm-preview-btn {
+    background: ButtonFace;
+    color: ButtonText;
+    border: 1px solid ButtonText;
+  }
+  .edm-track-preview-wrap.is-playing button.edm-preview-btn {
+    background: Highlight;
+    color: HighlightText;
+  }
+  .edm-preview-progress-fill,
+  .edm-banner-icon,
+  .edm-banner-time,
+  .edm-waveform-bar {
+    background: Highlight;
+  }
+}
