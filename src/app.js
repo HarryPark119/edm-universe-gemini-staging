@@ -14555,3 +14555,120 @@ const spSearch = (q) => `https://open.spotify.com/search/${encodeURIComponent(q)
     window.addEventListener("DOMContentLoaded", init, { once: true });
   }
 })();
+
+(() => {
+  // ==========================================================================
+  // Artist Directory Card & Profile Hero Monochrome Wordmark Overlays
+  // ==========================================================================
+
+  const ARTIST_HASH_RE = /^#artist\/([^/]+)/i;
+  let overlayRaf = 0;
+
+  function parseArtistSlug() {
+    const match = (window.location.hash || "").match(ARTIST_HASH_RE);
+    return match ? match[1].toLowerCase() : "";
+  }
+
+  function getArtistNameFromCard(article) {
+    const h3 = article.querySelector("h3");
+    if (!h3) return "";
+    // Clone h3 and remove any child span (like track counts)
+    const clone = h3.cloneNode(true);
+    const span = clone.querySelector("span");
+    if (span) span.remove();
+    return clone.textContent.trim();
+  }
+
+  function decorateDirectoryCards() {
+    const articles = document.querySelectorAll("article");
+    for (let i = 0; i < articles.length; i++) {
+      const art = articles[i];
+      if (art.querySelector(".edm-card-wordmark")) continue;
+
+      const mediaContainer = art.querySelector(".card-media, .edm-card-media") || art.querySelector("canvas")?.parentElement;
+      if (!mediaContainer) continue;
+
+      const name = getArtistNameFromCard(art);
+      if (!name) continue;
+
+      const overlay = document.createElement("div");
+      overlay.className = "edm-card-wordmark";
+      overlay.setAttribute("aria-hidden", "true");
+      overlay.innerHTML = `
+        <div class="edm-card-wordmark-scrim"></div>
+        <div class="edm-card-wordmark-text">${esc(name)}</div>
+      `;
+
+      mediaContainer.appendChild(overlay);
+    }
+  }
+
+  function decorateProfileHero() {
+    const slug = parseArtistSlug();
+    if (!slug) return;
+
+    const hero = document.querySelector(".hero");
+    if (!hero || hero.querySelector(".edm-hero-wordmark")) return;
+
+    const h1 = hero.querySelector("h1");
+    if (!h1) return;
+
+    const artistName = h1.textContent.trim();
+    if (!artistName) return;
+
+    const heroMedia = hero.querySelector(".hero-media, .edm-hero-media") || hero.querySelector("canvas")?.parentElement || hero;
+    if (!heroMedia) return;
+
+    const overlay = document.createElement("div");
+    overlay.className = "edm-hero-wordmark";
+    overlay.setAttribute("aria-hidden", "true");
+    overlay.innerHTML = `
+      <div class="edm-hero-wordmark-scrim"></div>
+      <div class="edm-hero-wordmark-text">${esc(artistName)}</div>
+    `;
+
+    heroMedia.appendChild(overlay);
+  }
+
+  function runEnhancements() {
+    try {
+      decorateDirectoryCards();
+      decorateProfileHero();
+    } catch {}
+  }
+
+  function scheduleRun() {
+    if (overlayRaf) return;
+    overlayRaf = requestAnimationFrame(() => {
+      overlayRaf = 0;
+      runEnhancements();
+    });
+  }
+
+  function init() {
+    try {
+      window.addEventListener("hashchange", () => {
+        scheduleRun();
+        setTimeout(scheduleRun, 150);
+        setTimeout(scheduleRun, 400);
+      });
+
+      const mainEl = document.querySelector("main");
+      if (mainEl && typeof MutationObserver === "function") {
+        const observer = new MutationObserver(() => {
+          scheduleRun();
+        });
+        observer.observe(mainEl, { childList: true, subtree: true });
+      }
+
+      scheduleRun();
+      setTimeout(scheduleRun, 200);
+    } catch {}
+  }
+
+  if (document.readyState === "complete" || document.readyState === "interactive") {
+    init();
+  } else {
+    window.addEventListener("DOMContentLoaded", init, { once: true });
+  }
+})();
