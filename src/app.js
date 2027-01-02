@@ -14394,3 +14394,164 @@ const spSearch = (q) => `https://open.spotify.com/search/${encodeURIComponent(q)
     window.addEventListener("DOMContentLoaded", init, { once: true });
   }
 })();
+
+(() => {
+  // ==========================================================================
+  // Replace Text-Based Music Streaming Links with Crisp Inline SVG Brand Icons
+  // ==========================================================================
+
+  const ARTIST_HASH_RE = /^#artist\/([^/]+)/i;
+  let currentSlug = "";
+  let mountRaf = 0;
+
+  const PLATFORM_CONFIGS = [
+    {
+      match: ["spotify"],
+      name: "Spotify",
+      color: "#1ed760",
+      svg: `<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.586 14.424c-.18.295-.563.387-.857.207-2.35-1.435-5.308-1.76-8.793-.963-.335.077-.67-.133-.746-.468-.077-.334.132-.67.467-.746 3.809-.87 7.076-.496 9.722 1.113.294.18.386.563.207.857zm1.226-2.724c-.227.369-.712.485-1.082.258-2.69-1.654-6.79-2.133-9.972-1.168-.415.126-.856-.11-1.002-.525-.126-.416.11-.856.525-1.002 3.636-1.103 8.147-.568 11.273 1.355.37.227.486.713.258 1.082zm.106-2.835C14.692 8.95 9.375 8.775 6.297 9.71c-.494.15-1.02-.132-1.17-.626-.15-.493.132-1.02.626-1.17 3.535-1.073 9.404-.866 13.115 1.338.445.264.59.838.327 1.282-.264.444-.838.59-1.282.328z"/></svg>`
+    },
+    {
+      match: ["youtube", "youtu.be", "music.youtube"],
+      name: "YouTube Music",
+      color: "#ff0000",
+      svg: `<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 14.5c-2.49 0-4.5-2.01-4.5-4.5S9.51 7.5 12 7.5s4.5 2.01 4.5 4.5-2.01 4.5-4.5 4.5zm0-5.5c-.55 0-1 .45-1 1s.45 1 1 1 1-.45 1-1-.45-1-1-1z"/><polygon points="10 9.5 15 12 10 14.5"/></svg>`
+    },
+    {
+      match: ["soundcloud"],
+      name: "SoundCloud",
+      color: "#ff5500",
+      svg: `<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M11.56 8.87V17h8.8c1.46 0 2.64-1.18 2.64-2.64 0-1.42-1.12-2.57-2.53-2.63-.26-2.15-2.08-3.83-4.31-3.83-.87 0-1.68.26-2.36.71-.24-.43-.44-.74-.44-.74v1zM9.5 10.2v6.8h1.2V9.8c-.4.1-.8.2-1.2.4zm-2 1.3v5.5h1.2v-5.9c-.4.1-.8.2-1.2.4zm-2 1.2v4.3h1.2v-4.7c-.4.1-.8.3-1.2.4zm-2 1.3v3h1.2V13.6c-.4.1-.8.2-1.2.4zm-2 1.5v1.5h1.2V15.2c-.4.1-.8.2-1.2.3z"/></svg>`
+    },
+    {
+      match: ["apple.com", "music.apple"],
+      name: "Apple Music",
+      color: "#fa586a",
+      svg: `<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.58-.7.97-1.68.86-2.66-.84.03-1.85.56-2.44 1.25-.52.59-.97 1.55-.85 2.5.93.07 1.87-.49 2.43-1.09z"/></svg>`
+    },
+    {
+      match: ["beatport"],
+      name: "Beatport",
+      color: "#90ee90",
+      svg: `<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9v-8h2v8zm4 0h-2V8h2v8z"/></svg>`
+    }
+  ];
+
+  function parseArtistSlug() {
+    const match = (window.location.hash || "").match(ARTIST_HASH_RE);
+    return match ? match[1].toLowerCase() : "";
+  }
+
+  function identifyPlatform(url, text) {
+    const combined = (url + " " + text).toLowerCase();
+    for (const p of PLATFORM_CONFIGS) {
+      if (p.match.some((keyword) => combined.includes(keyword))) {
+        return p;
+      }
+    }
+    return {
+      name: text.trim() || "Stream",
+      color: "#bcff72",
+      svg: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>`
+    };
+  }
+
+  function upgradeStreamingLinks() {
+    const slug = parseArtistSlug();
+    if (!slug) {
+      currentSlug = "";
+      return;
+    }
+
+    const mainEl = document.querySelector("main");
+    if (!mainEl || mainEl.querySelector(".loading")) return;
+
+    // Find links that look like streaming links (anchors in paragraphs or biography sections)
+    const links = mainEl.querySelectorAll("p a[href], .edm-profile-body a[href], article a[href]");
+    let upgradedCount = 0;
+
+    for (let i = 0; i < links.length; i++) {
+      const link = links[i];
+      if (link.closest("#reading") || link.classList.contains("edm-brand-stream-btn") || link.classList.contains("edm-listen-pill") || link.hasAttribute("data-jump") || link.classList.contains("edm-dash-card") || link.classList.contains("edm-dash-pill")) {
+        continue;
+      }
+
+      const href = link.getAttribute("href") || "";
+      const text = link.textContent || "";
+      const lower = (href + " " + text).toLowerCase();
+
+      const isStreamingKeyword = ["spotify", "youtube", "soundcloud", "apple", "beatport", "music.apple", "music.youtube", "stream", "listen"].some((k) => lower.includes(k));
+      if (!isStreamingKeyword && !href.startsWith("http")) continue;
+
+      // Avoid upgrading internal navigation or favorites/back buttons
+      if (href.startsWith("#") || link.closest("nav") || link.classList.contains("heart")) continue;
+
+      const platform = identifyPlatform(href, text);
+
+      // Transform into crisp SVG brand button
+      link.className = "edm-brand-stream-btn";
+      link.style.setProperty("--brand-accent", platform.color);
+      
+      const existingLabel = link.getAttribute("aria-label") || `Listen on ${platform.name}`;
+      link.setAttribute("aria-label", existingLabel);
+      link.title = existingLabel;
+
+      link.innerHTML = `
+        <span class="edm-brand-stream-icon" aria-hidden="true">${platform.svg}</span>
+        <span class="edm-brand-stream-text">${esc(platform.name)}</span>
+      `;
+      upgradedCount++;
+    }
+
+    // Also wrap groups of these buttons in a flex container if not already wrapped
+    const brandBtns = mainEl.querySelectorAll(".edm-brand-stream-btn");
+    if (brandBtns.length > 0) {
+      const parent = brandBtns[0].parentElement;
+      if (parent && !parent.classList.contains("edm-brand-stream-row") && parent.tagName !== "HEADER" && parent.tagName !== "NAV") {
+        parent.classList.add("edm-brand-stream-row");
+      }
+    }
+  }
+
+  function scheduleUpgrade() {
+    if (!parseArtistSlug()) return;
+    if (mountRaf) return;
+    mountRaf = requestAnimationFrame(() => {
+      mountRaf = 0;
+      try {
+        upgradeStreamingLinks();
+      } catch {}
+    });
+  }
+
+  function init() {
+    try {
+      window.addEventListener("hashchange", () => {
+        currentSlug = "";
+        scheduleUpgrade();
+        setTimeout(scheduleUpgrade, 150);
+        setTimeout(scheduleUpgrade, 400);
+      });
+
+      const mainEl = document.querySelector("main");
+      if (mainEl && typeof MutationObserver === "function") {
+        const observer = new MutationObserver(() => {
+          if (!parseArtistSlug()) return;
+          scheduleUpgrade();
+        });
+        observer.observe(mainEl, { childList: true, subtree: true });
+      }
+
+      if (parseArtistSlug()) {
+        scheduleUpgrade();
+        setTimeout(scheduleUpgrade, 180);
+      }
+    } catch {}
+  }
+
+  if (document.readyState === "complete" || document.readyState === "interactive") {
+    init();
+  } else {
+    window.addEventListener("DOMContentLoaded", init, { once: true });
+  }
+})();

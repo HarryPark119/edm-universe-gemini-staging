@@ -8636,3 +8636,96 @@ a.edm-start-pill:hover .edm-pill-search-icon {
     background: CanvasText;
   }
 }
+
+/* ==========================================================================
+   Crisp Inline SVG Brand Icon Streaming Buttons
+   ========================================================================== */
+
+.edm-brand-stream-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 14px 0;
+  align-items: center;
+}
+
+a.edm-brand-stream-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--ink, #fafaff);
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 130ms cubic-bezier(0.2, 0, 0, 1),
+    border-color 150ms ease,
+    background-color 150ms ease,
+    box-shadow 150ms ease,
+    color 150ms ease;
+}
+
+a.edm-brand-stream-btn:hover {
+  transform: translateY(-1.5px);
+  background: rgba(255, 255, 255, 0.09);
+  border-color: var(--brand-accent, var(--lime));
+  color: #ffffff;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+a.edm-brand-stream-btn:active {
+  transform: scale(0.96);
+}
+
+.edm-brand-stream-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--brand-accent, var(--lime));
+  flex-shrink: 0;
+}
+
+.edm-brand-stream-text {
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  a.edm-brand-stream-btn {
+    min-height: 44px;
+    padding: 8px 14px;
+    font-size: 0.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a.edm-brand-stream-btn {
+    transition: none;
+  }
+  a.edm-brand-stream-btn:hover,
+  a.edm-brand-stream-btn:active {
+    transform: none;
+  }
+}
+
+@media (forced-colors: active) {
+  a.edm-brand-stream-btn {
+    background: ButtonFace;
+    color: ButtonText;
+    border: 1px solid ButtonText;
+  }
+  a.edm-brand-stream-btn:hover {
+    background: Highlight;
+    color: HighlightText;
+    border-color: Highlight;
+  }
+}
+</style>
