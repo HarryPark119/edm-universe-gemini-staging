@@ -15043,3 +15043,776 @@ const spSearch = (q) => `https://open.spotify.com/search/${encodeURIComponent(q)
     window.addEventListener("DOMContentLoaded", init, { once: true });
   }
 })();
+
+(() => {
+  // ==========================================================================
+  // "Jump Back In" Recent History Rail, Surprise Me & Cmd/Ctrl+K Quick-Jump
+  // ==========================================================================
+
+  const STORAGE_KEY = "edm_recent_history_v1";
+  const MAX_RECENT = 8;
+  const DOCK_CLASS = "edm-qj-dock";
+  const OVERLAY_ID = "edm-qj-overlay";
+  const TOAST_ID = "edm-qj-toast";
+  const ARTIST_HASH_RE = /^#artist\/([^/]+)/i;
+
+  let mountRaf = 0;
+  let toastTimer = 0;
+  let lastRecordedSlug = "";
+  let modalOpen = false;
+  let modalQuery = "";
+  let activeIndex = 0;
+  let lastFocusedEl = null;
+  let currentResults = [];
+  let cachedCatalog = [];
+
+  const GENRE_COLORS = [
+    { match: /melodic|future bass|electronic pop|alternative/i, color: "#c084fc" },
+    { match: /drum\s*&?\s*bass|dnb/i, color: "#38bdf8" },
+    { match: /riddim|metalstep|dubstep|trap|midtempo/i, color: "#bcff72" },
+    { match: /trance|progressive/i, color: "#60a5fa" },
+    { match: /house|disco|funk|electro-soul/i, color: "#fbbf24" },
+    { match: /techno/i, color: "#f472b6" },
+  ];
+
+  function safeEsc(value) {
+    return String(value ?? "")
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;");
+  }
+
+  function parseArtistSlug() {
+    const match = (window.location.hash || "").match(ARTIST_HASH_RE);
+    return match ? match[1].toLowerCase() : "";
+  }
+
+  function isMacPlatform() {
+    try {
+      const ua = navigator.userAgentData?.platform || navigator.platform || navigator.userAgent || "";
+      return /mac|iphone|ipad|ipod/i.test(ua);
+    } catch {
+      return false;
+    }
+  }
+
+  function genreDotColor(genreText) {
+    const label = String(genreText || "");
+    for (let i = 0; i < GENRE_COLORS.length; i++) {
+      if (GENRE_COLORS[i].match.test(label)) return GENRE_COLORS[i].color;
+    }
+    return "#bcff72";
+  }
+
+  function formatRelativeTime(ts) {
+    const diffSec = Math.max(0, Math.floor((Date.now() - Number(ts || 0)) / 1000));
+    if (diffSec < 45) return "now";
+    const mins = Math.floor(diffSec / 60);
+    if (mins < 60) return `${mins}m`;
+    const hours = Math.floor(mins / 60);
+    if (hours < 24) return `${hours}h`;
+    const days = Math.floor(hours / 24);
+    if (days < 30) return `${days}d`;
+    return `${Math.floor(days / 30)}mo`;
+  }
+
+  function readHistory() {
+    try {
+      const raw = window.localStorage.getItem(STORAGE_KEY);
+      if (!raw) return [];
+      const parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed)) return [];
+      return parsed
+        .filter((item) => item && typeof item.id === "string" && typeof item.name === "string")
+        .slice(0, MAX_RECENT);
+    } catch {
+      return [];
+    }
+  }
+
+  function writeHistory(list) {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, MAX_RECENT)));
+    } catch {}
+  }
+
+  function clearHistory() {
+    try {
+      window.localStorage.removeItem(STORAGE_KEY);
+    } catch {}
+    syncDock(true);
+    if (modalOpen) renderModalResults();
+    showToast("Cleared recent history");
+  }
+
+  function getCatalogArtists() {
+    try {
+      if (typeof artists !== "undefined" && Array.isArray(artists) && artists.length > 0) {
+        cachedCatalog = artists.map((a) => {
+          const genres = Array.isArray(a.genres) ? a.genres.filter(Boolean).map(String) : [];
+          const aliases = Array.isArray(a.aliases) ? a.aliases.filter(Boolean).map(String) : [];
+          const trackTitles = Array.isArray(a.tracks)
+            ? a.tracks.map((t) => String(t?.title || "")).filter(Boolean)
+            : [];
+          return {
+            id: String(a.artist_id || "").toLowerCase(),
+            name: String(a.name || a.artist_id || ""),
+            primaryGenre: genres[0] || "Electronic",
+            genres,
+            aliases,
+            trackTitles,
+            searchBlob: [a.name, ...genres, ...aliases, ...trackTitles].join(" ").toLowerCase(),
+          };
+        });
+        return cachedCatalog;
+      }
+    } catch {}
+
+    // Fallback: collect visible cards from DOM without altering existing elements
+    const links = document.querySelectorAll('main article a[href^="#artist/"]');
+    if (links.length > 0) {
+      const seen = new Set();
+      const fallback = [];
+      for (let i = 0; i < links.length; i++) {
+        const href = links[i].getAttribute("href") || "";
+        const m = href.match(ARTIST_HASH_RE);
+        if (!m) continue;
+        const id = m[1].toLowerCase();
+        if (seen.has(id)) continue;
+        seen.add(id);
+        const h3 = links[i].querySelector("h3");
+        const clone = h3 ? h3.cloneNode(true) : null;
+        if (clone) {
+          const countSpan = clone.querySelector("span");
+          if (countSpan) countSpan.remove();
+        }
+        const name = (clone?.textContent || id).trim();
+        const smallText = (links[i].querySelector("small")?.textContent || "").trim();
+        fallback.push({
+          id,
+          name,
+          primaryGenre: smallText.split("·")[0]?.trim() || "Electronic",
+          genres: smallText ? smallText.split(/[,·]/).map((s) => s.trim()).filter(Boolean) : [],
+          aliases: [],
+          trackTitles: [],
+          searchBlob: `${name} ${smallText}`.toLowerCase(),
+        });
+      }
+      if (fallback.length > 0) cachedCatalog = fallback;
+    }
+
+    return cachedCatalog;
+  }
+
+  function recordCurrentArtistVisit() {
+    const slug = parseArtistSlug();
+    if (!slug) {
+      lastRecordedSlug = "";
+      return false;
+    }
+    if (slug === lastRecordedSlug) return false;
+
+    const catalog = getCatalogArtists();
+    const match = catalog.find((a) => a.id === slug);
+    const headingName = document.querySelector("main .hero h1")?.textContent?.trim();
+    const name = match?.name || headingName || slug.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+    const genre = match?.primaryGenre || "Electronic";
+
+    const list = readHistory().filter((item) => item.id !== slug);
+    list.unshift({ id: slug, name, genre, ts: Date.now() });
+    writeHistory(list);
+    lastRecordedSlug = slug;
+    return true;
+  }
+
+  function showToast(message) {
+    try {
+      let toast = document.getElementById(TOAST_ID);
+      if (!toast) {
+        toast = document.createElement("div");
+        toast.id = TOAST_ID;
+        toast.className = "edm-qj-toast";
+        toast.setAttribute("role", "status");
+        toast.setAttribute("aria-live", "polite");
+        document.body.appendChild(toast);
+      }
+
+      toast.innerHTML = `
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="4"/>
+          <circle cx="8.5" cy="8.5" r="1.1" fill="currentColor" stroke="none"/>
+          <circle cx="15.5" cy="8.5" r="1.1" fill="currentColor" stroke="none"/>
+          <circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/>
+          <circle cx="8.5" cy="15.5" r="1.1" fill="currentColor" stroke="none"/>
+          <circle cx="15.5" cy="15.5" r="1.1" fill="currentColor" stroke="none"/>
+        </svg>
+        <span>${safeEsc(message)}</span>
+      `;
+
+      toast.classList.remove("is-visible");
+      void toast.offsetWidth;
+      toast.classList.add("is-visible");
+
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => {
+        toast.classList.remove("is-visible");
+      }, 2200);
+    } catch {}
+  }
+
+  function navigateToArtist(slug, announceText) {
+    if (!slug) return;
+    if (modalOpen) closeModal(false);
+    const targetHash = `#artist/${slug}`;
+    if (window.location.hash.toLowerCase() !== targetHash.toLowerCase()) {
+      window.location.hash = targetHash;
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    if (announceText) showToast(announceText);
+  }
+
+  function spinSurpriseArtist(triggerBtn) {
+    const catalog = getCatalogArtists();
+    if (catalog.length === 0) return;
+
+    if (triggerBtn) {
+      triggerBtn.classList.remove("is-spinning");
+      void triggerBtn.offsetWidth;
+      triggerBtn.classList.add("is-spinning");
+    }
+
+    const currentSlug = parseArtistSlug();
+    const pool = catalog.length > 1 ? catalog.filter((a) => a.id !== currentSlug) : catalog;
+    const pick = pool[Math.floor(Math.random() * pool.length)];
+    if (!pick) return;
+
+    navigateToArtist(pick.id, `Spinning up ${pick.name}`);
+  }
+
+  function buildDockElement() {
+    const dock = document.createElement("section");
+    dock.className = DOCK_CLASS;
+    dock.setAttribute("aria-label", "Quick Discovery and Recently Viewed Artists");
+    const shortcutLabel = isMacPlatform() ? "⌘K" : "Ctrl K";
+
+    dock.innerHTML = `
+      <div class="edm-qj-head">
+        <div class="edm-qj-title-group">
+          <span class="edm-qj-eyebrow">
+            <span class="edm-qj-dot" aria-hidden="true"></span>
+            <span class="edm-qj-eyebrow-text">Quick Discovery</span>
+          </span>
+          <span class="edm-qj-subtitle">Jump to any artist or spin a new vibe</span>
+        </div>
+        <div class="edm-qj-actions">
+          <button type="button" class="edm-qj-btn edm-qj-btn--dice" tabindex="-1" aria-label="Surprise me with a random artist">
+            <svg class="edm-qj-dice-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="4"/>
+              <circle cx="8.5" cy="8.5" r="1.2" fill="currentColor" stroke="none"/>
+              <circle cx="15.5" cy="8.5" r="1.2" fill="currentColor" stroke="none"/>
+              <circle cx="8.5" cy="15.5" r="1.2" fill="currentColor" stroke="none"/>
+              <circle cx="15.5" cy="15.5" r="1.2" fill="currentColor" stroke="none"/>
+            </svg>
+            <span>Surprise me</span>
+          </button>
+          <button type="button" class="edm-qj-btn edm-qj-btn--jump" tabindex="-1" aria-label="Open Quick Jump artist spotlight">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"/>
+              <line x1="20" y1="20" x2="16.2" y2="16.2"/>
+            </svg>
+            <span>Quick jump</span>
+            <kbd class="edm-qj-kbd" aria-hidden="true">${safeEsc(shortcutLabel)}</kbd>
+          </button>
+        </div>
+      </div>
+      <div class="edm-qj-history" hidden>
+        <div class="edm-qj-history-meta">
+          <span class="edm-qj-history-label">Jump back in</span>
+          <button type="button" class="edm-qj-clear" tabindex="-1" aria-label="Clear recently viewed artists">Clear</button>
+        </div>
+        <div class="edm-qj-rail" role="list"></div>
+      </div>
+    `;
+
+    const diceBtn = dock.querySelector(".edm-qj-btn--dice");
+    const jumpBtn = dock.querySelector(".edm-qj-btn--jump");
+    const clearBtn = dock.querySelector(".edm-qj-clear");
+
+    if (diceBtn) {
+      diceBtn.addEventListener("click", () => spinSurpriseArtist(diceBtn));
+    }
+    if (jumpBtn) {
+      jumpBtn.addEventListener("click", () => openModal());
+    }
+    if (clearBtn) {
+      clearBtn.addEventListener("click", () => clearHistory());
+    }
+
+    return dock;
+  }
+
+  function renderDockHistory(dock) {
+    const historyWrap = dock.querySelector(".edm-qj-history");
+    const rail = dock.querySelector(".edm-qj-rail");
+    const eyebrowText = dock.querySelector(".edm-qj-eyebrow-text");
+    const subtitle = dock.querySelector(".edm-qj-subtitle");
+    if (!historyWrap || !rail) return;
+
+    const currentSlug = parseArtistSlug();
+    const catalog = getCatalogArtists();
+    const catalogIds = catalog.length > 0 ? new Set(catalog.map((a) => a.id)) : null;
+    const list = readHistory();
+    const visible = list.filter(
+      (item) =>
+        item &&
+        item.id &&
+        item.id !== currentSlug &&
+        (!catalogIds || catalogIds.has(item.id)),
+    );
+
+    if (visible.length === 0) {
+      historyWrap.hidden = true;
+      rail.innerHTML = "";
+      if (eyebrowText) eyebrowText.textContent = "Quick Discovery";
+      if (subtitle) {
+        subtitle.textContent = "Jump to any artist or spin a new vibe";
+      }
+      return;
+    }
+
+    historyWrap.hidden = false;
+    if (eyebrowText) eyebrowText.textContent = "Jump Back In";
+    if (subtitle) {
+      subtitle.textContent = `${visible.length} recently explored ${visible.length === 1 ? "artist" : "artists"}`;
+    }
+
+    rail.innerHTML = visible
+      .map((item) => {
+        const dotColor = genreDotColor(item.genre);
+        const rel = formatRelativeTime(item.ts);
+        return `
+          <a class="edm-qj-chip" role="listitem" tabindex="-1" href="#artist/${safeEsc(item.id)}" aria-label="Jump back to ${safeEsc(item.name)}">
+            <span class="edm-qj-chip-dot" style="--edm-dot:${dotColor}" aria-hidden="true"></span>
+            <span class="edm-qj-chip-name">${safeEsc(item.name)}</span>
+            <span class="edm-qj-chip-time">${safeEsc(rel)}</span>
+          </a>
+        `;
+      })
+      .join("");
+  }
+
+  function syncDock(forceRefresh = false) {
+    const mainEl = document.querySelector("main");
+    if (
+      !mainEl ||
+      mainEl.querySelector(".loading, .recovery") ||
+      mainEl.children.length === 0
+    ) {
+      const existingDock = mainEl?.querySelector(`:scope > .${DOCK_CLASS}`);
+      if (existingDock) existingDock.remove();
+      return;
+    }
+
+    // Ensure dock is never placed inside #reading or before #combine
+    let dock = mainEl.querySelector(`:scope > .${DOCK_CLASS}`);
+    if (!dock) {
+      dock = buildDockElement();
+      mainEl.appendChild(dock);
+      forceRefresh = true;
+    } else if (mainEl.lastElementChild !== dock) {
+      mainEl.appendChild(dock);
+    }
+
+    const currentRoute = window.location.hash || "#discover";
+    if (forceRefresh || dock.dataset.route !== currentRoute) {
+      dock.dataset.route = currentRoute;
+      renderDockHistory(dock);
+    }
+  }
+
+  // ==========================================================================
+  // Quick-Jump Spotlight Modal (Cmd/Ctrl + K)
+  // ==========================================================================
+
+  function ensureModal() {
+    let overlay = document.getElementById(OVERLAY_ID);
+    if (overlay) return overlay;
+
+    overlay = document.createElement("div");
+    overlay.id = OVERLAY_ID;
+    overlay.className = "edm-qj-overlay";
+    overlay.setAttribute("role", "dialog");
+    overlay.setAttribute("aria-modal", "true");
+    overlay.setAttribute("aria-label", "Quick jump to artist");
+    overlay.setAttribute("aria-hidden", "true");
+    overlay.hidden = true;
+
+    overlay.innerHTML = `
+      <div class="edm-qj-backdrop" data-qj-close="1"></div>
+      <div class="edm-qj-dialog" role="document">
+        <div class="edm-qj-input-row">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <line x1="20" y1="20" x2="16.2" y2="16.2"/>
+          </svg>
+          <input
+            type="text"
+            class="edm-qj-input"
+            placeholder="Jump to artist, genre, or track…"
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="Search artists, genres, or tracks"
+          />
+          <button type="button" class="edm-qj-input-clear" tabindex="-1" aria-label="Clear search" hidden>×</button>
+          <button type="button" class="edm-qj-close-btn" tabindex="-1" data-qj-close="1" aria-label="Close quick jump">Esc</button>
+        </div>
+        <div class="edm-qj-results" role="listbox" aria-label="Artists"></div>
+        <div class="edm-qj-footer">
+          <div class="edm-qj-hints" aria-hidden="true">
+            <span><kbd>↑</kbd><kbd>↓</kbd> Move</span>
+            <span><kbd>↵</kbd> Open</span>
+            <span><kbd>esc</kbd> Close</span>
+          </div>
+          <button type="button" class="edm-qj-modal-dice" tabindex="-1" aria-label="Pick a random artist">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="4"/>
+              <circle cx="8.5" cy="8.5" r="1.2" fill="currentColor" stroke="none"/>
+              <circle cx="15.5" cy="15.5" r="1.2" fill="currentColor" stroke="none"/>
+            </svg>
+            <span>Surprise me</span>
+          </button>
+        </div>
+      </div>
+    `;
+
+    document.body.appendChild(overlay);
+
+    const input = overlay.querySelector(".edm-qj-input");
+    const clearBtn = overlay.querySelector(".edm-qj-input-clear");
+    const modalDice = overlay.querySelector(".edm-qj-modal-dice");
+    const resultsEl = overlay.querySelector(".edm-qj-results");
+
+    overlay.addEventListener("click", (event) => {
+      const target = event.target;
+      if (target && target.closest && target.closest("[data-qj-close]")) {
+        closeModal(true);
+      }
+    });
+
+    if (input) {
+      input.addEventListener("input", () => {
+        modalQuery = input.value;
+        activeIndex = 0;
+        if (clearBtn) clearBtn.hidden = !modalQuery;
+        renderModalResults();
+      });
+
+      input.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowDown") {
+          event.preventDefault();
+          if (currentResults.length > 0) {
+            activeIndex = (activeIndex + 1) % currentResults.length;
+            highlightActiveResult();
+          }
+        } else if (event.key === "ArrowUp") {
+          event.preventDefault();
+          if (currentResults.length > 0) {
+            activeIndex = (activeIndex - 1 + currentResults.length) % currentResults.length;
+            highlightActiveResult();
+          }
+        } else if (event.key === "Enter") {
+          if (currentResults.length > 0) {
+            event.preventDefault();
+            const chosen = currentResults[Math.max(0, Math.min(activeIndex, currentResults.length - 1))];
+            if (chosen) navigateToArtist(chosen.id, `Opened ${chosen.name}`);
+          }
+        } else if (event.key === "Escape") {
+          event.preventDefault();
+          closeModal(true);
+        }
+      });
+    }
+
+    if (clearBtn && input) {
+      clearBtn.addEventListener("click", () => {
+        modalQuery = "";
+        input.value = "";
+        clearBtn.hidden = true;
+        activeIndex = 0;
+        renderModalResults();
+        input.focus();
+      });
+    }
+
+    if (modalDice) {
+      modalDice.addEventListener("click", () => spinSurpriseArtist(modalDice));
+    }
+
+    if (resultsEl) {
+      resultsEl.addEventListener("click", (event) => {
+        const btn = event.target?.closest?.(".edm-qj-item");
+        if (!btn) return;
+        const slug = btn.dataset.slug || "";
+        const name = btn.dataset.name || "";
+        if (slug) navigateToArtist(slug, name ? `Opened ${name}` : "");
+      });
+
+      resultsEl.addEventListener("mousemove", (event) => {
+        const btn = event.target?.closest?.(".edm-qj-item");
+        if (!btn) return;
+        const idx = Number(btn.dataset.index);
+        if (Number.isFinite(idx) && idx !== activeIndex) {
+          activeIndex = idx;
+          highlightActiveResult(false);
+        }
+      });
+    }
+
+    return overlay;
+  }
+
+  function buildResultsList(queryText) {
+    const catalog = getCatalogArtists();
+    const q = String(queryText || "").trim().toLowerCase();
+
+    if (!q) {
+      const history = readHistory();
+      const historyIds = new Set(history.map((h) => h.id));
+      const recentEntries = [];
+      for (let i = 0; i < history.length; i++) {
+        const found = catalog.find((a) => a.id === history[i].id);
+        if (catalog.length > 0 && !found) continue;
+        recentEntries.push({
+          id: history[i].id,
+          name: found?.name || history[i].name,
+          primaryGenre: found?.primaryGenre || history[i].genre,
+          genres: found?.genres || [history[i].genre],
+          group: "recent",
+          meta: formatRelativeTime(history[i].ts),
+        });
+      }
+
+      const restEntries = catalog
+        .filter((a) => !historyIds.has(a.id))
+        .slice(0, 12)
+        .map((a) => ({
+          id: a.id,
+          name: a.name,
+          primaryGenre: a.primaryGenre,
+          genres: a.genres,
+          group: "catalog",
+          meta: a.genres.slice(0, 2).join(" · "),
+        }));
+
+      return [...recentEntries, ...restEntries];
+    }
+
+    const tokens = q.split(/\s+/).filter(Boolean);
+    const matches = [];
+    for (let i = 0; i < catalog.length; i++) {
+      const a = catalog[i];
+      if (tokens.every((t) => a.searchBlob.includes(t))) {
+        const matchedTrack = a.trackTitles.find((tr) => tr.toLowerCase().includes(q));
+        const nameBoost = a.name.toLowerCase().startsWith(q) ? 2 : a.name.toLowerCase().includes(q) ? 1 : 0;
+        matches.push({
+          id: a.id,
+          name: a.name,
+          primaryGenre: a.primaryGenre,
+          genres: a.genres,
+          group: "match",
+          score: nameBoost,
+          meta: matchedTrack ? `Track · ${matchedTrack}` : a.genres.slice(0, 2).join(" · "),
+        });
+      }
+    }
+
+    matches.sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
+    return matches.slice(0, 16);
+  }
+
+  function highlightActiveResult(scrollIntoView = true) {
+    const overlay = document.getElementById(OVERLAY_ID);
+    if (!overlay) return;
+    const items = overlay.querySelectorAll(".edm-qj-item");
+    for (let i = 0; i < items.length; i++) {
+      const isCurrent = i === activeIndex;
+      items[i].classList.toggle("is-active", isCurrent);
+      items[i].setAttribute("aria-selected", isCurrent ? "true" : "false");
+      if (isCurrent && scrollIntoView && typeof items[i].scrollIntoView === "function") {
+        items[i].scrollIntoView({ block: "nearest" });
+      }
+    }
+  }
+
+  function renderModalResults() {
+    const overlay = document.getElementById(OVERLAY_ID);
+    if (!overlay) return;
+    const resultsEl = overlay.querySelector(".edm-qj-results");
+    if (!resultsEl) return;
+
+    currentResults = buildResultsList(modalQuery);
+    if (activeIndex >= currentResults.length) activeIndex = 0;
+
+    if (currentResults.length === 0) {
+      resultsEl.innerHTML = `<div class="edm-qj-empty">No artists match “${safeEsc(modalQuery.trim())}”. Try a genre like <em>Dubstep</em> or <em>Melodic</em>.</div>`;
+      return;
+    }
+
+    let html = "";
+    let lastGroup = "";
+    for (let i = 0; i < currentResults.length; i++) {
+      const item = currentResults[i];
+      if (item.group !== lastGroup) {
+        lastGroup = item.group;
+        const label =
+          item.group === "recent"
+            ? "Recent"
+            : item.group === "catalog"
+              ? "Explore Artists"
+              : `Matches (${currentResults.length})`;
+        html += `<div class="edm-qj-section-label">${safeEsc(label)}</div>`;
+      }
+
+      const dotColor = genreDotColor(item.primaryGenre);
+      const isCurrent = i === activeIndex;
+      html += `
+        <button
+          type="button"
+          class="edm-qj-item${isCurrent ? " is-active" : ""}"
+          role="option"
+          tabindex="-1"
+          aria-selected="${isCurrent ? "true" : "false"}"
+          data-index="${i}"
+          data-slug="${safeEsc(item.id)}"
+          data-name="${safeEsc(item.name)}"
+        >
+          <span class="edm-qj-item-dot" style="--edm-dot:${dotColor}" aria-hidden="true"></span>
+          <span class="edm-qj-item-body">
+            <span class="edm-qj-item-name">${safeEsc(item.name)}</span>
+            ${item.meta ? `<span class="edm-qj-item-meta">${safeEsc(item.meta)}</span>` : ""}
+          </span>
+          <span class="edm-qj-item-arrow" aria-hidden="true">→</span>
+        </button>
+      `;
+    }
+
+    resultsEl.innerHTML = html;
+  }
+
+  function openModal() {
+    const overlay = ensureModal();
+    if (modalOpen) return;
+    lastFocusedEl = document.activeElement;
+    modalOpen = true;
+    modalQuery = "";
+    activeIndex = 0;
+
+    overlay.hidden = false;
+    overlay.setAttribute("aria-hidden", "false");
+    const input = overlay.querySelector(".edm-qj-input");
+    const clearBtn = overlay.querySelector(".edm-qj-input-clear");
+    if (input) input.value = "";
+    if (clearBtn) clearBtn.hidden = true;
+
+    renderModalResults();
+    requestAnimationFrame(() => {
+      overlay.classList.add("is-open");
+      if (input) input.focus({ preventScroll: true });
+    });
+  }
+
+  function closeModal(restoreFocus = true) {
+    const overlay = document.getElementById(OVERLAY_ID);
+    if (!overlay || !modalOpen) return;
+    modalOpen = false;
+    overlay.classList.remove("is-open");
+    overlay.setAttribute("aria-hidden", "true");
+    window.setTimeout(() => {
+      if (!modalOpen) overlay.hidden = true;
+    }, 180);
+
+    if (restoreFocus && lastFocusedEl && lastFocusedEl.isConnected && typeof lastFocusedEl.focus === "function") {
+      try {
+        lastFocusedEl.focus({ preventScroll: true });
+      } catch {}
+    }
+    lastFocusedEl = null;
+  }
+
+  function scheduleSync(force = false) {
+    if (mountRaf) return;
+    mountRaf = requestAnimationFrame(() => {
+      mountRaf = 0;
+      try {
+        const mainEl = document.querySelector("main");
+        if (
+          !mainEl ||
+          mainEl.querySelector(".loading, .recovery") ||
+          mainEl.children.length === 0
+        ) {
+          const existingDock = mainEl?.querySelector(`:scope > .${DOCK_CLASS}`);
+          if (existingDock) existingDock.remove();
+          return;
+        }
+        const recorded = mainEl.querySelector(".hero, #reading")
+          ? recordCurrentArtistVisit()
+          : false;
+        syncDock(force || recorded);
+      } catch {}
+    });
+  }
+
+  function init() {
+    try {
+      window.addEventListener("keydown", (event) => {
+        if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k" && !event.altKey) {
+          event.preventDefault();
+          if (modalOpen) {
+            closeModal(true);
+          } else {
+            openModal();
+          }
+          return;
+        }
+        if (event.key === "Escape" && modalOpen) {
+          event.preventDefault();
+          closeModal(true);
+        }
+      });
+
+      window.addEventListener("hashchange", () => {
+        scheduleSync(true);
+        setTimeout(() => scheduleSync(true), 160);
+        setTimeout(() => scheduleSync(false), 420);
+      });
+
+      const mainEl = document.querySelector("main");
+      if (mainEl && typeof MutationObserver === "function") {
+        const observer = new MutationObserver((mutations) => {
+          // Ignore updates that only touch our own dock element
+          let relevant = false;
+          for (let i = 0; i < mutations.length; i++) {
+            const target = mutations[i].target;
+            if (target && target.closest && target.closest(`.${DOCK_CLASS}`)) continue;
+            relevant = true;
+            break;
+          }
+          if (!relevant) return;
+          scheduleSync(false);
+        });
+        observer.observe(mainEl, { childList: true });
+      }
+
+      scheduleSync(true);
+      setTimeout(() => scheduleSync(true), 220);
+    } catch {}
+  }
+
+  if (document.readyState === "complete" || document.readyState === "interactive") {
+    init();
+  } else {
+    window.addEventListener("DOMContentLoaded", init, { once: true });
+  }
+})();
